@@ -1,5 +1,4 @@
-import {Dimensions} from 'react-native';
-// import {scale, verticalScale, moderateScale} from './path/to/your/scaling';
+import {Dimensions, PixelRatio} from 'react-native';
 
 const {width, height} = Dimensions.get('window');
 
@@ -7,41 +6,80 @@ const {width, height} = Dimensions.get('window');
 const guidelineBaseWidth = 375;
 const guidelineBaseHeight = 812;
 
+const pixelRatioLayoutSize = (size: number) =>
+  PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
+const pixelRatioFontSize = (size: number) => size / PixelRatio.getFontScale();
 const scale = (size: number) => (width / guidelineBaseWidth) * size;
 const verticalScale = (size: number) => (height / guidelineBaseHeight) * size;
 const moderateScale = (size: number, factor = 0.5) =>
   size + (scale(size) - size) * factor;
-
-export {scale, verticalScale, moderateScale};
+export {
+  pixelRatioLayoutSize,
+  pixelRatioFontSize,
+  scale,
+  verticalScale,
+  moderateScale,
+};
 export const COLORS = {
   PrimaryColor: '#DE4858',
   SecondaryColor: '#101828',
   Black: '#000',
   White: '#fff',
   White1: '#fcfcfd',
+  White2: '#EAECF0',
   WhiteSmoke: '#f2f4f7',
 };
 
 export const FONTFAMILY = {
-  poppins_black: 'Poppins-Black', //900
-  poppins_extra_bold: 'Poppins-ExtraBold', //800
-  poppins_bold: 'Poppins-Bold', //700
-  poppins_semi_bold: 'Poppins-SemiBold', //600
-  poppins_medium: 'Poppins-Medium', //500
-  poppins_regular: 'Poppins-Regular', //400
-  poppins_light: 'Poppins-Light', //300
-  poppins_extra_light: 'Poppins-ExtraLight', //200
-  poppins_thin: 'Poppins-Thin', //100
-  inter_semi_bold: 'Inter-SemiBold', //600
+  Poppins_900: 'Poppins-Black', //900
+  Poppins_800: 'Poppins-ExtraBold', //800
+  Poppins_700: 'Poppins-Bold', //700
+  Poppins_600: 'Poppins-SemiBold', //600
+  Poppins_500: 'Poppins-Medium', //500
+  Poppins_400: 'Poppins-Regular', //400
+  Poppins_300: 'Poppins-Light', //300
+  Poppins_200: 'Poppins-ExtraLight', //200
+  Poppins_100: 'Poppins-Thin', //100
+  Inter_600: 'Inter-SemiBold', //600
 };
 export const FONTS = {
-  h1_1: {
-    fontSize: verticalScale(24),
-    fontFamily: FONTFAMILY.inter_semi_bold,
-    lineHeight: verticalScale(33),
+  H1_Inter: {
+    fontSize: pixelRatioFontSize(24),
+    fontFamily: FONTFAMILY.Inter_600,
+    lineHeight: pixelRatioFontSize(29),
+  },
+  H1: {
+    fontSize: pixelRatioFontSize(32),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(48),
+  },
+  H2: {
+    fontSize: pixelRatioFontSize(22),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(33),
+  },
+  H3: {
+    fontSize: pixelRatioFontSize(18),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(27),
+  },
+
+  B1: {
+    fontSize: pixelRatioFontSize(16),
+    fontFamily: FONTFAMILY.Poppins_400,
+    lineHeight: pixelRatioFontSize(24),
+  },
+  B2: {
+    fontSize: pixelRatioFontSize(14),
+    fontFamily: FONTFAMILY.Poppins_400,
+    lineHeight: pixelRatioFontSize(21),
+  },
+  B3: {
+    fontSize: pixelRatioFontSize(12),
+    fontFamily: FONTFAMILY.Poppins_400,
+    lineHeight: pixelRatioFontSize(18),
   },
 };
- 
 
 export const SIZES = {
   tip: scale(4),

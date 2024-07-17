@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     // width: SIZES.width,
     // height: SIZES.width,
     position: 'absolute',
-    bottom: -14,
+    bottom: -10,
     right: -10,
   },
   circleBottomContainer: {
