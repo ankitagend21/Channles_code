@@ -36,7 +36,7 @@ function Search(): React.JSX.Element {
     <SafeAreaView style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.PrimaryColor}
+        backgroundColor={COLORS.KPrimary}
       />
        
       <Text style={styles.logoText}>Search</Text>

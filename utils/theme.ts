@@ -21,13 +21,13 @@ export {
   moderateScale,
 };
 export const COLORS = {
-  PrimaryColor: '#DE4858',
-  SecondaryColor: '#101828',
-  Black: '#000',
   White: '#fff',
-  White1: '#fcfcfd',
-  White2: '#EAECF0',
-  WhiteSmoke: '#f2f4f7',
+  '25': '#fcfcfd',
+  '100': '#f2f4f7',
+  '200': '#EAECF0',
+  '900': '#101828',
+  KPrimary: '#F63955', //'#DE4858',
+  Black: '#000',
 };
 
 export const FONTFAMILY = {
@@ -62,6 +62,11 @@ export const FONTS = {
     fontSize: pixelRatioFontSize(18),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(27),
+  },
+  H4: {
+    fontSize: pixelRatioFontSize(10),
+    fontFamily: FONTFAMILY.Poppins_500,
+    lineHeight: pixelRatioFontSize(15),
   },
 
   B1: {

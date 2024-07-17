@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     height: SIZES.width + 180,
     borderRadius: SIZES.width +100,
     position: 'absolute',
-    backgroundColor: COLORS.PrimaryColor,
+    backgroundColor: COLORS.KPrimary,
     bottom: -SIZES.width + 40,
     alignSelf: 'center',
   },

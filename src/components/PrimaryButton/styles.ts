@@ -4,7 +4,7 @@ const styles = StyleSheet.create({
   button: {
     width: pixelRatioLayoutSize(233),
     height: pixelRatioLayoutSize(58),
-    backgroundColor: COLORS.White1,
+    backgroundColor: COLORS[25],
     borderRadius: pixelRatioLayoutSize(233 / 2),
     justifyContent: 'center',
     alignItems: 'center',
@@ -18,13 +18,13 @@ const styles = StyleSheet.create({
     // elevation: 5,
     zIndex: 1,
     alignSelf: 'center',
-    borderColor: COLORS.White2,
+    borderColor: COLORS[200],
     borderWidth: 1,
     position: 'absolute',
     bottom: pixelRatioLayoutSize(85),
   },
   buttonText: {
-    color: COLORS.SecondaryColor,
+    color: COLORS[900],
     ...FONTS.H3,
   },
 });

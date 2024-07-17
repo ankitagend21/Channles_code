@@ -42,7 +42,7 @@ function Splash(props: any) {
     <SafeAreaView style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.PrimaryColor}
+        backgroundColor={COLORS.KPrimary}
       />
       <Image
         source={pngIcons.AppLogo}

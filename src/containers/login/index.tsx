@@ -28,7 +28,7 @@ import {
 } from 'react-native/Libraries/NewAppScreen';
 import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
-import {AbsoluteImage, PrimaryButton} from '../../components';
+import {AbsoluteImage, PrimaryButton, SecondaryOutlinedButton} from '../../components';
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
@@ -36,11 +36,11 @@ function Login(): React.JSX.Element {
     <View style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.PrimaryColor}
+        backgroundColor={COLORS.KPrimary}
       />
-
       <AbsoluteImage />
       <PrimaryButton />
+      <SecondaryOutlinedButton />
       <Text style={styles.logoText}>Login</Text>
     </View>
   );

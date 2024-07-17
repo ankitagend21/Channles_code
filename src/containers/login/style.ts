@@ -3,12 +3,12 @@ import {COLORS, FONTS, STYLES} from '../../../utils/theme';
 
 const styles = StyleSheet.create({
   logoText: {
-    color: COLORS.SecondaryColor,
-    ...FONTS.h1_1,
+    color: COLORS[900],
+    ...FONTS.H1_Inter,
   },
   container: {
     flex: 1,
-    backgroundColor: COLORS.WhiteSmoke,
+    backgroundColor: COLORS[100],
   },
  
 });
