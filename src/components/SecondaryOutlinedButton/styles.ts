@@ -11,8 +11,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     borderColor: COLORS.KPrimary,
     borderWidth: 1,
-    position: 'absolute',
-    bottom: pixelRatioLayoutSize(85),
   },
   buttonText: {
     color: COLORS.KPrimary,
