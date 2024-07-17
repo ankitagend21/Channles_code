@@ -28,7 +28,7 @@ export const COLORS = {
   '600': '#475467',
   '900': '#101828',
   KPrimary: '#F63955', //'#DE4858',
-  Black: '#000',
+  Black: '#000000',
 };
 
 export const FONTFAMILY = {
@@ -105,5 +105,6 @@ export const ICONSIZE = {
 };
 
 export const STYLES = {
+  flexRow: {flexDirection: 'row', alignItems: 'center'},
   alignCenterBoth: {alignItems: 'center', justifyContent: 'center'},
 };
