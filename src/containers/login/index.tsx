@@ -28,19 +28,20 @@ import {
 } from 'react-native/Libraries/NewAppScreen';
 import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
-
+import {AbsoluteImage} from '../../components';
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.PrimaryColor}
       />
-      
+
+      <AbsoluteImage />
       <Text style={styles.logoText}>Login</Text>
-    </SafeAreaView>
+    </View>
   );
 }
 

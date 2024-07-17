@@ -15,9 +15,11 @@ const moderateScale = (size: number, factor = 0.5) =>
 export {scale, verticalScale, moderateScale};
 export const COLORS = {
   PrimaryColor: '#DE4858',
+  SecondaryColor: '#101828',
   Black: '#000',
   White: '#fff',
-  White_1: '#fcfcfd',
+  White1: '#fcfcfd',
+  WhiteSmoke: '#f2f4f7',
 };
 
 export const FONTFAMILY = {
