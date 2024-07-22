@@ -19,7 +19,7 @@ const index = ({
       {isLeftIconEnabled && <Close />}
       <Text
         style={[
-          !!isLeftIconEnabled && !!primaryButtonTitle
+          !!isLeftIconEnabled || !!primaryButtonTitle
             ? styles.headerTitle
             : styles.headerTitleCenter,
         ]}>
