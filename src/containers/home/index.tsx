@@ -1,36 +1,164 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import React from 'react';
-import type {PropsWithChildren} from 'react';
+import React, {useState} from 'react';
 import {
-  Image,
+  FlatList,
   SafeAreaView,
-  ScrollView,
   StatusBar,
   StyleSheet,
-  Text,
-  useColorScheme,
   View,
-  ViewStyle,
 } from 'react-native';
-
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
-import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
+import {useColorScheme} from 'react-native';
+import {COLORS} from '../../../utils/theme';
 import styles from './style';
+import {Blog} from '../../components';
+import {PNG} from '../../assets';
 
-function Home(): React.JSX.Element {
+const Home = () => {
   const isDarkMode = useColorScheme() === 'dark';
+  const [blogs, setBlogs] = useState([
+    {
+      name: 'James Rodriguez',
+      duration: '03:42 Mins',
+      profile: PNG.BlogPlaceHolder,
+      blog_imge: PNG.BlogPlaceHolder,
+      no_of_likes: '100K',
+      no_of_comments: '258',
+      no_of_repost: '123',
+      posted_on: '2 days ago',
+      likes_group: [1, 1, 1],
+      isCaptionExpanded: false,
+      isCommentsVisible: false,
+      isLikesVisible: true,
+      comments: [
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          comment: 'Hii',
+          time: '2 hrs ago',
+        },
+      ],
+      likes: [
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          isFollowing: false,
+        },
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          isFollowing: false,
+        },
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          isFollowing: false,
+        },
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          isFollowing: false,
+        },
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          isFollowing: false,
+        },
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          isFollowing: false,
+        },
+      ],
+      caption:
+        'After Long Time ....\nLive Music (New Year Special) After Long Time ....\nLive Music (New Year Special)',
+    },
+    {
+      name: 'James Rodriguez',
+      duration: '03:42 Mins',
+      profile: PNG.BlogPlaceHolder,
+      blog_imge: PNG.BlogPlaceHolder,
+      no_of_likes: '100K',
+      no_of_comments: '258',
+      no_of_repost: '123',
+      posted_on: '2 days ago',
+      likes_group: [1, 1, 1],
+      isCaptionExpanded: false,
+      isCommentsVisible: false,
+      comments: [
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          comment: 'Hii',
+          time: '2 hrs ago',
+        },
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          comment: 'Hii',
+          time: '2 hrs ago',
+        },
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          comment: 'Hii',
+          time: '2 hrs ago',
+        },
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          comment: 'Hii',
+          time: '2 hrs ago',
+        },
+      ],
+      caption:
+        'After Long Time ....\nLive Music (New Year Special) After Long Time ....\nLive Music (New Year Special)',
+    },
+    {
+      name: 'James Rodriguez',
+      duration: '03:42 Mins',
+      profile: PNG.BlogPlaceHolder,
+      blog_imge: PNG.BlogPlaceHolder,
+      no_of_likes: '100K',
+      no_of_comments: '258',
+      no_of_repost: '123',
+      posted_on: '2 days ago',
+      likes_group: [1, 1, 1],
+      isCaptionExpanded: false,
+      isCommentsVisible: false,
+      comments: [
+        {
+          id: 0,
+          profile: PNG.BlogPlaceHolder,
+          name: 'Richard Thompson',
+          comment: 'Hii',
+          time: '2 hrs ago',
+        },
+      ],
+      caption:
+        'After Long Time ....\nLive Music (New Year Special) After Long Time ....\nLive Music (New Year Special)',
+    },
+    // ...other blog items
+  ]);
+
+  const setUpdatedBlogs = (value: object, j: number) => {
+    const updatedBlogs = [...blogs];
+    updatedBlogs.splice(j, 1, value);
+    setBlogs(updatedBlogs);
+  };
+
+  const renderBlogs = ({item, index}) => (
+    <Blog blogItem={item} blogIndex={index} setBlogItem={setUpdatedBlogs} />
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -38,10 +166,14 @@ function Home(): React.JSX.Element {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
-     
-      <Text style={styles.logoText}>Home</Text>
+      <FlatList
+        data={blogs}
+        renderItem={renderBlogs}
+        ItemSeparatorComponent={<View style={styles.divider} />}
+        keyExtractor={(item, index) => index.toString()}
+      />
     </SafeAreaView>
   );
-}
+};
 
 export default Home;

@@ -22,10 +22,16 @@ export {
 };
 export const COLORS = {
   White: '#fff',
+  WhiteSmoke: '#f8f8f8',
   '25': '#fcfcfd',
+  '50': '#F9FAFB',
   '100': '#f2f4f7',
   '200': '#EAECF0',
+  '400': '#98A2B3',
+  '500': '#667085',
   '600': '#475467',
+  '700': '#344054',
+  '800': '#1D2939',
   '900': '#101828',
   KPrimary: '#F63955', //'#DE4858',
   Black: '#000000',
@@ -44,46 +50,67 @@ export const FONTFAMILY = {
   Inter_600: 'Inter-SemiBold', //600
 };
 export const FONTS = {
-  H1_Inter: {
+  // H
+  Inter_600_24: {
     fontSize: pixelRatioFontSize(24),
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(29),
   },
-  H1: {
+  Poppins_600_32: {
     fontSize: pixelRatioFontSize(32),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(48),
   },
-  H2: {
+  Poppins_600_22: {
     fontSize: pixelRatioFontSize(22),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(33),
   },
-  H3: {
+  Poppins_600_18: {
     fontSize: pixelRatioFontSize(18),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(27),
   },
-  H4: {
+  Poppins_600_14: {
+    fontSize: pixelRatioFontSize(14),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(21),
+  },
+  Poppins_600_12: {
+    fontSize: pixelRatioFontSize(12),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(18),
+  },
+  Poppins_500_12: {
+    fontSize: pixelRatioFontSize(12),
+    fontFamily: FONTFAMILY.Poppins_500,
+    lineHeight: pixelRatioFontSize(18),
+  },
+  Poppins_500_10: {
     fontSize: pixelRatioFontSize(10),
     fontFamily: FONTFAMILY.Poppins_500,
     lineHeight: pixelRatioFontSize(15),
   },
-
-  B1: {
+  //B
+  Poppins_400_16: {
     fontSize: pixelRatioFontSize(16),
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(24),
   },
-  B2: {
+  Poppins_400_14: {
     fontSize: pixelRatioFontSize(14),
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(21),
   },
-  B3: {
+  Poppins_400_12: {
     fontSize: pixelRatioFontSize(12),
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(18),
+  },
+  Poppins_400_10: {
+    fontSize: pixelRatioFontSize(12),
+    fontFamily: FONTFAMILY.Poppins_400,
+    lineHeight: pixelRatioFontSize(15),
   },
 };
 

@@ -4,3 +4,7 @@ export {default as SecondaryOutlinedButton} from './SecondaryOutlinedButton';
 export {default as SecondaryFilledButton} from './SecondaryFilledButton';
 export {default as TextButton} from './TextButton';
 export {default as TextInputComponent} from './TextInputComponent';
+export {default as Blog} from './Blog';
+export {default as CommentsComponent} from './Comments';
+export {default as CommentsSection} from './CommentsSection';
+export {default as LikesSection} from './LikesSection';

@@ -4,7 +4,7 @@ import {COLORS, FONTS, STYLES} from '../../../utils/theme';
 const styles = StyleSheet.create({
   logoText: {
     color: COLORS[900],
-    ...FONTS.H1_Inter,
+    ...FONTS.Inter_600_24,
   },
   container: {
     flex: 1,

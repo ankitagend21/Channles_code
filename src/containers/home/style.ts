@@ -1,12 +1,24 @@
 import {StyleSheet} from 'react-native';
-import {COLORS, FONTS, STYLES} from '../../../utils/theme';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  STYLES,
+} from '../../../utils/theme';
 
 const styles = StyleSheet.create({
   logoText: {},
   container: {
     flex: 1,
-    ...STYLES.alignCenterBoth,
-    backgroundColor: COLORS.KPrimary,
+    backgroundColor: COLORS.White,
+  },
+  divider: {
+    height: 1,
+    width: '100%',
+    backgroundColor: COLORS[200],
+    marginTop: pixelRatioLayoutSize(15),
+    marginBottom: pixelRatioLayoutSize(11),
+
   },
   sectionTitle: {
     fontSize: 24,

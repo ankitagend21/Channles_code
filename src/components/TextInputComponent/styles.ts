@@ -35,18 +35,18 @@ const styles = StyleSheet.create({
   input: {
     marginHorizontal: pixelRatioLayoutSize(8),
     color: COLORS[600],
-    ...FONTS.B1,
+    ...FONTS.Poppins_400_16,
     marginTop: 4,
     height: pixelRatioLayoutSize(46),
   },
   countryCode: {
     color: COLORS.Black,
-    ...FONTS.B1,
+    ...FONTS.Poppins_400_16,
     height: pixelRatioLayoutSize(46),
   },
   title: {
     color: COLORS.Black,
-    ...FONTS.B2,
+    ...FONTS.Poppins_400_14,
     marginBottom: pixelRatioLayoutSize(14),
   },
 });

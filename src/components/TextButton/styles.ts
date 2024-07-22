@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: COLORS[600],
-    ...FONTS.B2,
+    ...FONTS.Poppins_400_14,
     textDecorationLine: 'underline',
   },
 });

@@ -6,7 +6,24 @@ export {default as CircleTop2} from '../assets/img/circle_top_2.svg';
 export {default as Oval} from '../assets/img/oval.svg';
 export {default as Eye} from '../assets/icons/eye.svg';
 export {default as ArrowDown} from '../assets/icons/arrow_down.svg';
+export {default as Search} from '../assets/icons/search.svg';
+export {default as Options} from '../assets/icons/blog/options.svg';
+export {default as Likes} from '../assets/icons/blog/like.svg';
+export {default as Comments} from '../assets/icons/blog/comments.svg';
+export {default as Repost} from '../assets/icons/blog/repost.svg';
+export {default as Mute} from '../assets/icons/blog/mute.svg';
+export {default as Camera} from '../assets/icons/blog/camera.svg';
+export {default as Gallery} from '../assets/icons/blog/gallery.svg';
+export {default as Microphone} from '../assets/icons/comments/microphone.svg';
+export {default as play} from '../assets/icons/comments/play.svg';
+export {default as Send} from '../assets/icons/comments/send.svg';
+export {default as Menu} from '../assets/icons/profile/menu.svg';
+export {default as Pencil} from '../assets/icons/profile/pencil.svg';
+export {default as HomeTabIcon} from '../assets/icons/tab/home.svg';
+export {default as ProfileTabIcon} from '../assets/icons/tab/profile.svg';
+export {default as SearchTabIcon} from '../assets/icons/tab/search.svg';
 
-export const pngIcons = {
+export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),
+  BlogPlaceHolder: require('../assets/img/blog_placeholder.png'),
 };

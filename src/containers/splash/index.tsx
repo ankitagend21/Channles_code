@@ -28,7 +28,7 @@ import {
 } from 'react-native/Libraries/NewAppScreen';
 import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
-import {pngIcons} from '../../assets';
+import {PNG} from '../../assets';
 import { useNavigation } from '@react-navigation/native';
 
 function Splash(props: any) {
@@ -36,7 +36,8 @@ function Splash(props: any) {
   const navigation = useNavigation();
 
   setTimeout(() => {
-    navigation.navigate('Login');
+    // navigation.navigate('Login');
+    navigation.navigate('Home');
   }, 2000);
   return (
     <SafeAreaView style={styles.container}>
@@ -45,9 +46,9 @@ function Splash(props: any) {
         backgroundColor={COLORS.KPrimary}
       />
       <Image
-        source={pngIcons.AppLogo}
+        source={PNG.AppLogo}
         style={{height: scale(92), width: scale(97)}}
-        resizeMode="contain"
+        resizeMode="cover"
       />
       <Text style={styles.logoText}>Kirusa Channels</Text>
     </SafeAreaView>
