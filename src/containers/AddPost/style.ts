@@ -48,30 +48,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS[100],
     marginBottom: pixelRatioLayoutSize(19),
   },
-  headerContainer: {
-    paddingVertical: pixelRatioLayoutSize(22),
-    paddingLeft: pixelRatioLayoutSize(18),
-    paddingRight: pixelRatioLayoutSize(22),
-    backgroundColor: COLORS.White,
-    ...(Platform.OS == 'ios'
-      ? {
-          shadowColor: 'rgba(0,0,0, .3)',
-          shadowOffset: {
-            width: 0,
-            height: 2,
-          },
-          shadowOpacity: 0.25,
-          shadowRadius: 3.84,
-        }
-      : {elevation: 2}),
-    ...STYLES.flexRow,
-  },
-  headerTitle: {
-    marginLeft: pixelRatioLayoutSize(24),
-    flex: 1,
-    color: COLORS[900],
-    ...FONTS.Poppins_600_18,
-  },
-  postButtonTitle: {color: COLORS.KPrimary, ...FONTS.Poppins_600_18},
+ 
 });
 export default styles;

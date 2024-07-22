@@ -7,7 +7,7 @@ type indexProps = {
   blogItem: object;
 };
 const index = ({blogItem}: indexProps) => {
-  const keyExtractor = (item: CommentInterface) => item.id;
+  const keyExtractor = (item: LikeInterface) => item.id;
 
   const renderLikes = ({item, index}: {item: LikeInterface; index: number}) => {
     return (

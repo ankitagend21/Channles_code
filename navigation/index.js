@@ -25,8 +25,8 @@ const Navigation = () => {
       />
       <Stack.Screen
         options={{headerShown: false}}
-        name="AddPost"
-        component={AddPostScreen}
+        name="Search"
+        component={SearchScreen}
       />
       <Stack.Screen
         options={{headerShown: false}}

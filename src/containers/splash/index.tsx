@@ -29,7 +29,7 @@ import {
 import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
 import {PNG} from '../../assets';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
 function Splash(props: any) {
   const isDarkMode = useColorScheme() === 'dark';
@@ -37,7 +37,7 @@ function Splash(props: any) {
 
   setTimeout(() => {
     // navigation.navigate('Login');
-    navigation.navigate('AddPost');
+    navigation.navigate('Search');
   }, 2000);
   return (
     <SafeAreaView style={styles.container}>
@@ -45,12 +45,6 @@ function Splash(props: any) {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
-      <Image
-        source={PNG.AppLogo}
-        style={{height: scale(92), width: scale(97)}}
-        resizeMode="cover"
-      />
-      <Text style={styles.logoText}>Kirusa Channels</Text>
     </SafeAreaView>
   );
 }

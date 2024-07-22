@@ -20,13 +20,6 @@ import {
 } from 'react-native';
 
 import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
-import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
@@ -36,21 +29,22 @@ import {
 import styles from './style';
 import {Close, Microphone} from '../../assets';
 import {TextInput} from 'react-native-gesture-handler';
+import {Header} from '../../components';
 
 function ForgotPassword(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-
+  const onPost = ({primaryButtonPress, primaryButton, title}: indexProps) => {};
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
-      <View style={styles.headerContainer}>
-        <Close />
-        <Text style={styles.headerTitle}>New Post</Text>
-        <Text style={styles.postButtonTitle}>Post</Text>
-      </View>
+      <Header
+        title={'New Post'}
+        primaryButtonTitle="Post"
+        primaryButtonPress={onPost}
+      />
       <View>
         <View style={styles.mediaContainer}></View>
         <View style={styles.mediaListContainer}></View>

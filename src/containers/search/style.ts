@@ -1,25 +1,71 @@
-import {StyleSheet} from 'react-native';
-import {COLORS, FONTS, STYLES} from '../../../utils/theme';
+import {Platform, StyleSheet} from 'react-native';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  STYLES,
+} from '../../../utils/theme';
 
 const styles = StyleSheet.create({
-  logoText: {},
   container: {
     flex: 1,
-    ...STYLES.alignCenterBoth,
-    backgroundColor: COLORS.KPrimary,
+    backgroundColor: COLORS.White,
   },
-  sectionTitle: {
-    fontSize: 24,
-    // fontWeight: '600',
-    fontFamily: 'Poppins-Medium',
+  searchInputContainer: {
+    borderWidth: 1,
+    borderColor: COLORS[50],
+    marginTop: pixelRatioLayoutSize(14),
+    ...(Platform.OS == 'ios'
+      ? {
+          shadowColor: 'rgba(0,0,0, .3)',
+          shadowOffset: {
+            width: 0,
+            height: 2,
+          },
+          shadowOpacity: 0.25,
+          shadowRadius: 3.84,
+        }
+      : {elevation: 2}),
+    marginHorizontal: pixelRatioLayoutSize(16),
+    backgroundColor: COLORS[25],
+    borderRadius: 6,
+    paddingHorizontal: pixelRatioLayoutSize(14),
+    height: pixelRatioLayoutSize(52),
+    ...STYLES.flexRow,
   },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
+  searhcKeyStyle: {
+    flex: 1,
+    ...FONTS.Poppins_400_14,
+    color: COLORS[600],
+    marginLeft: pixelRatioLayoutSize(16),
   },
-  highlight: {
-    fontWeight: '200',
+  searchListContainer: {
+    marginHorizontal: pixelRatioLayoutSize(10),
+    backgroundColor: COLORS[50],
+    borderRadius: 6,
+    paddingHorizontal: pixelRatioLayoutSize(18),
+    paddingVertical: pixelRatioLayoutSize(21),
+    marginTop: pixelRatioLayoutSize(15),
+  },
+
+  profileImageStyle: {
+    height: pixelRatioLayoutSize(37),
+    width: pixelRatioLayoutSize(37),
+    borderRadius: 40,
+    marginRight: pixelRatioLayoutSize(13),
+  },
+  likesListContainer: {marginHorizontal: pixelRatioLayoutSize(0)},
+  name: {
+    color: COLORS[700],
+    flex: 1,
+    ...FONTS.Poppins_400_14,
+  },
+
+  profileDetailsContainer: {
+    ...STYLES.flexRow,
+    paddingHorizontal: pixelRatioLayoutSize(15),
+    marginBottom: pixelRatioLayoutSize(20),
+    paddingLeft: pixelRatioLayoutSize(18),
   },
 });
 export default styles;
