@@ -5,6 +5,7 @@ import {createMaterialBottomTabNavigator} from '@react-navigation/material-botto
 import {
   LoginScreen,
   SplashScreen,
+  AddPostScreen,
   ForgotPasswordScreen,
   HomeScreen,
   SearchScreen,
@@ -24,8 +25,8 @@ const Navigation = () => {
       />
       <Stack.Screen
         options={{headerShown: false}}
-        name="Home"
-        component={HomeScreen}
+        name="AddPost"
+        component={AddPostScreen}
       />
       <Stack.Screen
         options={{headerShown: false}}

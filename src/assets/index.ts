@@ -22,6 +22,7 @@ export {default as Pencil} from '../assets/icons/profile/pencil.svg';
 export {default as HomeTabIcon} from '../assets/icons/tab/home.svg';
 export {default as ProfileTabIcon} from '../assets/icons/tab/profile.svg';
 export {default as SearchTabIcon} from '../assets/icons/tab/search.svg';
+export {default as Close} from '../assets/icons/blog/close.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

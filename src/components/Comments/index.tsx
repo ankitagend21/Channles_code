@@ -56,7 +56,12 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
           color={COLORS.White}
         />
       </View>
-      <FlatList horizontal data={replies} renderItem={renderReplyItem} style={styles.repliesListContainer} />
+      <FlatList
+        horizontal
+        data={replies}
+        renderItem={renderReplyItem}
+        style={styles.repliesListContainer}
+      />
       <View style={styles.profileDetailsContainer1}>
         <Image
           source={comment.profile}
@@ -74,7 +79,7 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
             style={styles.inputStyle}
           />
           <TouchableOpacity>
-            <Microphone />
+            <Microphone color={COLORS.Black} />
           </TouchableOpacity>
         </View>
         <TouchableOpacity style={styles.sendButtonCotnainer}>
