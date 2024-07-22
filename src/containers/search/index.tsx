@@ -82,7 +82,7 @@ function index(): React.JSX.Element {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
-      <Header title={'Search'} />
+      <Header title={'Search'} isTitleCenterAligned={true} />
       <View style={styles.searchInputContainer}>
         <Search />
         <TextInput
@@ -92,13 +92,15 @@ function index(): React.JSX.Element {
           style={styles.searhcKeyStyle}
         />
       </View>
-      <View style={styles.searchListContainer}>
-        <FlatList
-          data={searchKey == '' ? [] : filterPeople()}
-          keyExtractor={keyExtractor}
-          renderItem={renderSearchResultItems}
-        />
-      </View>
+      {filterPeople()?.length > 0 && !!searchKey && (
+        <View style={styles.searchListContainer}>
+          <FlatList
+            data={searchKey == '' ? [] : filterPeople()}
+            keyExtractor={keyExtractor}
+            renderItem={renderSearchResultItems}
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
 }

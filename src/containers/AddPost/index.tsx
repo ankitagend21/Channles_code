@@ -42,8 +42,11 @@ function ForgotPassword(): React.JSX.Element {
       />
       <Header
         title={'New Post'}
+        isTitleCenterAligned={false}
         primaryButtonTitle="Post"
         primaryButtonPress={onPost}
+        isLeftIconEnabled={true}
+        isRightIconEnabled={true}
       />
       <View>
         <View style={styles.mediaContainer}></View>
