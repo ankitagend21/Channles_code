@@ -7,17 +7,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(17),
   },
   inputContainer: {
-    borderWidth: 1,
-    borderColor: COLORS[200],
-    borderRadius: 8,
-    justifyContent: 'space-between',
-    height: pixelRatioLayoutSize(46),
-    paddingHorizontal: pixelRatioLayoutSize(11),
+    // borderWidth: 1,
+    // borderColor: COLORS[200],
+    // borderRadius: 8,
+    // justifyContent: 'space-between',
+    // height: pixelRatioLayoutSize(46),
+    // paddingHorizontal: pixelRatioLayoutSize(11),
   },
   inputContainer1: {
     flex: 1,
     borderWidth: 1,
     borderColor: COLORS[200],
+    backgroundColor: COLORS.White,
     borderRadius: 8,
     justifyContent: 'center',
     height: pixelRatioLayoutSize(46),
@@ -29,6 +30,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(6),
     borderColor: COLORS[200],
     borderRadius: 8,
+    backgroundColor: COLORS.White,
     justifyContent: 'space-between',
   },
   iconStyle: {marginLeft: -8},
@@ -47,7 +49,7 @@ const styles = StyleSheet.create({
   title: {
     color: COLORS.Black,
     ...FONTS.Poppins_400_14,
-    marginBottom: pixelRatioLayoutSize(14),
+    marginBottom: pixelRatioLayoutSize(18),
   },
 });
 export default styles;

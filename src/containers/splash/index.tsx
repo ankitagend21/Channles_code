@@ -36,8 +36,7 @@ function Splash(props: any) {
   const navigation = useNavigation();
 
   setTimeout(() => {
-    // navigation.navigate('Login');
-    navigation.navigate('Profile');
+    navigation.navigate('Login');
   }, 2000);
   return (
     <SafeAreaView style={styles.container}>

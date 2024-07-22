@@ -56,6 +56,11 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(29),
   },
+  Poppins_600_36: {
+    fontSize: pixelRatioFontSize(36),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(54),
+  },
   Poppins_600_32: {
     fontSize: pixelRatioFontSize(32),
     fontFamily: FONTFAMILY.Poppins_600,
@@ -107,6 +112,11 @@ export const FONTS = {
     lineHeight: pixelRatioFontSize(15),
   },
   //B
+  Poppins_400_18: {
+    fontSize: pixelRatioFontSize(18),
+    fontFamily: FONTFAMILY.Poppins_400,
+    lineHeight: pixelRatioFontSize(27),
+  },
   Poppins_400_16: {
     fontSize: pixelRatioFontSize(16),
     fontFamily: FONTFAMILY.Poppins_400,

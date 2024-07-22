@@ -14,28 +14,22 @@ import {STYLES} from '../../../utils/theme';
 type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
   inputAreaTitleStyle?: ViewStyle;
-  isMobile: boolean;
+  isMobile?: boolean;
+  isValidationCode?: boolean;
+  title: string;
 };
 
 const index: React.FC<indexProps> = ({
   inputFieldContainerStyle,
   inputAreaTitleStyle,
   isMobile = false,
+  isValidationCode = false,
+  title = '',
 }) => {
   return (
     <View style={[styles.container, inputFieldContainerStyle]}>
-      <Text style={[styles.title, inputAreaTitleStyle]}>{'Password'}</Text>
-      {!isMobile ? (
-        <View style={[styles.inputContainer, STYLES.flexRow]}>
-          <TextInput
-            value="******"
-            secureTextEntry={true}
-            onChangeText={value => {}}
-            style={styles.input}
-          />
-          <Eye />
-        </View>
-      ) : (
+      <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
+      {!!isMobile ? (
         <View style={[STYLES.flexRow]}>
           <View style={[styles.countryCodeContainer, STYLES.flexRow]}>
             <TextInput
@@ -53,6 +47,18 @@ const index: React.FC<indexProps> = ({
               style={styles.input}
             />
           </View>
+        </View>
+      ) : !!isValidationCode ? (
+        <View></View>
+      ) : (
+        <View style={[styles.inputContainer, STYLES.flexRow]}>
+          <TextInput
+            value="******"
+            secureTextEntry={true}
+            onChangeText={value => {}}
+            style={styles.input}
+          />
+          <Eye />
         </View>
       )}
     </View>
