@@ -1,26 +1,147 @@
 import {StyleSheet} from 'react-native';
-import {COLORS, FONTS, STYLES} from '../../../utils/theme';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  SIZES,
+  STYLES,
+} from '../../../utils/theme';
 
 const styles = StyleSheet.create({
-  logoText: {
+  primaryButtonText: {...FONTS.Poppins_600_12, color: COLORS[800]},
+  secondaryButtonText: {...FONTS.Poppins_600_12, color: COLORS.KPrimary},
+  menuButtonStyle1: {
+    backgroundColor: COLORS.White,
+    marginRight: pixelRatioLayoutSize(6),
+    width: undefined,
+    paddingHorizontal: pixelRatioLayoutSize(18),
+  },
+  menuButtonStyle2: {
+    backgroundColor: COLORS.White,
+    marginRight: pixelRatioLayoutSize(6),
+    width: undefined,
+    height: pixelRatioLayoutSize(34),
+    position: undefined,
+    top: undefined,
+    left: undefined,
+    bottom: undefined,
+    right: undefined,
+    borderRadius: 6,
+    paddingHorizontal: pixelRatioLayoutSize(18),
+  },
+  menuContainer: {
+    marginHorizontal: pixelRatioLayoutSize(15),
+    marginVertical: pixelRatioLayoutSize(18),
+  },
+  emptyViewcontainer: {
+    ...STYLES.alignCenterBoth,
+    marginTop: pixelRatioLayoutSize(83),
+    marginHorizontal: pixelRatioLayoutSize(69),
+  },
+  itemContainer: {
+    ...STYLES.alignCenterBoth,
+    height: pixelRatioLayoutSize(64),
+    width: pixelRatioLayoutSize(87),
+  },
+  userName: {
+    ...FONTS.Poppins_500_16,
+    color: COLORS[900],
+    marginBottom: pixelRatioLayoutSize(7),
+  },
+  emptyViewTitle: {
+    ...FONTS.Poppins_500_18,
+    color: COLORS[500],
+    marginBottom: pixelRatioLayoutSize(10),
+  },
+  emptyViewButton: {
+    ...FONTS.Poppins_500_12,
+    color: COLORS.KPrimary,
+  },
+  title: {
+    ...FONTS.Poppins_600_16,
+    color: COLORS[900],
+    marginBottom: pixelRatioLayoutSize(1),
+  },
+  value: {
+    ...FONTS.Poppins_300_13,
+    color: COLORS[500],
+  },
+  profileDetailsContainer1: {
+    ...STYLES.flexRow,
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: pixelRatioLayoutSize(11),
+  },
+  profileDetailsContainer2: {
+    ...STYLES.flexRow,
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: pixelRatioLayoutSize(11),
+    marginTop: pixelRatioLayoutSize(13),
+  },
+  desc2: {
+    ...FONTS.Poppins_300_10,
+    textAlign: 'center',
+    color: COLORS[700],
+    marginBottom: pixelRatioLayoutSize(13),
+  },
+  desc1: {
+    ...FONTS.Poppins_300_10,
+    textAlign: 'center',
+    color: COLORS[700],
+    marginBottom: pixelRatioLayoutSize(15),
+  },
+  profileCotaniner2: {
+    marginHorizontal: pixelRatioLayoutSize(7),
+    ...STYLES.alignCenterBoth,
+    backgroundColor: COLORS.White,
+    marginTop: pixelRatioLayoutSize(19),
+    paddingHorizontal: pixelRatioLayoutSize(24),
+  },
+  profileCotaniner1: {
+    ...STYLES.alignCenterBoth,
+    backgroundColor: COLORS.White,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: COLORS[100],
+    marginTop: pixelRatioLayoutSize(24),
+    marginHorizontal: pixelRatioLayoutSize(28),
+    paddingHorizontal: pixelRatioLayoutSize(28),
+  },
+  profileImage1: {
+    height: pixelRatioLayoutSize(96),
+    width: pixelRatioLayoutSize(96),
+    borderRadius: 50,
+    marginTop: pixelRatioLayoutSize(11),
+    marginBottom: pixelRatioLayoutSize(7),
+  },
+  profileImage2: {
+    height: pixelRatioLayoutSize(98),
+    width: pixelRatioLayoutSize(102),
+    borderRadius: 6,
+    marginBottom: pixelRatioLayoutSize(7),
   },
   container: {
     flex: 1,
-    ...STYLES.alignCenterBoth,
-    backgroundColor: COLORS.KPrimary,
+    backgroundColor: COLORS.White,
   },
-  sectionTitle: {
-    fontSize: 24,
-    // fontWeight: '600',
-    fontFamily: 'Poppins-Medium',
+  subContainer1: {
+    height: pixelRatioLayoutSize(117),
+    width: '100%',
+    position: 'absolute',
+    top: 0,
+    backgroundColor: 'green', //COLORS.White,
   },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
+  subContainer2: {
+    width: '100%',
+    flex: 1,
+    backgroundColor: COLORS[100],
   },
-  highlight: {
-    fontWeight: '200',
+  blogListViewContainer: {backgroundColor: COLORS[100]},
+  subContainer3: {
+    width: '100%',
+    flex: 1,
+    backgroundColor: COLORS.White,
   },
 });
 export default styles;

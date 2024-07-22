@@ -71,6 +71,11 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(27),
   },
+  Poppins_600_16: {
+    fontSize: pixelRatioFontSize(16),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(24),
+  },
   Poppins_600_14: {
     fontSize: pixelRatioFontSize(14),
     fontFamily: FONTFAMILY.Poppins_600,
@@ -80,6 +85,16 @@ export const FONTS = {
     fontSize: pixelRatioFontSize(12),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(18),
+  },
+  Poppins_500_18: {
+    fontSize: pixelRatioFontSize(18),
+    fontFamily: FONTFAMILY.Poppins_500,
+    lineHeight: pixelRatioFontSize(27),
+  },
+  Poppins_500_16: {
+    fontSize: pixelRatioFontSize(16),
+    fontFamily: FONTFAMILY.Poppins_500,
+    lineHeight: pixelRatioFontSize(24),
   },
   Poppins_500_12: {
     fontSize: pixelRatioFontSize(12),
@@ -108,8 +123,18 @@ export const FONTS = {
     lineHeight: pixelRatioFontSize(18),
   },
   Poppins_400_10: {
-    fontSize: pixelRatioFontSize(12),
+    fontSize: pixelRatioFontSize(10),
     fontFamily: FONTFAMILY.Poppins_400,
+    lineHeight: pixelRatioFontSize(15),
+  },
+  Poppins_300_13: {
+    fontSize: pixelRatioFontSize(13),
+    fontFamily: FONTFAMILY.Poppins_300,
+    lineHeight: pixelRatioFontSize(19.5),
+  },
+  Poppins_300_10: {
+    fontSize: pixelRatioFontSize(10),
+    fontFamily: FONTFAMILY.Poppins_300,
     lineHeight: pixelRatioFontSize(15),
   },
 };

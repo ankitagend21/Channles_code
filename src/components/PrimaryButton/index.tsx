@@ -1,18 +1,26 @@
 import React from 'react';
-import {StyleSheet, Text, TouchableOpacity, ViewStyle} from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  TextStyle,
+  TouchableOpacity,
+  ViewStyle,
+} from 'react-native';
 import styles from './styles';
 
 type indexProps = {
   buttonContainerStyle?: ViewStyle;
-  buttonTextStyle?: ViewStyle;
+  buttonTextStyle?: TextStyle;
+  title: string;
 };
 const index: React.FC<indexProps> = ({
   buttonContainerStyle,
   buttonTextStyle,
+  title,
 }) => {
   return (
     <TouchableOpacity style={[styles.button, buttonContainerStyle]}>
-      <Text style={[styles.buttonText, buttonTextStyle]}>{'Sign In'}</Text>
+      <Text style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
     </TouchableOpacity>
   );
 };

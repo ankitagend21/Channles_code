@@ -147,8 +147,7 @@ const Home = () => {
       caption:
         'After Long Time ....\nLive Music (New Year Special) After Long Time ....\nLive Music (New Year Special)',
     },
-    // ...other blog items
-  ]);
+   ]);
 
   const setUpdatedBlogs = (value: object, j: number) => {
     const updatedBlogs = [...blogs];
