@@ -6,7 +6,6 @@
  */
 
 import React, {useState} from 'react';
-import type {PropsWithChildren} from 'react';
 import {
   FlatList,
   Image,
@@ -33,7 +32,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 
 function Profile(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const [isUser, setIsUser] = useState(false);
+  const [isUser, setIsUser] = useState(true);
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
@@ -205,7 +204,6 @@ function Profile(): React.JSX.Element {
         title={item.title}
         buttonContainerStyle={styles.menuButtonStyle1}
         buttonTextStyle={styles.secondaryButtonText}
-
       />
     ) : (
       <PrimaryButton
@@ -264,6 +262,7 @@ function Profile(): React.JSX.Element {
           isLeftIconEnabled={true}
           isRightIconEnabled={true}
           LeftIcon={Menu}
+          containerStyle={styles.headerContainerStyle}
           PrimaryButtonIcon={Pencil}
         />
         <View style={styles.subContainer2}>
@@ -342,7 +341,9 @@ function Profile(): React.JSX.Element {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
-      {isUser ? <UserProfileView /> : <CelebrityProfileView />}
+      <ScrollView>
+        {isUser ? <UserProfileView /> : <CelebrityProfileView />}
+      </ScrollView>
     </SafeAreaView>
   );
 }

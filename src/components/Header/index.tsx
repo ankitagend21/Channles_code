@@ -1,30 +1,56 @@
-import {View, Text} from 'react-native';
+import {View, Image, Text, ViewStyle} from 'react-native';
 import React from 'react';
-import {Close} from '../../assets';
+import {AppLogo, AppLogo1, AppName, Close, PNG} from '../../assets';
 import styles from './styles';
+import {pixelRatioFontSize} from '../../../utils/theme';
+import {TouchableOpacity} from 'react-native-gesture-handler';
+import {useNavigation} from '@react-navigation/native';
 type indexProps = {
-  title: string;
+  title?: string;
+  isAppHeader?: boolean;
   isLeftIconEnabled?: boolean;
   isRightIconEnabled?: boolean;
-  isTitleCenterAligned: boolean;
+  isTitleCenterAligned?: boolean;
   LeftIcon?: any;
   primaryButtonPress?: Function;
+  leftButtonPress?: Function;
   primaryButtonTitle?: string;
   PrimaryButtonIcon?: any;
+  containerStyle?: ViewStyle;
 };
 const index = ({
   title,
   primaryButtonTitle = '',
   primaryButtonPress,
+  leftButtonPress,
   isLeftIconEnabled = false,
+  isAppHeader = false,
+  containerStyle,
   isTitleCenterAligned = false,
   LeftIcon,
   PrimaryButtonIcon,
   isRightIconEnabled = false,
 }: indexProps) => {
-  return (
-    <View style={styles.headerContainer}>
-      {isLeftIconEnabled ? LeftIcon ? <LeftIcon /> : <Close /> : null}
+  const navigation = useNavigation();
+  return isAppHeader ? (
+    <View style={[styles.headerContainer, containerStyle]}>
+      <Image
+        source={PNG.AppLogo}
+        style={styles.logoStyle}
+        resizeMode="contain"
+      />
+      <AppName style={styles.appNameStyle} />
+    </View>
+  ) : (
+    <View style={[styles.headerContainer, containerStyle]}>
+      {isLeftIconEnabled ? (
+        <TouchableOpacity
+          onPress={() => {
+            leftButtonPress ? leftButtonPress() : navigation.goBack();
+          }}>
+          {LeftIcon ? <LeftIcon /> : <Close />}
+        </TouchableOpacity>
+      ) : null}
       <Text
         style={[
           !isTitleCenterAligned ? styles.headerTitle : styles.headerTitleCenter,

@@ -9,14 +9,19 @@ import {
 } from 'react-native';
 import styles from './styles';
 import {ArrowDown, Eye} from '../../assets';
-import {STYLES} from '../../../utils/theme';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import OTPTextInput from 'react-native-otp-textinput';
 
 type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
   inputAreaTitleStyle?: ViewStyle;
   isMobile?: boolean;
+  ref?: string;
+  maxLength?: number;
   isValidationCode?: boolean;
   title: string;
+  onChangeText: any;
+  value: string;
 };
 
 const index: React.FC<indexProps> = ({
@@ -25,9 +30,14 @@ const index: React.FC<indexProps> = ({
   isMobile = false,
   isValidationCode = false,
   title = '',
+  value = '',
+  onChangeText = '',
+  maxLength,
+  ref,
+  ...props
 }) => {
   return (
-    <View style={[styles.container, inputFieldContainerStyle]}>
+    <View style={[inputFieldContainerStyle]}>
       <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
       {!!isMobile ? (
         <View style={[STYLES.flexRow]}>
@@ -43,19 +53,30 @@ const index: React.FC<indexProps> = ({
             <TextInput
               maxLength={10}
               keyboardType="number-pad"
-              onChangeText={value => {}}
+              onChangeText={onChangeText}
               style={styles.input}
+              {...props}
             />
           </View>
         </View>
       ) : !!isValidationCode ? (
-        <View></View>
+        <View>
+          <OTPTextInput
+            ref={ref}
+            inputCount={6}
+            offTintColor={COLORS[25]}
+            tintColor={COLORS[25]}
+            textInputStyle={styles.otpTextStyle}
+            handleTextChange={onChangeText}
+            keyboardType="number-pad"
+          />
+        </View>
       ) : (
         <View style={[styles.inputContainer, STYLES.flexRow]}>
           <TextInput
             value="******"
             secureTextEntry={true}
-            onChangeText={value => {}}
+            onChangeText={onChangeText}
             style={styles.input}
           />
           <Eye />

@@ -10,15 +10,15 @@ const styles = StyleSheet.create({
   logoText: {},
   container: {
     flex: 1,
-    backgroundColor: COLORS.White,
+    backgroundColor: COLORS[25],
   },
+  listContainerStyle: {},
   divider: {
     height: 1,
     width: '100%',
     backgroundColor: COLORS[200],
     marginTop: pixelRatioLayoutSize(15),
-    marginBottom: pixelRatioLayoutSize(11),
-
+    // marginBottom: pixelRatioLayoutSize(11),
   },
   sectionTitle: {
     fontSize: 24,

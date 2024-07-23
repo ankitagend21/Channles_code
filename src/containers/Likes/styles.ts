@@ -1,11 +1,22 @@
-import {PixelRatio, StyleSheet} from 'react-native';
+import {StyleSheet} from 'react-native';
 import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-const styles = StyleSheet.create({
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.White,
+  },
+  divider: {
+    height: 1,
+    width: '100%',
+    backgroundColor: COLORS[200],
+    marginTop: pixelRatioLayoutSize(15),
+  },
   likeProfileImageStyle: {
     height: pixelRatioLayoutSize(41),
     width: pixelRatioLayoutSize(41),
@@ -34,7 +45,7 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
     paddingHorizontal: pixelRatioLayoutSize(15),
     marginBottom: pixelRatioLayoutSize(15),
-    paddingLeft:pixelRatioLayoutSize(18)
+    paddingLeft: pixelRatioLayoutSize(18),
   },
   likesSectionContainer: {
     backgroundColor: COLORS.White,
@@ -48,4 +59,3 @@ const styles = StyleSheet.create({
     ...FONTS.Poppins_600_14,
   },
 });
-export default styles;

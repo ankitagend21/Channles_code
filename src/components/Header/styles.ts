@@ -7,8 +7,15 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  appNameStyle: {marginLeft: -pixelRatioLayoutSize(4)},
+  logoStyle: {
+    height: pixelRatioLayoutSize(56),
+    width: pixelRatioLayoutSize(56),
+    marginLeft: -pixelRatioLayoutSize(15),
+  },
   headerContainer: {
-    paddingVertical: pixelRatioLayoutSize(22),
+    // paddingVertical: pixelRatioLayoutSize(22),
+    height: pixelRatioLayoutSize(75),
     paddingLeft: pixelRatioLayoutSize(18),
     paddingRight: pixelRatioLayoutSize(22),
     backgroundColor: COLORS.White,

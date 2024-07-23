@@ -26,15 +26,6 @@ type indexProps = {
   blogItem?: object;
 };
 const index: React.FC<indexProps> = ({comment, blogItem}) => {
-  const [replies, setReplies] = useState([
-    {message: 'Hello'},
-    {message: 'Congratulations'},
-    {message: 'Welcome'},
-  ]);
-  const [reply, setReply] = useState('');
-  const renderReplyItem = ({item}) => {
-    return <Text style={styles.replyMessageStyle}>{item.message}</Text>;
-  };
   return (
     <>
       <View style={styles.profileDetailsContainer}>
@@ -48,43 +39,24 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
             <Text style={[styles.name]}>{comment.name}</Text>
             <Text style={[styles.commentPostedTime]}>{blogItem.posted_on}</Text>
           </View>
-          <Text style={[styles.comment]}>{comment.comment}</Text>
+          {comment.media == 'audio' ? (
+            <Text style={[styles.comment]}>{comment.comment}</Text>
+          ) : (
+            <Image
+              source={PNG.AudioFrame}
+              style={{
+                height: pixelRatioLayoutSize(58),
+                width: pixelRatioLayoutSize(259),
+                marginTop: pixelRatioLayoutSize(16),
+              }}
+            />
+          )}
         </View>
         <Likes
           height={pixelRatioLayoutSize(12)}
           width={pixelRatioLayoutSize(14)}
           color={COLORS.White}
         />
-      </View>
-      <FlatList
-        horizontal
-        data={replies}
-        renderItem={renderReplyItem}
-        style={styles.repliesListContainer}
-      />
-      <View style={styles.profileDetailsContainer1}>
-        <Image
-          source={comment.profile}
-          resizeMode="cover"
-          style={styles.replyProfileImageStyle}
-        />
-        <View style={styles.inputContainer}>
-          <TextInput
-            value={reply}
-            placeholder="Add a comment"
-            placeholderTextColor={COLORS[700]}
-            onTextInput={value => {
-              setReply(value);
-            }}
-            style={styles.inputStyle}
-          />
-          <TouchableOpacity>
-            <Microphone color={COLORS.Black} />
-          </TouchableOpacity>
-        </View>
-        <TouchableOpacity style={styles.sendButtonCotnainer}>
-          <Send />
-        </TouchableOpacity>
       </View>
     </>
   );

@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   },
   likesContainer: {
     paddingLeft: pixelRatioLayoutSize(16),
-    paddingRight: pixelRatioLayoutSize(13),
+    paddingRight: pixelRatioLayoutSize(16),
     paddingVertical: pixelRatioLayoutSize(9),
   },
   muteIconStyle: {
@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: '100%',
     backgroundColor: COLORS.White,
+    marginTop: pixelRatioLayoutSize(14),
   },
   profileDetailsContainer: {
     ...STYLES.flexRow,
@@ -101,7 +102,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   commentsContainer: {
-    marginHorizontal: pixelRatioLayoutSize(15),
+    marginHorizontal: pixelRatioLayoutSize(16),
     ...STYLES.flexRow,
     justifyContent: 'space-between',
     marginTop: pixelRatioLayoutSize(5),

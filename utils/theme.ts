@@ -23,6 +23,7 @@ export {
 export const COLORS = {
   White: '#fff',
   WhiteSmoke: '#f8f8f8',
+  WhiteSmoke1: '#eeeeee',
   '25': '#fcfcfd',
   '50': '#F9FAFB',
   '100': '#f2f4f7',
@@ -33,6 +34,8 @@ export const COLORS = {
   '700': '#344054',
   '800': '#1D2939',
   '900': '#101828',
+  Gradient1: '#FDFAFD',
+  Gradient2: '#D6172B',
   KPrimary: '#F63955', //'#DE4858',
   Black: '#000000',
 };
@@ -168,5 +171,6 @@ export const ICONSIZE = {
 
 export const STYLES = {
   flexRow: {flexDirection: 'row', alignItems: 'center'},
+  flexRowStart: {flexDirection: 'row', alignItems: 'flex-start'},
   alignCenterBoth: {alignItems: 'center', justifyContent: 'center'},
 };

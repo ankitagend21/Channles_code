@@ -11,11 +11,7 @@ import {
 import styles from './styles';
 import {Comments, Likes, Mute, Options, PNG, Repost} from '../../assets';
 import {COLORS, STYLES} from '../../../utils/theme';
-import {
-  CommentsComponent,
-  CommentsSection,
-  LikesSection,
-} from '../../components';
+import {useNavigation} from '@react-navigation/native';
 type indexProps = {
   containerStyle?: ViewStyle;
   blogItem?: object;
@@ -29,6 +25,7 @@ const index: React.FC<indexProps> = ({
   setBlogItem,
   blogIndex,
 }) => {
+  const navigation = useNavigation();
   const setCaptionVisibility = () => {
     let item = {...blogItem};
     item.isCaptionExpanded = !item.isCaptionExpanded;
@@ -43,6 +40,18 @@ const index: React.FC<indexProps> = ({
     let item = {...blogItem};
     item.isLikesVisible = !item.isLikesVisible;
     setBlogItem(item, blogIndex);
+  };
+  const navigateToComments = () => {
+    navigation.navigate('Comments', {
+      blogItem,
+      blogIndex,
+    });
+  };
+  const navigateToLikes = () => {
+    navigation.navigate('Likes', {
+      blogIndex,
+      blogItem,
+    });
   };
 
   return (
@@ -68,27 +77,27 @@ const index: React.FC<indexProps> = ({
       <Mute style={styles.muteIconStyle} />
       <View style={[STYLES.flexRow, styles.likesContainer]}>
         <View style={[STYLES.flexRow, {flex: 1}]}>
-          <View style={styles.likesCountContainer}>
+          <TouchableOpacity style={styles.likesCountContainer}>
             <Likes />
             <Text style={[styles.likes]}>{blogItem?.no_of_likes}</Text>
-          </View>
-          <View style={styles.likesCountContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={navigateToComments}
+            style={styles.likesCountContainer}>
             <Comments />
             <Text style={[styles.likes]}>{blogItem?.no_of_comments}</Text>
-          </View>
-          <View style={styles.likesCountContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.likesCountContainer}>
             <Repost />
             <Text style={[styles.likes]}>{blogItem?.no_of_repost}</Text>
-          </View>
+          </TouchableOpacity>
         </View>
 
         <Text style={[styles.time]}>{blogItem?.posted_on}</Text>
       </View>
       <View style={styles.detailsContainer}>
         <TouchableOpacity
-          onPress={() => {
-            setLikeVisibility();
-          }}
+          onPress={navigateToLikes}
           style={styles.likesGroupContainer}>
           {blogItem?.likes_group?.map((item, index) => {
             return (
@@ -118,35 +127,29 @@ const index: React.FC<indexProps> = ({
           <Text
             style={[styles.viewComments]}
             onPress={() => {
-              setCommentsVisibility();
+              // setCommentsVisibility();
+              navigateToComments();
             }}>
             {'View 200 Comments'}
           </Text>
         )}
       </View>
-      {!blogItem?.isCommentsVisible ? (
-        <View style={styles.commentsContainer}>
-          <Image
-            source={blogItem?.comments[0].profile}
-            resizeMode="cover"
-            style={styles.commentProfileImageStyle}
-          />
-          <View style={styles.profileNameContainer}>
-            <Text style={[styles.commentName]}>
-              {blogItem?.comments[0].name}
-            </Text>
-            <Text style={[styles.commentValue]}>
-              {blogItem?.comments[0].comment}
-            </Text>
-          </View>
-          <Text style={[styles.commentPostedTime]}>
-            {blogItem?.comments[0].time}
+      <View style={styles.commentsContainer}>
+        <Image
+          source={blogItem?.comments[0].profile}
+          resizeMode="cover"
+          style={styles.commentProfileImageStyle}
+        />
+        <View style={styles.profileNameContainer}>
+          <Text style={[styles.commentName]}>{blogItem?.comments[0].name}</Text>
+          <Text style={[styles.commentValue]}>
+            {blogItem?.comments[0].comment}
           </Text>
         </View>
-      ) : (
-        <CommentsSection blogItem={blogItem} />
-      )}
-      {!!blogItem.isLikesVisible && <LikesSection blogItem={blogItem} />}
+        <Text style={[styles.commentPostedTime]}>
+          {blogItem?.comments[0].time}
+        </Text>
+      </View>
     </View>
   );
 };

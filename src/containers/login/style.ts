@@ -10,10 +10,11 @@ const styles = StyleSheet.create({
   titleContainer: {
     alignSelf: 'center',
   },
-  inputFieldsContainer: {},
+  gradient: {height: '80%', position: 'absolute', top: 0, right: 0, left: 0},
+  inputFieldsContainer: {marginTop: pixelRatioLayoutSize(35)},
   validationContainer: {
     paddingHorizontal: 0,
-    marginTop: pixelRatioLayoutSize(80),
+    marginTop: pixelRatioLayoutSize(30),
   },
   mobileContainer: {paddingHorizontal: 0},
   signInTitle: {
@@ -59,7 +60,6 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     height: '30%',
-    backgroundColor: COLORS.KPrimary,
     paddingHorizontal: pixelRatioLayoutSize(24),
     ...STYLES.flexRow,
   },

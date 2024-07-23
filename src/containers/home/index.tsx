@@ -7,9 +7,9 @@ import {
   View,
 } from 'react-native';
 import {useColorScheme} from 'react-native';
-import {COLORS} from '../../../utils/theme';
+import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
 import styles from './style';
-import {Blog} from '../../components';
+import {Blog, Header} from '../../components';
 import {PNG} from '../../assets';
 
 const Home = () => {
@@ -104,6 +104,7 @@ const Home = () => {
           name: 'Richard Thompson',
           comment: 'Hii',
           time: '2 hrs ago',
+          media: 'audio',
         },
         {
           id: 0,
@@ -118,6 +119,7 @@ const Home = () => {
           name: 'Richard Thompson',
           comment: 'Hii',
           time: '2 hrs ago',
+          media: 'audio',
         },
       ],
       caption:
@@ -147,7 +149,7 @@ const Home = () => {
       caption:
         'After Long Time ....\nLive Music (New Year Special) After Long Time ....\nLive Music (New Year Special)',
     },
-   ]);
+  ]);
 
   const setUpdatedBlogs = (value: object, j: number) => {
     const updatedBlogs = [...blogs];
@@ -165,10 +167,12 @@ const Home = () => {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
+      <Header isAppHeader={true} />
       <FlatList
         data={blogs}
         renderItem={renderBlogs}
         ItemSeparatorComponent={<View style={styles.divider} />}
+        style={styles.listContainerStyle}
         keyExtractor={(item, index) => index.toString()}
       />
     </SafeAreaView>

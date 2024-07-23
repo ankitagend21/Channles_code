@@ -10,7 +10,12 @@ import {
   HomeScreen,
   SearchScreen,
   ProfileScreen,
+  LikesScreen,
+  CommentsScreen,
 } from '../src/containers';
+import {COLORS, pixelRatioLayoutSize} from '../utils/theme';
+import {ProfileTabIcon, SearchTabIcon, HomeTabIcon} from '../src/assets';
+import {styles} from './styles';
 
 const Stack = createStackNavigator();
 const Tab = createMaterialBottomTabNavigator();
@@ -22,11 +27,6 @@ const Navigation = () => {
         options={{headerShown: false}}
         name="Splash"
         component={SplashScreen}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="Profile"
-        component={ProfileScreen}
       />
       <Stack.Screen
         options={{headerShown: false}}
@@ -43,16 +43,80 @@ const Navigation = () => {
         component={MainTabs}
         options={{headerShown: false}}
       />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="Likes"
+        component={LikesScreen}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="Comments"
+        component={CommentsScreen}
+      />
+    </Stack.Navigator>
+  );
+};
+const HomeScreenStack = () => {
+  return (
+    <Stack.Navigator initialRouteName="Home">
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="Home"
+        component={HomeScreen}
+      />
     </Stack.Navigator>
   );
 };
 
 const MainTabs = () => {
   return (
-    <Tab.Navigator>
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Search" component={SearchScreen} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
+    <Tab.Navigator
+      screenOptions={{
+        tabBarActiveBackgroundColor: 'black',
+        tabBarColor: 'red',
+        tabBarInactiveBackgroundColor: 'transparent',
+        tabBarActiveTintColor: COLORS.KPrimary,
+        tabBarInactiveTintColor: COLORS[900],
+        tabBarStyle: {
+          borderTopWidth: 0,
+          elevation: 0,
+        },
+        tabBarLabelStyle: {
+          fontSize: 12,
+        },
+      }}
+      activeColor={'red'}
+      barStyle={styles.bottomTabBarStyle}>
+      <Tab.Screen
+        name="Home"
+        component={HomeScreenStack}
+        options={{
+          tabBarLabel: null,
+          tabBarIcon: ({color, focused}) => (
+            <HomeTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Search"
+        component={SearchScreen}
+        options={{
+          tabBarLabel: null,
+          tabBarIcon: ({color, focused}) => (
+            <SearchTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{
+          tabBarLabel: null,
+          tabBarIcon: ({color, focused}) => (
+            <ProfileTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
+          ),
+        }}
+      />
     </Tab.Navigator>
   );
 };

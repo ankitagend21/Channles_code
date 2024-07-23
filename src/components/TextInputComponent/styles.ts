@@ -6,6 +6,16 @@ const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(46),
     paddingHorizontal: pixelRatioLayoutSize(17),
   },
+  otpTextStyle: {
+    backgroundColor: COLORS[25],
+    borderWidth: 1,
+    borderBottomWidth: 1,
+    borderRadius: 4,
+    height: pixelRatioLayoutSize(48),
+    width: pixelRatioLayoutSize(48),
+    borderColor: COLORS[200],
+    marginHorizontal: 0,
+  },
   inputContainer: {
     // borderWidth: 1,
     // borderColor: COLORS[200],

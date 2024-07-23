@@ -5,10 +5,12 @@
  * @format
  */
 
-import React from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import type {PropsWithChildren} from 'react';
 import {
   Image,
+  Keyboard,
+  KeyboardAvoidingView,
   SafeAreaView,
   ScrollView,
   StatusBar,
@@ -19,13 +21,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
+import LinearGradient from 'react-native-linear-gradient';
 import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
 import {
@@ -35,14 +31,48 @@ import {
   TextInputComponent,
 } from '../../components';
 import {PNG} from '../../assets';
+import {phoneValadation} from '../../../utils/validation';
+import {useNavigation} from '@react-navigation/native';
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
+  const navigation = useNavigation();
+  const [keyboardStatus, setKeyboardStatus] = useState(false);
+  const [phone, setPhone] = useState('');
+  const [code, setCode] = useState('');
+  let validationCodeRef = useRef();
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        setKeyboardStatus(true);
+      },
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        setKeyboardStatus(false);
+      },
+    );
 
+    return () => {
+      keyboardDidShowListener.remove();
+      keyboardDidHideListener.remove();
+    };
+  }, []);
+  const checkValidation = () => {
+    if (phoneValadation(phone)) {
+      navigation.navigate('Main');
+    } else alert('Enter a valid mobile number');
+  };
   return (
     <View style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
+      />
+      <LinearGradient
+        colors={[COLORS.Gradient2, COLORS.Gradient1]}
+        style={styles.gradient}
       />
       <View style={styles.headerContainer}>
         <View style={styles.subContainer}>
@@ -51,7 +81,7 @@ function Login(): React.JSX.Element {
         </View>
         <Image source={PNG.SignInPlaceHolder} style={styles.placeholderImage} />
       </View>
-      <View style={styles.subContainer1}>
+      <KeyboardAvoidingView style={styles.subContainer1}>
         <View style={styles.titleContainer}>
           <Text style={styles.signInTitle}>Sign In</Text>
           <Text style={styles.signInDesc}>Enter your details</Text>
@@ -59,22 +89,29 @@ function Login(): React.JSX.Element {
         <View style={styles.inputFieldsContainer}>
           <TextInputComponent
             isMobile
+            value={phone}
+            onChangeText={setPhone}
+            maxLength={10}
             title="Mobile Number"
             inputFieldContainerStyle={styles.mobileContainer}
           />
           <TextInputComponent
+            value={code}
+            onChangeText={setCode}
             isValidationCode
             title="Validation Code"
             inputFieldContainerStyle={styles.validationContainer}
           />
         </View>
+      </KeyboardAvoidingView>
+      {!keyboardStatus && (
         <PrimaryButton
-          onPress={() => {}}
+          onPress={checkValidation}
           title="Sign In"
           buttonContainerStyle={{backgroundColor: COLORS.KPrimary}}
           buttonTextStyle={{color: COLORS.White}}
         />
-      </View>
+      )}
     </View>
   );
 }

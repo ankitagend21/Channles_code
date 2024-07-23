@@ -6,6 +6,5 @@ export {default as TextButton} from './TextButton';
 export {default as TextInputComponent} from './TextInputComponent';
 export {default as Blog} from './Blog';
 export {default as CommentsComponent} from './Comments';
-export {default as CommentsSection} from './CommentsSection';
-export {default as LikesSection} from './LikesSection';
-export {default as Header} from './Header';
+ export {default as Header} from './Header';
+ export {default as AppPopup} from './AppPopup';

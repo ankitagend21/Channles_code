@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {Platform, StyleSheet} from 'react-native';
 import {
   COLORS,
   FONTS,
@@ -8,6 +8,19 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  headerContainerStyle: {
+    ...(Platform.OS == 'ios'
+      ? {
+          shadowColor: null,
+          shadowOffset: {
+            width: 0,
+            height: 0,
+          },
+          shadowOpacity: 0,
+          shadowRadius: 0,
+        }
+      : {elevation: 0}),
+  },
   primaryButtonText: {...FONTS.Poppins_600_12, color: COLORS[800]},
   secondaryButtonText: {...FONTS.Poppins_600_12, color: COLORS.KPrimary},
   menuButtonStyle1: {
@@ -130,7 +143,7 @@ const styles = StyleSheet.create({
     width: '100%',
     position: 'absolute',
     top: 0,
-    backgroundColor: 'green', //COLORS.White,
+    backgroundColor: COLORS.White,
   },
   subContainer2: {
     width: '100%',
