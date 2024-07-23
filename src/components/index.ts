@@ -7,4 +7,5 @@ export {default as TextInputComponent} from './TextInputComponent';
 export {default as Blog} from './Blog';
 export {default as CommentsComponent} from './Comments';
  export {default as Header} from './Header';
- export {default as AppPopup} from './AppPopup';
+ export {default as AppConfirmationModal} from './AppConfirmationModal';
+ export {default as AppMessageModal} from './AppMessageModal';

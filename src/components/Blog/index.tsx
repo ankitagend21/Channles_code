@@ -12,6 +12,7 @@ import styles from './styles';
 import {Comments, Likes, Mute, Options, PNG, Repost} from '../../assets';
 import {COLORS, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
+import {AppConfirmationModal, AppMessageModal} from '..';
 type indexProps = {
   containerStyle?: ViewStyle;
   blogItem?: object;
@@ -25,6 +26,9 @@ const index: React.FC<indexProps> = ({
   setBlogItem,
   blogIndex,
 }) => {
+  const [confirmationModalVisibility, setConfirmationModalVisibility] =
+    useState(false);
+  const [messageModalVisibility, setMessageModalVisibility] = useState(false);
   const navigation = useNavigation();
   const setCaptionVisibility = () => {
     let item = {...blogItem};
@@ -53,7 +57,9 @@ const index: React.FC<indexProps> = ({
       blogItem,
     });
   };
-
+  const repostBlog = () => {
+    setConfirmationModalVisibility(true);
+  };
   return (
     <View style={[styles.container, containerStyle]}>
       <Image
@@ -87,7 +93,9 @@ const index: React.FC<indexProps> = ({
             <Comments />
             <Text style={[styles.likes]}>{blogItem?.no_of_comments}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.likesCountContainer}>
+          <TouchableOpacity
+            onPress={repostBlog}
+            style={styles.likesCountContainer}>
             <Repost />
             <Text style={[styles.likes]}>{blogItem?.no_of_repost}</Text>
           </TouchableOpacity>
@@ -150,6 +158,22 @@ const index: React.FC<indexProps> = ({
           {blogItem?.comments[0].time}
         </Text>
       </View>
+      {confirmationModalVisibility && (
+        <AppConfirmationModal
+          dismissModal={() => setConfirmationModalVisibility(false)}
+          onPressNo={() => {}}
+          onPressYes={() => setMessageModalVisibility(true)}
+          isModalVisible={confirmationModalVisibility}
+          message="Are you sure want to re-post the content?"
+        />
+      )}
+      {messageModalVisibility && (
+        <AppMessageModal
+          dismissModal={() => setMessageModalVisibility(false)}
+          isModalVisible={messageModalVisibility}
+          message="Successfully re-posted"
+        />
+      )}
     </View>
   );
 };

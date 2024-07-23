@@ -26,6 +26,7 @@ export {default as Close} from '../assets/icons/blog/close.svg';
 export {default as ArrowBack} from '../assets/icons/arrow_back.svg';
 export {default as AppName} from '../assets/img/name.svg';
 export {default as AppLogo1} from '../assets/img/logo.svg';
+export {default as Tick} from '../assets/icons/tick.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),
