@@ -57,6 +57,11 @@ const index: React.FC<indexProps> = ({
       blogItem,
     });
   };
+  const navigateToCelebProfile = () => {
+    navigation.navigate('CelebProfile', {
+      isUser: false,
+    });
+  };
   const repostBlog = () => {
     setConfirmationModalVisibility(true);
   };
@@ -68,16 +73,20 @@ const index: React.FC<indexProps> = ({
         resizeMode="cover"
       />
       <View style={styles.profileDetailsContainer}>
-        <Image
-          source={blogItem?.blog_imge}
-          resizeMode="cover"
-          style={styles.profileImageStyle}
-        />
-        <View style={styles.profileNameContainer}>
-          <Text style={[styles.name]}>{blogItem?.name}</Text>
-          <Text style={[styles.duration]}>{blogItem?.duration}</Text>
-        </View>
-        <Options style={styles.optonsIconStyle} color={COLORS.White} />
+        <TouchableOpacity
+          onPress={navigateToCelebProfile}
+          style={styles.profileDetailsSubContainer}>
+          <Image
+            source={blogItem?.blog_imge}
+            resizeMode="cover"
+            style={styles.profileImageStyle}
+          />
+          <View style={styles.profileNameContainer}>
+            <Text style={[styles.name]}>{blogItem?.name}</Text>
+            <Text style={[styles.duration]}>{blogItem?.duration}</Text>
+          </View>
+          <Options style={styles.optonsIconStyle} color={COLORS.White} />
+        </TouchableOpacity>
       </View>
 
       <Mute style={styles.muteIconStyle} />

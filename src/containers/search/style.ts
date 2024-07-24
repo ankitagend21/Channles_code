@@ -7,6 +7,19 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  headerContainerStyle: {
+    ...(Platform.OS == 'ios'
+      ? {
+          shadowColor: null,
+          shadowOffset: {
+            width: 0,
+            height: 0,
+          },
+          shadowOpacity: 0,
+          shadowRadius: 0,
+        }
+      : {elevation: 0}),
+  },
   container: {
     flex: 1,
     backgroundColor: COLORS.White,

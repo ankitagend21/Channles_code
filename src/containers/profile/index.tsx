@@ -30,9 +30,9 @@ import {
 import {ArrowBack, ArrowDown, Menu, Pencil, PNG} from '../../assets';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 
-function Profile(): React.JSX.Element {
+function Profile({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const [isUser, setIsUser] = useState(true);
+  const [isUser, setIsUser] = useState(route.param?.isUSer);
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
@@ -214,7 +214,13 @@ function Profile(): React.JSX.Element {
     );
   };
   const renderBlogs = ({item, index}) => {
-    return <Blog blogItem={item} setBlogItem={() => {}} />;
+    return (
+      <Blog
+        blogItem={item}
+        setBlogItem={() => {}}
+        containerStyle={styles.blogContainerStyle}
+      />
+    );
   };
   const TabView = () => {
     return (
@@ -228,13 +234,16 @@ function Profile(): React.JSX.Element {
   };
   const BlogListView = () => {
     return (
-      <FlatList
-        data={blogs}
-        style={styles.blogListViewContainer}
-        ListHeaderComponent={<TabView />}
-        ListEmptyComponent={<EmptyView />}
-        renderItem={renderBlogs}
-      />
+      <>
+        <TabView />
+        <FlatList
+          data={blogs}
+          style={styles.blogListViewContainer}
+          ItemSeparatorComponent={<View style={styles.divider} />}
+          ListEmptyComponent={<EmptyView />}
+          renderItem={renderBlogs}
+        />
+      </>
     );
   };
   const CelebrityProfileView = () => {

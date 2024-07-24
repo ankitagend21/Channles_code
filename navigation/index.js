@@ -53,6 +53,11 @@ const Navigation = () => {
         name="Comments"
         component={CommentsScreen}
       />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="CelebProfile"
+        component={ProfileScreen}
+      />
     </Stack.Navigator>
   );
 };
@@ -85,7 +90,8 @@ const MainTabs = () => {
           fontSize: 12,
         },
       }}
-      activeColor={'red'}
+      activeColor={null}
+      inactiveColor={null}
       barStyle={styles.bottomTabBarStyle}>
       <Tab.Screen
         name="Home"

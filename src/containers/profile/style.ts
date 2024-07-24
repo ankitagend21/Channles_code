@@ -8,6 +8,13 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  blogContainerStyle: {marginTop: 0},
+  divider: {
+    height: 1,
+    width: '100%',
+    backgroundColor: COLORS[200],
+    marginTop: pixelRatioLayoutSize(15),
+  },
   headerContainerStyle: {
     ...(Platform.OS == 'ios'
       ? {
@@ -150,7 +157,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS[100],
   },
-  blogListViewContainer: {backgroundColor: COLORS[100]},
+  blogListViewContainer: {backgroundColor: COLORS.White},
   subContainer3: {
     width: '100%',
     flex: 1,

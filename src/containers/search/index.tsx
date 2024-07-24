@@ -82,7 +82,11 @@ function index(): React.JSX.Element {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
-      <Header title={'Search'} isTitleCenterAligned={true} />
+      <Header
+        title={'Search'}
+        isTitleCenterAligned={true}
+        containerStyle={styles.headerContainerStyle}
+      />
       <View style={styles.searchInputContainer}>
         <Search />
         <TextInput
