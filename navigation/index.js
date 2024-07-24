@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
-import {createMaterialBottomTabNavigator} from '@react-navigation/material-bottom-tabs';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {
   LoginScreen,
   SplashScreen,
@@ -18,7 +18,7 @@ import {ProfileTabIcon, SearchTabIcon, HomeTabIcon} from '../src/assets';
 import {styles} from './styles';
 
 const Stack = createStackNavigator();
-const Tab = createMaterialBottomTabNavigator();
+const Tab = createBottomTabNavigator();
 
 const Navigation = () => {
   return (
@@ -77,27 +77,20 @@ const MainTabs = () => {
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarActiveBackgroundColor: 'black',
-        tabBarColor: 'red',
-        tabBarInactiveBackgroundColor: 'transparent',
         tabBarActiveTintColor: COLORS.KPrimary,
         tabBarInactiveTintColor: COLORS[900],
-        tabBarStyle: {
-          borderTopWidth: 0,
-          elevation: 0,
-        },
+        tabBarShowLabel: false,
         tabBarLabelStyle: {
           fontSize: 12,
         },
-      }}
-      activeColor={null}
-      inactiveColor={null}
-      barStyle={styles.bottomTabBarStyle}>
+        tabBarStyle: styles.bottomTabBarStyle,
+      }}>
       <Tab.Screen
         name="Home"
         component={HomeScreenStack}
         options={{
-          tabBarLabel: null,
+          headerShown: false,
+          tabBarLabel: '',
           tabBarIcon: ({color, focused}) => (
             <HomeTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
           ),
@@ -107,7 +100,8 @@ const MainTabs = () => {
         name="Search"
         component={SearchScreen}
         options={{
-          tabBarLabel: null,
+          headerShown: false,
+          tabBarLabel: '',
           tabBarIcon: ({color, focused}) => (
             <SearchTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
           ),
@@ -117,7 +111,8 @@ const MainTabs = () => {
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarLabel: null,
+          headerShown: false,
+          tabBarLabel: '',
           tabBarIcon: ({color, focused}) => (
             <ProfileTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
           ),

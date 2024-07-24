@@ -32,7 +32,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 
 function Profile({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const [isUser, setIsUser] = useState(route.param?.isUSer);
+  const [isUser, setIsUser] = useState(route.param?.isUSer ?? true);
   const [tabItems, setTabItems] = useState([
     {
       id: 0,

@@ -19,6 +19,8 @@ const styles = StyleSheet.create({
           shadowRadius: 0,
         }
       : {elevation: 0}),
+    borderWidth: 1,
+    borderColor: COLORS[50],
   },
   container: {
     flex: 1,
@@ -38,7 +40,7 @@ const styles = StyleSheet.create({
           shadowOpacity: 0.25,
           shadowRadius: 3.84,
         }
-      : {elevation: 2}),
+      : {elevation: 1}),
     marginHorizontal: pixelRatioLayoutSize(16),
     backgroundColor: COLORS[25],
     borderRadius: 6,
