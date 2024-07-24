@@ -44,6 +44,11 @@ function Splash(props: any) {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
+      <Image
+        source={PNG.AppLogo}
+        style={styles.logoStyle}
+        resizeMode="contain"
+      />
     </SafeAreaView>
   );
 }

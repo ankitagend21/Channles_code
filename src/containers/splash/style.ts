@@ -1,10 +1,19 @@
 import {StyleSheet} from 'react-native';
-import {COLORS, FONTS, STYLES} from '../../../utils/theme';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  STYLES,
+} from '../../../utils/theme';
 
 const styles = StyleSheet.create({
   logoText: {
     color: COLORS[25],
     ...FONTS.Inter_600_24,
+  },
+  logoStyle: {
+    height: pixelRatioLayoutSize(92),
+    width: pixelRatioLayoutSize(97),
   },
   container: {
     flex: 1,
