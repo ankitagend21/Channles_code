@@ -22,7 +22,7 @@ export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
     case types.SIGNIN:
       return {...state, pincode: action.value?.pincode};
     case `${types.FETCH_BLOGS}_${types.SUCCESS}`:
-      return {...state, pincode: action.value?.pincode};
+      return {...state, blogs: action.value?.blogs};
     // other cases
     default:
       return state;

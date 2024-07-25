@@ -85,9 +85,9 @@ export const KirusaProvider = ({children}: any) => {
           const res = await Api({
             cmd: FETCH_VOBOLOS,
             user_secure_key:
-              'b2ff56a38db43a5d80d7d8fb7c73d39b5bd20eea8b747ab1162a0e19a47e62aa76c79b54fbc3889c',
-            iv_user_id: 65146964,
-            last_blog_id: 24826268,
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            iv_user_id: 11921400,
+            last_blog_id: 19119283,
             fetch_pic_uri_type: '1',
             fetch_after_blog_id: 0,
             page_size: 1,
@@ -95,7 +95,14 @@ export const KirusaProvider = ({children}: any) => {
             image_base64: false,
           });
           if (res) {
-            alert(JSON.stringify(res));
+            if (res.blog_msgs) {
+              dispatch({
+                type: `${types.FETCH_BLOGS}_${types.SUCCESS}`,
+                value: {
+                  blogs: res.blog_msgs,
+                },
+              });
+            }
           }
         } catch (error) {
           logError(JSON.stringify(error));

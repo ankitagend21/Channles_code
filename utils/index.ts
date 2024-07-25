@@ -78,8 +78,8 @@ export const Api = (
       if (json.status) {
         if (json.status.toUpperCase() === 'ERROR') {
           reject(json.reason);
-        } else {
-          json.response && resolve(json.response);
+        } else if (json.status?.toLowerCase() == 'ok') {
+          resolve(json);
         }
       } else {
         resolve(json);
