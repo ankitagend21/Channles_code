@@ -79,6 +79,14 @@ export const KirusaProvider = ({children}: any) => {
           },
         });
       },
+      resetSearchResullt: async () => {
+        dispatch({
+          type: `${types.SEARCH_BLOGGER}_${types.SUCCESS}`,
+          value: {
+            result: [],
+          },
+        });
+      },
       signin: async (data: any) => {
         try {
           const res = Api({
@@ -139,11 +147,23 @@ export const KirusaProvider = ({children}: any) => {
       },
       searchBlogger: async (data: any) => {
         try {
-          const res = Api({
+          const res = await Api({
             cmd: BLOGGER_SEARCH,
+            iv_user_id: 11921400,
+            search_string: data.searchKey,
+            page_size: 25,
+            page_no: 1,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
           if (res) {
             console.log(JSON.stringify(res));
+            if (res.more_blogger_list) {
+              dispatch({
+                type: `${types.SEARCH_BLOGGER}_${types.SUCCESS}`,
+                value: {result: res.more_blogger_list},
+              });
+            }
           }
         } catch (error) {
           // logError(error);
@@ -165,7 +185,7 @@ export const KirusaProvider = ({children}: any) => {
       },
       fetchBlogActivities: async (data: any) => {
         try {
-          const res = Api({
+          const res = await Api({
             cmd: FETCH_BLOG_ACTIVITY,
             iv_user_id: 11921400,
             blog_id: data.blog_id,

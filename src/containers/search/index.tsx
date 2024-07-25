@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {
   FlatList,
   Image,
@@ -26,11 +26,14 @@ import styles from './style';
 import {Header} from '../../components';
 import {PNG, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
+import {KirusaContext} from '../../../context/UserContext';
 
 function SearchScreen(): React.JSX.Element {
+  const {state, searchBlogger} = useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [searchKey, setSearchKey] = useState('');
+  const [searchResult, setSearchResult] = useState([]);
   const [people, setPeople] = useState([
     {
       blogger_id: 1590254,
@@ -123,16 +126,14 @@ function SearchScreen(): React.JSX.Element {
      * Call api only when search key has a minimum length of 2
      */
 
-    if (searchKey?.length <= 1) {
-      return [];
-    } else {
-      let result = people.filter(item =>
-        item.display_name?.includes(searchKey),
-      );
-      console.log('CALLLED', result?.length);
-      return result;
-    }
+    searchBlogger({searchKey});
   };
+  useEffect(() => {
+    if (searchKey?.length > 1) filterPeople();
+  }, [searchKey]);
+  useEffect(() => {
+    setSearchResult(state.bloggerSearchResult);
+  }, [state.bloggerSearchResult]);
   const navigateToCelebProfile = () => {
     navigation.navigate('CelebProfile', {
       isCelebrity: true,
@@ -182,11 +183,11 @@ function SearchScreen(): React.JSX.Element {
           style={styles.searhcKeyStyle}
         />
       </View>
-      {filterPeople()?.length > 0 && !!searchKey && (
+      {searchKey?.length > 1 && (
         <View style={styles.searchListContainer}>
           <FlatList
             keyboardShouldPersistTaps="always"
-            data={filterPeople()}
+            data={searchResult}
             keyExtractor={keyExtractor}
             renderItem={renderSearchResultItems}
           />
