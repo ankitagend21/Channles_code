@@ -18,7 +18,7 @@ import {KirusaContext} from '../../../context/UserContext';
 import {LIKE_TYPE, FOLLOW} from '../../../utils/constants.json';
 
 const Likes = ({route}) => {
-  const {fetchBlogActivities} = useContext(KirusaContext);
+  const {fetchBlogActivities, state} = useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [likes, setLikes] = useState([
@@ -101,8 +101,11 @@ const Likes = ({route}) => {
   const blogItem = route.params.blogItem;
   const blogIndex = route.params.blogIndex;
   useEffect(() => {
-    fetchBlogActivities(LIKE_TYPE);
+    fetchBlogActivities?.({type: LIKE_TYPE, blog_id: blogItem.msg_id});
   }, []);
+  useEffect(() => {
+    setLikes(state.blogLikes);
+  }, [state.blogLikes]);
   const keyExtractor = (item: LikeInterface) => item?.id;
 
   const renderLikes = ({item, index}) => {

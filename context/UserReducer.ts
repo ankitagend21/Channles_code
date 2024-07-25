@@ -2,7 +2,9 @@ import types from './ActionTypes';
 
 // UserReducer.ts
 export interface AuthState {
-  pincode?: string;
+  blogs?: any;
+  blogComments?: any;
+  blogLikes?: any;
   // other state properties
 }
 
@@ -14,13 +16,15 @@ export interface AuthAction {
 
 export const initialState: AuthState = {
   // initial state properties
-  pincode: '',
+  blogs: [],
+  blogComments: [],
+  blogLikes: [],
 };
 
 export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
   switch (action.type) {
     case types.SIGNIN:
-      return {...state, pincode: action.value?.pincode};
+      return {...state};
     case `${types.FETCH_BLOGS}_${types.SUCCESS}`:
       return {...state, blogs: action.value?.blogs};
     case `${types.FETCH_BLOGS_ACTIVITY_COMMENTS}_${types.SUCCESS}`:

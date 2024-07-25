@@ -169,18 +169,21 @@ export const KirusaProvider = ({children}: any) => {
             cmd: FETCH_BLOG_ACTIVITY,
             iv_user_id: 11921400,
             blog_id: data.blog_id,
-            activity: 'l',
+            activity: data.type,
             page_size: 5,
             fetch_pic_uri_type: 2,
             user_secure_key:
-            'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
+          alert(data.type)
           if (res) {
             console.log(JSON.stringify(res));
             let result = res.filter((item, index) => {
-              item.activity_type == data.activity_type;
+              item.activity_type == data.type;
             });
-            if (data.activity_type == COMMENT_TYPE) {
+            console.log(JSON.stringify(result));
+
+            if (data.type == COMMENT_TYPE) {
               /**
                * filter and set comments array
                */
@@ -191,7 +194,7 @@ export const KirusaProvider = ({children}: any) => {
                   comments: result,
                 },
               });
-            } else if (data.activity_type == LIKE_TYPE) {
+            } else if (data.type == LIKE_TYPE) {
               /**
                * filter and set likes array
                */
@@ -206,7 +209,6 @@ export const KirusaProvider = ({children}: any) => {
         } catch (error) {
           // logError(error);
         }
-        console.log('Signing in with datkkka:', data);
       },
     };
   }, []);
