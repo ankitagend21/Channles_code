@@ -18,7 +18,8 @@ import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {KirusaContext} from '../../../context/UserContext';
 import {COMMENT_TYPE} from '../../../utils/constants.json';
-const index = ({route}) => {
+
+const Comments = ({route}) => {
   const {fetchBlogActivities} = useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
@@ -283,4 +284,4 @@ const index = ({route}) => {
   );
 };
 
-export default index;
+export default Comments;

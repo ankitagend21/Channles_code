@@ -58,6 +58,11 @@ const Navigation = () => {
         name="CelebProfile"
         component={ProfileScreen}
       />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="AddPost"
+        component={AddPostScreen}
+      />
     </Stack.Navigator>
   );
 };

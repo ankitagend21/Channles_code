@@ -17,7 +17,7 @@ import {styles} from './styles';
 import {KirusaContext} from '../../../context/UserContext';
 import {LIKE_TYPE, FOLLOW} from '../../../utils/constants.json';
 
-const index = ({route}) => {
+const Likes = ({route}) => {
   const {fetchBlogActivities} = useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
@@ -164,4 +164,4 @@ const index = ({route}) => {
   );
 };
 
-export default index;
+export default Likes;

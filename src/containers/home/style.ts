@@ -33,5 +33,34 @@ const styles = StyleSheet.create({
   highlight: {
     fontWeight: '200',
   },
+  addButton: {
+    position: 'absolute',
+    paddingHorizontal: 4,
+    paddingVertical: 25,
+    bottom: 50,
+    left: -2,
+    // backgroundColor: COLORS.Gradient2,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 9,
+    // borderColor: COLORS.KPrimary,
+    // borderColor: 'yellow',
+    // borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  addButtonBorder: {
+    position: 'absolute',
+    paddingHorizontal: 20,
+    paddingVertical: 39,
+    bottom: 49,
+    left: 0,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 9,
+  },
+  addButtonText: {
+    ...FONTS.Poppins_500_16,
+    color: COLORS[25],
+    transform: [{ rotate: '270deg'}]
+  },
 });
 export default styles;

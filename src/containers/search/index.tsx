@@ -27,7 +27,7 @@ import {Header} from '../../components';
 import {PNG, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 
-function index(): React.JSX.Element {
+function SearchScreen(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [searchKey, setSearchKey] = useState('');
@@ -196,4 +196,4 @@ function index(): React.JSX.Element {
   );
 }
 
-export default index;
+export default SearchScreen;
