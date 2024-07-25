@@ -82,6 +82,11 @@ function Login(): React.JSX.Element {
         <Image source={PNG.SignInPlaceHolder} style={styles.placeholderImage} />
       </View>
       <KeyboardAvoidingView style={styles.subContainer1}>
+      <ScrollView
+          keyboardShouldPersistTaps="handled"
+          overScrollMode="never"
+          scrollEnabled={true}
+          style={{flex: 1}}>
         <View style={styles.titleContainer}>
           <Text style={styles.signInTitle}>Sign In</Text>
           <Text style={styles.signInDesc}>Enter your details</Text>
@@ -103,6 +108,7 @@ function Login(): React.JSX.Element {
             inputFieldContainerStyle={styles.validationContainer}
           />
         </View>
+        </ScrollView>
       </KeyboardAvoidingView>
       {!keyboardStatus && (
         <PrimaryButton

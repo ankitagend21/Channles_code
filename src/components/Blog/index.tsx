@@ -13,14 +13,14 @@ import {Comments, Likes, Mute, Options, PNG, Repost} from '../../assets';
 import {COLORS, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {AppConfirmationModal, AppMessageModal} from '..';
-type indexProps = {
+type BlogProps = {
   containerStyle?: ViewStyle;
   blogItem?: object;
   blogIndex?: number;
   setBlogItem: Function;
 };
 
-const index: React.FC<indexProps> = ({
+const Blog: React.FC<BlogProps> = ({
   containerStyle,
   blogItem,
   setBlogItem,
@@ -187,4 +187,4 @@ const index: React.FC<indexProps> = ({
   );
 };
 
-export default index;
+export default Blog;

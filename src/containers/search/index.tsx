@@ -26,7 +26,7 @@ import styles from './style';
 import {Header} from '../../components';
 import {PNG, Search} from '../../assets';
 
-function index(): React.JSX.Element {
+function SearchScreen(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const [searchKey, setSearchKey] = useState('');
   const [people, setPeople] = useState([
@@ -109,4 +109,4 @@ function index(): React.JSX.Element {
   );
 }
 
-export default index;
+export default SearchScreen;

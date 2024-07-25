@@ -15,7 +15,7 @@ import {ArrowBack} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 
-const index = ({route}) => {
+const Likes = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const blogItem = route.params.blogItem;
@@ -75,4 +75,4 @@ const index = ({route}) => {
   );
 };
 
-export default index;
+export default Likes;

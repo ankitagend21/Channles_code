@@ -17,7 +17,7 @@ import {ArrowBack, Microphone, PNG, Send} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 
-const index = ({route}) => {
+const Comments = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const blogItem = route.params.blogItem;
@@ -126,4 +126,4 @@ const index = ({route}) => {
   );
 };
 
-export default index;
+export default Comments;

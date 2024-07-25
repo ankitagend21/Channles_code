@@ -71,7 +71,7 @@ const HomeScreenStack = () => {
     <Stack.Navigator initialRouteName="Home">
       <Stack.Screen
         options={{headerShown: false}}
-        name="Home"
+        name="HomeScreen"
         component={HomeScreen}
       />
     </Stack.Navigator>

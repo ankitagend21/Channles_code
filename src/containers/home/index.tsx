@@ -187,11 +187,11 @@ const Home = () => {
 
       <LinearGradient
         colors={['#F63955', '#FFFFFF']}
-        style={{ ...styles.addButtonBorder, padding: 5, opacity: 0.7 }}>
+        style={{ ...styles.addButtonBorder, padding: 5, opacity: 0.6 }}>
       </LinearGradient>
       <LinearGradient
         colors={['#F53955', '#8F2132']}
-        style={{ ...styles.addButton, opacity: 0.5, }}>
+        style={{ ...styles.addButton, opacity: 0.4, }}>
         <TouchableOpacity onPress={goToAddNewPost} style={{}}>
           <Text style={{ ...styles.addButtonText, opacity: 0 }}>Add</Text>
         </TouchableOpacity>
