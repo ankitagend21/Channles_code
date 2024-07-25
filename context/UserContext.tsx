@@ -1,0 +1,174 @@
+import React, {
+  useReducer,
+  createContext,
+  useMemo,
+  useEffect,
+  ReactNode,
+  FC,
+} from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import {
+  SIGN_IN,
+  SEND_VOICE_BLOG,
+  SEND_TEXT_BLOG,
+  SEND_IMAGE_BLOG,
+  SEND_VIDEO_BLOG,
+  FETCH_VOBOLOS,
+  BLOG_ACTIVITY,
+  FETCH_BLOG_ACTIVITY,
+  UPDATE_PROFILE_INFO,
+  GENERATE_VERI_CODE,
+  SET_DEVICE_INFO,
+  SIGN_OUT,
+  GET_PROFILE_INFO,
+  FOLLOW_REQUEST_BLOG,
+  FETCH_MORE_CATEGORY_BLOG,
+  BLOGGER_SEARCH,
+  SEND_VOICE,
+} from '../utils/commands.json';
+import {COMMENT_TYPE, LIKE_TYPE} from '../utils/constants.json';
+
+import {appReducer, initialState} from './UserReducer';
+import types from './ActionTypes';
+import {Platform} from 'react-native';
+import {Api, logError} from '../utils';
+
+/**
+ * Creating the Context with Type Safety
+ */
+export interface KirusaContextValue {
+  // myContext: () => {signin: (data: any) => Promise<void>};
+  state: any;
+}
+export type ActivityType = {
+  activity_type: string;
+};
+
+export const KirusaContext = createContext<KirusaContextValue | null>(null);
+
+/**
+ * Creating the Provider with Improved Structure
+ */
+export const KirusaProvider = ({children}: any) => {
+  const [state, dispatch] = useReducer(appReducer, initialState);
+
+  const myContext = useMemo(() => {
+    return {
+      storeData: async (value: any) => {
+        try {
+          const jsonValue = JSON.stringify(value);
+          await AsyncStorage.setItem('@userData', jsonValue);
+        } catch (e) {
+          console.error('Error saving data to AsyncStorage', e);
+        }
+      },
+
+      signin: async (data: any) => {
+        try {
+          const res = Api({
+            cmd: SIGN_IN,
+            pwd: 'Nanthana#123',
+            login_id: '918940771996',
+          });
+          if (res) {
+            console.log(JSON.stringify(res));
+          }
+        } catch (error) {
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+        dispatch({type: types.signin, value: data});
+      },
+      fetchBlogs: async (data: any) => {
+        try {
+          const res = await Api({
+            cmd: FETCH_VOBOLOS,
+            user_secure_key:
+              'b2ff56a38db43a5d80d7d8fb7c73d39b5bd20eea8b747ab1162a0e19a47e62aa76c79b54fbc3889c',
+            iv_user_id: 65146964,
+            last_blog_id: 24826268,
+            fetch_pic_uri_type: '1',
+            fetch_after_blog_id: 0,
+            page_size: 1,
+            dt_sort_order: 'ASC',
+            image_base64: false,
+          });
+          if (res) {
+            alert(JSON.stringify(res));
+          }
+        } catch (error) {
+          logError(JSON.stringify(error));
+        }
+        // dispatch({type: `${types.FETCH_BLOGS}_${types.SUCCESS}`, value: data});
+      },
+      getProfileInfo: async (data: any) => {
+        try {
+          const res = Api({
+            cmd: GET_PROFILE_INFO,
+          });
+          if (res) {
+            console.log(JSON.stringify(res));
+          }
+        } catch (error) {
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+      },
+      searchBlogger: async (data: any) => {
+        try {
+          const res = Api({
+            cmd: BLOGGER_SEARCH,
+          });
+          if (res) {
+            console.log(JSON.stringify(res));
+          }
+        } catch (error) {
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+      },
+      createBlogActivities: async (data: any) => {
+        try {
+          const res = Api({
+            cmd: BLOG_ACTIVITY,
+          });
+          if (res) {
+            console.log(JSON.stringify(res));
+          }
+        } catch (error) {
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+      },
+      fetchBlogActivities: async (data: any) => {
+        try {
+          const res = Api({
+            cmd: FETCH_BLOG_ACTIVITY,
+          });
+          if (res) {
+            console.log(JSON.stringify(res));
+            if (data.activity_type == COMMENT_TYPE) {
+              //filter and set comments array
+            } else if (data.activity_type == LIKE_TYPE) {
+              //filter and set likes array
+            }
+          }
+        } catch (error) {
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+      },
+    };
+  }, []);
+
+  useEffect(() => {
+    console.log('State updated:', state);
+  }, [state]);
+
+  return (
+    <KirusaContext.Provider value={{...myContext, state}}>
+      {children}
+    </KirusaContext.Provider>
+  );
+};

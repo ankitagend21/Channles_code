@@ -8,35 +8,124 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
-import React from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {COLORS, STYLES} from '../../../utils/theme';
 import {Blog, Header} from '../../components';
-import {ArrowBack} from '../../assets';
+import {ArrowBack, PNG} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
+import {KirusaContext} from '../../../context/UserContext';
+import {LIKE_TYPE, FOLLOW} from '../../../utils/constants.json';
 
 const index = ({route}) => {
+  const {fetchBlogActivities} = useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const [likes, setLikes] = useState([
+    {
+      blogger_activity_id: 96046988,
+      blogger_id: 65146964,
+      blog_id: 24828083,
+      activity_type: 'l',
+      blogger_display_name: 'Isra',
+      profile_folder_name: '2355/',
+      creation_date: '2024-07-15 11:27:53.0',
+      activity_age: ' Few Seconds ago',
+      comments_duration: 0,
+      like_cnt: 0,
+      follower_cnt: 0,
+      following_cnt: 1,
+      web_read_cnt: 0,
+      dislike_cnt: 0,
+      comment_liked: false,
+      comment_disliked: false,
+      is_follower: false,
+      share_comment: '',
+      blog_folder_name: '2355/',
+      follow_status: 'G',
+      public_profile: true,
+      category_id: 0,
+      activity_date_long: 1721042873000,
+    },
+    {
+      blogger_activity_id: 96046988,
+      blogger_id: 65146964,
+      blog_id: 24828083,
+      activity_type: 'l',
+      blogger_display_name: 'Isra',
+      profile_folder_name: '2355/',
+      creation_date: '2024-07-15 11:27:53.0',
+      activity_age: ' Few Seconds ago',
+      comments_duration: 0,
+      like_cnt: 0,
+      follower_cnt: 0,
+      following_cnt: 1,
+      web_read_cnt: 0,
+      dislike_cnt: 0,
+      comment_liked: false,
+      comment_disliked: false,
+      is_follower: false,
+      share_comment: '',
+      blog_folder_name: '2355/',
+      follow_status: 'F',
+      public_profile: true,
+      category_id: 0,
+      activity_date_long: 1721042873000,
+    },
+    {
+      blogger_activity_id: 96046988,
+      blogger_id: 65146964,
+      blog_id: 24828083,
+      activity_type: 'l',
+      blogger_display_name: 'Isra',
+      profile_folder_name: '2355/',
+      creation_date: '2024-07-15 11:27:53.0',
+      activity_age: ' Few Seconds ago',
+      comments_duration: 0,
+      like_cnt: 0,
+      follower_cnt: 0,
+      following_cnt: 1,
+      web_read_cnt: 0,
+      dislike_cnt: 0,
+      comment_liked: false,
+      comment_disliked: false,
+      is_follower: false,
+      share_comment: '',
+      blog_folder_name: '2355/',
+      follow_status: 'P',
+      public_profile: true,
+      category_id: 0,
+      activity_date_long: 1721042873000,
+    },
+  ]);
   const blogItem = route.params.blogItem;
   const blogIndex = route.params.blogIndex;
-  const keyExtractor = (item: LikeInterface) => item.id;
+  useEffect(() => {
+    fetchBlogActivities(LIKE_TYPE);
+  }, []);
+  const keyExtractor = (item: LikeInterface) => item?.id;
 
-  const renderLikes = ({item, index}: {item: LikeInterface; index: number}) => {
+  const renderLikes = ({item, index}) => {
     return (
       <View style={styles.profileDetailsContainer}>
         <Image
-          source={item.profile}
+          source={
+            item.profile_picture_URI
+              ? {uri: item.profile_picture_URI}
+              : PNG.BlogPlaceHolder
+          }
           resizeMode="cover"
           style={styles.likeProfileImageStyle}
         />
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
-            <Text style={[styles.name]}>{item.name}</Text>
+            <Text style={[styles.name]}>{item.blogger_display_name}</Text>
           </View>
         </View>
         <TouchableOpacity style={styles.followButtonStyle}>
-          <Text style={styles.followButtonTitleStyle}>Follow</Text>
+          <Text style={styles.followButtonTitleStyle}>
+            {item.follow_status == FOLLOW ? 'Follow' : 'Unfollow'}
+          </Text>
         </TouchableOpacity>
       </View>
     );
@@ -64,7 +153,7 @@ const index = ({route}) => {
         <View style={styles.likesSectionContainer}>
           <Text style={[styles.likesSectionTitle]}>{'Likes'}</Text>
           <FlatList
-            data={blogItem?.likes}
+            data={likes}
             keyExtractor={keyExtractor}
             renderItem={renderLikes}
             style={styles.likesListContainer}

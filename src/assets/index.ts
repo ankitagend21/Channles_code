@@ -27,6 +27,9 @@ export {default as ArrowBack} from '../assets/icons/arrow_back.svg';
 export {default as AppName} from '../assets/img/name.svg';
 export {default as AppLogo1} from '../assets/img/logo.svg';
 export {default as Tick} from '../assets/icons/tick.svg';
+export {default as UnFollow} from '../assets/icons/blog/unfollow.svg';
+export {default as Report} from '../assets/icons/blog/report.svg';
+export {default as Hide} from '../assets/icons/blog/hide.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

@@ -6,6 +6,15 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  likesCountContainer: {
+    marginRight: pixelRatioLayoutSize(18),
+    ...STYLES.alignCenterBoth,
+  },
+  likes: {
+    color: COLORS[500],
+    ...FONTS.Poppins_400_10,
+    marginTop: pixelRatioLayoutSize(3),
+  },
   sendButtonCotnainer: {
     ...STYLES.alignCenterBoth,
     backgroundColor: COLORS[50],

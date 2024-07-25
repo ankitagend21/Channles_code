@@ -7,12 +7,21 @@ import {
   View,
   FlatList,
   ViewStyle,
+  Platform,
 } from 'react-native';
 import styles from './styles';
 import {Comments, Likes, Mute, Options, PNG, Repost} from '../../assets';
 import {COLORS, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
+import {MenuView} from '@react-native-menu/menu';
+import {
+  IMAGE_TYPE,
+  VIDEO_TYPE,
+  AUDEO_TYPE,
+  TEXT_TYPE,
+} from '../../../utils/constants.json';
 import {AppConfirmationModal, AppMessageModal} from '..';
+
 type indexProps = {
   containerStyle?: ViewStyle;
   blogItem?: object;
@@ -35,16 +44,16 @@ const index: React.FC<indexProps> = ({
     item.isCaptionExpanded = !item.isCaptionExpanded;
     setBlogItem(item, blogIndex);
   };
-  const setCommentsVisibility = () => {
-    let item = {...blogItem};
-    item.isCommentsVisible = !item.isCommentsVisible;
-    setBlogItem(item, blogIndex);
-  };
-  const setLikeVisibility = () => {
-    let item = {...blogItem};
-    item.isLikesVisible = !item.isLikesVisible;
-    setBlogItem(item, blogIndex);
-  };
+  // const setCommentsVisibility = () => {
+  //   let item = {...blogItem};
+  //   item.isCommentsVisible = !item.isCommentsVisible;
+  //   setBlogItem(item, blogIndex);
+  // };
+  // const setLikeVisibility = () => {
+  //   let item = {...blogItem};
+  //   item.isLikesVisible = !item.isLikesVisible;
+  //   setBlogItem(item, blogIndex);
+  // };
   const navigateToComments = () => {
     navigation.navigate('Comments', {
       blogItem,
@@ -59,16 +68,21 @@ const index: React.FC<indexProps> = ({
   };
   const navigateToCelebProfile = () => {
     navigation.navigate('CelebProfile', {
-      isUser: false,
+      isCelebrity: true,
     });
   };
   const repostBlog = () => {
     setConfirmationModalVisibility(true);
   };
+  // console.log(JSON.parse(blogItem.msg_content))
   return (
     <View style={[styles.container, containerStyle]}>
       <Image
-        source={blogItem?.profile}
+        source={
+          blogItem?.profile_picture_URI
+            ? {uri: blogItem?.profile_picture_URI}
+            : PNG.BlogPlaceHolder
+        }
         style={styles.imageStyle}
         resizeMode="cover"
       />
@@ -77,36 +91,113 @@ const index: React.FC<indexProps> = ({
           onPress={navigateToCelebProfile}
           style={styles.profileDetailsSubContainer}>
           <Image
-            source={blogItem?.blog_imge}
+            source={
+              blogItem?.blog_imge
+                ? {uri: blogItem?.blog_imge}
+                : PNG.BlogPlaceHolder
+            }
             resizeMode="cover"
             style={styles.profileImageStyle}
           />
           <View style={styles.profileNameContainer}>
-            <Text style={[styles.name]}>{blogItem?.name}</Text>
-            <Text style={[styles.duration]}>{blogItem?.duration}</Text>
+            <Text style={[styles.name]}>{blogItem?.blogger_display_name}</Text>
+            {!!blogItem?.duration && (
+              <Text style={[styles.duration]}>{blogItem?.duration}</Text>
+            )}
           </View>
-          <Options style={styles.optonsIconStyle} color={COLORS.White} />
         </TouchableOpacity>
+        <MenuView
+          title=""
+          onPressAction={({nativeEvent}) => {
+            console.warn(JSON.stringify(nativeEvent));
+          }}
+          actions={[
+            {
+              id: 'follow',
+              title: 'Follow',
+              titleColor: COLORS[600],
+              image: Platform.select({
+                ios: 'plus',
+                android: 'ic_menu_follow',
+              }),
+              imageColor: COLORS[600],
+              // subactions: [
+              //   {
+              //     id: 'nested1',
+              //     title: 'Nested action',
+              //     titleColor: 'rgba(250,180,100,0.5)',
+              //     subtitle: 'State is mixed',
+              //     image: Platform.select({
+              //       ios: 'heart.fill',
+              //       android: 'ic_menu_today',
+              //     }),
+              //     imageColor: 'rgba(100,200,250,0.3)',
+              //     state: 'mixed',
+              //   },
+              //   {
+              //     id: 'nestedDestructive',
+              //     title: 'Destructive Action',
+              //     attributes: {
+              //       destructive: true,
+              //     },
+              //     image: Platform.select({
+              //       ios: 'trash',
+              //       android: 'ic_menu_delete',
+              //     }),
+              //   },
+              // ],
+            },
+            {
+              id: 'report',
+              title: 'Report',
+              titleColor: COLORS[600],
+              subtitle: 'Share action on SNS',
+              image: Platform.select({
+                ios: 'square.and.arrow.up',
+                android: 'ic_menu_share',
+              }),
+              imageColor: COLORS[600],
+              state: 'on',
+            },
+            {
+              id: 'hide',
+              title: 'Hide',
+              titleColor: COLORS[600],
+              imageColor: COLORS[600],
+              // attributes: {
+              //   destructive: true,
+              // },
+              image: Platform.select({
+                ios: 'trash',
+                android: 'ic_menu_delete',
+              }),
+            },
+          ]}
+          shouldOpenOnLongPress={false}>
+          <Options style={styles.optonsIconStyle} color={COLORS.White} />
+        </MenuView>
       </View>
 
-      <Mute style={styles.muteIconStyle} />
+      {blogItem?.msg_content_type == VIDEO_TYPE && (
+        <Mute style={styles.muteIconStyle} />
+      )}
       <View style={[STYLES.flexRow, styles.likesContainer]}>
         <View style={[STYLES.flexRow, {flex: 1}]}>
           <TouchableOpacity style={styles.likesCountContainer}>
             <Likes />
-            <Text style={[styles.likes]}>{blogItem?.no_of_likes}</Text>
+            <Text style={[styles.likes]}>{blogItem?.like_cnt}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={navigateToComments}
             style={styles.likesCountContainer}>
             <Comments />
-            <Text style={[styles.likes]}>{blogItem?.no_of_comments}</Text>
+            <Text style={[styles.likes]}>{blogItem?.comment_cnt}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={repostBlog}
             style={styles.likesCountContainer}>
             <Repost />
-            <Text style={[styles.likes]}>{blogItem?.no_of_repost}</Text>
+            <Text style={[styles.likes]}>{blogItem?.shares_cnt}</Text>
           </TouchableOpacity>
         </View>
 
@@ -119,7 +210,11 @@ const index: React.FC<indexProps> = ({
           {blogItem?.likes_group?.map((item, index) => {
             return (
               <Image
-                source={blogItem?.profile}
+                source={
+                  blogItem?.profile_picture_URI
+                    ? {uri: blogItem?.profile_picture_URI}
+                    : PNG.BlogPlaceHolder
+                }
                 style={styles.likesGroupImageStyle}
               />
             );
@@ -130,41 +225,49 @@ const index: React.FC<indexProps> = ({
         </TouchableOpacity>
         <Text style={[styles.caption]}>
           {blogItem?.isCaptionExpanded
-            ? blogItem?.caption
-            : blogItem?.caption.substring(0, 60)}
-          <Text
-            onPress={() => {
-              setCaptionVisibility();
-            }}
-            style={[styles.more]}>
-            {blogItem?.isCaptionExpanded ? ' ...Less' : '...More'}
-          </Text>
+            ? blogItem?.annotation
+            : blogItem?.annotation?.substring(0, 60)}
+          {blogItem?.annotation?.length > 60 && (
+            <Text
+              onPress={() => {
+                setCaptionVisibility();
+              }}
+              style={[styles.more]}>
+              {blogItem?.isCaptionExpanded ? ' ...Less' : '...More'}
+            </Text>
+          )}
         </Text>
-        {!blogItem?.isCommentsVisible && (
+        {blogItem?.comment_cnt > 0 && (
           <Text
             style={[styles.viewComments]}
             onPress={() => {
               // setCommentsVisibility();
               navigateToComments();
             }}>
-            {'View 200 Comments'}
+            {`View ${blogItem?.comment_cnt} Comments`}
           </Text>
         )}
       </View>
       <View style={styles.commentsContainer}>
         <Image
-          source={blogItem?.comments[0].profile}
+          source={
+            blogItem?.comments?.[0]?.profile_picture_URI
+              ? {uri: blogItem?.comments?.[0]?.profile_picture_URI}
+              : PNG.BlogPlaceHolder
+          }
           resizeMode="cover"
           style={styles.commentProfileImageStyle}
         />
         <View style={styles.profileNameContainer}>
-          <Text style={[styles.commentName]}>{blogItem?.comments[0].name}</Text>
+          <Text style={[styles.commentName]}>
+            {blogItem?.comments?.[0]?.name}
+          </Text>
           <Text style={[styles.commentValue]}>
-            {blogItem?.comments[0].comment}
+            {blogItem?.comments?.[0]?.comment}
           </Text>
         </View>
         <Text style={[styles.commentPostedTime]}>
-          {blogItem?.comments[0].time}
+          {blogItem?.comments?.[0]?.time}
         </Text>
       </View>
       {confirmationModalVisibility && (

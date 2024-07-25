@@ -104,6 +104,7 @@ const styles = StyleSheet.create({
   profileDetailsSubContainer: {
     ...STYLES.flexRow,
     backgroundColor: 'transparent',
+    flex: 1,
   },
   commentsContainer: {
     marginHorizontal: pixelRatioLayoutSize(16),

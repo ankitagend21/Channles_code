@@ -21,6 +21,7 @@ type indexProps = {
   isValidationCode?: boolean;
   title: string;
   onChangeText: any;
+  autoFocus?: boolean;
   value: string;
 };
 
@@ -34,6 +35,8 @@ const index: React.FC<indexProps> = ({
   onChangeText = '',
   maxLength,
   ref,
+  autoFocus,
+
   ...props
 }) => {
   return (

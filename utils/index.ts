@@ -1,25 +1,76 @@
+import {Platform} from 'react-native';
+import {
+  APP_SECURE_KEY,
+  ANDROID,
+  IOS,
+  CLOUD_SECURE_KEY,
+  CLIENT_OS_VERSION,
+  CLIENT_APP_VERSION,
+  API_VERSION,
+  DEVICE_ID,
+  DEVICE_MODEL,
+  DEVICE_MAC_ADDRESS,
+  DEVICE_RESOLUTION,
+  DEVICE_DENSITY,
+  IMEI_MEID_ESN,
+  OPR_INFO_EDITED,
+  SIM_OPR_MCC_MNC,
+  SIM_COUNTRY_ISO,
+  SIM_NETWORK_OPR_MCC_MNC,
+  SIM_NETOWRK_OPR_NM,
+  SIM_OPR_NM,
+  SIM_SERIAL_NUM,
+  STAGING_URL,
+} from '../utils/constants.json';
 export const logError = (err: any): void => {
   console.log(err);
 };
 
 export const Api = (
-  url: string,
-  method: string,
-  headers: Record<string, string> = {},
+  // url: string,
+  // method: string,
+  // headers: Record<string, string> = {},
   body?: object,
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
     let options: RequestInit = {
-      method,
+      method: 'POST',
       headers: {
         accept: 'application/json',
         'Content-Type': 'application/json',
-        ...headers,
+        // Authorization: token,
       },
     };
+    let apiBody = {};
     if (body) {
-      options = {...options, body: JSON.stringify(body)};
+      apiBody = {
+        app_secure_key: APP_SECURE_KEY,
+        client_os: Platform.OS == 'android' ? ANDROID : IOS,
+        client_os_ver: CLIENT_OS_VERSION,
+        client_app_ver: CLIENT_APP_VERSION,
+        api_ver: API_VERSION,
+        device_id: DEVICE_ID,
+        device_model: DEVICE_MODEL,
+        device_mac_addr: DEVICE_MAC_ADDRESS,
+        device_resolution: DEVICE_RESOLUTION,
+        device_density: DEVICE_DENSITY,
+        imei_meid_esn: IMEI_MEID_ESN,
+        opr_info_edited: OPR_INFO_EDITED,
+        sim_opr_mcc_mnc: SIM_OPR_MCC_MNC,
+        sim_country_iso: SIM_COUNTRY_ISO,
+        sim_network_opr_mcc_mnc: SIM_NETWORK_OPR_MCC_MNC,
+        sim_network_opr_nm: SIM_NETOWRK_OPR_NM,
+        sim_opr_nm: SIM_OPR_NM,
+        sim_serial_num: SIM_SERIAL_NUM,
+        cloud_secure_key: CLOUD_SECURE_KEY,
+        ...body,
+      };
+
+      options = {...options, body: JSON.stringify(apiBody)};
     }
+    const dataQuery = encodeURIComponent(JSON.stringify(apiBody));
+    const url = `${STAGING_URL}?data=${dataQuery}`;
+    console.log(url, JSON.stringify(options));
     try {
       const response = await fetch(url, options);
       const json = await response.json();
@@ -38,16 +89,3 @@ export const Api = (
       reject(error);
     }
   });
-
-declare global {
-  var Api: (
-    url: string,
-    method: string,
-    headers?: Record<string, string>,
-    body?: object,
-  ) => Promise<any>;
-  var logError: (err: any) => void;
-}
-
-global.Api = Api;
-global.logError = logError;

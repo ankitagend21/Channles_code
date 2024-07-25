@@ -1,0 +1,7 @@
+export default {
+  REQUEST: 'REQUEST',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED',
+  SIGNIN: 'SIGNIN',
+  FETCH_BLOGS: 'FETCH_BLOGS',
+};

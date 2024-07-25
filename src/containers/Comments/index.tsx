@@ -10,14 +10,16 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
 import {Blog, CommentsComponent, Header} from '../../components';
 import {ArrowBack, Microphone, PNG, Send} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-
+import {KirusaContext} from '../../../context/UserContext';
+import {COMMENT_TYPE} from '../../../utils/constants.json';
 const index = ({route}) => {
+  const {fetchBlogActivities} = useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const blogItem = route.params.blogItem;
@@ -29,6 +31,161 @@ const index = ({route}) => {
     {message: 'Welcome'},
   ]);
   const [reply, setReply] = useState('');
+  const [comments, setCommets] = useState([
+    {
+      blogger_activity_id: 96163778,
+      blogger_id: 65528009,
+      blog_id: 24831726,
+      activity_type: 'c',
+      comments: '65528009_1721859064668.wav',
+      blogger_display_name: '30505245',
+      profile_folder_name: '8661/',
+      creation_date: '2024-07-24 22:11:04.0',
+      activity_age: '8 Hours ago',
+      comments_type: 'a',
+      comments_duration: 30,
+      like_cnt: 0,
+      follower_cnt: 0,
+      following_cnt: 3,
+      web_read_cnt: 0,
+      blog_comment_vbc_uri:
+        'https://channels.kirusa.com/commentplay/vbc/b2ff1e488db4ef2f25635095d760fab7a58419fe8756e5167477e96c557cdfc46e289b5463d0889c',
+      dislike_cnt: 0,
+      comment_liked: false,
+      comment_disliked: false,
+      is_follower: false,
+      share_comment: '',
+      blog_folder_name: '8661/',
+      follow_status: 'F',
+      public_profile: true,
+      category_id: 0,
+      activity_date_long: 1721859064000,
+    },
+    {
+      blogger_activity_id: 96164557,
+      blogger_id: 65146964,
+      blog_id: 24828174,
+      activity_type: 'c',
+      comments: 'nice',
+      blogger_display_name: 'Isra',
+      profile_picture_name: '65146964_1721043836453.jpg',
+      profile_picture_thumbnail_URI:
+        'https://channels.kirusa.com/vobolo/thumbnails/2355/65146964_1721043836453.jpg',
+      profile_folder_name: '2355/',
+      creation_date: '2024-07-25 06:32:15.0',
+      activity_age: '2 Minutes ago',
+      comments_type: 't',
+      comments_duration: 0,
+      like_cnt: 0,
+      follower_cnt: 0,
+      following_cnt: 1,
+      web_read_cnt: 0,
+      blog_comment_vbc_uri: 'nice',
+      dislike_cnt: 0,
+      comment_liked: false,
+      comment_disliked: false,
+      is_follower: false,
+      share_comment: '',
+      blog_folder_name: '2355/',
+      follow_status: 'F',
+      public_profile: true,
+      category_id: 0,
+      activity_date_long: 1721889135000,
+    },
+    {
+      blogger_activity_id: 96163778,
+      blogger_id: 65528009,
+      blog_id: 24831726,
+      activity_type: 'c',
+      comments: '65528009_1721859064668.wav',
+      blogger_display_name: '30505245',
+      profile_folder_name: '8661/',
+      creation_date: '2024-07-24 22:11:04.0',
+      activity_age: '8 Hours ago',
+      comments_type: 'a',
+      comments_duration: 30,
+      like_cnt: 0,
+      follower_cnt: 0,
+      following_cnt: 3,
+      web_read_cnt: 0,
+      blog_comment_vbc_uri:
+        'https://channels.kirusa.com/commentplay/vbc/b2ff1e488db4ef2f25635095d760fab7a58419fe8756e5167477e96c557cdfc46e289b5463d0889c',
+      dislike_cnt: 0,
+      comment_liked: false,
+      comment_disliked: false,
+      is_follower: false,
+      share_comment: '',
+      blog_folder_name: '8661/',
+      follow_status: 'F',
+      public_profile: true,
+      category_id: 0,
+      activity_date_long: 1721859064000,
+    },
+    {
+      blogger_activity_id: 96164557,
+      blogger_id: 65146964,
+      blog_id: 24828174,
+      activity_type: 'c',
+      comments: 'nice',
+      blogger_display_name: 'Isra',
+      profile_picture_name: '65146964_1721043836453.jpg',
+      profile_picture_thumbnail_URI:
+        'https://channels.kirusa.com/vobolo/thumbnails/2355/65146964_1721043836453.jpg',
+      profile_folder_name: '2355/',
+      creation_date: '2024-07-25 06:32:15.0',
+      activity_age: '2 Minutes ago',
+      comments_type: 't',
+      comments_duration: 0,
+      like_cnt: 0,
+      follower_cnt: 0,
+      following_cnt: 1,
+      web_read_cnt: 0,
+      blog_comment_vbc_uri: 'nice',
+      dislike_cnt: 0,
+      comment_liked: false,
+      comment_disliked: false,
+      is_follower: false,
+      share_comment: '',
+      blog_folder_name: '2355/',
+      follow_status: 'F',
+      public_profile: true,
+      category_id: 0,
+      activity_date_long: 1721889135000,
+    },
+
+    {
+      blogger_activity_id: 96163778,
+      blogger_id: 65528009,
+      blog_id: 24831726,
+      activity_type: 'c',
+      comments: '65528009_1721859064668.wav',
+      blogger_display_name: '30505245',
+      profile_folder_name: '8661/',
+      creation_date: '2024-07-24 22:11:04.0',
+      activity_age: '8 Hours ago',
+      comments_type: 'a',
+      comments_duration: 30,
+      like_cnt: 0,
+      follower_cnt: 0,
+      following_cnt: 3,
+      web_read_cnt: 0,
+      blog_comment_vbc_uri:
+        'https://channels.kirusa.com/commentplay/vbc/b2ff1e488db4ef2f25635095d760fab7a58419fe8756e5167477e96c557cdfc46e289b5463d0889c',
+      dislike_cnt: 0,
+      comment_liked: false,
+      comment_disliked: false,
+      is_follower: false,
+      share_comment: '',
+      blog_folder_name: '8661/',
+      follow_status: 'F',
+      public_profile: true,
+      category_id: 0,
+      activity_date_long: 1721859064000,
+    },
+  ]);
+  useEffect(() => {
+    fetchBlogActivities?.({type: COMMENT_TYPE});
+  }, []);
   const renderReplyItem = ({item}) => {
     return (
       <View style={styles.replyMessageStyleContainer}>
@@ -84,7 +241,7 @@ const index = ({route}) => {
             </TouchableOpacity>
           </View>
           <FlatList
-            data={blogItem?.comments}
+            data={comments}
             keyExtractor={keyExtractor}
             renderItem={renderComments}
           />

@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import type {PropsWithChildren} from 'react';
 import {
   Image,
@@ -33,13 +33,14 @@ import {
 import {PNG} from '../../assets';
 import {phoneValadation} from '../../../utils/validation';
 import {useNavigation} from '@react-navigation/native';
+import {KirusaContext} from '../../../context/UserContext';
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [keyboardStatus, setKeyboardStatus] = useState(false);
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
-  let validationCodeRef = useRef();
+  const {signin, state} = useContext(KirusaContext);
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
@@ -60,9 +61,14 @@ function Login(): React.JSX.Element {
     };
   }, []);
   const checkValidation = () => {
-    if (phoneValadation(phone)) {
+    // if (!phone || !phoneValadation(phone)) {
+    //   alert('Enter a valid mobile number');
+    // } else if (code?.length != 6) {
+    //   alert('Enter a valid code');
+    // } else {
+    //   // signin?.();
       navigation.navigate('Main');
-    } else alert('Enter a valid mobile number');
+    // }
   };
   return (
     <View style={styles.container}>

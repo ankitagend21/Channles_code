@@ -25,39 +25,119 @@ import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
 import {Header} from '../../components';
 import {PNG, Search} from '../../assets';
+import {useNavigation} from '@react-navigation/native';
 
 function index(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
+  const navigation = useNavigation();
   const [searchKey, setSearchKey] = useState('');
   const [people, setPeople] = useState([
     {
-      id: 0,
-      profile: PNG.BlogPlaceHolder,
-      name: 'Alice Thompson',
-      comment: 'Hii',
-      time: '2 hrs ago',
+      blogger_id: 1590254,
+      login_id: '233209343464',
+      first_name: ' Jackson',
+      display_name: ' Jackson',
+      followers_cnt: 0,
+      followings_cnt: 2,
+      vobolo_cnt: 0,
+      country_name: 'Ghana',
+      profile_picture_URI:
+        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic.jpg',
+      profile_picture_thumbnail_URI:
+        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
+      profile_folder_name: '0182/',
+      public_profile: true,
+      group_id: 0,
+      follow_status: 'F',
+      sub_from_web: false,
+      category_id: 0,
     },
     {
-      id: 0,
-      profile: PNG.BlogPlaceHolder,
-      name: 'Richard Thompson',
-      comment: 'Hii',
-      time: '2 hrs ago',
+      blogger_id: 34686189,
+      login_id: '243971841037',
+      first_name: ' JACKSON',
+      display_name: ' JACKSON',
+      followers_cnt: 0,
+      followings_cnt: 0,
+      vobolo_cnt: 0,
+      country_name: 'DR Congo',
+      profile_picture_URI:
+        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic.jpg',
+      profile_picture_thumbnail_URI:
+        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
+      profile_folder_name: '1252/',
+      locationCityName: '',
+      public_profile: true,
+      group_id: 0,
+      follow_status: 'F',
+      sub_from_web: false,
+      category_id: 0,
     },
     {
-      id: 0,
-      profile: PNG.BlogPlaceHolder,
-      name: 'James Thompson',
-      comment: 'Hii',
-      time: '2 hrs ago',
+      blogger_id: 34688174,
+      login_id: '2348098440689',
+      first_name: ' Jackson',
+      display_name: ' Jackson',
+      profile_picture_name: '34688174_1503650428259.jpg',
+      followers_cnt: 0,
+      followings_cnt: 0,
+      vobolo_cnt: 0,
+      country_name: 'Nigeria',
+      profile_picture_URI:
+        'https://channels.kirusa.com/vobolo/profile-images/7241/34688174_1503650428259.jpg',
+      profile_picture_thumbnail_URI:
+        'https://channels.kirusa.com/vobolo/thumbnails/7241/34688174_1503650428259.jpg',
+      profile_folder_name: '7241/',
+      locationCityName: 'Abia',
+      public_profile: true,
+      group_id: 0,
+      follow_status: 'F',
+      sub_from_web: false,
+      category_id: 0,
+    },
+    {
+      blogger_id: 36043820,
+      login_id: '233541563735',
+      first_name: ' jackson',
+      display_name: ' jackson',
+      followers_cnt: 0,
+      followings_cnt: 0,
+      vobolo_cnt: 0,
+      country_name: 'Ghana',
+      profile_picture_URI:
+        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic.jpg',
+      profile_picture_thumbnail_URI:
+        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
+      profile_folder_name: '5154/',
+      public_profile: true,
+      group_id: 0,
+      follow_status: 'F',
+      sub_from_web: false,
+      category_id: 0,
     },
   ]);
   const keyExtractor = (item: LikeInterface) => item.id;
   const filterPeople = () => {
-    let result = people.filter(item => item.name?.includes(searchKey));
-    return result;
-  };
+    /**
+     * API call for search here
+     * Call api only when search key has a minimum length of 2
+     */
 
+    if (searchKey?.length <= 1) {
+      return [];
+    } else {
+      let result = people.filter(item =>
+        item.display_name?.includes(searchKey),
+      );
+      console.log('CALLLED', result?.length);
+      return result;
+    }
+  };
+  const navigateToCelebProfile = () => {
+    navigation.navigate('CelebProfile', {
+      isCelebrity: true,
+    });
+  };
   const renderSearchResultItems = ({
     item,
     index,
@@ -66,14 +146,20 @@ function index(): React.JSX.Element {
     index: number;
   }) => {
     return (
-      <View style={styles.profileDetailsContainer}>
+      <TouchableOpacity
+        onPress={() => navigateToCelebProfile()}
+        style={styles.profileDetailsContainer}>
         <Image
-          source={item.profile}
+          source={
+            item.profile_picture_URI
+              ? {uri: item.profile_picture_URI}
+              : PNG.BlogPlaceHolder
+          }
           resizeMode="cover"
           style={styles.profileImageStyle}
         />
-        <Text style={[styles.name]}>{item.name}</Text>
-      </View>
+        <Text style={[styles.name]}>{item.display_name}</Text>
+      </TouchableOpacity>
     );
   };
   return (
@@ -99,7 +185,8 @@ function index(): React.JSX.Element {
       {filterPeople()?.length > 0 && !!searchKey && (
         <View style={styles.searchListContainer}>
           <FlatList
-            data={searchKey == '' ? [] : filterPeople()}
+            keyboardShouldPersistTaps="always"
+            data={filterPeople()}
             keyExtractor={keyExtractor}
             renderItem={renderSearchResultItems}
           />

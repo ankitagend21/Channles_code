@@ -63,10 +63,10 @@ const Navigation = () => {
 };
 const HomeScreenStack = () => {
   return (
-    <Stack.Navigator initialRouteName="Home">
+    <Stack.Navigator initialRouteName="HomeScreen">
       <Stack.Screen
         options={{headerShown: false}}
-        name="Home"
+        name="HomeScreen"
         component={HomeScreen}
       />
     </Stack.Navigator>

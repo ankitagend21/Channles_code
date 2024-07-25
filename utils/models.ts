@@ -6,10 +6,10 @@ interface CommentInterface {
   time: string;
 }
 interface LikeInterface {
-  id: number;
-  profile: string;
-  name: string;
-  isFollowing: boolean;
+  // id: number;
+  // profile: string;
+  // name: string;
+  // isFollowing: boolean;
 }
 
 interface BlogInterface {
