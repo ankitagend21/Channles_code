@@ -38,11 +38,13 @@ import {
   SecondaryOutlinedButton,
 } from '../../components';
 import {ArrowBack, ArrowDown, Menu, Pencil, PNG} from '../../assets';
-import {TouchableOpacity} from 'react-native-gesture-handler';
+import {useNavigation} from '@react-navigation/native';
 
 function Profile({route}): React.JSX.Element {
+  const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
+    route?.params?.isCelebrity ?? false,
     route?.params?.isCelebrity ?? false,
   );
   const {width} = Dimensions.get('window');
@@ -147,11 +149,15 @@ function Profile({route}): React.JSX.Element {
     }).start();
     setIsDrawerOpen(!isDrawerOpen);
   };
+  const goToAddNewPost = () => {
+    navigation.navigate('AddPost');
+  };
+
   const EmptyView = () => {
     return (
       <View style={styles.emptyViewcontainer}>
         <Text style={styles.emptyViewTitle}>You do not have post</Text>
-        <Text style={styles.emptyViewButton}>Create your first post</Text>
+        <Text onPress={goToAddNewPost} style={{...styles.emptyViewButton, paddingBottom: 10}}>Create your first post</Text>
       </View>
     );
   };
@@ -192,10 +198,12 @@ function Profile({route}): React.JSX.Element {
   const BlogListView = () => {
     return (
       <>
-        <TabView />
+        {!!blogs && blogs?.length > 0 &&
+          <TabView />
+        }
         <FlatList
           data={blogs}
-          style={styles.blogListViewContainer}
+          style={{...styles.blogListViewContainer, backgroundColor: blogs?.length > 0 ? COLORS.White : COLORS[100]}}
           ItemSeparatorComponent={<View style={styles.divider} />}
           ListEmptyComponent={<EmptyView />}
           renderItem={renderBlogs}
@@ -219,6 +227,12 @@ function Profile({route}): React.JSX.Element {
       </>
     );
   };
+
+  const goToEditProfile = () => {
+    console.log('clicked');
+    navigation.navigate('EditProfile');
+  };
+
   const UserProfileView = () => {
     return (
       <>
@@ -231,6 +245,7 @@ function Profile({route}): React.JSX.Element {
           containerStyle={styles.headerContainerStyle}
           PrimaryButtonIcon={Pencil}
           leftButtonPress={toggleDrawer}
+          primaryButtonPress={goToEditProfile}
         />
         <View style={styles.subContainer2}>
           <View style={styles.subContainer1} />
