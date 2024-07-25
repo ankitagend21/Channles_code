@@ -175,7 +175,6 @@ export const KirusaProvider = ({children}: any) => {
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
-          alert(data.type)
           if (res) {
             console.log(JSON.stringify(res));
             let result = res.filter((item, index) => {
