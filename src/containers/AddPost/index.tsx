@@ -31,7 +31,7 @@ import {Close, Microphone} from '../../assets';
 import {TextInput} from 'react-native-gesture-handler';
 import {Header} from '../../components';
 
-function ForgotPassword(): React.JSX.Element {
+function AddPost(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const onPost = ({primaryButtonPress, primaryButton, title}: indexProps) => {};
   return (
@@ -79,4 +79,4 @@ function ForgotPassword(): React.JSX.Element {
   );
 }
 
-export default ForgotPassword;
+export default AddPost;

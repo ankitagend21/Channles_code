@@ -5,14 +5,19 @@ import {
   StatusBar,
   StyleSheet,
   View,
+  Text,
+  TouchableOpacity
 } from 'react-native';
 import {useColorScheme} from 'react-native';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
 import styles from './style';
 import {Blog, Header} from '../../components';
 import {PNG} from '../../assets';
+import LinearGradient from 'react-native-linear-gradient';
+import {useNavigation} from '@react-navigation/native';
 
 const Home = () => {
+  const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [blogs, setBlogs] = useState([
     {
@@ -161,6 +166,10 @@ const Home = () => {
     <Blog blogItem={item} blogIndex={index} setBlogItem={setUpdatedBlogs} />
   );
 
+  const goToAddNewPost = () => {
+    navigation.navigate('AddPost');
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -175,6 +184,19 @@ const Home = () => {
         style={styles.listContainerStyle}
         keyExtractor={(item, index) => index.toString()}
       />
+
+      <LinearGradient
+        colors={['#F63955', '#FFFFFF']}
+        style={{ ...styles.addButtonBorder, padding: 5, opacity: 0.7 }}>
+      </LinearGradient>
+      <LinearGradient
+        colors={['#F53955', '#8F2132']}
+        style={{ ...styles.addButton, opacity: 0.5, }}>
+        <TouchableOpacity onPress={goToAddNewPost} style={{}}>
+          <Text style={{ ...styles.addButtonText, opacity: 0 }}>Add</Text>
+        </TouchableOpacity>
+      </LinearGradient>
+      <Text onPress={goToAddNewPost} style={{ ...styles.addButtonText, position: 'absolute', bottom: 75, left: 2 }}>Add</Text>
     </SafeAreaView>
   );
 };

@@ -60,7 +60,7 @@ function Login(): React.JSX.Element {
     };
   }, []);
   const checkValidation = () => {
-    if (phoneValadation(phone)) {
+    if (phone !== '' && phoneValadation(phone)) {
       navigation.navigate('Main');
     } else alert('Enter a valid mobile number');
   };
