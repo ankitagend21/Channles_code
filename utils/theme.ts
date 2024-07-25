@@ -145,6 +145,11 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(15),
   },
+  Poppins_300_14: {
+    fontSize: pixelRatioFontSize(14),
+    fontFamily: FONTFAMILY.Poppins_300,
+    lineHeight: pixelRatioFontSize(21),
+  },
   Poppins_300_13: {
     fontSize: pixelRatioFontSize(13),
     fontFamily: FONTFAMILY.Poppins_300,

@@ -30,6 +30,14 @@ export {default as Tick} from '../assets/icons/tick.svg';
 export {default as UnFollow} from '../assets/icons/blog/unfollow.svg';
 export {default as Report} from '../assets/icons/blog/report.svg';
 export {default as Hide} from '../assets/icons/blog/hide.svg';
+export {default as Gear} from '../assets/icons/drawer/settings.svg';
+export {default as Share} from '../assets/icons/drawer/share.svg';
+export {default as Account} from '../assets/icons/drawer/account.svg';
+export {default as Bell} from '../assets/icons/drawer/bell.svg';
+export {default as SignOut} from '../assets/icons/drawer/signout.svg';
+export {default as Privacy} from '../assets/icons/drawer/privacy.svg';
+export {default as Patents} from '../assets/icons/drawer/patents.svg';
+export {default as Terms} from '../assets/icons/drawer/terms.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

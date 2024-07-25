@@ -5,8 +5,10 @@
  * @format
  */
 
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
+  Animated,
+  Dimensions,
   FlatList,
   Image,
   SafeAreaView,
@@ -19,11 +21,19 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  scale,
+  SIZES,
+  STYLES,
+} from '../../../utils/theme';
 import styles from './style';
 import {
   Blog,
   Header,
+  MenuDrawer,
   PrimaryButton,
   SecondaryOutlinedButton,
 } from '../../components';
@@ -33,8 +43,10 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 function Profile({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
-    route.params.isCelebrity ?? false,
+    route?.params?.isCelebrity ?? false,
   );
+  const {width} = Dimensions.get('window');
+
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
@@ -122,7 +134,19 @@ function Profile({route}): React.JSX.Element {
       is_self_liked: false,
     },
   ]);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const translateX = useRef(
+    new Animated.Value(-pixelRatioLayoutSize(262)),
+  ).current;
 
+  const toggleDrawer = () => {
+    Animated.timing(translateX, {
+      toValue: isDrawerOpen ? -pixelRatioLayoutSize(262) : 0,
+      duration: 300,
+      useNativeDriver: true,
+    }).start();
+    setIsDrawerOpen(!isDrawerOpen);
+  };
   const EmptyView = () => {
     return (
       <View style={styles.emptyViewcontainer}>
@@ -206,6 +230,7 @@ function Profile({route}): React.JSX.Element {
           LeftIcon={Menu}
           containerStyle={styles.headerContainerStyle}
           PrimaryButtonIcon={Pencil}
+          leftButtonPress={toggleDrawer}
         />
         <View style={styles.subContainer2}>
           <View style={styles.subContainer1} />
@@ -286,6 +311,12 @@ function Profile({route}): React.JSX.Element {
       <ScrollView>
         {!isCelebrity ? <UserProfileView /> : <CelebrityProfileView />}
       </ScrollView>
+      {!isCelebrity && isDrawerOpen && (
+        <MenuDrawer
+          toggleDrawer={toggleDrawer}
+          // animationStyles={{transform: [{translateX}]}}
+        />
+      )}
     </SafeAreaView>
   );
 }

@@ -1,0 +1,73 @@
+import {Platform, StyleSheet} from 'react-native';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  STYLES,
+} from '../../../utils/theme';
+const styles = StyleSheet.create({
+  divider: {
+    height: 1,
+    marginTop: pixelRatioLayoutSize(12),
+    marginBottom: pixelRatioLayoutSize(15),
+    backgroundColor: COLORS[100],
+    width: '100%',
+  },
+  closeButtonContainer: {alignSelf: 'flex-end'},
+  itemContainer: {
+    ...STYLES.flexRow,
+    paddingStart: pixelRatioLayoutSize(15),
+    paddingEnd: pixelRatioLayoutSize(25),
+  },
+  subItemContainer: {
+    ...STYLES.flexRow,
+    paddingStart: pixelRatioLayoutSize(15),
+    paddingEnd: pixelRatioLayoutSize(25),
+    marginTop: pixelRatioLayoutSize(32),
+  },
+  headerContainer: {
+    ...STYLES.flexRow,
+    justifyContent: 'space-between',
+    marginBottom: pixelRatioLayoutSize(27),
+  },
+  headerContainer1: {
+    ...STYLES.flexRow,
+  },
+  itemIconStyle: {
+    marginEnd: pixelRatioLayoutSize(12),
+  },
+  itemNameStyle: {
+    flex: 1,
+    color: COLORS[800],
+    ...FONTS.Poppins_500_14,
+  },
+  subItemIconStyle: {
+    marginEnd: pixelRatioLayoutSize(12),
+  },
+  subItemNameStyle: {
+    color: COLORS[800],
+    ...FONTS.Poppins_300_14,
+  },
+  logoStyle: {
+    height: pixelRatioLayoutSize(56),
+    width: pixelRatioLayoutSize(56),
+    marginLeft: -pixelRatioLayoutSize(15),
+  },
+  appNameStyle: {marginLeft: -pixelRatioLayoutSize(4)},
+
+  container: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    borderTopRightRadius: 25,
+    backgroundColor: COLORS[25],
+    borderColor: COLORS[100],
+    borderWidth: 1,
+
+    paddingTop: pixelRatioLayoutSize(10),
+    paddingBottom: pixelRatioLayoutSize(20),
+    width: pixelRatioLayoutSize(262),
+  },
+});
+export default styles;
