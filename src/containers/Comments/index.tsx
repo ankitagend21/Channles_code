@@ -20,7 +20,7 @@ import {KirusaContext} from '../../../context/UserContext';
 import {COMMENT_TYPE} from '../../../utils/constants.json';
 
 const Comments = ({route}) => {
-  const {fetchBlogActivities} = useContext(KirusaContext);
+  const {fetchBlogActivities, state} = useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const blogItem = route.params.blogItem;
@@ -185,8 +185,11 @@ const Comments = ({route}) => {
     },
   ]);
   useEffect(() => {
-    fetchBlogActivities?.({type: COMMENT_TYPE});
+    fetchBlogActivities?.({type: COMMENT_TYPE, blog_id: blogItem.msg_id});
   }, []);
+  useEffect(() => {
+    setCommets(state.blogComments);
+  }, [state.blogComments]);
   const renderReplyItem = ({item}) => {
     return (
       <View style={styles.replyMessageStyleContainer}>
