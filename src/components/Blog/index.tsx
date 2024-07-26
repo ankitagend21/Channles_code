@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {
   Image,
   StyleSheet,
@@ -20,8 +20,13 @@ import {
   VIDEO_TYPE,
   AUDEO_TYPE,
   TEXT_TYPE,
+  HIDE_TYPE,
+  REPORT_TYPE,
+  LIKE_TYPE,
+  REPOST_TYPE,
 } from '../../../utils/constants.json';
 import {AppConfirmationModal, AppMessageModal} from '..';
+import {KirusaContext} from '../../../context/UserContext';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -36,8 +41,7 @@ const Blog: React.FC<BlogProps> = ({
   setBlogItem,
   blogIndex,
 }) => {
-  const colorScheme = Appearance.getColorScheme();
-  // alert(colorScheme)
+  const {state, createBlogActivities} = useContext(KirusaContext);
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
   const [visible, setVisible] = useState(false);
@@ -72,6 +76,33 @@ const Blog: React.FC<BlogProps> = ({
     navigation.navigate('Likes', {
       blogIndex,
       blogItem,
+    });
+  };
+  const likeBlog = () => {
+    createBlogActivities({
+      type: LIKE_TYPE,
+      blog_id: blogItem?.msg_id,
+    });
+  };
+  const shareBlog = () => {
+    createBlogActivities({
+      type: REPOST_TYPE,
+      blog_id: blogItem?.msg_id,
+    });
+  };
+  const followBlogger = () => {};
+  const unFollowBlogger = () => {};
+  const hideBlog = () => {
+    createBlogActivities({
+      type: HIDE_TYPE,
+      blog_id: blogItem?.msg_id,
+    });
+  };
+  const deleteBlog = () => {};
+  const reportBlog = () => {
+    createBlogActivities({
+      type: REPORT_TYPE,
+      blog_id: blogItem?.msg_id,
     });
   };
   const navigateToCelebProfile = () => {
@@ -116,7 +147,13 @@ const Blog: React.FC<BlogProps> = ({
             )}
           </View>
         </TouchableOpacity>
-        <Menu icons={['unfollow', 'hide', 'report']} />
+        <Menu
+          icons={['unfollow', 'hide', 'report']}
+          follow={followBlogger}
+          unFollow={unFollowBlogger}
+          report={reportBlog}
+          hide={hideBlog}
+        />
       </View>
 
       {blogItem?.msg_content_type == VIDEO_TYPE && (
@@ -124,7 +161,9 @@ const Blog: React.FC<BlogProps> = ({
       )}
       <View style={[STYLES.flexRow, styles.likesContainer]}>
         <View style={[STYLES.flexRow, {flex: 1}]}>
-          <TouchableOpacity style={styles.likesCountContainer}>
+          <TouchableOpacity
+            onPress={likeBlog}
+            style={styles.likesCountContainer}>
             <Likes />
             <Text style={[styles.likes]}>{blogItem?.like_cnt}</Text>
           </TouchableOpacity>
@@ -182,7 +221,6 @@ const Blog: React.FC<BlogProps> = ({
           <Text
             style={[styles.viewComments]}
             onPress={() => {
-              // setCommentsVisibility();
               navigateToComments();
             }}>
             {`View ${blogItem?.comment_cnt} Comments`}
@@ -215,7 +253,10 @@ const Blog: React.FC<BlogProps> = ({
         <AppConfirmationModal
           dismissModal={() => setConfirmationModalVisibility(false)}
           onPressNo={() => {}}
-          onPressYes={() => setMessageModalVisibility(true)}
+          onPressYes={() => {
+            shareBlog();
+            setMessageModalVisibility(true);
+          }}
           isModalVisible={confirmationModalVisibility}
           message="Are you sure want to re-post the content?"
         />

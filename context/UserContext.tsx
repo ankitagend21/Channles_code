@@ -179,8 +179,13 @@ export const KirusaProvider = ({children}: any) => {
       },
       createBlogActivities: async (data: any) => {
         try {
-          const res = Api({
+          const res = await Api({
             cmd: BLOG_ACTIVITY,
+            blog_id: data.blog_id,
+            activity: data.type,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
           if (res) {
             console.log(JSON.stringify(res));

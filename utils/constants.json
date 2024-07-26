@@ -28,6 +28,10 @@
   "IMAGE_TYPE": "i",
   "LIKE_TYPE": "l",
   "COMMENT_TYPE": "c",
+  "REPOST_TYPE": "s",
+  "DELETE_TYPE": "db",
+  "REPORT_TYPE": "abuse",
+  "HIDE_TYPE": "hide",
   "FOLLOW": "F",
   "UNFOLLOW": "G",
   "PENDING": "P"
