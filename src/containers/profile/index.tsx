@@ -144,11 +144,18 @@ function Profile({route}): React.JSX.Element {
   ).current;
 
   useEffect(() => {
-    setBlogs([]);
-    fetchBlogs?.({
-      type: 'user_blog',
+    // getProfileInfo?.();
+    
+    const refresh = navigation.addListener('focus', () => {
+      getProfileInfo?.();
+      setBlogs([]);
+      fetchBlogs?.({
+        type: 'user_blog',
+      });
     });
-  }, []);
+
+    return refresh;
+  }, [navigation]);
   
   useEffect(() => {
     setBlogs(state.userBlogs);
@@ -162,10 +169,6 @@ function Profile({route}): React.JSX.Element {
     }).start();
     setIsDrawerOpen(!isDrawerOpen);
   };
-
-  useEffect(() => {
-    getProfileInfo?.();
-  }, []);
 
   useEffect(() => {
     // console.log('usesffect_profileData', state.profileData);
