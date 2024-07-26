@@ -5,6 +5,7 @@ export interface AuthState {
   blogs?: any;
   blogComments?: any;
   blogLikes?: any;
+  bloggerSearchResult?: any;
   // other state properties
 }
 
