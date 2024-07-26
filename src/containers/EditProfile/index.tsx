@@ -85,7 +85,7 @@ const EditProfile = ({ route }) => {
         backgroundColor={COLORS.KPrimary}
       />
       <Header
-        title={'EditProfile'}
+        title={'Edit Profile'}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}

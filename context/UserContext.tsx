@@ -134,16 +134,25 @@ export const KirusaProvider = ({children}: any) => {
       },
       getProfileInfo: async (data: any) => {
         try {
-          const res = Api({
+          const res = await Api({
             cmd: GET_PROFILE_INFO,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            for_iv_user_id: 11921400,
           });
-          if (res) {
-            console.log(JSON.stringify(res));
+          if (!!res && res?.login_id) {
+            console.log('getProfileInfo res:- ', JSON.stringify(res));
+            dispatch({
+              type: `${types.GET_USER_PROFILE}_${types.SUCCESS}`,
+              value: {
+                profileData: res,
+              },
+            });
           }
         } catch (error) {
-          // logError(error);
+          logError(error);
         }
-        console.log('Signing in with datkkka:', data);
       },
       searchBlogger: async (data: any) => {
         try {
