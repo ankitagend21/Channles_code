@@ -42,7 +42,7 @@ import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
 
 function Profile({route}): React.JSX.Element {
-  const {getProfileInfo, state} = useContext(KirusaContext);
+  const {getProfileInfo, fetchBlogs, state} = useContext(KirusaContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
@@ -51,7 +51,6 @@ function Profile({route}): React.JSX.Element {
   const [blogItem, setblogItem] = useState(route?.params?.blogItem ?? null);
   const [profileInfo, setProfileInfo] = useState('');
   const {width} = Dimensions.get('window');
-  const {state, fetchBlogs} = useContext(KirusaContext);
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
@@ -143,15 +142,18 @@ function Profile({route}): React.JSX.Element {
   const translateX = useRef(
     new Animated.Value(-pixelRatioLayoutSize(262)),
   ).current;
+
   useEffect(() => {
     setBlogs([]);
     fetchBlogs?.({
       type: 'user_blog',
     });
   }, []);
+  
   useEffect(() => {
     setBlogs(state.userBlogs);
   }, [state.userBlogs]);
+  
   const toggleDrawer = () => {
     Animated.timing(translateX, {
       toValue: isDrawerOpen ? -pixelRatioLayoutSize(262) : 0,

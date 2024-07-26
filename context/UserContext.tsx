@@ -162,6 +162,26 @@ export const KirusaProvider = ({children}: any) => {
           logError(error);
         }
       },
+      updateProfileInfo: async (data: any) => {
+        try {
+          let callback = data?.callback ?? null;
+          delete data.callback;
+
+          const res = await Api({
+            cmd: UPDATE_PROFILE_INFO,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            ...data,
+          });
+          if (!!res && callback !== null) {
+            console.log('updateProfileInfo res:- ', JSON.stringify(res));
+            callback(res);
+          }
+        } catch (error) {
+          logError('updateProfileInfo error' + error);
+        }
+      },
       searchBlogger: async (data: any) => {
         try {
           const res = await Api({
