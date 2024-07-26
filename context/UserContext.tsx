@@ -189,6 +189,27 @@ export const KirusaProvider = ({children}: any) => {
           });
           if (res) {
             console.log(JSON.stringify(res));
+            if (data.callback) {
+              data.callback?.();
+            }
+          }
+        } catch (error) {
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+      },
+      followOrUnFollowBlogger: async (data: any) => {
+        try {
+          const res = await Api({
+            cmd: FOLLOW_REQUEST_BLOG,
+            blogger_id: data.blogger_id,
+            activity: data.type,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+          });
+          if (res) {
+            console.log(JSON.stringify(res));
           }
         } catch (error) {
           // logError(error);

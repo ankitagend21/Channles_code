@@ -17,6 +17,8 @@ import {useNavigation} from '@react-navigation/native';
 import {Menu} from '../../components';
 import {
   IMAGE_TYPE,
+  FOLLOW,
+  UNFOLLOW,
   VIDEO_TYPE,
   AUDEO_TYPE,
   TEXT_TYPE,
@@ -41,31 +43,24 @@ const Blog: React.FC<BlogProps> = ({
   setBlogItem,
   blogIndex,
 }) => {
-  const {state, createBlogActivities} = useContext(KirusaContext);
+  const {state, createBlogActivities, followOrUnFollowBlogger} =
+    useContext(KirusaContext);
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
+  const [confirmationModal, setConfirmationModal] = useState({
+    message: '',
+    callback: () => {},
+  });
   const [visible, setVisible] = useState(false);
 
   const [messageModalVisibility, setMessageModalVisibility] = useState(false);
   const navigation = useNavigation();
-  const openMenu = () => setVisible(true);
-  const closeMenu = () => setVisible(false);
 
   const setCaptionVisibility = () => {
     let item = {...blogItem};
     item.isCaptionExpanded = !item.isCaptionExpanded;
     setBlogItem(item, blogIndex);
   };
-  // const setCommentsVisibility = () => {
-  //   let item = {...blogItem};
-  //   item.isCommentsVisible = !item.isCommentsVisible;
-  //   setBlogItem(item, blogIndex);
-  // };
-  // const setLikeVisibility = () => {
-  //   let item = {...blogItem};
-  //   item.isLikesVisible = !item.isLikesVisible;
-  //   setBlogItem(item, blogIndex);
-  // };
   const navigateToComments = () => {
     navigation.navigate('Comments', {
       blogItem,
@@ -88,18 +83,38 @@ const Blog: React.FC<BlogProps> = ({
     createBlogActivities({
       type: REPOST_TYPE,
       blog_id: blogItem?.msg_id,
+      callback: () => {
+        setMessageModalVisibility(true);
+      },
     });
   };
-  const followBlogger = () => {};
-  const unFollowBlogger = () => {};
-  const hideBlog = () => {
+  const followBlogger = () => {
+    followOrUnFollowBlogger({
+      type: FOLLOW,
+      blogger_id: blogItem.from_blogger_id,
+    });
+  };
+  const unFollowBlogger = () => {
+    followOrUnFollowBlogger({
+      type: UNFOLLOW,
+      blogger_id: blogItem.from_blogger_id,
+    });
+  };
+  const hideBlogContent = () => {
     createBlogActivities({
       type: HIDE_TYPE,
       blog_id: blogItem?.msg_id,
     });
   };
+  const hideBlog = () => {
+    setConfirmationModal({
+      message: 'Are you sure to hide this content?',
+      callback: hideBlogContent,
+    });
+    setConfirmationModalVisibility(true);
+  };
   const deleteBlog = () => {};
-  const reportBlog = () => {
+  const reportBlogContent = () => {
     createBlogActivities({
       type: REPORT_TYPE,
       blog_id: blogItem?.msg_id,
@@ -112,6 +127,17 @@ const Blog: React.FC<BlogProps> = ({
     });
   };
   const repostBlog = () => {
+    setConfirmationModal({
+      message: 'Are you sure want to re-post the content?',
+      callback: shareBlog,
+    });
+    setConfirmationModalVisibility(true);
+  };
+  const reportBlog = () => {
+    setConfirmationModal({
+      message: 'Are you sure to report this content?',
+      callback: reportBlogContent,
+    });
     setConfirmationModalVisibility(true);
   };
   // console.log(JSON.parse(blogItem.msg_content))
@@ -148,7 +174,7 @@ const Blog: React.FC<BlogProps> = ({
           </View>
         </TouchableOpacity>
         <Menu
-          icons={['unfollow', 'hide', 'report']}
+          icons={['follow', 'hide', 'report']}
           follow={followBlogger}
           unFollow={unFollowBlogger}
           report={reportBlog}
@@ -254,11 +280,10 @@ const Blog: React.FC<BlogProps> = ({
           dismissModal={() => setConfirmationModalVisibility(false)}
           onPressNo={() => {}}
           onPressYes={() => {
-            shareBlog();
-            setMessageModalVisibility(true);
+            confirmationModal.callback?.();
           }}
           isModalVisible={confirmationModalVisibility}
-          message="Are you sure want to re-post the content?"
+          message={confirmationModal.message}
         />
       )}
       {messageModalVisibility && (

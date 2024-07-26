@@ -52,6 +52,7 @@ const MenuComponent = ({
           <Menu.Item
             leadingIcon={UnFollow}
             onPress={() => {
+              closeMenu();
               follow?.();
             }}
             title="Follow"
@@ -62,6 +63,7 @@ const MenuComponent = ({
           <Menu.Item
             leadingIcon={UnFollow}
             onPress={() => {
+              closeMenu();
               unFollow?.();
             }}
             title="Unfollow"
@@ -72,6 +74,7 @@ const MenuComponent = ({
           <Menu.Item
             leadingIcon={Report}
             onPress={() => {
+              closeMenu();
               report?.();
             }}
             title="Report"
@@ -82,6 +85,7 @@ const MenuComponent = ({
           <Menu.Item
             leadingIcon={Hide}
             onPress={() => {
+              closeMenu();
               hide?.();
             }}
             title="Hide"
@@ -92,6 +96,7 @@ const MenuComponent = ({
           <Menu.Item
             leadingIcon={Hide}
             onPress={() => {
+              closeMenu();
               deleteBlg?.();
             }}
             title="Delete"
