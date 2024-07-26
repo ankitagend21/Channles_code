@@ -12,6 +12,7 @@ import {
   ProfileScreen,
   LikesScreen,
   CommentsScreen,
+  EditProfileScreen,
 } from '../src/containers';
 import {COLORS, pixelRatioLayoutSize} from '../utils/theme';
 import {ProfileTabIcon, SearchTabIcon, HomeTabIcon} from '../src/assets';
@@ -62,6 +63,11 @@ const Navigation = () => {
         options={{headerShown: false}}
         name="AddPost"
         component={AddPostScreen}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="EditProfile"
+        component={EditProfileScreen}
       />
     </Stack.Navigator>
   );

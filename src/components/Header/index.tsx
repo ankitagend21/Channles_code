@@ -61,7 +61,10 @@ const index = ({
         (!!primaryButtonTitle ? (
           <Text style={styles.postButtonTitle}>{primaryButtonTitle}</Text>
         ) : (
-          !!PrimaryButtonIcon && <PrimaryButtonIcon />
+          !!PrimaryButtonIcon && 
+          <TouchableOpacity onPress={primaryButtonPress} style={{paddingLeft: 15, paddingVertical: 5}}>
+            <PrimaryButtonIcon />
+          </TouchableOpacity>
         ))}
     </View>
   );
