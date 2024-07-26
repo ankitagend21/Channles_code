@@ -39,6 +39,7 @@ export {default as Privacy} from '../assets/icons/drawer/privacy.svg';
 export {default as Patents} from '../assets/icons/drawer/patents.svg';
 export {default as Terms} from '../assets/icons/drawer/terms.svg';
 export {default as ProfileGallery} from '../assets/icons/profile/gallery.svg';
+export {default as Liked} from '../assets/icons/blog/liked.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

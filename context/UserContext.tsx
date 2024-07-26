@@ -109,7 +109,8 @@ export const KirusaProvider = ({children}: any) => {
             cmd: FETCH_VOBOLOS,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            iv_user_id: 11921400,
+            // iv_user_id: 11921400,//logged in user test
+            iv_user_id: 11921400, //other user
             last_blog_id: 19119283,
             fetch_pic_uri_type: '1',
             fetch_after_blog_id: 0,
@@ -156,7 +157,8 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: BLOGGER_SEARCH,
-            iv_user_id: 11921400,
+            // iv_user_id: 11921400,//logged in user test
+            iv_user_id: 11921400, //other user
             search_string: data.searchKey,
             page_size: 25,
             page_no: 1,
@@ -183,7 +185,8 @@ export const KirusaProvider = ({children}: any) => {
             cmd: BLOG_ACTIVITY,
             blog_id: data.blog_id,
             activity: data.type,
-            iv_user_id: 11921400,
+            // iv_user_id: 11921400,//logged in user test
+            iv_user_id: 11921400, //other user
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
@@ -204,7 +207,8 @@ export const KirusaProvider = ({children}: any) => {
             cmd: FOLLOW_REQUEST_BLOG,
             blogger_id: data.blogger_id,
             activity: data.type,
-            iv_user_id: 11921400,
+            // iv_user_id: 11921400,//logged in user test
+            iv_user_id: 11921400, //other user
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
@@ -220,7 +224,8 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: FETCH_BLOG_ACTIVITY,
-            iv_user_id: 11921400,
+            // iv_user_id: 11921400,//logged in user test
+            iv_user_id: 11921400, //other user
             blog_id: data.blog_id,
             activity: data.type,
             page_size: 5,

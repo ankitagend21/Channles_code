@@ -11,7 +11,16 @@ import {
   Appearance,
 } from 'react-native';
 import styles from './styles';
-import {Comments, Hide, Likes, Mute, Options, PNG, Repost} from '../../assets';
+import {
+  Comments,
+  Hide,
+  Liked,
+  Likes,
+  Mute,
+  Options,
+  PNG,
+  Repost,
+} from '../../assets';
 import {COLORS, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {Menu} from '../../components';
@@ -29,6 +38,7 @@ import {
 } from '../../../utils/constants.json';
 import {AppConfirmationModal, AppMessageModal} from '..';
 import {KirusaContext} from '../../../context/UserContext';
+import Video from 'react-native-video';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -53,7 +63,9 @@ const Blog: React.FC<BlogProps> = ({
   });
   const [visible, setVisible] = useState(false);
 
-  const [messageModalVisibility, setMessageModalVisibility] = useState(false);
+  const [appModalMessage, setAppModalMessage] = useState('');
+  const [messageModalVisibility, setAppMessageModalVisibility] =
+    useState(false);
   const navigation = useNavigation();
 
   const setCaptionVisibility = () => {
@@ -73,7 +85,7 @@ const Blog: React.FC<BlogProps> = ({
       blogItem,
     });
   };
-  const likeBlog = () => {
+  const toggleLike = () => {
     createBlogActivities({
       type: LIKE_TYPE,
       blog_id: blogItem?.msg_id,
@@ -84,7 +96,8 @@ const Blog: React.FC<BlogProps> = ({
       type: REPOST_TYPE,
       blog_id: blogItem?.msg_id,
       callback: () => {
-        setMessageModalVisibility(true);
+        setAppModalMessage('Successfully re-posted');
+        setAppMessageModalVisibility(true);
       },
     });
   };
@@ -104,6 +117,10 @@ const Blog: React.FC<BlogProps> = ({
     createBlogActivities({
       type: HIDE_TYPE,
       blog_id: blogItem?.msg_id,
+      callback: () => {
+        setAppModalMessage('Post has been hidden');
+        setAppMessageModalVisibility(true);
+      },
     });
   };
   const hideBlog = () => {
@@ -143,15 +160,28 @@ const Blog: React.FC<BlogProps> = ({
   // console.log(JSON.parse(blogItem.msg_content))
   return (
     <View style={[styles.container, containerStyle]}>
-      <Image
-        source={
-          blogItem?.profile_picture_URI
-            ? {uri: blogItem?.profile_picture_URI}
-            : PNG.BlogPlaceHolder
-        }
-        style={styles.imageStyle}
-        resizeMode="cover"
-      />
+      {blogItem?.msg_content_type == IMAGE_TYPE ? (
+        <Image
+          source={
+            blogItem?.profile_picture_URI
+              ? {uri: blogItem?.profile_picture_URI}
+              : PNG.BlogPlaceHolder
+          }
+          style={styles.imageStyle}
+          resizeMode="cover"
+        />
+      ) : (
+        <Video
+          paused={false}
+          source={{
+            uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
+          }}
+          // muted={isMuted}
+          resizeMode="cover"
+          style={styles.imageStyle}
+          // controls={true}
+        />
+      )}
 
       <View style={styles.profileDetailsContainer}>
         <TouchableOpacity
@@ -188,9 +218,15 @@ const Blog: React.FC<BlogProps> = ({
       <View style={[STYLES.flexRow, styles.likesContainer]}>
         <View style={[STYLES.flexRow, {flex: 1}]}>
           <TouchableOpacity
-            onPress={likeBlog}
+            onPress={() => {
+              toggleLike();
+            }}
             style={styles.likesCountContainer}>
-            <Likes />
+            {!!blogItem?.is_self_liked ? (
+              <Liked color={COLORS.KPrimary} />
+            ) : (
+              <Likes />
+            )}
             <Text style={[styles.likes]}>{blogItem?.like_cnt}</Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -288,9 +324,9 @@ const Blog: React.FC<BlogProps> = ({
       )}
       {messageModalVisibility && (
         <AppMessageModal
-          dismissModal={() => setMessageModalVisibility(false)}
+          dismissModal={() => setAppMessageModalVisibility(false)}
           isModalVisible={messageModalVisibility}
-          message="Successfully re-posted"
+          message={appModalMessage}
         />
       )}
     </View>
