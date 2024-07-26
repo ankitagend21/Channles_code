@@ -3,11 +3,43 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 10,
+  },
+  menu: {
+    backgroundColor: 'white',
+  },
+  divider: {
+    backgroundColor: 'white',
+  },
+  icon: {
+    marginRight: 10,
+  },
+  text: {
+    fontSize: 16,
+    color: 'white',
+  },
+  menuContainer: {},
   commentsSectionContainer: {
     backgroundColor: COLORS.WhiteSmoke,
+  },
+  dropdownItemStyle: {
+    width: '100%',
+    backgroundColor: 'red',
+    ...STYLES.flexRow,
+  },
+  dropdownItemIconStyle: {},
+  dropdownItemTxtStyle: {},
+  dropdownMenuStyle: {
+    backgroundColor: COLORS.White,
+    width: pixelRatioLayoutSize(200),
+    height: pixelRatioLayoutSize(148),
   },
   buttonsContainer: {
     paddingHorizontal: pixelRatioLayoutSize(15),
@@ -59,6 +91,7 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
     width: '100%',
   },
+
   likesContainer: {
     paddingLeft: pixelRatioLayoutSize(16),
     paddingRight: pixelRatioLayoutSize(16),
@@ -72,6 +105,9 @@ const styles = StyleSheet.create({
   optonsIconStyle: {
     marginRight: pixelRatioLayoutSize(12),
     marginTop: pixelRatioLayoutSize(9),
+    alignItems: 'flex-end',
+    alignSelf: 'flex-end',
+    width: pixelRatioLayoutSize(172),
   },
   profileNameContainer: {flex: 1},
   profileImageStyle: {
@@ -105,6 +141,7 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
     backgroundColor: 'transparent',
     flex: 1,
+    width: SIZES.width - 50,
   },
   commentsContainer: {
     marginHorizontal: pixelRatioLayoutSize(16),

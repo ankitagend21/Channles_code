@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import {
   Animated,
   Dimensions,
@@ -39,16 +39,17 @@ import {
 } from '../../components';
 import {ArrowBack, ArrowDown, Menu, Pencil, PNG} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
+import {KirusaContext} from '../../../context/UserContext';
 
 function Profile({route}): React.JSX.Element {
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
     route?.params?.isCelebrity ?? false,
-    route?.params?.isCelebrity ?? false,
   );
+  const [blogItem, setblogItem] = useState(route?.params?.blogItem ?? null);
   const {width} = Dimensions.get('window');
-
+  const {state, fetchBlogs} = useContext(KirusaContext);
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
@@ -140,7 +141,15 @@ function Profile({route}): React.JSX.Element {
   const translateX = useRef(
     new Animated.Value(-pixelRatioLayoutSize(262)),
   ).current;
-
+  useEffect(() => {
+    setBlogs([]);
+    fetchBlogs?.({
+      type: 'user_blog',
+    });
+  }, []);
+  useEffect(() => {
+    setBlogs(state.userBlogs);
+  }, [state.userBlogs]);
   const toggleDrawer = () => {
     Animated.timing(translateX, {
       toValue: isDrawerOpen ? -pixelRatioLayoutSize(262) : 0,
@@ -155,9 +164,13 @@ function Profile({route}): React.JSX.Element {
 
   const EmptyView = () => {
     return (
-      <View style={styles.emptyViewcontainer}>
+      <View style={[styles.emptyViewcontainer]}>
         <Text style={styles.emptyViewTitle}>You do not have post</Text>
-        <Text onPress={goToAddNewPost} style={{...styles.emptyViewButton, paddingBottom: 10}}>Create your first post</Text>
+        <Text
+          onPress={goToAddNewPost}
+          style={{...styles.emptyViewButton, paddingBottom: 10}}>
+          Create your first post
+        </Text>
       </View>
     );
   };
@@ -198,12 +211,17 @@ function Profile({route}): React.JSX.Element {
   const BlogListView = () => {
     return (
       <>
-        {!!blogs && blogs?.length > 0 &&
-          <TabView />
-        }
+        {!!blogs && blogs?.length > 0 && <TabView />}
         <FlatList
           data={blogs}
-          style={{...styles.blogListViewContainer, backgroundColor: blogs?.length > 0 ? COLORS.White : COLORS[100]}}
+          style={{
+            ...styles.blogListViewContainer,
+            backgroundColor: isCelebrity
+              ? COLORS.White
+              : blogs?.length > 0
+              ? COLORS.White
+              : COLORS[100],
+          }}
           ItemSeparatorComponent={<View style={styles.divider} />}
           ListEmptyComponent={<EmptyView />}
           renderItem={renderBlogs}
@@ -299,7 +317,7 @@ function Profile({route}): React.JSX.Element {
           Quite without complicate wet peculiar clock ugly arrange patriotic
           control cruel cover
         </Text>
-        <SecondaryOutlinedButton title="Following" />
+        <SecondaryOutlinedButton title={'Following'} />
         <View style={styles.profileDetailsContainer2}>
           <View style={styles.itemContainer}>
             <Text style={styles.title}>876</Text>

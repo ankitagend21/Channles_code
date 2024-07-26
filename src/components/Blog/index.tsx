@@ -8,12 +8,13 @@ import {
   FlatList,
   ViewStyle,
   Platform,
+  Appearance,
 } from 'react-native';
 import styles from './styles';
-import {Comments, Likes, Mute, Options, PNG, Repost} from '../../assets';
+import {Comments, Hide, Likes, Mute, Options, PNG, Repost} from '../../assets';
 import {COLORS, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
-import {MenuView} from '@react-native-menu/menu';
+import {Menu} from '../../components';
 import {
   IMAGE_TYPE,
   VIDEO_TYPE,
@@ -21,6 +22,7 @@ import {
   TEXT_TYPE,
 } from '../../../utils/constants.json';
 import {AppConfirmationModal, AppMessageModal} from '..';
+
 type BlogProps = {
   containerStyle?: ViewStyle;
   blogItem?: object;
@@ -34,10 +36,17 @@ const Blog: React.FC<BlogProps> = ({
   setBlogItem,
   blogIndex,
 }) => {
+  const colorScheme = Appearance.getColorScheme();
+  // alert(colorScheme)
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
+  const [visible, setVisible] = useState(false);
+
   const [messageModalVisibility, setMessageModalVisibility] = useState(false);
   const navigation = useNavigation();
+  const openMenu = () => setVisible(true);
+  const closeMenu = () => setVisible(false);
+
   const setCaptionVisibility = () => {
     let item = {...blogItem};
     item.isCaptionExpanded = !item.isCaptionExpanded;
@@ -68,6 +77,7 @@ const Blog: React.FC<BlogProps> = ({
   const navigateToCelebProfile = () => {
     navigation.navigate('CelebProfile', {
       isCelebrity: true,
+      blogItem,
     });
   };
   const repostBlog = () => {
@@ -85,6 +95,7 @@ const Blog: React.FC<BlogProps> = ({
         style={styles.imageStyle}
         resizeMode="cover"
       />
+
       <View style={styles.profileDetailsContainer}>
         <TouchableOpacity
           onPress={navigateToCelebProfile}
@@ -105,76 +116,7 @@ const Blog: React.FC<BlogProps> = ({
             )}
           </View>
         </TouchableOpacity>
-        <MenuView
-          title=""
-          onPressAction={({nativeEvent}) => {
-            console.warn(JSON.stringify(nativeEvent));
-          }}
-          actions={[
-            {
-              id: 'follow',
-              title: 'Follow',
-              titleColor: COLORS[600],
-              image: Platform.select({
-                ios: 'plus',
-                android: 'ic_menu_follow',
-              }),
-              imageColor: COLORS[600],
-              // subactions: [
-              //   {
-              //     id: 'nested1',
-              //     title: 'Nested action',
-              //     titleColor: 'rgba(250,180,100,0.5)',
-              //     subtitle: 'State is mixed',
-              //     image: Platform.select({
-              //       ios: 'heart.fill',
-              //       android: 'ic_menu_today',
-              //     }),
-              //     imageColor: 'rgba(100,200,250,0.3)',
-              //     state: 'mixed',
-              //   },
-              //   {
-              //     id: 'nestedDestructive',
-              //     title: 'Destructive Action',
-              //     attributes: {
-              //       destructive: true,
-              //     },
-              //     image: Platform.select({
-              //       ios: 'trash',
-              //       android: 'ic_menu_delete',
-              //     }),
-              //   },
-              // ],
-            },
-            {
-              id: 'report',
-              title: 'Report',
-              titleColor: COLORS[600],
-              subtitle: 'Share action on SNS',
-              image: Platform.select({
-                ios: 'square.and.arrow.up',
-                android: 'ic_menu_share',
-              }),
-              imageColor: COLORS[600],
-              state: 'on',
-            },
-            {
-              id: 'hide',
-              title: 'Hide',
-              titleColor: COLORS[600],
-              imageColor: COLORS[600],
-              // attributes: {
-              //   destructive: true,
-              // },
-              image: Platform.select({
-                ios: 'trash',
-                android: 'ic_menu_delete',
-              }),
-            },
-          ]}
-          shouldOpenOnLongPress={false}>
-          <Options style={styles.optonsIconStyle} color={COLORS.White} />
-        </MenuView>
+        <Menu />
       </View>
 
       {blogItem?.msg_content_type == VIDEO_TYPE && (

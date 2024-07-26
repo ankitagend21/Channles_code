@@ -31,6 +31,8 @@ export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
       return {...state, blogComments: action.value?.comments};
     case `${types.FETCH_BLOGS}_${types.SUCCESS}`:
       return {...state, blogLikes: action.value?.likes};
+    case `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`:
+      return {...state, userBlogs: action.value?.blogs};
     case `${types.SEARCH_BLOGGER}_${types.SUCCESS}`:
       return {...state, bloggerSearchResult: action.value?.result};
     default:

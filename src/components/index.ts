@@ -10,3 +10,4 @@ export {default as CommentsComponent} from './Comments';
  export {default as AppConfirmationModal} from './AppConfirmationModal';
  export {default as AppMessageModal} from './AppMessageModal';
  export {default as MenuDrawer} from './MenuDrawer';
+ export {default as Menu} from './Menu';

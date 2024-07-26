@@ -103,7 +103,7 @@ export const KirusaProvider = ({children}: any) => {
         console.log('Signing in with datkkka:', data);
         dispatch({type: types.signin, value: data});
       },
-      fetchBlogs: async (data: any) => {
+      fetchBlogs: async (data?: any) => {
         try {
           const res = await Api({
             cmd: FETCH_VOBOLOS,
@@ -119,12 +119,19 @@ export const KirusaProvider = ({children}: any) => {
           });
           if (res) {
             if (res.blog_msgs) {
-              dispatch({
-                type: `${types.FETCH_BLOGS}_${types.SUCCESS}`,
-                value: {
-                  blogs: res.blog_msgs,
-                },
-              });
+              data?.type == 'user_blog'
+                ? dispatch({
+                    type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
+                    value: {
+                      blogs: res.blog_msgs,
+                    },
+                  })
+                : dispatch({
+                    type: `${types.FETCH_BLOGS}_${types.SUCCESS}`,
+                    value: {
+                      blogs: res.blog_msgs,
+                    },
+                  });
             }
           }
         } catch (error) {
