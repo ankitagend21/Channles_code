@@ -4,8 +4,22 @@ import {Button, Menu, Divider, PaperProvider} from 'react-native-paper';
 import {Hide, Options, Report, UnFollow} from '../../assets';
 import styles from './styles';
 import {COLORS} from '../../../utils/theme';
-
-const MyComponent = () => {
+type MenuProps = {
+  icons: any;
+  follow?: () => void;
+  unFollow?: () => void;
+  hide?: () => void;
+  report?: () => void;
+  deleteBlg?: () => void;
+};
+const MenuComponent = ({
+  icons,
+  follow,
+  unFollow,
+  hide,
+  report,
+  deleteBlg,
+}: MenuProps) => {
   const [visible, setVisible] = React.useState(false);
 
   const openMenu = () => {
@@ -13,7 +27,11 @@ const MyComponent = () => {
   };
 
   const closeMenu = () => setVisible(false);
-
+  let isFollowButton = icons.some((item: string) => item === 'follow');
+  let isUnFollowButton = icons.some((item: string) => item === 'unfollow');
+  let isReportButton = icons.some((item: string) => item === 'report');
+  let isHideButton = icons.some((item: string) => item === 'hide');
+  let isDeleteButton = icons.some((item: string) => item === 'delete');
   return (
     <View style={styles.menuContainer}>
       <Menu
@@ -30,30 +48,59 @@ const MyComponent = () => {
             <Options style={styles.optonsIconStyle} color={COLORS.White} />
           </TouchableOpacity>
         }>
-        <Menu.Item
-          contentStyle={styles.contentStyle}
-          leadingIcon={UnFollow}
-          onPress={() => {}}
-          title="Unfollow"
-          titleStyle={styles.titleStyle}
-        />
-        <Menu.Item
-          contentStyle={styles.contentStyle}
-          leadingIcon={Report}
-          onPress={() => {}}
-          title="Report"
-          titleStyle={styles.titleStyle}
-        />
-        <Menu.Item
-          contentStyle={styles.contentStyle}
-          leadingIcon={Hide}
-          onPress={() => {}}
-          title="Hide"
-          titleStyle={styles.titleStyle}
-        />
+        {isFollowButton && (
+          <Menu.Item
+            leadingIcon={UnFollow}
+            onPress={() => {
+              follow?.();
+            }}
+            title="Follow"
+            titleStyle={styles.titleStyle}
+          />
+        )}
+        {isUnFollowButton && (
+          <Menu.Item
+            leadingIcon={UnFollow}
+            onPress={() => {
+              unFollow?.();
+            }}
+            title="Unfollow"
+            titleStyle={styles.titleStyle}
+          />
+        )}
+        {isReportButton && (
+          <Menu.Item
+            leadingIcon={Report}
+            onPress={() => {
+              report?.();
+            }}
+            title="Report"
+            titleStyle={styles.titleStyle}
+          />
+        )}
+        {isHideButton && (
+          <Menu.Item
+            leadingIcon={Hide}
+            onPress={() => {
+              hide?.();
+            }}
+            title="Hide"
+            titleStyle={styles.titleStyle}
+          />
+        )}
+        {isDeleteButton && (
+          <Menu.Item
+            leadingIcon={Hide}
+            onPress={() => {
+              deleteBlg?.();
+            }}
+            title="Delete"
+            titleStyle={styles.titleStyle}
+          />
+        )}
       </Menu>
     </View>
   );
 };
 
-export default MyComponent;
+export default MenuComponent;

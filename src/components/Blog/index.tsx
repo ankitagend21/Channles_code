@@ -116,7 +116,7 @@ const Blog: React.FC<BlogProps> = ({
             )}
           </View>
         </TouchableOpacity>
-        <Menu />
+        <Menu icons={['unfollow', 'hide', 'report']} />
       </View>
 
       {blogItem?.msg_content_type == VIDEO_TYPE && (

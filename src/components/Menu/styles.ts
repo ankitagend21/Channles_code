@@ -10,6 +10,8 @@ const styles = StyleSheet.create({
   contentStyle: {
     backgroundColor: COLORS.White,
     marginTop: pixelRatioLayoutSize(8),
+    alignContent: 'center',
+    // width: pixelRatioLayoutSize(172),
   },
   titleStyle: {
     // marginLeft: pixelRatioLayoutSize(),
