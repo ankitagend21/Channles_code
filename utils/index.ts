@@ -70,8 +70,7 @@ export const Api = (
     }
     const dataQuery = encodeURIComponent(JSON.stringify(apiBody));
     const url = `${STAGING_URL}?data=${dataQuery}`;
-    console.log('url ', url);
-    console.log('body', options);
+    console.log('url---> ', url, ' options--> ', JSON.stringify(options));
     try {
       const response = await fetch(url, options);
       const json = await response.json();

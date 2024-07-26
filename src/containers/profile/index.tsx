@@ -42,12 +42,14 @@ import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
 
 function Profile({route}): React.JSX.Element {
+  const {getProfileInfo, state} = useContext(KirusaContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
     route?.params?.isCelebrity ?? false,
   );
   const [blogItem, setblogItem] = useState(route?.params?.blogItem ?? null);
+  const [profileInfo, setProfileInfo] = useState('');
   const {width} = Dimensions.get('window');
   const {state, fetchBlogs} = useContext(KirusaContext);
   const [tabItems, setTabItems] = useState([
@@ -158,6 +160,16 @@ function Profile({route}): React.JSX.Element {
     }).start();
     setIsDrawerOpen(!isDrawerOpen);
   };
+
+  useEffect(() => {
+    getProfileInfo?.();
+  }, []);
+
+  useEffect(() => {
+    // console.log('usesffect_profileData', state.profileData);
+    setProfileInfo(state.profileData);
+  }, [state.profileData]);
+
   const goToAddNewPost = () => {
     navigation.navigate('AddPost');
   };
@@ -277,27 +289,34 @@ function Profile({route}): React.JSX.Element {
   const UserProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner1}>
-        <Image
-          source={PNG.BlogPlaceHolder}
-          style={styles.profileImage1}
-          resizeMode="cover"
-        />
-        <Text style={styles.userName}>User 12344566</Text>
+        {profileInfo?.profile_pic_uri ? (
+          <Image
+            source={{uri: profileInfo?.profile_pic_uri}}
+            style={styles.profileImage1}
+            resizeMode="cover"
+          />
+        ) : (
+          <Image
+            source={PNG.BlogPlaceHolder}
+            style={styles.profileImage1}
+            resizeMode="cover"
+          />
+        )}
+        <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
         <Text style={styles.desc1}>
-          Quite without complicate wet peculiar clock ugly arrange patriotic
-          control cruel cover
+          {profileInfo?.about_me ?? 'About - Not Provided'}
         </Text>
         <View style={styles.profileDetailsContainer1}>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>0</Text>
+            <Text style={styles.title}>{profileInfo?.blog_post_cnt}</Text>
             <Text style={styles.value}>Post</Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>678</Text>
+            <Text style={styles.title}>{profileInfo?.follower_cnt}</Text>
             <Text style={styles.value}>Followers</Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>1K</Text>
+            <Text style={styles.title}>{profileInfo?.following_cnt}</Text>
             <Text style={styles.value}>Following</Text>
           </View>
         </View>

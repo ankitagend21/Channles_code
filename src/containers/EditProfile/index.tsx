@@ -3,10 +3,11 @@ import {
   Text,
   StatusBar,
   useColorScheme,
-  ScrollView,
   TextInput,
   Image,
   TouchableOpacity,
+  ScrollView,
+  KeyboardAvoidingView,
   StyleSheet,
   FlatList,
 } from 'react-native';
@@ -20,8 +21,13 @@ import { styles } from './styles';
 const EditProfile = ({ route }) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  
+  const [username, setUsername] = useState('');
+  const [about, setAbout] = useState('');
 
   const UserProfileDetailsView = () => {
+    var n = '';
+    var abt = '';
     return (
       <View style={styles.profileCotaniner1}>
         <Image
@@ -29,7 +35,45 @@ const EditProfile = ({ route }) => {
           style={styles.profileImage1}
           resizeMode="cover"
         />
-        <View></View>
+        <View style={{marginTop: pixelRatioLayoutSize(10)}}>
+          <View style={{flexDirection: 'row'}}>
+            <TouchableOpacity style={{...styles.cameraButton}}>
+              <Camera height={24} width={25} />
+            </TouchableOpacity>
+            <TouchableOpacity style={{...styles.cameraButton}}>
+              <ProfileGallery height={24} width={24} />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <View style={styles.contentContainer}>
+          <Text style={styles.titleText}>Name</Text>
+          <TextInput
+            placeholder="Name"
+            onChangeText={(val) => n = val}
+            onEndEditing={() => setUsername(n)}
+            defaultValue={username}
+            style={styles.inputStyle}
+          // value={username}
+          />
+
+          <Text style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(20) }}>About</Text>
+          <TextInput
+            placeholder="About"
+            multiline={true}
+            onChangeText={(val) => abt = val}
+            onEndEditing={() => setAbout(abt)}
+            textAlignVertical='top'
+            defaultValue={about}
+            style={{ ...styles.inputStyle, height: 140 }}
+          />
+        </View>
+
+        <View style={{marginTop: pixelRatioLayoutSize(20)}}>
+          <TouchableOpacity style={styles.saveBtn}>
+            <Text style={styles.saveBtnText}>Save</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     );
   };
@@ -41,16 +85,18 @@ const EditProfile = ({ route }) => {
         backgroundColor={COLORS.KPrimary}
       />
       <Header
-        title={'EditProfile'}
+        title={'Edit Profile'}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
       />
-      <ScrollView>
+      <KeyboardAvoidingView style={{flex: 1}}>
+      <ScrollView style={{flex: 1}} scrollEnabled overScrollMode='never' keyboardShouldPersistTaps='handled'>
         <View style={styles.subContainer2}>
           <UserProfileDetailsView />
         </View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 };
