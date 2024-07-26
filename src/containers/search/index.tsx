@@ -21,7 +21,13 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  scale,
+  STYLES,
+} from '../../../utils/theme';
 import styles from './style';
 import {Header} from '../../components';
 import {PNG, Search} from '../../assets';
@@ -183,12 +189,18 @@ function SearchScreen(): React.JSX.Element {
           style={styles.searhcKeyStyle}
         />
       </View>
-      {searchKey?.length > 1 && (
+      {searchKey?.length > 1 && searchResult?.length > 0 && (
         <View style={styles.searchListContainer}>
           <FlatList
             keyboardShouldPersistTaps="always"
             data={searchResult}
             keyExtractor={keyExtractor}
+            overScrollMode='never'
+            ListFooterComponent={
+              <View
+                style={{height: pixelRatioLayoutSize(60), width: '100%'}}
+              />
+            }
             renderItem={renderSearchResultItems}
           />
         </View>

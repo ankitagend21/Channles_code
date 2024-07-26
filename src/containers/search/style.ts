@@ -61,6 +61,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(18),
     paddingVertical: pixelRatioLayoutSize(21),
     marginTop: pixelRatioLayoutSize(15),
+    marginBottom: pixelRatioLayoutSize(70),
   },
 
   profileImageStyle: {

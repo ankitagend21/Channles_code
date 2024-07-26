@@ -29,6 +29,8 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
     justifyContent: 'space-between',
     marginBottom: pixelRatioLayoutSize(27),
+    paddingStart: pixelRatioLayoutSize(15),
+    paddingEnd: pixelRatioLayoutSize(25),
   },
   headerContainer1: {
     ...STYLES.flexRow,
