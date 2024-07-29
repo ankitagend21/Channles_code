@@ -1,7 +1,6 @@
-import {View, FlatList, Text, Animated, ViewStyle, Image} from 'react-native';
+import {View, FlatList, Text, Animated, ViewStyle, Image, Linking} from 'react-native';
 import React, {useRef, useState} from 'react';
 import styles from './styles';
-import {Header} from '..';
 import {
   Account,
   AppName,
@@ -19,6 +18,7 @@ import {
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
+import {TERMS_AND_CONDITONS_URL, PRIVACY_POLICY_URL, PATENTS_URL} from '../../../utils/constants.json'
 
 type MenuDrawerProps = {
   animationStyles?: ViewStyle;
@@ -31,13 +31,18 @@ const MenuDrawer = ({animationStyles, toggleDrawer}: MenuDrawerProps) => {
       id: 0,
       name: 'Terms & Conditions',
       icon: Terms,
-      onPress: () => {},
+      onPress: () => {
+        toggleDrawer();
+        Linking.openURL(TERMS_AND_CONDITONS_URL);
+      },
     },
     {
       id: 1,
       name: 'Settings',
       icon: Gear,
-      onPress: () => {},
+      onPress: () => {
+        setSettingsExpanded();
+      },
       isExpanded: false,
       subItems: [
         {
@@ -73,13 +78,19 @@ const MenuDrawer = ({animationStyles, toggleDrawer}: MenuDrawerProps) => {
       id: 2,
       name: 'Privacy Policy',
       icon: Privacy,
-      onPress: () => {},
+      onPress: () => {
+        toggleDrawer();
+        Linking.openURL(PRIVACY_POLICY_URL);
+      },
     },
     {
       id: 3,
       name: 'Patents',
       icon: Patents,
-      onPress: () => {},
+      onPress: () => {
+        toggleDrawer();
+        Linking.openURL(PATENTS_URL);
+      },
     },
   ]);
   const setSettingsExpanded = () => {
@@ -98,12 +109,12 @@ const MenuDrawer = ({animationStyles, toggleDrawer}: MenuDrawerProps) => {
           let Icon = item.icon;
           return (
             <>
+            <TouchableOpacity onPress={item?.onPress}>
               <View style={styles.itemContainer}>
                 <Icon style={styles.itemIconStyle} />
                 <Text style={styles.itemNameStyle}>{item.name}</Text>
                 {item.subItems?.length > 0 && (
-                  <TouchableOpacity
-                    onPress={() => setSettingsExpanded()}
+                  <View
                     style={{alignSelf: 'flex-end'}}>
                     <ArrowDown
                       height={pixelRatioLayoutSize(24)}
@@ -117,9 +128,10 @@ const MenuDrawer = ({animationStyles, toggleDrawer}: MenuDrawerProps) => {
                         ],
                       }}
                     />
-                  </TouchableOpacity>
+                  </View>
                 )}
               </View>
+              </TouchableOpacity>
               {item.isExpanded && (
                 <FlatList
                   data={item.subItems}
