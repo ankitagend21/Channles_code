@@ -27,6 +27,7 @@ const AccountSettings = ({ route }) => {
   const [username, setUsername] = useState('');
   const [nickname, setNickname] = useState('');
   const [email, setEmail] = useState('');
+  const [enableEdit, setEnableEdit] = useState(false);
 
   useEffect(() => {
     // console.log('usesffect_edit_profile', state.profileData);
@@ -40,6 +41,8 @@ const AccountSettings = ({ route }) => {
   const onSave = () => {
     let data = {
       screen_name: username,
+      handle: nickname,
+      email: email,
       callback: getCallback
     }
     console.log('onSave Data--->', data);
@@ -48,13 +51,13 @@ const AccountSettings = ({ route }) => {
 
   const getCallback = (cbRes: any) => {
     if (cbRes !== undefined) {
-      navigation.goBack();
+      // navigation.goBack();
+      setEnableEdit(false);
     }
   }
 
-  const goToEditProfile = () => {
-    console.log('clicked');
-    // navigation.navigate('EditProfile');
+  const setEdit = () => {
+    setEnableEdit(!enableEdit);
   };
 
   const UserProfileDetailsView = () => {
@@ -68,40 +71,42 @@ const AccountSettings = ({ route }) => {
           <Text style={styles.titleText}>Name</Text>
           <TextInput
             placeholder="Name"
-            editable={false}
+            editable={enableEdit}
             onChangeText={(val) => n = val}
             onEndEditing={() => setUsername(n)}
             defaultValue={username}
-            style={styles.inputStyle}
+            style={{...styles.inputStyle, backgroundColor: enableEdit ? COLORS[100] : COLORS[25]}}
           // value={username}
           />
 
           <Text style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(20) }}>Nick Name</Text>
           <TextInput
             placeholder="Nick Name"
-            editable={false}
+            editable={enableEdit}
             onChangeText={(val) => nname = val}
             onEndEditing={() => setNickname(nname)}
             defaultValue={nickname}
-            style={styles.inputStyle}
+            style={{...styles.inputStyle, backgroundColor: enableEdit ? COLORS[100] : COLORS[25]}}
           />
 
           <Text style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(20) }}>Email</Text>
           <TextInput
             placeholder="Email"
-            editable={false}
+            editable={enableEdit}
             onChangeText={(val) => em = val}
             onEndEditing={() => setEmail(em)}
             defaultValue={email}
-            style={styles.inputStyle}
+            style={{...styles.inputStyle, backgroundColor: enableEdit ? COLORS[100] : COLORS[25]}}
           />
         </View>
 
-        {/* <View style={{marginTop: pixelRatioLayoutSize(20)}}>
-          <TouchableOpacity onPress={onSave} style={styles.saveBtn}>
-            <Text style={styles.saveBtnText}>Save</Text>
-          </TouchableOpacity>
-        </View> */}
+        {enableEdit &&
+          <View style={{ marginTop: pixelRatioLayoutSize(40) }}>
+            <TouchableOpacity onPress={onSave} style={styles.saveBtn}>
+              <Text style={styles.saveBtnText}>Save</Text>
+            </TouchableOpacity>
+          </View>
+        }
       </View>
     );
   };
@@ -116,10 +121,10 @@ const AccountSettings = ({ route }) => {
         title={'Account Settings'}
         isTitleCenterAligned={true}
         isLeftIconEnabled
-        isRightIconEnabled
+        isRightIconEnabled={!enableEdit}
         LeftIcon={ArrowBack}
         PrimaryButtonIcon={Pencil}
-        primaryButtonPress={goToEditProfile}
+        primaryButtonPress={setEdit}
       />
       <KeyboardAvoidingView style={{flex: 1}}>
       <ScrollView style={{flex: 1}} scrollEnabled overScrollMode='never' keyboardShouldPersistTaps='handled'>
