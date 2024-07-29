@@ -310,7 +310,6 @@ const Blog: React.FC<BlogProps> = ({
           </Text>
         )}
       </View>
-      {alert( blogItem?.comments?.[0])}
       <View style={styles.commentsContainer}>
         <Image
           source={
