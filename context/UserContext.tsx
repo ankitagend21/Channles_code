@@ -52,13 +52,24 @@ export const KirusaContext = createContext<KirusaContextValue | null>(null);
  */
 export const KirusaProvider = ({children}: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
-
   const myContext = useMemo(() => {
     return {
       storeData: async (value: any) => {
         try {
           const jsonValue = JSON.stringify(value);
           await AsyncStorage.setItem('@userData', jsonValue);
+        } catch (e) {
+          console.error('Error saving data to AsyncStorage', e);
+        }
+      },
+      setUserData: async (value: any) => {
+        try {
+          dispatch({
+            type: `${types.SET_USER_DATA}_${types.SUCCESS}`,
+            value: {
+              user_id: 11921400,
+            },
+          });
         } catch (e) {
           console.error('Error saving data to AsyncStorage', e);
         }
@@ -123,6 +134,13 @@ export const KirusaProvider = ({children}: any) => {
               data?.type == 'user_blog'
                 ? dispatch({
                     type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
+                    value: {
+                      blogs: res.blog_msgs,
+                    },
+                  })
+                : data?.type == 'celeb_blog'
+                ? dispatch({
+                    type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
                     value: {
                       blogs: res.blog_msgs,
                     },

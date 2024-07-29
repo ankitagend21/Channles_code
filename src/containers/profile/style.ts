@@ -15,6 +15,17 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS[200],
     marginTop: pixelRatioLayoutSize(15),
   },
+  followButtonStyle: {
+    height: pixelRatioLayoutSize(29),
+    width: pixelRatioLayoutSize(82),
+    backgroundColor: COLORS.KPrimary,
+    borderRadius: 3,
+    ...STYLES.alignCenterBoth,
+  },
+  followButtonTitleStyle: {
+    ...FONTS.Poppins_500_10,
+    color: COLORS[25],
+  },
   headerContainerStyle: {
     ...(Platform.OS == 'ios'
       ? {

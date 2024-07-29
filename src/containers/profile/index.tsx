@@ -40,6 +40,7 @@ import {
 import {ArrowBack, ArrowDown, Menu, Pencil, PNG} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
+import {FOLLOW, UNFOLLOW, PENDING} from '../../../utils/constants.json';
 
 function Profile({route}): React.JSX.Element {
   const {getProfileInfo, fetchBlogs, state} = useContext(KirusaContext);
@@ -73,71 +74,7 @@ function Profile({route}): React.JSX.Element {
       isSelected: false,
     },
   ]);
-  const [blogs, setBlogs] = useState([
-    {
-      from_blogger_id: 11375228,
-      msg_id: 19091760,
-      msg_content_type: 'i',
-      msg_content:
-        '{"txt":"All in one....","img":[{"annotation":"All in one....","url":"https:\\/\\/stagingblogs.instavoice.com\\/vbdownload\\/b2ff39378db492335fcc44494abdbee69fd1626eb2ccb9bdf493cffd49c5a321e93a19f26089cf0ce04af97cd81b6da378817742791bae237fcc14b053ad976e06fc06e783c454a97393b64409c5accc9fd162d9b2ccb998f0076c6c1fe59ec41358ca708519ee89e03635901d9cb35f06325c6083dc3c42263e75546fbe639c","url_size":72762,"thumb_url":"https:\\/\\/stagingblogs.instavoice.com\\/vbdownload\\/b2ff39378db492335fcc44494abdbee69fd1626eb2ccb9bdf493cffd49c5a321e93a19f26089cf0ce04af97cd81b6da378817742791bae237fcc14b053ad976e06fc06e783c454a97393b64409c5accc9fd162d9b2ccb998f0076c6c1fe59ec4135864ad85190de19c3ec0554af2b4a125c7981d380d9d674af89b548904889c","thumb_url_size":11302,"web_preview_url":"7886\\/11375228_1455526931318_preview_500x500.jpg","web_preview_size":68497}],"aud":"https:\\/\\/stagingblogs.instavoice.com\\/vbdownload\\/b2ff39378db492335fcc44494abdbee69fd1626eb2ccb9bdf493cffd49c5a321e93a19f26089cf0ce04af97cd81b6da378817742791bae237fcc14b053ad976e06fc06e783c454a97393b64409c5accc9fd162d9b2ccb998f0076c6c1fe59ec456fcb01945c4b54cb63ed354aabefc9c","aud_duration":"5","format":""}',
-      duration: 0,
-      msg_dt: 1455526931000,
-      annotation: 'All in one....',
-      blogger_display_name: 'jinx',
-      profileFolderName: '7886/',
-      blogFolderName: '.jpg',
-      is_msg_base64: false,
-      media_format: '.jpg',
-      msg_flow: 's',
-      isReceivedMsg: false,
-      type: 'vb',
-      like_cnt: 0,
-      comment_cnt: 0,
-      shares_cnt: 0,
-      is_self_liked: false,
-    },
-    {
-      from_blogger_id: 11375228,
-      msg_id: 19091759,
-      msg_content_type: 't',
-      msg_content: 'text blog 123',
-      duration: 13,
-      msg_dt: 1455526067000,
-      annotation: '',
-      blogger_display_name: 'jinx',
-      profileFolderName: '7886/',
-      is_msg_base64: false,
-      msg_flow: 's',
-      isReceivedMsg: false,
-      type: 'vb',
-      like_cnt: 0,
-      comment_cnt: 0,
-      shares_cnt: 0,
-      is_self_liked: false,
-    },
-    {
-      from_blogger_id: 11375228,
-      msg_id: 19091758,
-      msg_content_type: 'a',
-      msg_content:
-        'https://stagingblogs.instavoice.com/vbdownload/b2ff39378db49233bf1244499482bee69fd1626eb2ccb9bd7093cffdd2c5a321e93a19f26089cf0ce04af97cd81b6da378817742791bae23fc0e79b0ff03046e06fc06e783c454a986f89b54e404889c',
-      duration: 8,
-      msg_dt: 1455524403000,
-      annotation: 'hiii',
-      blogger_display_name: 'jinx',
-      profileFolderName: '7886/',
-      blogFolderName: 'A',
-      is_msg_base64: false,
-      media_format: 'opus',
-      msg_flow: 's',
-      isReceivedMsg: false,
-      type: 'vb',
-      like_cnt: 0,
-      comment_cnt: 0,
-      shares_cnt: 0,
-      is_self_liked: false,
-    },
-  ]);
+  const [blogs, setBlogs] = useState([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const translateX = useRef(
     new Animated.Value(-pixelRatioLayoutSize(262)),
@@ -148,9 +85,8 @@ function Profile({route}): React.JSX.Element {
 
     const refresh = navigation.addListener('focus', () => {
       getProfileInfo?.();
-      setBlogs([]);
       fetchBlogs?.({
-        type: 'user_blog',
+        type: isCelebrity ? 'celeb_blog' : 'user_blog',
       });
     });
 
@@ -160,6 +96,9 @@ function Profile({route}): React.JSX.Element {
   useEffect(() => {
     setBlogs(state.userBlogs);
   }, [state.userBlogs]);
+  useEffect(() => {
+    setBlogs(state.celebBlogs);
+  }, [state.celebBlogs]);
 
   const toggleDrawer = () => {
     Animated.timing(translateX, {
@@ -168,6 +107,9 @@ function Profile({route}): React.JSX.Element {
       useNativeDriver: true,
     }).start();
     setIsDrawerOpen(!isDrawerOpen);
+  };
+  const goBack = () => {
+    navigation.goBack();
   };
 
   useEffect(() => {
@@ -276,10 +218,18 @@ function Profile({route}): React.JSX.Element {
           isTitleCenterAligned={true}
           isLeftIconEnabled={true}
           isRightIconEnabled={true}
-          LeftIcon={Menu}
+          LeftIcon={
+            isCelebrity && profileInfo?.user_id == state.user_id
+              ? ArrowBack
+              : Menu
+          }
           containerStyle={styles.headerContainerStyle}
           PrimaryButtonIcon={Pencil}
-          leftButtonPress={toggleDrawer}
+          leftButtonPress={() => {
+            isCelebrity && profileInfo?.user_id == state.user_id
+              ? goBack?.()
+              : toggleDrawer?.();
+          }}
           primaryButtonPress={goToEditProfile}
         />
         <View style={styles.subContainer2}>
@@ -332,27 +282,49 @@ function Profile({route}): React.JSX.Element {
     return (
       <View style={styles.profileCotaniner2}>
         <Image
-          source={PNG.BlogPlaceHolder}
+          source={
+            profileInfo?.profile_pic_uri
+              ? {uri: profileInfo?.profile_pic_uri}
+              : PNG.BlogPlaceHolder
+          }
           style={styles.profileImage2}
           resizeMode="cover"
         />
-        <Text style={styles.userName}>User 12344566</Text>
+        <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
         <Text style={styles.desc2}>
-          Quite without complicate wet peculiar clock ugly arrange patriotic
-          control cruel cover
+          {profileInfo?.about_me ?? 'About - Not Provided'}
         </Text>
-        <SecondaryOutlinedButton title={'Following'} />
+        <SecondaryOutlinedButton
+          buttonTextStyle={
+            profileInfo?.follow_status == UNFOLLOW
+              ? styles.followButtonTitleStyle
+              : undefined
+          }
+          buttonContainerStyle={
+            profileInfo?.follow_status == UNFOLLOW
+              ? styles.followButtonStyle
+              : undefined
+          }
+          disabled={profileInfo?.follow_status == PENDING}
+          title={
+            profileInfo?.follow_status == FOLLOW
+              ? 'Following'
+              : profileInfo?.follow_status == PENDING
+              ? 'Pending'
+              : 'Follow'
+          }
+        />
         <View style={styles.profileDetailsContainer2}>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>876</Text>
+            <Text style={styles.title}>{profileInfo?.blog_post_cnt}</Text>
             <Text style={styles.value}>Post</Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>1M</Text>
+            <Text style={styles.title}>{profileInfo?.follower_cnt}</Text>
             <Text style={styles.value}>Followers</Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>1.1K</Text>
+            <Text style={styles.title}>{profileInfo?.following_Cnt}</Text>
             <Text style={styles.value}>Following</Text>
           </View>
         </View>
@@ -370,7 +342,11 @@ function Profile({route}): React.JSX.Element {
         backgroundColor={COLORS.KPrimary}
       />
       <ScrollView>
-        {!isCelebrity ? <UserProfileView /> : <CelebrityProfileView />}
+        { profileInfo?.user_id == state.user_id ? (
+          <UserProfileView />
+        ) : (
+          <CelebrityProfileView />
+        )}
       </ScrollView>
       {!isCelebrity && isDrawerOpen && (
         <MenuDrawer

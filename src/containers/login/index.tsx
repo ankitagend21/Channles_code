@@ -40,7 +40,7 @@ function Login(): React.JSX.Element {
   const [keyboardStatus, setKeyboardStatus] = useState(false);
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
-  const {signin, state} = useContext(KirusaContext);
+  const {signin, state, setUserData} = useContext(KirusaContext);
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
@@ -67,7 +67,8 @@ function Login(): React.JSX.Element {
     //   alert('Enter a valid code');
     // } else {
     //   // signin?.();
-      navigation.navigate('Main');
+    setUserData?.();
+    navigation.navigate('Main');
     // }
   };
   return (
@@ -88,32 +89,32 @@ function Login(): React.JSX.Element {
         <Image source={PNG.SignInPlaceHolder} style={styles.placeholderImage} />
       </View>
       <KeyboardAvoidingView style={styles.subContainer1}>
-      <ScrollView
+        <ScrollView
           keyboardShouldPersistTaps="handled"
           overScrollMode="never"
           scrollEnabled={true}
           style={{flex: 1}}>
-        <View style={styles.titleContainer}>
-          <Text style={styles.signInTitle}>Sign In</Text>
-          <Text style={styles.signInDesc}>Enter your details</Text>
-        </View>
-        <View style={styles.inputFieldsContainer}>
-          <TextInputComponent
-            isMobile
-            value={phone}
-            onChangeText={setPhone}
-            maxLength={10}
-            title="Mobile Number"
-            inputFieldContainerStyle={styles.mobileContainer}
-          />
-          <TextInputComponent
-            value={code}
-            onChangeText={setCode}
-            isValidationCode
-            title="Validation Code"
-            inputFieldContainerStyle={styles.validationContainer}
-          />
-        </View>
+          <View style={styles.titleContainer}>
+            <Text style={styles.signInTitle}>Sign In</Text>
+            <Text style={styles.signInDesc}>Enter your details</Text>
+          </View>
+          <View style={styles.inputFieldsContainer}>
+            <TextInputComponent
+              isMobile
+              value={phone}
+              onChangeText={setPhone}
+              maxLength={10}
+              title="Mobile Number"
+              inputFieldContainerStyle={styles.mobileContainer}
+            />
+            <TextInputComponent
+              value={code}
+              onChangeText={setCode}
+              isValidationCode
+              title="Validation Code"
+              inputFieldContainerStyle={styles.validationContainer}
+            />
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
       {!keyboardStatus && (

@@ -12,9 +12,10 @@ const index: React.FC<indexProps> = ({
   buttonContainerStyle,
   buttonTextStyle,
   title,
+  ...props
 }) => {
   return (
-    <TouchableOpacity style={[styles.button, buttonContainerStyle]}>
+    <TouchableOpacity style={[styles.button, buttonContainerStyle]} {...props}>
       <Text style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
     </TouchableOpacity>
   );
