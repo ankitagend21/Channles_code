@@ -8,6 +8,7 @@ import AddPostScreen from './AddPost';
 import LikesScreen from './Likes';
 import CommentsScreen from './Comments';
 import EditProfileScreen from './EditProfile';
+import AccountSettings from './AccountSettings';
 
 export {
   SplashScreen,
@@ -20,4 +21,5 @@ export {
   LikesScreen,
   CommentsScreen,
   EditProfileScreen,
+  AccountSettings,
 };

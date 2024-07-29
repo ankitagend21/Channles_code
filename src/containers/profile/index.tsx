@@ -206,7 +206,6 @@ function Profile({route}): React.JSX.Element {
   };
 
   const goToEditProfile = () => {
-    console.log('clicked');
     navigation.navigate('EditProfile');
   };
 

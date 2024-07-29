@@ -18,11 +18,14 @@ import {
 } from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {TouchableOpacity} from 'react-native-gesture-handler';
-type indexProps = {
+import {useNavigation} from '@react-navigation/native';
+
+type MenuDrawerProps = {
   animationStyles?: ViewStyle;
   toggleDrawer?: () => void;
 };
-const index = ({animationStyles, toggleDrawer}: indexProps) => {
+const MenuDrawer = ({animationStyles, toggleDrawer}: MenuDrawerProps) => {
+  const navigation = useNavigation();
   const [drawerItems, setDrawerItems] = useState([
     {
       id: 0,
@@ -41,7 +44,10 @@ const index = ({animationStyles, toggleDrawer}: indexProps) => {
           id: 0,
           name: 'Account Setting',
           icon: Account,
-          onPress: () => {},
+          onPress: () => {
+            toggleDrawer();
+            navigation.navigate('AccountSettings');
+          },
         },
         {
           id: 1,
@@ -81,6 +87,9 @@ const index = ({animationStyles, toggleDrawer}: indexProps) => {
     array[1].isExpanded = !array[1].isExpanded;
     setDrawerItems(array);
   };
+  const onClickSubMenu = menuItem => {
+    console.log(menuItem);
+  }
   const DrawerItems = () => {
     return (
       <FlatList
@@ -117,6 +126,7 @@ const index = ({animationStyles, toggleDrawer}: indexProps) => {
                   renderItem={({item, index}) => {
                     let Icon = item.icon;
                     return (
+                      <TouchableOpacity onPress={item.onPress}>
                       <View
                         style={[
                           styles.subItemContainer,
@@ -130,6 +140,7 @@ const index = ({animationStyles, toggleDrawer}: indexProps) => {
                         <Icon style={styles.subItemIconStyle} />
                         <Text style={styles.subItemNameStyle}>{item.name}</Text>
                       </View>
+                      </TouchableOpacity>
                     );
                   }}
                 />
@@ -177,4 +188,4 @@ const index = ({animationStyles, toggleDrawer}: indexProps) => {
   );
 };
 
-export default index;
+export default MenuDrawer;
