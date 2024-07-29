@@ -140,9 +140,10 @@ function SearchScreen(): React.JSX.Element {
   useEffect(() => {
     setSearchResult(state.bloggerSearchResult);
   }, [state.bloggerSearchResult]);
-  const navigateToCelebProfile = () => {
+  const navigateToCelebProfile = (blogger_id: any) => {
     navigation.navigate('CelebProfile', {
       isCelebrity: true,
+      user_id: blogger_id,
     });
   };
   const renderSearchResultItems = ({
@@ -154,7 +155,9 @@ function SearchScreen(): React.JSX.Element {
   }) => {
     return (
       <TouchableOpacity
-        onPress={() => navigateToCelebProfile()}
+        onPress={() => {
+          navigateToCelebProfile(item.blogger_id);
+        }}
         style={styles.profileDetailsContainer}>
         <Image
           source={
@@ -195,11 +198,9 @@ function SearchScreen(): React.JSX.Element {
             keyboardShouldPersistTaps="always"
             data={searchResult}
             keyExtractor={keyExtractor}
-            overScrollMode='never'
+            overScrollMode="never"
             ListFooterComponent={
-              <View
-                style={{height: pixelRatioLayoutSize(60), width: '100%'}}
-              />
+              <View style={{height: pixelRatioLayoutSize(60), width: '100%'}} />
             }
             renderItem={renderSearchResultItems}
           />

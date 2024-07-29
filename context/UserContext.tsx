@@ -120,8 +120,8 @@ export const KirusaProvider = ({children}: any) => {
             cmd: FETCH_VOBOLOS,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            // iv_user_id: 11921400,//logged in user test
-            iv_user_id: 11921400, //other user
+            // iv_user_id: 11921400,
+            iv_user_id: !!data?.blogger_id ? data?.blogger_id : state.user_id,
             last_blog_id: 19119283,
             fetch_pic_uri_type: '1',
             fetch_after_blog_id: 0,
@@ -165,7 +165,9 @@ export const KirusaProvider = ({children}: any) => {
             iv_user_id: 11921400,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            for_iv_user_id: 11921400,
+            for_iv_user_id: !!data?.blogger_id
+              ? data?.blogger_id
+              : state.user_id,
           });
           if (!!res && res?.login_id) {
             console.log('getProfileInfo res:- ', JSON.stringify(res));

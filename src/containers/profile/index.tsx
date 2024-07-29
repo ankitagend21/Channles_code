@@ -52,6 +52,7 @@ function Profile({route}): React.JSX.Element {
   const [blogItem, setblogItem] = useState(route?.params?.blogItem ?? null);
   const [profileInfo, setProfileInfo] = useState('');
   const {width} = Dimensions.get('window');
+  const [bloggerId, setBloggerID] = useState(route?.params?.user_id ?? '');
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
@@ -81,11 +82,12 @@ function Profile({route}): React.JSX.Element {
   ).current;
 
   useEffect(() => {
-    // getProfileInfo?.();
-
     const refresh = navigation.addListener('focus', () => {
-      getProfileInfo?.();
+      getProfileInfo?.({
+        blogger_id: bloggerId,
+      });
       fetchBlogs?.({
+        blogger_id: bloggerId,
         type: isCelebrity ? 'celeb_blog' : 'user_blog',
       });
     });
@@ -94,11 +96,9 @@ function Profile({route}): React.JSX.Element {
   }, [navigation]);
 
   useEffect(() => {
-    setBlogs(state.userBlogs);
-  }, [state.userBlogs]);
-  useEffect(() => {
-    setBlogs(state.celebBlogs);
-  }, [state.celebBlogs]);
+    if (isCelebrity) setBlogs(state.celebBlogs);
+    else setBlogs(state.userBlogs);
+  }, [state.celebBlogs, state.userBlogs]);
 
   const toggleDrawer = () => {
     Animated.timing(translateX, {
@@ -168,16 +168,17 @@ function Profile({route}): React.JSX.Element {
     );
   };
   const BlogListView = () => {
+    let data = blogs;
     return (
       <>
-        {!!blogs && blogs?.length > 0 && <TabView />}
+        {!!data && data?.length > 0 && <TabView />}
         <FlatList
-          data={blogs}
+          data={data}
           style={{
             ...styles.blogListViewContainer,
             backgroundColor: isCelebrity
               ? COLORS.White
-              : blogs?.length > 0
+              : data?.length > 0
               ? COLORS.White
               : COLORS[100],
           }}
@@ -263,15 +264,15 @@ function Profile({route}): React.JSX.Element {
         </Text>
         <View style={styles.profileDetailsContainer1}>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.blog_post_cnt}</Text>
+            <Text style={styles.title}>{profileInfo?.blog_post_cnt ?? 0}</Text>
             <Text style={styles.value}>Post</Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.follower_cnt}</Text>
+            <Text style={styles.title}>{profileInfo?.follower_cnt ?? 0}</Text>
             <Text style={styles.value}>Followers</Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.following_cnt}</Text>
+            <Text style={styles.title}>{profileInfo?.following_cnt ?? 0}</Text>
             <Text style={styles.value}>Following</Text>
           </View>
         </View>
@@ -316,15 +317,15 @@ function Profile({route}): React.JSX.Element {
         />
         <View style={styles.profileDetailsContainer2}>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.blog_post_cnt}</Text>
+            <Text style={styles.title}>{profileInfo?.blog_post_cnt ?? 0}</Text>
             <Text style={styles.value}>Post</Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.follower_cnt}</Text>
+            <Text style={styles.title}>{profileInfo?.follower_cnt ?? 0}</Text>
             <Text style={styles.value}>Followers</Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.following_Cnt}</Text>
+            <Text style={styles.title}>{profileInfo?.following_Cnt ?? 0}</Text>
             <Text style={styles.value}>Following</Text>
           </View>
         </View>
