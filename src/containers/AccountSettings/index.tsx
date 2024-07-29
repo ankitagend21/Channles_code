@@ -32,7 +32,7 @@ const AccountSettings = ({ route }) => {
     // console.log('usesffect_edit_profile', state.profileData);
     if (state?.profileData && state?.profileData !== undefined) {
       setUsername(state?.profileData?.screen_name ?? '');
-      setNickname(state?.profileData?.screen_name ?? '');
+      setNickname(state?.profileData?.handle ?? '');
       setEmail(state?.profileData?.email ?? '');
     }
   }, [state.profileData]);

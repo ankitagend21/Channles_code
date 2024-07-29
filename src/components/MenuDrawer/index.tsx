@@ -23,8 +23,9 @@ import {TERMS_AND_CONDITONS_URL, PRIVACY_POLICY_URL, PATENTS_URL} from '../../..
 type MenuDrawerProps = {
   animationStyles?: ViewStyle;
   toggleDrawer?: () => void;
+  signOut?: () => void;
 };
-const MenuDrawer = ({animationStyles, toggleDrawer}: MenuDrawerProps) => {
+const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) => {
   const navigation = useNavigation();
   const [drawerItems, setDrawerItems] = useState([
     {
@@ -70,7 +71,10 @@ const MenuDrawer = ({animationStyles, toggleDrawer}: MenuDrawerProps) => {
           id: 3,
           name: 'Sign Out',
           icon: SignOut,
-          onPress: () => {},
+          onPress: () => {
+            toggleDrawer();
+            signOut();
+          },
         },
       ],
     },

@@ -17,5 +17,6 @@
   "FOLLOW_REQUEST_BLOG": "follow_request_blog",
   "FETCH_MORE_CATEGORY_BLOG": "fetch_more_category_blog",
   "BLOGGER_SEARCH": "blogger_search",
-  "SEND_VOICE": "send_voice"
+  "SEND_VOICE": "send_voice",
+  "UPLOAD_PIC": "upload_pic"
 }

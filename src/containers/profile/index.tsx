@@ -43,7 +43,7 @@ import {KirusaContext} from '../../../context/UserContext';
 import {FOLLOW, UNFOLLOW, PENDING} from '../../../utils/constants.json';
 
 function Profile({route}): React.JSX.Element {
-  const {getProfileInfo, fetchBlogs, state} = useContext(KirusaContext);
+  const {getProfileInfo, fetchBlogs, signOutUser, state} = useContext(KirusaContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
@@ -209,6 +209,10 @@ function Profile({route}): React.JSX.Element {
     navigation.navigate('EditProfile');
   };
 
+  const userSignOut = () => {
+    signOutUser?.();
+  };
+
   const UserProfileView = () => {
     return (
       <>
@@ -350,6 +354,7 @@ function Profile({route}): React.JSX.Element {
       {!isCelebrity && isDrawerOpen && (
         <MenuDrawer
           toggleDrawer={toggleDrawer}
+          signOut={userSignOut}
           // animationStyles={{transform: [{translateX}]}}
         />
       )}
