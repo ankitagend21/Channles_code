@@ -34,5 +34,7 @@
   "HIDE_TYPE": "hide",
   "FOLLOW": "F",
   "UNFOLLOW": "G",
-  "PENDING": "P"
+  "PENDING": "P",
+  "ASCENDING": "ASC",
+  "DESCENDING": "DSC"
 }

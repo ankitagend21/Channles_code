@@ -67,7 +67,7 @@ export const KirusaProvider = ({children}: any) => {
           dispatch({
             type: `${types.SET_USER_DATA}_${types.SUCCESS}`,
             value: {
-              user_id: 11921400,
+              user_id: value,
             },
           });
         } catch (e) {
@@ -114,19 +114,20 @@ export const KirusaProvider = ({children}: any) => {
         console.log('Signing in with datkkka:', data);
         dispatch({type: types.signin, value: data});
       },
+
       fetchBlogs: async (data?: any) => {
+        console.log('BOOBOLOSL', data?.blogger_id);
         try {
           const res = await Api({
             cmd: FETCH_VOBOLOS,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            // iv_user_id: 11921400,
-            iv_user_id: !!data?.blogger_id ? data?.blogger_id : state.user_id,
+            blogger_id: data?.blogger_id,
+            iv_user_id: 11921400,
             last_blog_id: 19119283,
             fetch_pic_uri_type: '1',
-            fetch_after_blog_id: 0,
             page_size: 1,
-            dt_sort_order: 'ASC',
+            dt_sort_order: data?.dt_sort_order,
             image_base64: false,
           });
           if (res) {

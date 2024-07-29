@@ -40,7 +40,13 @@ import {
 import {ArrowBack, ArrowDown, Menu, Pencil, PNG} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
-import {FOLLOW, UNFOLLOW, PENDING} from '../../../utils/constants.json';
+import {
+  FOLLOW,
+  UNFOLLOW,
+  PENDING,
+  ASCENDING,
+  DESCENDING,
+} from '../../../utils/constants.json';
 
 function Profile({route}): React.JSX.Element {
   const {getProfileInfo, fetchBlogs, state} = useContext(KirusaContext);
@@ -58,21 +64,25 @@ function Profile({route}): React.JSX.Element {
       id: 0,
       title: 'All',
       isSelected: true,
+      order_type: '',
     },
     {
       id: 1,
       title: 'Latest',
       isSelected: false,
+      order_type: "",//DESCENDING
     },
     {
       id: 2,
       title: 'Oldest',
       isSelected: false,
+      order_type: ASCENDING,
     },
     {
       id: 3,
       title: 'Popular',
       isSelected: false,
+      order_type: '',
     },
   ]);
   const [blogs, setBlogs] = useState([]);
@@ -83,18 +93,22 @@ function Profile({route}): React.JSX.Element {
 
   useEffect(() => {
     const refresh = navigation.addListener('focus', () => {
+      setBlogs([]);
       getProfileInfo?.({
         blogger_id: bloggerId,
       });
-      fetchBlogs?.({
-        blogger_id: bloggerId,
-        type: isCelebrity ? 'celeb_blog' : 'user_blog',
-      });
+      getBlogs?.();
     });
 
     return refresh;
   }, [navigation]);
-
+  const getBlogs = (type?: string) => {
+    fetchBlogs?.({
+      blogger_id: bloggerId,
+      type: isCelebrity ? 'celeb_blog' : 'user_blog',
+      dt_sort_order: type ?? undefined,
+    });
+  };
   useEffect(() => {
     if (isCelebrity) setBlogs(state.celebBlogs);
     else setBlogs(state.userBlogs);
@@ -133,15 +147,30 @@ function Profile({route}): React.JSX.Element {
       </View>
     );
   };
+  const setTabSelected = (index: string) => {
+    let tabs = [...tabItems];
+    tabs.map(item => {
+      item.isSelected = false;
+    });
+    tabs[index].isSelected = true;
+    getBlogs?.(tabs[index].order_type);
+    setTabItems(tabs);
+  };
   const renderTabItems = ({item, index}) => {
     return item.isSelected ? (
       <SecondaryOutlinedButton
         title={item.title}
+        onPress={() => {
+          setTabSelected(index);
+        }}
         buttonContainerStyle={styles.menuButtonStyle1}
         buttonTextStyle={styles.secondaryButtonText}
       />
     ) : (
       <PrimaryButton
+        onPress={() => {
+          setTabSelected(index);
+        }}
         title={item.title}
         buttonContainerStyle={styles.menuButtonStyle2}
         buttonTextStyle={styles.primaryButtonText}

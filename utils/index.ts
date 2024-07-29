@@ -70,14 +70,14 @@ export const Api = (
     }
     const dataQuery = encodeURIComponent(JSON.stringify(apiBody));
     const url = `${STAGING_URL}?data=${dataQuery}`;
-    console.log('url---> ', url, ' options--> ', JSON.stringify(options));
+    console.log('url---> ', url, ' options--> ', options);
     try {
       const response = await fetch(url, options);
       const json = await response.json();
 
       if (json.status) {
         if (json.status.toUpperCase() === 'ERROR') {
-          reject(json.reason);
+          reject(json.error_reason);
         } else if (json.status?.toLowerCase() == 'ok') {
           resolve(json);
         }
