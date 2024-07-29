@@ -204,7 +204,11 @@ const Blog: React.FC<BlogProps> = ({
           </View>
         </TouchableOpacity>
         <Menu
-          icons={['follow', 'hide', 'report']}
+          icons={
+            blogItem?.from_blogger_id == state.user_id
+              ? ['delete']
+              : ['follow', 'hide', 'report']
+          }
           follow={followBlogger}
           unFollow={unFollowBlogger}
           report={reportBlog}

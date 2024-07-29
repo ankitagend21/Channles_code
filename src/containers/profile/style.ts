@@ -143,7 +143,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: COLORS.White,
   },
   subContainer1: {
     height: pixelRatioLayoutSize(117),
@@ -154,10 +153,11 @@ const styles = StyleSheet.create({
   },
   subContainer2: {
     width: '100%',
-    flex: 1,
     backgroundColor: COLORS[100],
   },
-  blogListViewContainer: {backgroundColor: COLORS.White},
+  blogListViewContainer: {
+    backgroundColor: COLORS.White,
+  },
   subContainer3: {
     width: '100%',
     flex: 1,

@@ -145,7 +145,7 @@ function Profile({route}): React.JSX.Element {
 
   useEffect(() => {
     // getProfileInfo?.();
-    
+
     const refresh = navigation.addListener('focus', () => {
       getProfileInfo?.();
       setBlogs([]);
@@ -156,11 +156,11 @@ function Profile({route}): React.JSX.Element {
 
     return refresh;
   }, [navigation]);
-  
+
   useEffect(() => {
     setBlogs(state.userBlogs);
   }, [state.userBlogs]);
-  
+
   const toggleDrawer = () => {
     Animated.timing(translateX, {
       toValue: isDrawerOpen ? -pixelRatioLayoutSize(262) : 0,
@@ -360,7 +360,11 @@ function Profile({route}): React.JSX.Element {
     );
   };
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView
+      style={[
+        styles.container,
+        {backgroundColor: isCelebrity ? COLORS.White : COLORS[100]},
+      ]}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
