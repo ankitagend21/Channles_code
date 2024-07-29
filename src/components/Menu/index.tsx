@@ -10,7 +10,7 @@ type MenuProps = {
   unFollow?: () => void;
   hide?: () => void;
   report?: () => void;
-  deleteBlg?: () => void;
+  deleteBlog?: () => void;
 };
 const MenuComponent = ({
   icons,
@@ -18,7 +18,7 @@ const MenuComponent = ({
   unFollow,
   hide,
   report,
-  deleteBlg,
+  deleteBlog,
 }: MenuProps) => {
   const [visible, setVisible] = React.useState(false);
 
@@ -97,7 +97,7 @@ const MenuComponent = ({
             leadingIcon={Hide}
             onPress={() => {
               closeMenu();
-              deleteBlg?.();
+              deleteBlog?.();
             }}
             title="Delete"
             titleStyle={styles.titleStyle}

@@ -130,7 +130,23 @@ const Blog: React.FC<BlogProps> = ({
     });
     setConfirmationModalVisibility(true);
   };
-  const deleteBlog = () => {};
+  const deleteBlogContent = () => {
+    createBlogActivities({
+      type: DELETE_TYPE,
+      blog_id: blogItem?.msg_id,
+      callback: () => {
+        setAppModalMessage('Post has been deleted');
+        setAppMessageModalVisibility(true);
+      },
+    });
+  };
+  const deleteBlog = () => {
+    setConfirmationModal({
+      message: 'Are you sure want to delete the content?',
+      callback: deleteBlogContent,
+    });
+    setConfirmationModalVisibility(true);
+  };
   const reportBlogContent = () => {
     createBlogActivities({
       type: REPORT_TYPE,
@@ -205,13 +221,14 @@ const Blog: React.FC<BlogProps> = ({
         </TouchableOpacity>
         <Menu
           icons={
-            blogItem?.from_blogger_id != state.user_id
+            blogItem?.from_blogger_id == state.user_id
               ? ['delete']
               : ['follow', 'hide', 'report']
           }
           follow={followBlogger}
           unFollow={unFollowBlogger}
           report={reportBlog}
+          deleteBlog={deleteBlog}
           hide={hideBlog}
         />
       </View>
