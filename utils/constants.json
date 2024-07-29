@@ -36,5 +36,7 @@
   "UNFOLLOW": "G",
   "PENDING": "P",
   "ASCENDING": "ASC",
-  "DESCENDING": "DSC"
+  "TERMS_AND_CONDITONS_URL": "https://channels.kirusa.com/termsofuse",
+  "PRIVACY_POLICY_URL": "https://channels.kirusa.com/privacy",
+  "PATENTS_URL": "https://kirusa.com/resources-and-more/patents"
 }

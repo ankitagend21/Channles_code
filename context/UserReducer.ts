@@ -50,6 +50,8 @@ export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
       return {...state, bloggerSearchResult: action.value?.result};
     case `${types.GET_USER_PROFILE}_${types.SUCCESS}`:
       return {...state, profileData: action.value?.profileData};
+    case `${types.SIGNOUT}_${types.SUCCESS}`:
+        return initialState;
     default:
       return state;
   }

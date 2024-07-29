@@ -49,7 +49,7 @@ import {
 } from '../../../utils/constants.json';
 
 function Profile({route}): React.JSX.Element {
-  const {getProfileInfo, fetchBlogs, state} = useContext(KirusaContext);
+  const {getProfileInfo, fetchBlogs, signOutUser, state} = useContext(KirusaContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
@@ -236,8 +236,11 @@ function Profile({route}): React.JSX.Element {
   };
 
   const goToEditProfile = () => {
-    console.log('clicked');
     navigation.navigate('EditProfile');
+  };
+
+  const userSignOut = () => {
+    signOutUser?.();
   };
 
   const UserProfileView = () => {
@@ -381,6 +384,7 @@ function Profile({route}): React.JSX.Element {
       {!isCelebrity && isDrawerOpen && (
         <MenuDrawer
           toggleDrawer={toggleDrawer}
+          signOut={userSignOut}
           // animationStyles={{transform: [{translateX}]}}
         />
       )}

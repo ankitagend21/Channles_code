@@ -317,6 +317,25 @@ export const KirusaProvider = ({children}: any) => {
           // logError(error);
         }
       },
+      signOutUser: async (data: any) => {
+        try {
+          const res = await Api({
+            cmd: SIGN_OUT,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            iv_user_id: 11921400,
+          });
+          if (!!res) {
+            console.log('signOut res:- ', JSON.stringify(res));
+            // dispatch({
+            //   type: `${types.SIGNOUT}_${types.SUCCESS}`,
+            //   value: {},
+            // });
+          }
+        } catch (error) {
+          logError('signOut err:-' + error);
+        }
+      },
     };
   }, []);
 
