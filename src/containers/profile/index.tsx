@@ -342,7 +342,7 @@ function Profile({route}): React.JSX.Element {
         backgroundColor={COLORS.KPrimary}
       />
       <ScrollView>
-        { profileInfo?.user_id == state.user_id ? (
+        {profileInfo?.user_id == state.user_id ? (
           <UserProfileView />
         ) : (
           <CelebrityProfileView />
