@@ -26,9 +26,34 @@ import {
   FETCH_MORE_CATEGORY_BLOG,
   BLOGGER_SEARCH,
   SEND_VOICE,
+  UPLOAD_PIC,
 } from '../utils/commands.json';
-import {COMMENT_TYPE, LIKE_TYPE} from '../utils/constants.json';
-
+// import {COMMENT_TYPE, LIKE_TYPE} from '../utils/constants.json';
+import {
+  COMMENT_TYPE,
+  LIKE_TYPE,
+  APP_SECURE_KEY,
+  ANDROID,
+  IOS,
+  CLOUD_SECURE_KEY,
+  CLIENT_OS_VERSION,
+  CLIENT_APP_VERSION,
+  API_VERSION,
+  DEVICE_ID,
+  DEVICE_MODEL,
+  DEVICE_MAC_ADDRESS,
+  DEVICE_RESOLUTION,
+  DEVICE_DENSITY,
+  IMEI_MEID_ESN,
+  OPR_INFO_EDITED,
+  SIM_OPR_MCC_MNC,
+  SIM_COUNTRY_ISO,
+  SIM_NETWORK_OPR_MCC_MNC,
+  SIM_NETOWRK_OPR_NM,
+  SIM_OPR_NM,
+  SIM_SERIAL_NUM,
+  STAGING_URL,
+} from '../utils/constants.json';
 import {appReducer, initialState} from './UserReducer';
 import types from './ActionTypes';
 import {Platform} from 'react-native';
@@ -331,6 +356,83 @@ export const KirusaProvider = ({children}: any) => {
           }
         } catch (error) {
           logError('signOut err:-' + error);
+        }
+      },
+      uploadProfilePic: async (data: any) => {
+        try {
+          let callback = data?.callback ?? null;
+          delete data.callback;
+
+          const formData = new FormData();
+          formData.append('file', {
+            uri: data.uri,
+            name: data.fileName,
+            type: data.type,
+          });
+
+          const res = await Api({
+            cmd: UPLOAD_PIC,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            file_name: data?.fileName,
+            file_type: data?.type,
+          },
+          {
+            'Content-Type': 'multipart/form-data',
+          },
+          true,
+          formData);
+
+        //  var apiBody = {
+        //     cmd: UPLOAD_PIC,
+        //     app_secure_key: APP_SECURE_KEY,
+        //     client_os: Platform.OS == 'android' ? ANDROID : IOS,
+        //     client_os_ver: CLIENT_OS_VERSION,
+        //     client_app_ver: CLIENT_APP_VERSION,
+        //     api_ver: API_VERSION,
+        //     device_id: DEVICE_ID,
+        //     device_model: DEVICE_MODEL,
+        //     device_mac_addr: DEVICE_MAC_ADDRESS,
+        //     device_resolution: DEVICE_RESOLUTION,
+        //     device_density: DEVICE_DENSITY,
+        //     imei_meid_esn: IMEI_MEID_ESN,
+        //     opr_info_edited: OPR_INFO_EDITED,
+        //     sim_opr_mcc_mnc: SIM_OPR_MCC_MNC,
+        //     sim_country_iso: SIM_COUNTRY_ISO,
+        //     sim_network_opr_mcc_mnc: SIM_NETWORK_OPR_MCC_MNC,
+        //     sim_network_opr_nm: SIM_NETOWRK_OPR_NM,
+        //     sim_opr_nm: SIM_OPR_NM,
+        //     sim_serial_num: SIM_SERIAL_NUM,
+        //     cloud_secure_key: CLOUD_SECURE_KEY,
+        //     iv_user_id: 11921400,
+        //     user_secure_key:
+        //       'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+        //     file_name: data?.fileName,
+        //     file_type: data?.type,
+        //   };
+
+        //   const dataQuery = encodeURIComponent(JSON.stringify(apiBody));
+        //   const url = `${STAGING_URL}?data=${dataQuery}`;
+        //   console.log('url--->', url);
+        //   const response = await fetch(url, {
+        //     method: 'POST',
+        //     headers: {
+        //       accept: 'application/json',
+        //       'Content-Type': 'multipart/form-data',
+        //     },
+        //     body: formData,
+        //   });
+        //   const res_json = await response.json();
+        //   if (res_json.status) {
+        //     console.log('uploadProfilePic res:- ', JSON.stringify(res_json));
+        //   }
+          if (!!res && callback !== null) {
+            console.log('uploadProfilePic res:- ', JSON.stringify(res));
+            // callback(res);
+          }
+        } catch (error) {
+          logError('uploadProfilePic error' + error);
         }
       },
     };
