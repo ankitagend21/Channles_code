@@ -116,6 +116,7 @@ const EditProfile = ({ route }) => {
   const getProfileImgCallback = (cbRes: any) => {
     if (cbRes !== undefined) {
       console.log('cbRes-->', cbRes);
+      setProfileImgUrl(cbRes?.profile_pic_uri);
     }
   }
 
