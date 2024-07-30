@@ -15,10 +15,11 @@ import {ArrowBack, PNG} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {KirusaContext} from '../../../context/UserContext';
-import {LIKE_TYPE, FOLLOW} from '../../../utils/constants.json';
+import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
 
 const Likes = ({route}) => {
-  const {fetchBlogActivities, state} = useContext(KirusaContext);
+  const {fetchBlogActivities, state, followOrUnFollowBlogger} =
+    useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [likes, setLikes] = useState([
@@ -107,7 +108,12 @@ const Likes = ({route}) => {
     setLikes(state.blogLikes);
   }, [state.blogLikes]);
   const keyExtractor = (item: LikeInterface) => item?.id;
-
+  const followBlogger = (type, blogger_id) => {
+    followOrUnFollowBlogger({
+      type,
+      blogger_id,
+    });
+  };
   const renderLikes = ({item, index}) => {
     return (
       <View style={styles.profileDetailsContainer}>
@@ -125,7 +131,14 @@ const Likes = ({route}) => {
             <Text style={[styles.name]}>{item.blogger_display_name}</Text>
           </View>
         </View>
-        <TouchableOpacity style={styles.followButtonStyle}>
+        <TouchableOpacity
+          onPress={() => {
+            // followBlogger(
+            //   item.follow_status == FOLLOW ? FOLLOW : UNFOLLOW,
+            //   item.blogger_id,
+            // )
+          }}
+          style={styles.followButtonStyle}>
           <Text style={styles.followButtonTitleStyle}>
             {item.follow_status == FOLLOW ? 'Follow' : 'Unfollow'}
           </Text>

@@ -49,7 +49,13 @@ import {
 } from '../../../utils/constants.json';
 
 function Profile({route}): React.JSX.Element {
-  const {getProfileInfo, fetchBlogs, signOutUser, state} = useContext(KirusaContext);
+  const {
+    getProfileInfo,
+    fetchBlogs,
+    signOutUser,
+    state,
+    followOrUnFollowBlogger,
+  } = useContext(KirusaContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
@@ -70,7 +76,7 @@ function Profile({route}): React.JSX.Element {
       id: 1,
       title: 'Latest',
       isSelected: false,
-      order_type: "",//DESCENDING
+      order_type: '', //DESCENDING
     },
     {
       id: 2,
@@ -176,6 +182,12 @@ function Profile({route}): React.JSX.Element {
         buttonTextStyle={styles.primaryButtonText}
       />
     );
+  };
+  const followBlogger = () => {
+    followOrUnFollowBlogger({
+      type: profileInfo?.follow_status == FOLLOW ? UNFOLLOW : FOLLOW,
+      blogger_id: bloggerId,
+    });
   };
   const renderBlogs = ({item, index}) => {
     return (
@@ -333,12 +345,14 @@ function Profile({route}): React.JSX.Element {
               ? styles.followButtonTitleStyle
               : undefined
           }
+          onPress={() => {
+            followBlogger();
+          }}
           buttonContainerStyle={
             profileInfo?.follow_status == UNFOLLOW
               ? styles.followButtonStyle
               : undefined
           }
-          disabled={profileInfo?.follow_status == PENDING}
           title={
             profileInfo?.follow_status == FOLLOW
               ? 'Following'
@@ -393,3 +407,4 @@ function Profile({route}): React.JSX.Element {
 }
 
 export default Profile;
+

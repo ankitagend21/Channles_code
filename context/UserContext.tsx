@@ -256,7 +256,7 @@ export const KirusaProvider = ({children}: any) => {
           const res = await Api({
             cmd: FOLLOW_REQUEST_BLOG,
             blogger_id: data.blogger_id,
-            activity: data.type,
+            action: data.type,
             // iv_user_id: 11921400,//logged in user test
             iv_user_id: 11921400, //other user
             user_secure_key:
