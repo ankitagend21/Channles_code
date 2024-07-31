@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useContext } from 'react';
 import type { PropsWithChildren } from 'react';
 import {
   Image,
@@ -23,6 +23,7 @@ import {
   Platform,
 } from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
+import { useNavigation } from '@react-navigation/native';
 import {
   COLORS,
   FONTS,
@@ -34,14 +35,52 @@ import styles from './style';
 import { Close, Microphone, Camera } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import { Header } from '../../components';
+import {KirusaContext} from '../../../context/UserContext';
 
 function AddPost(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
+  const {postTextBlog, postImageBlog, state} = useContext(KirusaContext);
+  const navigation = useNavigation();
   const scrollRef = useRef(null);
+
   const [postMesage, setPostMesage] = useState('');
   const [postImageUrl, setPostImageUrl] = useState('');
+  const [isImageAdded, setIsImageAdded] = useState(false);
+  const [profileImageData, setProfileImageData] = useState({});
 
-  const onPost = ({ primaryButtonPress, primaryButton, title }: indexProps) => { };
+  const onPost = () => {
+    if (postMesage !== '') {
+      postText();
+    } else if (isImageAdded) {
+      postImage();
+    }
+  };
+
+  const postText = () => {
+    let data = {
+      msg_text: postMesage,
+      callback: getImgPostCallback,
+    }
+    console.log('postText data-->', data);
+    postTextBlog(data);
+  }
+
+  const postImage = () => {
+    let data = {
+      ...profileImageData,
+      callback: getImgPostCallback,
+    }
+
+    console.log('postImage data-->', data);
+    postImageBlog(data);
+  }
+
+  const getImgPostCallback = (imgRes: any) => {
+    // console.log('imgRes', imgRes);
+    if (!!imgRes && imgRes !== undefined) {
+      navigation.goBack();
+    }
+  }
 
   const focusInput = () => {
     scrollRef.current.scrollToEnd();
@@ -79,6 +118,8 @@ function AddPost(): React.JSX.Element {
       };
       console.log('data-->', data);
       setPostImageUrl(fileUri);
+      setProfileImageData(data);
+      setIsImageAdded(true);
     }
   };
 
