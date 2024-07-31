@@ -38,6 +38,7 @@ export const COLORS = {
   Gradient2: '#D6172B',
   KPrimary: '#F63955', //'#DE4858',
   Black: '#000000',
+  Gradient: '#f5f5f5',
 };
 
 export const FONTFAMILY = {
