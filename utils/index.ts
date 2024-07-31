@@ -31,6 +31,9 @@ export const Api = (
   // method: string,
   // headers: Record<string, string> = {},
   body?: object,
+  headers?: {},
+  isFormdata?: boolean,
+  formDataBody?: FormData,
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
     let options: RequestInit = {
@@ -39,6 +42,7 @@ export const Api = (
         accept: 'application/json',
         'Content-Type': 'application/json',
         // Authorization: token,
+        ...headers,
       },
     };
     let apiBody = {};
@@ -66,7 +70,11 @@ export const Api = (
         ...body,
       };
 
-      options = {...options, body: JSON.stringify(apiBody)};
+      if (isFormdata) {
+        options = {...options, body: formDataBody};
+      } else {
+        options = {...options, body: JSON.stringify(apiBody)};
+      }
     }
     const dataQuery = encodeURIComponent(JSON.stringify(apiBody));
     const url = `${STAGING_URL}?data=${dataQuery}`;
@@ -74,7 +82,7 @@ export const Api = (
     try {
       const response = await fetch(url, options);
       const json = await response.json();
-
+      // console.log('response-->', JSON.stringify(json));
       if (json.status) {
         if (json.status.toUpperCase() === 'ERROR') {
           reject(json.error_reason);

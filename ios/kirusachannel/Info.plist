@@ -32,6 +32,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>The app uses the camera to upload the Profile picture and user Feeds.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>The app uses access to your photos and videos to allow you to upload pictures and videos to Post.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>UILaunchStoryboardName</key>

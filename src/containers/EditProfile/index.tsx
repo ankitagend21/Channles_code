@@ -10,8 +10,10 @@ import {
   KeyboardAvoidingView,
   StyleSheet,
   FlatList,
+  Platform,
 } from 'react-native';
 import React, { useState, useContext, useEffect } from 'react';
+import ImagePicker from 'react-native-image-crop-picker';
 import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
 import { Blog, CommentsComponent, Header } from '../../components';
 import { ArrowBack, Microphone, PNG, Send, Camera, ProfileGallery } from '../../assets';
@@ -20,18 +22,21 @@ import { styles } from './styles';
 import {KirusaContext} from '../../../context/UserContext';
 
 const EditProfile = ({ route }) => {
-  const {updateProfileInfo, state} = useContext(KirusaContext);
+  const {updateProfileInfo, uploadProfilePic, state} = useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   
   const [username, setUsername] = useState('');
   const [about, setAbout] = useState('');
+  const [profileImgUrl, setProfileImgUrl] = useState('');
+  const [profileImageData, setProfileImageData] = useState({});
 
   useEffect(() => {
     // console.log('usesffect_edit_profile', state.profileData);
     if (state?.profileData && state?.profileData !== undefined) {
       setUsername(state?.profileData?.screen_name ?? '');
       setAbout(state?.profileData?.about_me ?? '');
+      setProfileImgUrl(state?.profileData?.profile_pic_uri ?? '');
     }
   }, [state.profileData]);
 
@@ -51,14 +56,78 @@ const EditProfile = ({ route }) => {
     }
   }
 
+  const onClickGallery = () => {
+    ImagePicker.openPicker({
+      mediaType: 'photo',
+      compressImageQuality: 0.9,
+      // width: 500,
+      // height: 500,
+      sortOrder: 'none',
+      // includeExif: true,
+      cropperStatusBarColor: 'white',
+      cropperToolbarColor: 'white',
+      cropperActiveWidgetColor: 'white',
+      cropperToolbarWidgetColor: COLORS.KPrimary,
+      cropping: true,
+    }).then(result => {
+      console.log('selected image-->', result);
+      processImage(result);
+    });
+  }
+
+  const onClickCamera = () => {
+    ImagePicker.openCamera({
+      mediaType: 'photo',
+      compressImageQuality: 0.9,
+      sortOrder: 'none',
+      cropperStatusBarColor: 'white',
+      cropperToolbarColor: 'white',
+      cropperActiveWidgetColor: 'white',
+      cropperToolbarWidgetColor: COLORS.KPrimary,
+      cropping: true,
+    }).then(result => {
+      console.log('selected image-->', result);
+      processImage(result);
+    });
+  }
+
+  const processImage = (response : any) => {
+    if (response?.error) {
+      console.log('ImagePicker Error: ', response?.error);
+    } else {
+      let fileUri = response?.path;
+      let fileName =
+        Platform.OS === 'ios'
+          ? response.filename
+          : response?.path.split('/')[response.path.split('/').length - 1];
+      let data = {
+        uri: fileUri,
+        type: response?.mime,
+        fileName: fileName,
+        callback: getProfileImgCallback,
+      };
+      console.log('data-->', data);
+      setProfileImgUrl(fileUri);
+      setProfileImageData(data);
+      uploadProfilePic(data);
+    }
+  };
+
+  const getProfileImgCallback = (cbRes: any) => {
+    if (cbRes !== undefined) {
+      console.log('cbRes-->', cbRes);
+      setProfileImgUrl(cbRes?.profile_pic_uri);
+    }
+  }
+
   const UserProfileDetailsView = () => {
     var n = '';
     var abt = '';
     return (
       <View style={styles.profileCotaniner1}>
-        {state.profileData?.profile_pic_uri ?
+        {!!profileImgUrl && profileImgUrl !== '' ?
           <Image
-            source={{uri: state.profileData?.profile_pic_uri}}
+            source={{uri: profileImgUrl}}
             style={styles.profileImage1}
             resizeMode="cover"
           /> :
@@ -70,10 +139,10 @@ const EditProfile = ({ route }) => {
         }
         <View style={{marginTop: pixelRatioLayoutSize(10)}}>
           <View style={{flexDirection: 'row'}}>
-            <TouchableOpacity style={{...styles.cameraButton}}>
+            <TouchableOpacity onPress={onClickCamera} style={{...styles.cameraButton}}>
               <Camera height={24} width={25} />
             </TouchableOpacity>
-            <TouchableOpacity style={{...styles.cameraButton}}>
+            <TouchableOpacity onPress={onClickGallery} style={{...styles.cameraButton}}>
               <ProfileGallery height={24} width={24} />
             </TouchableOpacity>
           </View>

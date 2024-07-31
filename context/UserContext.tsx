@@ -26,12 +26,11 @@ import {
   FETCH_MORE_CATEGORY_BLOG,
   BLOGGER_SEARCH,
   SEND_VOICE,
+  UPLOAD_PIC,
 } from '../utils/commands.json';
 import {COMMENT_TYPE, LIKE_TYPE} from '../utils/constants.json';
-
 import {appReducer, initialState} from './UserReducer';
 import types from './ActionTypes';
-import {Platform} from 'react-native';
 import {Api, logError} from '../utils';
 
 /**
@@ -334,6 +333,40 @@ export const KirusaProvider = ({children}: any) => {
           }
         } catch (error) {
           logError('signOut err:-' + error);
+        }
+      },
+      uploadProfilePic: async (data: any) => {
+        try {
+          let callback = data?.callback ?? null;
+          delete data.callback;
+
+          const formData = new FormData();
+          formData.append('file', {
+            uri: data.uri,
+            name: data.fileName,
+            type: data.type,
+          });
+
+          const res = await Api({
+            cmd: UPLOAD_PIC,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            file_name: data?.fileName,
+            file_type: 'jpeg',
+          },
+          {
+            'Content-Type': 'multipart/form-data',
+          },
+          true,
+          formData);
+
+          if (!!res && callback !== null) {
+            console.log('uploadProfilePic res:- ', JSON.stringify(res));
+            callback(res);
+          }
+        } catch (error) {
+          logError('uploadProfilePic error' + error);
         }
       },
     };
