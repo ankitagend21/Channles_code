@@ -11,7 +11,7 @@ import {
 import {useColorScheme} from 'react-native';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
 import styles from './style';
-import {Menu, Blog, Header} from '../../components';
+import {Menu, Blog, Header, AppLoader} from '../../components';
 import {PNG} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
@@ -22,12 +22,23 @@ const Home = () => {
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [blogs, setBlogs] = useState([]);
+  const [blogLoader, setBlogLoader] = useState(false);
 
   useEffect(() => {
-    fetchBlogs?.();
+    reloadBlogs();
   }, []);
+  const blogFetchErrorCallback = () => {
+    setBlogLoader(false);
+  };
+  const reloadBlogs = () => {
+    setBlogLoader(true);
+    fetchBlogs?.({
+      errorCalback: blogFetchErrorCallback,
+    });
+  };
   useEffect(() => {
     setBlogs(state.blogs);
+    setBlogLoader(false);
   }, [state.blogs]);
   const setUpdatedBlogs = (value: object, j: number) => {
     const updatedBlogs = [...blogs];
@@ -57,6 +68,9 @@ const Home = () => {
         ItemSeparatorComponent={<View style={styles.divider} />}
         style={styles.listContainerStyle}
         keyExtractor={(item, index) => index.toString()}
+        ListFooterComponent={
+          blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
+        }
       />
 
       <LinearGradient

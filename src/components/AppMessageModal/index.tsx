@@ -5,11 +5,13 @@ import Modal from 'react-native-modal';
 import {Tick} from '../../assets';
 type indexProps = {
   isModalVisible: boolean;
+  isIconVisible?: boolean;
   message: string;
   dismissModal?: () => void;
 };
 const index = ({
   isModalVisible = false,
+  isIconVisible = false,
   message = '',
   dismissModal,
 }: indexProps) => {
@@ -29,8 +31,14 @@ const index = ({
       onBackdropPress={dismissModal}
       style={{margin: 0, justifyContent: 'flex-end'}}>
       <View style={styles.container}>
-        <Tick style={styles.iconStyle} />
-        <Text style={styles.messageStyle}>{message}</Text>
+        {isIconVisible && <Tick style={styles.iconStyle} />}
+        <Text
+          style={[
+            styles.messageStyle,
+            {textAlign: isIconVisible ? 'left' : 'center'},
+          ]}>
+          {message}
+        </Text>
       </View>
     </Modal>
   );

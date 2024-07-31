@@ -28,7 +28,11 @@ import {
   SEND_VOICE,
   UPLOAD_PIC,
 } from '../utils/commands.json';
-import {COMMENT_TYPE, LIKE_TYPE} from '../utils/constants.json';
+import {
+  COMMENT_TYPE,
+  LIKE_TYPE,
+  PAGINATION_SEARCH_PAGE_SIZE,
+} from '../utils/constants.json';
 import {appReducer, initialState} from './UserReducer';
 import types from './ActionTypes';
 import {Api, logError} from '../utils';
@@ -51,6 +55,9 @@ export const KirusaContext = createContext<KirusaContextValue | null>(null);
  */
 export const KirusaProvider = ({children}: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
+  useEffect(() => {
+    myContext.setUserData();
+  }, []);
   const myContext = useMemo(() => {
     return {
       storeData: async (value: any) => {
@@ -66,7 +73,7 @@ export const KirusaProvider = ({children}: any) => {
           dispatch({
             type: `${types.SET_USER_DATA}_${types.SUCCESS}`,
             value: {
-              user_id: value,
+              user_id: value ?? 11921400,
             },
           });
         } catch (e) {
@@ -115,7 +122,9 @@ export const KirusaProvider = ({children}: any) => {
       },
 
       fetchBlogs: async (data?: any) => {
-        console.log('BOOBOLOSL', data?.blogger_id);
+        console.log('BLOBOLOSL', data?.blogger_id);
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
         try {
           const res = await Api({
             cmd: FETCH_VOBOLOS,
@@ -125,7 +134,7 @@ export const KirusaProvider = ({children}: any) => {
             iv_user_id: 11921400,
             last_blog_id: 19119283,
             fetch_pic_uri_type: '1',
-            page_size: 1,
+            page_size: 3,
             dt_sort_order: data?.dt_sort_order,
             image_base64: false,
           });
@@ -154,11 +163,14 @@ export const KirusaProvider = ({children}: any) => {
             }
           }
         } catch (error) {
+          errorCallback?.(error);
           logError(JSON.stringify(error));
         }
         // dispatch({type: `${types.FETCH_BLOGS}_${types.SUCCESS}`, value: data});
       },
       getProfileInfo: async (data: any) => {
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
         try {
           const res = await Api({
             cmd: GET_PROFILE_INFO,
@@ -179,6 +191,7 @@ export const KirusaProvider = ({children}: any) => {
             });
           }
         } catch (error) {
+          errorCallback?.(error);
           logError(error);
         }
       },
@@ -203,20 +216,22 @@ export const KirusaProvider = ({children}: any) => {
         }
       },
       searchBlogger: async (data: any) => {
+        let callback = data.callback;
+        delete data.callback;
         try {
           const res = await Api({
             cmd: BLOGGER_SEARCH,
-            // iv_user_id: 11921400,//logged in user test
-            iv_user_id: 11921400, //other user
+            iv_user_id: 11921400,
             search_string: data.searchKey,
-            page_size: 25,
-            page_no: 1,
+            page_size: PAGINATION_SEARCH_PAGE_SIZE,
+            page_no: data.page_no,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
           if (res) {
             console.log(JSON.stringify(res));
             if (res.more_blogger_list) {
+              callback?.(res.no_more_record);
               dispatch({
                 type: `${types.SEARCH_BLOGGER}_${types.SUCCESS}`,
                 value: {result: res.more_blogger_list},
@@ -235,7 +250,7 @@ export const KirusaProvider = ({children}: any) => {
             blog_id: data.blog_id,
             activity: data.type,
             // iv_user_id: 11921400,//logged in user test
-            iv_user_id: 11921400, //other user
+            iv_user_id: 11921400,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
@@ -257,7 +272,7 @@ export const KirusaProvider = ({children}: any) => {
             blogger_id: data.blogger_id,
             action: data.type,
             // iv_user_id: 11921400,//logged in user test
-            iv_user_id: 11921400, //other user
+            iv_user_id: 11921400,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
           });
@@ -274,7 +289,7 @@ export const KirusaProvider = ({children}: any) => {
           const res = await Api({
             cmd: FETCH_BLOG_ACTIVITY,
             // iv_user_id: 11921400,//logged in user test
-            iv_user_id: 11921400, //other user
+            iv_user_id: 11921400,
             blog_id: data.blog_id,
             activity: data.type,
             page_size: 5,
@@ -347,19 +362,21 @@ export const KirusaProvider = ({children}: any) => {
             type: data.type,
           });
 
-          const res = await Api({
-            cmd: UPLOAD_PIC,
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            file_name: data?.fileName,
-            file_type: 'jpeg',
-          },
-          {
-            'Content-Type': 'multipart/form-data',
-          },
-          true,
-          formData);
+          const res = await Api(
+            {
+              cmd: UPLOAD_PIC,
+              iv_user_id: 11921400,
+              user_secure_key:
+                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              file_name: data?.fileName,
+              file_type: 'jpeg',
+            },
+            {
+              'Content-Type': 'multipart/form-data',
+            },
+            true,
+            formData,
+          );
 
           if (!!res && callback !== null) {
             console.log('uploadProfilePic res:- ', JSON.stringify(res));

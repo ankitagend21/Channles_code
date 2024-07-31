@@ -3,10 +3,20 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  placeholderStyle: {
+    height: pixelRatioLayoutSize(130),
+    width: pixelRatioLayoutSize(130),
+    marginTop: pixelRatioLayoutSize(25),
+  },
+  placeholderTitleStyle: {
+    ...FONTS.Poppins_600_18,
+    color: COLORS[900],
+  },
   headerContainerStyle: {
     ...(Platform.OS == 'ios'
       ? {
@@ -56,12 +66,13 @@ const styles = StyleSheet.create({
   },
   searchListContainer: {
     marginHorizontal: pixelRatioLayoutSize(10),
-    backgroundColor: COLORS[50],
+    backgroundColor: COLORS[25],
     borderRadius: 6,
     paddingHorizontal: pixelRatioLayoutSize(18),
     paddingVertical: pixelRatioLayoutSize(21),
     marginTop: pixelRatioLayoutSize(15),
     marginBottom: pixelRatioLayoutSize(70),
+    maxHeight: SIZES.height * 0.7
   },
 
   profileImageStyle: {

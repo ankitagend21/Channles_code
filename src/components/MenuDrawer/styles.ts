@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS[100],
     width: '100%',
   },
-  closeButtonContainer: {alignSelf: 'flex-end'},
+  closeButtonContainer: {},
   itemContainer: {
     ...STYLES.flexRow,
     paddingStart: pixelRatioLayoutSize(15),

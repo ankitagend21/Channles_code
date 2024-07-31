@@ -30,6 +30,7 @@ export {default as Tick} from '../assets/icons/tick.svg';
 export {default as UnFollow} from '../assets/icons/blog/unfollow.svg';
 export {default as Report} from '../assets/icons/blog/report.svg';
 export {default as Hide} from '../assets/icons/blog/hide.svg';
+export {default as Bin} from '../assets/icons/blog/bin.svg';
 export {default as Gear} from '../assets/icons/drawer/settings.svg';
 export {default as Share} from '../assets/icons/drawer/share.svg';
 export {default as Account} from '../assets/icons/drawer/account.svg';

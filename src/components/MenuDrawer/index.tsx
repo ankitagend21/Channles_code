@@ -1,4 +1,13 @@
-import {View, FlatList, Text, Animated, ViewStyle, Image, Linking} from 'react-native';
+import {
+  View,
+  FlatList,
+  Text,
+  Animated,
+  ViewStyle,
+  Image,
+  Linking,
+  TouchableOpacity,
+} from 'react-native';
 import React, {useRef, useState} from 'react';
 import styles from './styles';
 import {
@@ -15,17 +24,22 @@ import {
   SignOut,
   Terms,
 } from '../../assets';
+import Modal from 'react-native-modal';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
-import {TouchableOpacity} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
-import {TERMS_AND_CONDITONS_URL, PRIVACY_POLICY_URL, PATENTS_URL} from '../../../utils/constants.json'
+import {
+  TERMS_AND_CONDITONS_URL,
+  PRIVACY_POLICY_URL,
+  PATENTS_URL,
+} from '../../../utils/constants.json';
+import {SlideInLeft} from 'react-native-reanimated';
 
 type MenuDrawerProps = {
-  animationStyles?: ViewStyle;
   toggleDrawer?: () => void;
+  isDrawerOpen: boolean;
   signOut?: () => void;
 };
-const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) => {
+const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
   const navigation = useNavigation();
   const [drawerItems, setDrawerItems] = useState([
     {
@@ -33,7 +47,7 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
       name: 'Terms & Conditions',
       icon: Terms,
       onPress: () => {
-        toggleDrawer();
+        toggleDrawer?.();
         Linking.openURL(TERMS_AND_CONDITONS_URL);
       },
     },
@@ -51,7 +65,7 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
           name: 'Account Setting',
           icon: Account,
           onPress: () => {
-            toggleDrawer();
+            toggleDrawer?.();
             navigation.navigate('AccountSettings');
           },
         },
@@ -72,8 +86,8 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
           name: 'Sign Out',
           icon: SignOut,
           onPress: () => {
-            toggleDrawer();
-            signOut();
+            toggleDrawer?.();
+            signOut?.();
           },
         },
       ],
@@ -83,7 +97,7 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
       name: 'Privacy Policy',
       icon: Privacy,
       onPress: () => {
-        toggleDrawer();
+        toggleDrawer?.();
         Linking.openURL(PRIVACY_POLICY_URL);
       },
     },
@@ -92,7 +106,7 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
       name: 'Patents',
       icon: Patents,
       onPress: () => {
-        toggleDrawer();
+        toggleDrawer?.();
         Linking.openURL(PATENTS_URL);
       },
     },
@@ -104,7 +118,7 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
   };
   const onClickSubMenu = menuItem => {
     console.log(menuItem);
-  }
+  };
   const DrawerItems = () => {
     return (
       <FlatList
@@ -113,28 +127,27 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
           let Icon = item.icon;
           return (
             <>
-            <TouchableOpacity onPress={item?.onPress}>
-              <View style={styles.itemContainer}>
-                <Icon style={styles.itemIconStyle} />
-                <Text style={styles.itemNameStyle}>{item.name}</Text>
-                {item.subItems?.length > 0 && (
-                  <View
-                    style={{alignSelf: 'flex-end'}}>
-                    <ArrowDown
-                      height={pixelRatioLayoutSize(24)}
-                      width={pixelRatioLayoutSize(24)}
-                      color={COLORS[800]}
-                      style={{
-                        transform: [
-                          {
-                            rotate: item.isExpanded ? '180deg' : '0deg',
-                          },
-                        ],
-                      }}
-                    />
-                  </View>
-                )}
-              </View>
+              <TouchableOpacity style={{zIndex: 1}} onPress={item?.onPress}>
+                <View style={styles.itemContainer}>
+                  <Icon style={styles.itemIconStyle} />
+                  <Text style={styles.itemNameStyle}>{item.name}</Text>
+                  {item.subItems?.length > 0 && (
+                    <View style={{alignSelf: 'flex-end'}}>
+                      <ArrowDown
+                        height={pixelRatioLayoutSize(24)}
+                        width={pixelRatioLayoutSize(24)}
+                        color={COLORS[800]}
+                        style={{
+                          transform: [
+                            {
+                              rotate: item.isExpanded ? '180deg' : '0deg',
+                            },
+                          ],
+                        }}
+                      />
+                    </View>
+                  )}
+                </View>
               </TouchableOpacity>
               {item.isExpanded && (
                 <FlatList
@@ -143,19 +156,21 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
                     let Icon = item.icon;
                     return (
                       <TouchableOpacity onPress={item.onPress}>
-                      <View
-                        style={[
-                          styles.subItemContainer,
-                          {
-                            marginTop:
-                              index == 0
-                                ? pixelRatioLayoutSize(28)
-                                : pixelRatioLayoutSize(32),
-                          },
-                        ]}>
-                        <Icon style={styles.subItemIconStyle} />
-                        <Text style={styles.subItemNameStyle}>{item.name}</Text>
-                      </View>
+                        <View
+                          style={[
+                            styles.subItemContainer,
+                            {
+                              marginTop:
+                                index == 0
+                                  ? pixelRatioLayoutSize(28)
+                                  : pixelRatioLayoutSize(32),
+                            },
+                          ]}>
+                          <Icon style={styles.subItemIconStyle} />
+                          <Text style={styles.subItemNameStyle}>
+                            {item.name}
+                          </Text>
+                        </View>
                       </TouchableOpacity>
                     );
                   }}
@@ -179,28 +194,38 @@ const MenuDrawer = ({animationStyles, toggleDrawer, signOut}: MenuDrawerProps) =
     );
   };
   return (
-    <View style={[styles.container, animationStyles]}>
-      <View style={[styles.headerContainer]}>
-        <View style={[styles.headerContainer1]}>
-          <Image
-            source={PNG.AppLogo}
-            style={styles.logoStyle}
-            resizeMode="contain"
-          />
-          <AppName style={styles.appNameStyle} />
+    <Modal
+      isVisible={isDrawerOpen}
+      animationIn={'slideInLeft'}
+      animationOut={'slideOutLeft'}
+      animationInTiming={500}
+      backdropOpacity={0.2}
+      onBackButtonPress={toggleDrawer}
+      onBackdropPress={toggleDrawer}
+      style={{margin: 0}}>
+      <View style={[styles.container]}>
+        <View style={[styles.headerContainer]}>
+          <View style={[styles.headerContainer1]}>
+            <Image
+              source={PNG.AppLogo}
+              style={styles.logoStyle}
+              resizeMode="contain"
+            />
+            <AppName style={styles.appNameStyle} />
+          </View>
+          <TouchableOpacity
+            onPress={toggleDrawer}
+            style={styles.closeButtonContainer}>
+            <Close
+              color={COLORS[900]}
+              height={pixelRatioLayoutSize(14)}
+              width={pixelRatioLayoutSize(14)}
+            />
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity
-          onPress={toggleDrawer}
-          style={styles.closeButtonContainer}>
-          <Close
-            color={COLORS[900]}
-            height={pixelRatioLayoutSize(14)}
-            width={pixelRatioLayoutSize(14)}
-          />
-        </TouchableOpacity>
+        <DrawerItems />
       </View>
-      <DrawerItems />
-    </View>
+    </Modal>
   );
 };
 

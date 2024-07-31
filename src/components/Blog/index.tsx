@@ -345,6 +345,7 @@ const Blog: React.FC<BlogProps> = ({
       )}
       {messageModalVisibility && (
         <AppMessageModal
+          isIconVisible
           dismissModal={() => setAppMessageModalVisibility(false)}
           isModalVisible={messageModalVisibility}
           message={appModalMessage}

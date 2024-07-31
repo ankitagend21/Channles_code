@@ -31,13 +31,22 @@ import {
 } from '../../../utils/theme';
 import styles from './style';
 import {
+  AppLoader,
+  AppMessageModal,
   Blog,
   Header,
   MenuDrawer,
   PrimaryButton,
   SecondaryOutlinedButton,
 } from '../../components';
-import {ArrowBack, ArrowDown, Menu, Pencil, PNG} from '../../assets';
+import {
+  ArrowBack,
+  ArrowDown,
+  Menu,
+  Pencil,
+  PNG,
+  ProfilePlaceholder,
+} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
 import {
@@ -63,6 +72,11 @@ function Profile({route}): React.JSX.Element {
   );
   const [blogItem, setblogItem] = useState(route?.params?.blogItem ?? null);
   const [profileInfo, setProfileInfo] = useState('');
+  const [isVisible, setIsVisible] = useState(false);
+  const [appModalData, setAppModalData] = useState({
+    isVisible: false,
+    message: '',
+  });
   const {width} = Dimensions.get('window');
   const [bloggerId, setBloggerID] = useState(route?.params?.user_id ?? '');
   const [tabItems, setTabItems] = useState([
@@ -93,6 +107,8 @@ function Profile({route}): React.JSX.Element {
   ]);
   const [blogs, setBlogs] = useState([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [profileLoader, setProfileLoader] = useState(false);
+  const [blogLoader, setBlogLoader] = useState(false);
   const translateX = useRef(
     new Animated.Value(-pixelRatioLayoutSize(262)),
   ).current;
@@ -100,32 +116,37 @@ function Profile({route}): React.JSX.Element {
   useEffect(() => {
     const refresh = navigation.addListener('focus', () => {
       setBlogs([]);
+      setProfileLoader(true);
       getProfileInfo?.({
         blogger_id: bloggerId,
+        errorCallback: profileFetchErrorCallback,
       });
-      getBlogs?.();
     });
 
     return refresh;
   }, [navigation]);
+  const profileFetchErrorCallback = error => {
+    setProfileLoader(false);
+  };
+  const blogFetchErrorCallback = error => {
+    setBlogLoader(false);
+  };
   const getBlogs = (type?: string) => {
+    setBlogLoader(true);
     fetchBlogs?.({
       blogger_id: bloggerId,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
       dt_sort_order: type ?? undefined,
+      errorCallback: blogFetchErrorCallback,
     });
   };
   useEffect(() => {
+    setBlogLoader(false);
     if (isCelebrity) setBlogs(state.celebBlogs);
     else setBlogs(state.userBlogs);
   }, [state.celebBlogs, state.userBlogs]);
 
   const toggleDrawer = () => {
-    Animated.timing(translateX, {
-      toValue: isDrawerOpen ? -pixelRatioLayoutSize(262) : 0,
-      duration: 300,
-      useNativeDriver: true,
-    }).start();
     setIsDrawerOpen(!isDrawerOpen);
   };
   const goBack = () => {
@@ -135,6 +156,8 @@ function Profile({route}): React.JSX.Element {
   useEffect(() => {
     // console.log('usesffect_profileData', state.profileData);
     setProfileInfo(state.profileData);
+    setProfileLoader(false);
+    getBlogs?.();
   }, [state.profileData]);
 
   const goToAddNewPost = () => {
@@ -189,6 +212,7 @@ function Profile({route}): React.JSX.Element {
       blogger_id: bloggerId,
     });
   };
+
   const renderBlogs = ({item, index}) => {
     return (
       <Blog
@@ -209,26 +233,29 @@ function Profile({route}): React.JSX.Element {
     );
   };
   const BlogListView = () => {
-    let data = blogs;
-    return (
-      <>
-        {!!data && data?.length > 0 && <TabView />}
-        <FlatList
-          data={data}
-          style={{
-            ...styles.blogListViewContainer,
-            backgroundColor: isCelebrity
-              ? COLORS.White
-              : data?.length > 0
-              ? COLORS.White
-              : COLORS[100],
-          }}
-          ItemSeparatorComponent={<View style={styles.divider} />}
-          ListEmptyComponent={<EmptyView />}
-          renderItem={renderBlogs}
-        />
-      </>
-    );
+    if (blogLoader) {
+      return <LoaderView style={{flex: 1, backgrounColor: 'Red'}} />;
+    } else {
+      let data = blogs;
+      return (
+        <>
+          <FlatList
+            data={data}
+            style={{
+              ...styles.blogListViewContainer,
+              backgroundColor: isCelebrity
+                ? COLORS.White
+                : data?.length > 0
+                ? COLORS.White
+                : COLORS[100],
+            }}
+            ItemSeparatorComponent={<View style={styles.divider} />}
+            ListEmptyComponent={<EmptyView />}
+            renderItem={renderBlogs}
+          />
+        </>
+      );
+    }
   };
   const CelebrityProfileView = () => {
     return (
@@ -241,6 +268,7 @@ function Profile({route}): React.JSX.Element {
         />
         <View style={styles.subContainer3}>
           <CelebrityProfileDetailsView />
+          <TabView />
           <BlogListView />
         </View>
       </>
@@ -254,7 +282,6 @@ function Profile({route}): React.JSX.Element {
   const userSignOut = () => {
     signOutUser?.();
   };
-
   const UserProfileView = () => {
     return (
       <>
@@ -281,6 +308,7 @@ function Profile({route}): React.JSX.Element {
           <View style={styles.subContainer1} />
 
           <UserProfileDetailsView />
+          <TabView />
           <BlogListView />
         </View>
       </>
@@ -326,15 +354,18 @@ function Profile({route}): React.JSX.Element {
   const CelebrityProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner2}>
-        <Image
-          source={
-            profileInfo?.profile_pic_uri
-              ? {uri: profileInfo?.profile_pic_uri}
-              : PNG.BlogPlaceHolder
-          }
-          style={styles.profileImage2}
-          resizeMode="cover"
-        />
+        {!!profileInfo?.profile_pic_uri ? (
+          <Image
+            source={{uri: profileInfo?.profile_pic_uri}}
+            style={styles.profileImage2}
+            resizeMode="cover"
+          />
+        ) : (
+          <ProfilePlaceholder
+            height={pixelRatioLayoutSize(98)}
+            width={pixelRatioLayoutSize(102)}
+          />
+        )}
         <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
         <Text style={styles.desc2}>
           {profileInfo?.about_me ?? 'About - Not Provided'}
@@ -378,6 +409,9 @@ function Profile({route}): React.JSX.Element {
       </View>
     );
   };
+  const LoaderView = ({style}) => {
+    return <AppLoader containerStyle={style ?? undefined} />;
+  };
   return (
     <SafeAreaView
       style={[
@@ -388,18 +422,30 @@ function Profile({route}): React.JSX.Element {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
-      <ScrollView>
-        {profileInfo?.user_id == state.user_id ? (
-          <UserProfileView />
-        ) : (
-          <CelebrityProfileView />
-        )}
-      </ScrollView>
+      {!profileLoader ? (
+        <ScrollView>
+          {profileInfo?.user_id == state.user_id ? (
+            <UserProfileView />
+          ) : (
+            <CelebrityProfileView />
+          )}
+        </ScrollView>
+      ) : (
+        <LoaderView style={{flex: 1}} />
+      )}
       {!isCelebrity && isDrawerOpen && (
         <MenuDrawer
+          isDrawerOpen={isDrawerOpen}
           toggleDrawer={toggleDrawer}
           signOut={userSignOut}
           // animationStyles={{transform: [{translateX}]}}
+        />
+      )}
+      {!!appModalData.isVisible && (
+        <AppMessageModal
+          message={appModalData?.message}
+          isModalVisible={appModalData.isVisible}
+          dismissModal={() => setAppModalData({isVisible: false, message: ''})}
         />
       )}
     </SafeAreaView>
@@ -407,4 +453,3 @@ function Profile({route}): React.JSX.Element {
 }
 
 export default Profile;
-

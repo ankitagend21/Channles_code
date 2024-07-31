@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {TouchableOpacity, View} from 'react-native';
 import {Button, Menu, Divider, PaperProvider} from 'react-native-paper';
-import {Hide, Options, Report, UnFollow} from '../../assets';
+import {Bin, Hide, Options, Report, UnFollow} from '../../assets';
 import styles from './styles';
 import {COLORS} from '../../../utils/theme';
 type MenuProps = {
@@ -94,7 +94,7 @@ const MenuComponent = ({
         )}
         {isDeleteButton && (
           <Menu.Item
-            leadingIcon={Hide}
+            leadingIcon={Bin}
             onPress={() => {
               closeMenu();
               deleteBlog?.();

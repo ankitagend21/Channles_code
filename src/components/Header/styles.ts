@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     paddingLeft: pixelRatioLayoutSize(18),
     paddingRight: pixelRatioLayoutSize(22),
     backgroundColor: COLORS.White,
-    zIndex: 1000,
+    zIndex: 500,
     ...(Platform.OS == 'ios'
       ? {
           shadowColor: 'rgba(0,0,0, .3)',

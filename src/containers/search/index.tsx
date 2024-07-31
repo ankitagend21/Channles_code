@@ -29,7 +29,7 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import {Header} from '../../components';
+import {AppLoader, Header} from '../../components';
 import {PNG, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
@@ -39,7 +39,10 @@ function SearchScreen(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [searchKey, setSearchKey] = useState('');
+  const [pageNo, setPageNo] = useState(1);
   const [searchResult, setSearchResult] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(1);
   const [people, setPeople] = useState([
     {
       blogger_id: 1590254,
@@ -125,20 +128,51 @@ function SearchScreen(): React.JSX.Element {
       category_id: 0,
     },
   ]);
+  const [refreshing, setRefreshing] = useState(false);
+
   const keyExtractor = (item: LikeInterface) => item.id;
-  const filterPeople = () => {
+
+  const successCallback = no_more_record => {
+    setIsNoMoreRecord(no_more_record);
+  };
+  const filterPeople = (page = pageNo) => {
     /**
-     * API call for search here
      * Call api only when search key has a minimum length of 2
      */
-
-    searchBlogger({searchKey});
+    setPageNo(page);
+    setIsLoading(true);
+    searchBlogger({searchKey, page_no: page, callback: successCallback});
   };
   useEffect(() => {
-    if (searchKey?.length > 1) filterPeople();
+    if (searchKey?.length > 1) {
+      setPageNo(1);
+      setSearchResult([]);
+      filterPeople(1);
+    } else if (searchKey == '') {
+      setPageNo(1);
+      setSearchResult([]);
+    }
   }, [searchKey]);
+  const handleRefresh = () => {
+    setRefreshing(true);
+    setPageNo(1);
+    filterPeople(1);
+    setRefreshing(false);
+  };
+
+  const handleLoadMore = () => {
+    setPageNo(pageNo + 1);
+    filterPeople(pageNo + 1);
+  };
   useEffect(() => {
-    setSearchResult(state.bloggerSearchResult);
+    setSearchResult(
+      pageNo === 1
+        ? state.bloggerSearchResult
+        : [...searchResult, ...state.bloggerSearchResult],
+    );
+    // setSearchResult(state.bloggerSearchResult);
+
+    setIsLoading(false);
   }, [state.bloggerSearchResult]);
   const navigateToCelebProfile = (blogger_id: any) => {
     navigation.navigate('CelebProfile', {
@@ -192,18 +226,37 @@ function SearchScreen(): React.JSX.Element {
           style={styles.searhcKeyStyle}
         />
       </View>
-      {searchKey?.length > 1 && searchResult?.length > 0 && (
+      {searchKey?.length > 1 && (
         <View style={styles.searchListContainer}>
           <FlatList
             keyboardShouldPersistTaps="always"
             data={searchResult}
             keyExtractor={keyExtractor}
             overScrollMode="never"
+            ListEmptyComponent={
+              !isLoading &&
+              !refreshing && (
+                <View style={STYLES.alignCenterBoth}>
+                  <Image
+                    source={PNG.SearchPlaceHolder}
+                    style={styles.placeholderStyle}
+                  />
+                  <Text style={styles.placeholderTitleStyle}>
+                    No user found
+                  </Text>
+                </View>
+              )
+            }
             ListFooterComponent={
-              <View style={{height: pixelRatioLayoutSize(60), width: '100%'}} />
+              <View style={{height: pixelRatioLayoutSize(70), width: '100%'}} />
             }
             renderItem={renderSearchResultItems}
+            onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+            onEndReachedThreshold={0.5}
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
           />
+          {isLoading && <AppLoader />}
         </View>
       )}
     </SafeAreaView>

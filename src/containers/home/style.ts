@@ -12,6 +12,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS[25],
   },
+  loaderStyle: {
+   },
   listContainerStyle: {},
   divider: {
     height: 1,
@@ -46,7 +48,7 @@ const styles = StyleSheet.create({
     // borderColor: 'yellow',
     // borderWidth: 1,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   addButtonBorder: {
     position: 'absolute',
@@ -60,7 +62,7 @@ const styles = StyleSheet.create({
   addButtonText: {
     ...FONTS.Poppins_500_16,
     color: COLORS[25],
-    transform: [{ rotate: '270deg'}]
+    transform: [{rotate: '270deg'}],
   },
 });
 export default styles;
