@@ -47,7 +47,25 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS[50],
     borderColor: COLORS[100],
     marginBottom: pixelRatioLayoutSize(19),
+    paddingHorizontal: pixelRatioLayoutSize(15),
+    paddingVertical: pixelRatioLayoutSize(10),
   },
- 
+  cameraButton:{
+    ...STYLES.alignCenterBoth,
+    backgroundColor: COLORS[25],
+    width: pixelRatioLayoutSize(95),
+    height: '100%',
+    // backgroundColor: 'orange',
+    // borderRadius: 5,
+    borderWidth: 1,
+    borderColor: COLORS[100],
+    // marginHorizontal: pixelRatioLayoutSize(10),
+    paddingHorizontal: pixelRatioLayoutSize(17),
+    paddingVertical: pixelRatioLayoutSize(14),
+  },
+  imageContainer: {
+    height: '100%',
+    width: '100%',
+  }
 });
 export default styles;
