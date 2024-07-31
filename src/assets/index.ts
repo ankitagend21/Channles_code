@@ -40,10 +40,13 @@ export {default as Patents} from '../assets/icons/drawer/patents.svg';
 export {default as Terms} from '../assets/icons/drawer/terms.svg';
 export {default as ProfileGallery} from '../assets/icons/profile/gallery.svg';
 export {default as Liked} from '../assets/icons/blog/liked.svg';
+export {default as ProfilePlaceholder} from '../assets/icons/profile/profile_placeholder.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),
   BlogPlaceHolder: require('../assets/img/blog_placeholder.png'),
+  NoInternetPlaceHolder: require('../assets/img/no_internet_placeholder.png'),
+  SearchPlaceHolder: require('../assets/img/search_not_found.png'),
   SignInPlaceHolder: require('../assets/img/signin_placeholder.png'),
   AudioFrame: require('../assets/img/audio_frame.png'),
 };
