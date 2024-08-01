@@ -144,6 +144,7 @@ export const KirusaProvider = ({children}: any) => {
           });
           if (res) {
             if (res.blog_msgs) {
+              // alert(JSON.stringify(res))
               callback?.(res.no_more_record);
               data?.type == 'user_blog'
                 ? dispatch({

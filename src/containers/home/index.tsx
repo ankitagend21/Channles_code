@@ -23,7 +23,7 @@ const Home = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
-  const [isNoMoreRecord, setIsNoMoreRecord] = useState(1);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
 
   const isDarkMode = useColorScheme() === 'dark';
   const [blogs, setBlogs] = useState([]);
@@ -32,6 +32,10 @@ const Home = () => {
   useEffect(() => {
     reloadBlogs(1);
   }, []);
+
+  const successCallback = no_more_record => {
+    setIsNoMoreRecord(no_more_record);
+  };
   const blogFetchErrorCallback = () => {
     setBlogLoader(false);
   };
@@ -39,11 +43,13 @@ const Home = () => {
     setBlogLoader(true);
     fetchBlogs?.({
       errorCalback: blogFetchErrorCallback,
-      page_no: pageNo,
+      page_no: page,
+      callback: successCallback,
     });
   };
   useEffect(() => {
-    setBlogs(state.blogs);
+    setBlogs(pageNo === 1 ? state.blogs : [...blogs, ...state.blogs]);
+    // setBlogs(state.blogs);
     setBlogLoader(false);
   }, [state.blogs]);
   const setUpdatedBlogs = (value: object, j: number) => {
@@ -82,7 +88,7 @@ const Home = () => {
         data={blogs}
         overScrollMode="never"
         onEndReached={!isNoMoreRecord ? handleLoadMore : null}
-        onEndReachedThreshold={0.5}
+        onEndReachedThreshold={0.001}
         refreshing={refreshing}
         onRefresh={handleRefresh}
         renderItem={renderBlogs}

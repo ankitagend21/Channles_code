@@ -162,7 +162,7 @@ function SearchScreen(): React.JSX.Element {
 
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
-    filterPeople(pageNo + 1);
+     filterPeople(pageNo + 1);
   };
   useEffect(() => {
     setSearchResult(
