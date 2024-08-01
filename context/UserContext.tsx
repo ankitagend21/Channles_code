@@ -391,6 +391,63 @@ export const KirusaProvider = ({children}: any) => {
           logError('uploadProfilePic error' + error);
         }
       },
+      postTextBlog: async (data: any) => {
+        try {
+          let callback = data?.callback ?? null;
+          delete data.callback;
+
+          const res = await Api({
+            cmd: SEND_TEXT_BLOG,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            ...data,
+          },
+          {
+            'emoji': true,
+          });
+
+          if (!!res && callback !== null) {
+            console.log('postTextBlog res:- ', JSON.stringify(res));
+            callback(res);
+          }
+        } catch (error) {
+          logError('postTextBlog error' + error);
+        }
+      },
+      postImageBlog: async (data: any) => {
+        try {
+          let callback = data?.callback ?? null;
+          delete data.callback;
+
+          const formData = new FormData();
+          formData.append('data', {
+            uri: data.uri,
+            name: data.fileName,
+            type: data.type,
+          });
+
+          const res = await Api({
+            cmd: SEND_IMAGE_BLOG,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            msg_type: "i",
+          },
+          {
+            'Content-Type': 'multipart/form-data',
+          },
+          true,
+          formData);
+
+          if (!!res && callback !== null) {
+            console.log('postImageBlog res:- ', JSON.stringify(res));
+            callback(res);
+          }
+        } catch (error) {
+          logError('postImageBlog error' + error);
+        }
+      },
     };
   }, []);
 

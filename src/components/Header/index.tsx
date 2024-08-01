@@ -59,7 +59,7 @@ const index = ({
       </Text>
       {isRightIconEnabled &&
         (!!primaryButtonTitle ? (
-          <Text style={styles.postButtonTitle}>{primaryButtonTitle}</Text>
+          <Text onPress={primaryButtonPress} style={styles.postButtonTitle}>{primaryButtonTitle}</Text>
         ) : (
           !!PrimaryButtonIcon && 
           <TouchableOpacity onPress={primaryButtonPress} style={{paddingLeft: 15, paddingVertical: 5}}>
