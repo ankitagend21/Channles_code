@@ -135,12 +135,14 @@ export const KirusaProvider = ({children}: any) => {
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
             blogger_id: data?.blogger_id,
             iv_user_id: 11921400,
-            last_blog_id: 19119283,
             fetch_pic_uri_type: '1',
             page_size: PAGINATION_BLOG_PAGE_SIZE,
             page_no: data.page_no,
             dt_sort_order: data?.dt_sort_order,
             image_base64: false,
+            fetch_blog_deleted: false,
+
+            ...data,
           });
           if (res) {
             if (res.blog_msgs) {
@@ -397,16 +399,18 @@ export const KirusaProvider = ({children}: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          const res = await Api({
-            cmd: SEND_TEXT_BLOG,
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            ...data,
-          },
-          {
-            'emoji': true,
-          });
+          const res = await Api(
+            {
+              cmd: SEND_TEXT_BLOG,
+              iv_user_id: 11921400,
+              user_secure_key:
+                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              ...data,
+            },
+            {
+              emoji: true,
+            },
+          );
 
           if (!!res && callback !== null) {
             console.log('postTextBlog res:- ', JSON.stringify(res));
@@ -428,18 +432,20 @@ export const KirusaProvider = ({children}: any) => {
             type: data.type,
           });
 
-          const res = await Api({
-            cmd: SEND_IMAGE_BLOG,
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            msg_type: "i",
-          },
-          {
-            'Content-Type': 'multipart/form-data',
-          },
-          true,
-          formData);
+          const res = await Api(
+            {
+              cmd: SEND_IMAGE_BLOG,
+              iv_user_id: 11921400,
+              user_secure_key:
+                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              msg_type: 'i',
+            },
+            {
+              'Content-Type': 'multipart/form-data',
+            },
+            true,
+            formData,
+          );
 
           if (!!res && callback !== null) {
             console.log('postImageBlog res:- ', JSON.stringify(res));

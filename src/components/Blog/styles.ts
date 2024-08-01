@@ -7,6 +7,14 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  blogTextStyle: {
+    marginTop: pixelRatioLayoutSize(66),
+    marginBottom: pixelRatioLayoutSize(9),
+    color: COLORS[800],
+    textAlign: 'justify',
+    marginLeft: pixelRatioLayoutSize(22),
+    marginRight: pixelRatioLayoutSize(6),
+  },
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -70,6 +78,10 @@ const styles = StyleSheet.create({
   },
   imageStyle: {
     height: pixelRatioLayoutSize(374),
+    width: '100%',
+  },
+  textBlogContainer: {
+    minHeight: pixelRatioLayoutSize(110),
     width: '100%',
   },
   detailsContainer: {

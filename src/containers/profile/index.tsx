@@ -147,13 +147,24 @@ function Profile({route}): React.JSX.Element {
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
       dt_sort_order: type ?? undefined,
       page_no: page,
+      fetch_profile_posted: bloggerId ? true : undefined,
       errorCallback: blogFetchErrorCallback,
       callback: successCallback,
     });
+    console.log(
+      JSON.stringify({
+        blogger_id: bloggerId,
+        type: isCelebrity ? 'celeb_blog' : 'user_blog',
+        dt_sort_order: type ?? undefined,
+        page_no: page,
+        fetch_profile_posted: bloggerId ? true : undefined, //true=> to fetch his blogs
+        errorCallback: blogFetchErrorCallback,
+        callback: successCallback,
+      }),
+    );
   };
   useEffect(() => {
     setBlogLoader(false);
-
     if (isCelebrity)
       setBlogs(
         pageNo === 1 ? state.celebBlogs : [...blogs, ...state.celebBlogs],
@@ -210,6 +221,7 @@ function Profile({route}): React.JSX.Element {
       item.isSelected = false;
     });
     tabs[index].isSelected = true;
+    setBlogs([]);
     getBlogs?.(1, tabs[index].order_type);
     setTabItems(tabs);
   };
@@ -275,7 +287,7 @@ function Profile({route}): React.JSX.Element {
               : COLORS[100],
           }}
           ItemSeparatorComponent={<View style={styles.divider} />}
-          ListEmptyComponent={<EmptyView />}
+          ListEmptyComponent={!blogLoader && <EmptyView />}
           ListFooterComponent={
             <LoaderView style={{flex: 1, backgrounColor: 'Red'}} />
           }

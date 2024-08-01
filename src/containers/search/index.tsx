@@ -30,7 +30,7 @@ import {
 } from '../../../utils/theme';
 import styles from './style';
 import {AppLoader, Header} from '../../components';
-import {PNG, Search} from '../../assets';
+import {Close, PNG, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
 
@@ -43,91 +43,7 @@ function SearchScreen(): React.JSX.Element {
   const [searchResult, setSearchResult] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(1);
-  const [people, setPeople] = useState([
-    {
-      blogger_id: 1590254,
-      login_id: '233209343464',
-      first_name: ' Jackson',
-      display_name: ' Jackson',
-      followers_cnt: 0,
-      followings_cnt: 2,
-      vobolo_cnt: 0,
-      country_name: 'Ghana',
-      profile_picture_URI:
-        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic.jpg',
-      profile_picture_thumbnail_URI:
-        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
-      profile_folder_name: '0182/',
-      public_profile: true,
-      group_id: 0,
-      follow_status: 'F',
-      sub_from_web: false,
-      category_id: 0,
-    },
-    {
-      blogger_id: 34686189,
-      login_id: '243971841037',
-      first_name: ' JACKSON',
-      display_name: ' JACKSON',
-      followers_cnt: 0,
-      followings_cnt: 0,
-      vobolo_cnt: 0,
-      country_name: 'DR Congo',
-      profile_picture_URI:
-        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic.jpg',
-      profile_picture_thumbnail_URI:
-        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
-      profile_folder_name: '1252/',
-      locationCityName: '',
-      public_profile: true,
-      group_id: 0,
-      follow_status: 'F',
-      sub_from_web: false,
-      category_id: 0,
-    },
-    {
-      blogger_id: 34688174,
-      login_id: '2348098440689',
-      first_name: ' Jackson',
-      display_name: ' Jackson',
-      profile_picture_name: '34688174_1503650428259.jpg',
-      followers_cnt: 0,
-      followings_cnt: 0,
-      vobolo_cnt: 0,
-      country_name: 'Nigeria',
-      profile_picture_URI:
-        'https://channels.kirusa.com/vobolo/profile-images/7241/34688174_1503650428259.jpg',
-      profile_picture_thumbnail_URI:
-        'https://channels.kirusa.com/vobolo/thumbnails/7241/34688174_1503650428259.jpg',
-      profile_folder_name: '7241/',
-      locationCityName: 'Abia',
-      public_profile: true,
-      group_id: 0,
-      follow_status: 'F',
-      sub_from_web: false,
-      category_id: 0,
-    },
-    {
-      blogger_id: 36043820,
-      login_id: '233541563735',
-      first_name: ' jackson',
-      display_name: ' jackson',
-      followers_cnt: 0,
-      followings_cnt: 0,
-      vobolo_cnt: 0,
-      country_name: 'Ghana',
-      profile_picture_URI:
-        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic.jpg',
-      profile_picture_thumbnail_URI:
-        'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
-      profile_folder_name: '5154/',
-      public_profile: true,
-      group_id: 0,
-      follow_status: 'F',
-      sub_from_web: false,
-      category_id: 0,
-    },
-  ]);
+
   const [refreshing, setRefreshing] = useState(false);
 
   const keyExtractor = (item: LikeInterface) => item.id;
@@ -162,7 +78,7 @@ function SearchScreen(): React.JSX.Element {
 
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
-     filterPeople(pageNo + 1);
+    filterPeople(pageNo + 1);
   };
   useEffect(() => {
     setSearchResult(
@@ -195,8 +111,8 @@ function SearchScreen(): React.JSX.Element {
         style={styles.profileDetailsContainer}>
         <Image
           source={
-            item.profile_picture_URI
-              ? {uri: item.profile_picture_URI}
+            item.profile_picture_thumbnail_URI
+              ? {uri: item.profile_picture_thumbnail_URI}
               : PNG.BlogPlaceHolder
           }
           resizeMode="cover"
@@ -225,6 +141,9 @@ function SearchScreen(): React.JSX.Element {
           placeholder=""
           style={styles.searhcKeyStyle}
         />
+        {/* <TouchableOpacity>
+          <Close color={COLORS.KPrimary}/>
+        </TouchableOpacity> */}
       </View>
       {searchKey?.length > 1 && (
         <View style={styles.searchListContainer}>

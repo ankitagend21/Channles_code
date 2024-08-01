@@ -173,19 +173,28 @@ const Blog: React.FC<BlogProps> = ({
     });
     setConfirmationModalVisibility(true);
   };
+  const convertSecondsToMinutes = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds
+      .toString()
+      .padStart(2, '0')}`;
+  };
   // console.log(JSON.parse(blogItem.msg_content))
   return (
     <View style={[styles.container, containerStyle]}>
       {blogItem?.msg_content_type == IMAGE_TYPE ? (
         <Image
           source={
-            blogItem?.profile_picture_URI
-              ? {uri: blogItem?.profile_picture_URI}
-              : PNG.BlogPlaceHolder
+            blogItem?.pic_uri ? {uri: blogItem?.pic_uri} : PNG.BlogPlaceHolder
           }
           style={styles.imageStyle}
           resizeMode="cover"
         />
+      ) : blogItem?.msg_content_type == TEXT_TYPE ? (
+        <View style={[styles.textBlogContainer]}>
+          <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
+        </View>
       ) : (
         <Video
           paused={false}
@@ -205,17 +214,39 @@ const Blog: React.FC<BlogProps> = ({
           style={styles.profileDetailsSubContainer}>
           <Image
             source={
-              blogItem?.blog_imge
-                ? {uri: blogItem?.blog_imge}
+              blogItem?.profile_picture_thumbnail_URI
+                ? {uri: blogItem?.profile_picture_thumbnail_URI}
                 : PNG.BlogPlaceHolder
             }
             resizeMode="cover"
             style={styles.profileImageStyle}
           />
           <View style={styles.profileNameContainer}>
-            <Text style={[styles.name]}>{blogItem?.blogger_display_name}</Text>
+            <Text
+              style={[
+                styles.name,
+                {
+                  color:
+                    blogItem.msg_content_type == TEXT_TYPE
+                      ? COLORS[900]
+                      : COLORS[50],
+                },
+              ]}>
+              {blogItem?.blogger_display_name}
+            </Text>
             {!!blogItem?.duration && (
-              <Text style={[styles.duration]}>{blogItem?.duration}</Text>
+              <Text
+                style={[
+                  styles.duration,
+                  {
+                    color:
+                      blogItem.msg_content_type == TEXT_TYPE
+                        ? COLORS[900]
+                        : COLORS[50],
+                  },
+                ]}>
+                {convertSecondsToMinutes(blogItem?.duration)} Mins
+              </Text>
             )}
           </View>
         </TouchableOpacity>
@@ -264,7 +295,7 @@ const Blog: React.FC<BlogProps> = ({
           </TouchableOpacity>
         </View>
 
-        <Text style={[styles.time]}>{blogItem?.posted_on}</Text>
+        <Text style={[styles.time]}>{blogItem?.posted_on} days ago</Text>
       </View>
       <View style={styles.detailsContainer}>
         <TouchableOpacity
@@ -274,8 +305,8 @@ const Blog: React.FC<BlogProps> = ({
             return (
               <Image
                 source={
-                  blogItem?.profile_picture_URI
-                    ? {uri: blogItem?.profile_picture_URI}
+                  blogItem?.profile_picture_thumbnail_URI
+                    ? {uri: blogItem?.profile_picture_thumbnail_URI}
                     : PNG.BlogPlaceHolder
                 }
                 style={styles.likesGroupImageStyle}
@@ -313,8 +344,8 @@ const Blog: React.FC<BlogProps> = ({
       <View style={styles.commentsContainer}>
         <Image
           source={
-            blogItem?.comments?.[0]?.profile_picture_URI
-              ? {uri: blogItem?.comments?.[0]?.profile_picture_URI}
+            blogItem?.comments?.[0]?.profile_picture_thumbnail_URI
+              ? {uri: blogItem?.comments?.[0]?.profile_picture_thumbnail_URI}
               : PNG.BlogPlaceHolder
           }
           resizeMode="cover"
