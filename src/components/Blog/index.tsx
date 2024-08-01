@@ -91,6 +91,9 @@ const Blog: React.FC<BlogProps> = ({
       type: LIKE_TYPE,
       blog_id: blogItem?.msg_id,
     });
+    let newBlogItem = {...blogItem};
+    newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
+    setBlogItem?.(newBlogItem, blogIndex);
   };
   const shareBlog = () => {
     createBlogActivities({

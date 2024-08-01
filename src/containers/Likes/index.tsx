@@ -127,6 +127,7 @@ const Likes = ({route}) => {
       blogger_id,
     });
   };
+  
   const renderLikes = ({item, index}) => {
     return (
       <View style={styles.profileDetailsContainer}>

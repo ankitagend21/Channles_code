@@ -172,7 +172,11 @@ function Profile({route}): React.JSX.Element {
     else
       setBlogs(pageNo === 1 ? state.userBlogs : [...blogs, ...state.userBlogs]);
   }, [state.celebBlogs, state.userBlogs]);
-
+  const setUpdatedBlogs = (value: object, j: number) => {
+    const updatedBlogs = [...blogs];
+    updatedBlogs.splice(j, 1, value);
+    setBlogs(updatedBlogs);
+  };
   const toggleDrawer = () => {
     setIsDrawerOpen(!isDrawerOpen);
   };
@@ -257,7 +261,7 @@ function Profile({route}): React.JSX.Element {
     return (
       <Blog
         blogItem={item}
-        setBlogItem={() => {}}
+        setBlogItem={setUpdatedBlogs}
         containerStyle={styles.blogContainerStyle}
       />
     );
