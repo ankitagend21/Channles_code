@@ -23,7 +23,7 @@ import {
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {KirusaContext} from '../../../context/UserContext';
-import {COMMENT_TYPE} from '../../../utils/constants.json';
+import {COMMENT_TYPE, TEXT_TYPE} from '../../../utils/constants.json';
 
 const Comments = ({route}) => {
   const {fetchBlogActivities, createBlogActivities, state, getProfileInfo} =
@@ -33,6 +33,7 @@ const Comments = ({route}) => {
   const blogItem = route.params.blogItem;
   const blogIndex = route.params.blogIndex;
   const [pageNo, setPageNo] = useState(1);
+  const [profileInfo, setProfileInfo] = useState(null);
   const [commetnsLoader, setCommetnsLoader] = useState(false);
   const [isCreatingComment, setIsCreatingComment] = useState(false);
   const [replies, setReplies] = useState([
@@ -201,18 +202,25 @@ const Comments = ({route}) => {
   }, []);
   const fetchComments = (page: number = pageNo) => {
     setCommetnsLoader(true);
-    fetchBlogActivities?.({type: COMMENT_TYPE, blog_id: blogItem.msg_id});
+    fetchBlogActivities?.({
+      type: COMMENT_TYPE,
+      blog_id: blogItem.msg_id,
+    });
   };
   useEffect(() => {
-    // setCommets(state.blogComments);
+    setCommets(state.blogComments);
     setCommetnsLoader(false);
   }, [state.blogComments]);
+  useEffect(() => {
+    setProfileInfo(state.profileData);
+  }, [state?.profileData]);
   const createComment = () => {
     setIsCreatingComment(true);
     createBlogActivities({
       type: COMMENT_TYPE,
       comment: reply,
       blog_id: blogItem?.msg_id,
+      comment_type: TEXT_TYPE,
       callback: successCallback,
     });
   };
@@ -270,6 +278,7 @@ const Comments = ({route}) => {
           blogItem={blogItem}
           blogIndex={blogIndex}
           setBlogItem={() => {}}
+          disableComment={true}
         />
         <View style={styles.divider} />
         <View style={styles.commentsSectionContainer}>
@@ -308,9 +317,9 @@ const Comments = ({route}) => {
           ListFooterComponent={<View style={styles.repliesFooter} />}
         />
         <View style={styles.profileDetailsContainer1}>
-          {state?.profileData?.profile_pic_uri ? (
+          {profileInfo?.profile_pic_uri ? (
             <Image
-              source={state?.profileData?.profile_pic_uri}
+              source={{uri: profileInfo?.profile_pic_uri}}
               resizeMode="cover"
               style={styles.replyProfileImageStyle}
             />

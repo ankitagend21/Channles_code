@@ -45,6 +45,7 @@ type BlogProps = {
   containerStyle?: ViewStyle;
   blogItem?: object;
   blogIndex?: number;
+  disableComment?: boolean;
   setBlogItem: Function;
 };
 
@@ -53,6 +54,7 @@ const Blog: React.FC<BlogProps> = ({
   blogItem,
   setBlogItem,
   blogIndex,
+  disableComment,
 }) => {
   const {state, createBlogActivities, followOrUnFollowBlogger} =
     useContext(KirusaContext);
@@ -346,7 +348,7 @@ const Blog: React.FC<BlogProps> = ({
             </Text>
           )}
         </Text>
-        {blogItem?.comment_cnt > 0 && (
+        {blogItem?.comment_cnt > 0 && !disableComment && (
           <Text
             style={[styles.viewComments]}
             onPress={() => {
@@ -356,39 +358,41 @@ const Blog: React.FC<BlogProps> = ({
           </Text>
         )}
       </View>
-      <View style={styles.commentsContainer}>
-        {blogItem?.comments?.[0]?.profile_picture_thumbnail_URI ? (
-          <Image
-            source={{
-              uri: blogItem?.comments?.[0]?.profile_picture_thumbnail_URI,
-            }}
-            resizeMode="cover"
-            style={styles.commentProfileImageStyle}
-          />
-        ) : (
-          <View
-            style={[
-              styles.commentProfileImageStyle,
-              styles.profileImagePlaceholder,
-            ]}>
-            <ProfilePlaceholder
-              height={pixelRatioLayoutSize(33)}
-              width={pixelRatioLayoutSize(33)}
+      {!disableComment && (
+        <View style={styles.commentsContainer}>
+          {blogItem?.comments?.[0]?.profile_picture_thumbnail_URI ? (
+            <Image
+              source={{
+                uri: blogItem?.comments?.[0]?.profile_picture_thumbnail_URI,
+              }}
+              resizeMode="cover"
+              style={styles.commentProfileImageStyle}
             />
+          ) : (
+            <View
+              style={[
+                styles.commentProfileImageStyle,
+                styles.profileImagePlaceholder,
+              ]}>
+              <ProfilePlaceholder
+                height={pixelRatioLayoutSize(33)}
+                width={pixelRatioLayoutSize(33)}
+              />
+            </View>
+          )}
+          <View style={styles.profileNameContainer}>
+            <Text style={[styles.commentName]}>
+              {blogItem?.comments?.[0]?.name}
+            </Text>
+            <Text style={[styles.commentValue]}>
+              {blogItem?.comments?.[0]?.comment}
+            </Text>
           </View>
-        )}
-        <View style={styles.profileNameContainer}>
-          <Text style={[styles.commentName]}>
-            {blogItem?.comments?.[0]?.name}
-          </Text>
-          <Text style={[styles.commentValue]}>
-            {blogItem?.comments?.[0]?.comment}
+          <Text style={[styles.commentPostedTime]}>
+            {blogItem?.comments?.[0]?.time}
           </Text>
         </View>
-        <Text style={[styles.commentPostedTime]}>
-          {blogItem?.comments?.[0]?.time}
-        </Text>
-      </View>
+      )}
       {confirmationModalVisibility && (
         <AppConfirmationModal
           dismissModal={() => setConfirmationModalVisibility(false)}
