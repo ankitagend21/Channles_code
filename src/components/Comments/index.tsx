@@ -37,7 +37,7 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
   return (
     <>
       <View style={styles.profileDetailsContainer}>
-        {!comment.profile_picture_URI ? (
+        {!comment.profile_picture_thumbnail_URI ? (
           <View
             style={[
               styles.commentProfileImageStyle,
@@ -50,7 +50,7 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
           </View>
         ) : (
           <Image
-            source={{uri: comment.profile_picture_URI}}
+            source={{uri: comment.profile_picture_thumbnail_URI}}
             resizeMode="cover"
             style={styles.commentProfileImageStyle}
           />

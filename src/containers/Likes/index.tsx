@@ -117,15 +117,15 @@ const Likes = ({route}) => {
   const renderLikes = ({item, index}) => {
     return (
       <View style={styles.profileDetailsContainer}>
-        <Image
+       { <Image
           source={
-            item.profile_picture_URI
-              ? {uri: item.profile_picture_URI}
+            item.profile_picture_thumbnail_URI
+              ? {uri: item.profile_picture_thumbnail_URI}
               : PNG.BlogPlaceHolder
           }
           resizeMode="cover"
           style={styles.likeProfileImageStyle}
-        />
+        />}
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
             <Text style={[styles.name]}>{item.blogger_display_name}</Text>

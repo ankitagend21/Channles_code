@@ -7,6 +7,11 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  profileImagePlaceholder: {
+    backgroundColor: COLORS.White,
+    overflow: 'hidden',
+    borderRadius: 20,
+  },
   blogTextStyle: {
     marginTop: pixelRatioLayoutSize(66),
     marginBottom: pixelRatioLayoutSize(9),

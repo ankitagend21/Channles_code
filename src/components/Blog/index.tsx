@@ -19,9 +19,10 @@ import {
   Mute,
   Options,
   PNG,
+  ProfilePlaceholder,
   Repost,
 } from '../../assets';
-import {COLORS, STYLES} from '../../../utils/theme';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {Menu} from '../../components';
 import {
@@ -212,15 +213,24 @@ const Blog: React.FC<BlogProps> = ({
         <TouchableOpacity
           onPress={navigateToCelebProfile}
           style={styles.profileDetailsSubContainer}>
-          <Image
-            source={
-              blogItem?.profile_picture_thumbnail_URI
-                ? {uri: blogItem?.profile_picture_thumbnail_URI}
-                : PNG.BlogPlaceHolder
-            }
-            resizeMode="cover"
-            style={styles.profileImageStyle}
-          />
+          {blogItem?.profile_picture_thumbnail_URI ? (
+            <Image
+              source={{uri: blogItem?.profile_picture_thumbnail_URI}}
+              resizeMode="cover"
+              style={styles.profileImageStyle}
+            />
+          ) : (
+            <View
+              style={[
+                styles.profileImageStyle,
+                styles.profileImagePlaceholder,
+              ]}>
+              <ProfilePlaceholder
+                height={pixelRatioLayoutSize(39)}
+                width={pixelRatioLayoutSize(39)}
+              />
+            </View>
+          )}
           <View style={styles.profileNameContainer}>
             <Text
               style={[
