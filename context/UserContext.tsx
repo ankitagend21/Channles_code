@@ -252,6 +252,8 @@ export const KirusaProvider = ({children}: any) => {
         console.log('Signing in with datkkka:', data);
       },
       createBlogActivities: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
         try {
           const res = await Api({
             cmd: BLOG_ACTIVITY,
@@ -261,11 +263,12 @@ export const KirusaProvider = ({children}: any) => {
             iv_user_id: 11921400,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            ...data,
           });
           if (res) {
             console.log(JSON.stringify(res));
-            if (data.callback) {
-              data.callback?.();
+            if (callback) {
+              callback?.();
             }
           }
         } catch (error) {

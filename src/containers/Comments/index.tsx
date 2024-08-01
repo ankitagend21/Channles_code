@@ -12,19 +12,29 @@ import {
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
-import {Blog, CommentsComponent, Header} from '../../components';
-import {ArrowBack, Microphone, PNG, Send} from '../../assets';
+import {AppLoader, Blog, CommentsComponent, Header} from '../../components';
+import {
+  ArrowBack,
+  Microphone,
+  PNG,
+  ProfilePlaceholder,
+  Send,
+} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {KirusaContext} from '../../../context/UserContext';
 import {COMMENT_TYPE} from '../../../utils/constants.json';
 
 const Comments = ({route}) => {
-  const {fetchBlogActivities, state} = useContext(KirusaContext);
+  const {fetchBlogActivities, createBlogActivities, state, getProfileInfo} =
+    useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const blogItem = route.params.blogItem;
   const blogIndex = route.params.blogIndex;
+  const [pageNo, setPageNo] = useState(1);
+  const [commetnsLoader, setCommetnsLoader] = useState(false);
+  const [isCreatingComment, setIsCreatingComment] = useState(false);
   const [replies, setReplies] = useState([
     {message: 'Hi'},
     {message: 'Hello'},
@@ -184,17 +194,42 @@ const Comments = ({route}) => {
       activity_date_long: 1721859064000,
     },
   ]);
+
   useEffect(() => {
-    fetchBlogActivities?.({type: COMMENT_TYPE, blog_id: blogItem.msg_id});
+    getProfileInfo?.();
+    fetchComments(1);
   }, []);
+  const fetchComments = (page: number = pageNo) => {
+    setCommetnsLoader(true);
+    fetchBlogActivities?.({type: COMMENT_TYPE, blog_id: blogItem.msg_id});
+  };
   useEffect(() => {
-    setCommets(state.blogComments);
+    // setCommets(state.blogComments);
+    setCommetnsLoader(false);
   }, [state.blogComments]);
+  const createComment = () => {
+    setIsCreatingComment(true);
+    createBlogActivities({
+      type: COMMENT_TYPE,
+      comment: reply,
+      blog_id: blogItem?.msg_id,
+      callback: successCallback,
+    });
+  };
+  const successCallback = () => {
+    setIsCreatingComment(false);
+    setReply('');
+    fetchComments(1);
+  };
   const renderReplyItem = ({item}) => {
     return (
-      <View style={styles.replyMessageStyleContainer}>
+      <TouchableOpacity
+        onPress={() => {
+          setReply(item.message);
+        }}
+        style={styles.replyMessageStyleContainer}>
         <Text style={styles.replyMessageStyle}>{item.message}</Text>
-      </View>
+      </TouchableOpacity>
     );
   };
   const keyExtractor = (item: CommentInterface) => item.id;
@@ -218,7 +253,6 @@ const Comments = ({route}) => {
   }) => {
     return <CommentsComponent comment={item} blogItem={blogItem} />;
   };
-
   return (
     <View style={styles.container}>
       <StatusBar
@@ -231,7 +265,7 @@ const Comments = ({route}) => {
         isLeftIconEnabled
         LeftIcon={ArrowBack}
       />
-      <ScrollView overScrollMode='never'>
+      <ScrollView overScrollMode="never">
         <Blog
           blogItem={blogItem}
           blogIndex={blogIndex}
@@ -260,7 +294,8 @@ const Comments = ({route}) => {
             data={comments}
             keyExtractor={keyExtractor}
             renderItem={renderComments}
-            ListEmptyComponent={<EmptyView />}
+            ListEmptyComponent={!commetnsLoader && <EmptyView />}
+            ListFooterComponent={commetnsLoader && <AppLoader />}
           />
         </View>
       </ScrollView>
@@ -270,15 +305,30 @@ const Comments = ({route}) => {
           data={replies}
           renderItem={renderReplyItem}
           style={styles.repliesListContainer}
+          ListFooterComponent={<View style={styles.repliesFooter} />}
         />
         <View style={styles.profileDetailsContainer1}>
-          <Image
-            source={PNG.BlogPlaceHolder}
-            resizeMode="cover"
-            style={styles.replyProfileImageStyle}
-          />
+          {state?.profileData?.profile_pic_uri ? (
+            <Image
+              source={state?.profileData?.profile_pic_uri}
+              resizeMode="cover"
+              style={styles.replyProfileImageStyle}
+            />
+          ) : (
+            <View
+              style={[
+                styles.replyProfileImageStyle,
+                styles.profileImagePlaceholder,
+              ]}>
+              <ProfilePlaceholder
+                height={pixelRatioLayoutSize(37)}
+                width={pixelRatioLayoutSize(37)}
+              />
+            </View>
+          )}
           <View style={styles.inputContainer}>
             <TextInput
+              editable={!isCreatingComment}
               value={reply}
               placeholder="Add a comment"
               placeholderTextColor={COLORS[700]}
@@ -291,7 +341,13 @@ const Comments = ({route}) => {
               <Microphone color={COLORS.Black} />
             </TouchableOpacity>
           </View>
-          <TouchableOpacity style={styles.sendButtonCotnainer}>
+          <TouchableOpacity
+            disabled={isCreatingComment}
+            onPress={createComment}
+            style={[
+              styles.sendButtonCotnainer,
+              {opacity: isCreatingComment ? 0.4 : 1},
+            ]}>
             <Send />
           </TouchableOpacity>
         </View>

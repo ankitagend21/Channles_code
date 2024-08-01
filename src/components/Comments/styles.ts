@@ -6,6 +6,11 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  profileImagePlaceholder: {
+    backgroundColor: COLORS.White,
+    overflow: 'hidden',
+    borderRadius: 20,
+  },
   likesCountContainer: {
     marginRight: pixelRatioLayoutSize(18),
     ...STYLES.alignCenterBoth,

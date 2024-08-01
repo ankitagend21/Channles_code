@@ -17,6 +17,7 @@ import {
   Mute,
   Options,
   PNG,
+  ProfilePlaceholder,
   Repost,
   Send,
 } from '../../assets';
@@ -36,15 +37,24 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
   return (
     <>
       <View style={styles.profileDetailsContainer}>
-        <Image
-          source={
-            comment.profile_picture_URI
-              ? {uri: comment.profile_picture_URI}
-              : PNG.BlogPlaceHolder
-          }
-          resizeMode="cover"
-          style={styles.commentProfileImageStyle}
-        />
+        {!comment.profile_picture_URI ? (
+          <View
+            style={[
+              styles.commentProfileImageStyle,
+              styles.profileImagePlaceholder,
+            ]}>
+            <ProfilePlaceholder
+              height={pixelRatioLayoutSize(33)}
+              width={pixelRatioLayoutSize(33)}
+            />
+          </View>
+        ) : (
+          <Image
+            source={{uri: comment.profile_picture_URI}}
+            resizeMode="cover"
+            style={styles.commentProfileImageStyle}
+          />
+        )}
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
             <Text style={[styles.name]}>{comment.blogger_display_name}</Text>

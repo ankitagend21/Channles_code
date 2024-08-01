@@ -7,6 +7,15 @@ import {
 } from '../../../utils/theme';
 
 export const styles = StyleSheet.create({
+  profileImagePlaceholder: {
+    backgroundColor: COLORS.White,
+    overflow: 'hidden',
+    borderRadius: 20,
+  },
+  repliesFooter: {
+    height: '100%',
+    width: pixelRatioLayoutSize(50),
+  },
   repliesListContainer: {paddingHorizontal: pixelRatioLayoutSize(15)},
   emptyViewcontainer: {
     ...STYLES.alignCenterBoth,
