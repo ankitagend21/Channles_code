@@ -20,20 +20,26 @@ import {KirusaContext} from '../../../context/UserContext';
 const Home = () => {
   const {fetchBlogs, state} = useContext(KirusaContext);
   const navigation = useNavigation();
+  const [refreshing, setRefreshing] = useState(false);
+  const [pageNo, setPageNo] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(1);
+
   const isDarkMode = useColorScheme() === 'dark';
   const [blogs, setBlogs] = useState([]);
   const [blogLoader, setBlogLoader] = useState(false);
 
   useEffect(() => {
-    reloadBlogs();
+    reloadBlogs(1);
   }, []);
   const blogFetchErrorCallback = () => {
     setBlogLoader(false);
   };
-  const reloadBlogs = () => {
+  const reloadBlogs = (page = pageNo) => {
     setBlogLoader(true);
     fetchBlogs?.({
       errorCalback: blogFetchErrorCallback,
+      page_no: pageNo,
     });
   };
   useEffect(() => {
@@ -53,7 +59,17 @@ const Home = () => {
   const goToAddNewPost = () => {
     navigation.navigate('AddPost');
   };
+  const handleRefresh = () => {
+    setRefreshing(true);
+    setPageNo(1);
+    reloadBlogs(1);
+    setRefreshing(false);
+  };
 
+  const handleLoadMore = () => {
+    setPageNo(pageNo + 1);
+    reloadBlogs(pageNo + 1);
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -64,6 +80,11 @@ const Home = () => {
 
       <FlatList
         data={blogs}
+        overScrollMode="never"
+        onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+        onEndReachedThreshold={0.5}
+        refreshing={refreshing}
+        onRefresh={handleRefresh}
         renderItem={renderBlogs}
         ItemSeparatorComponent={<View style={styles.divider} />}
         style={styles.listContainerStyle}

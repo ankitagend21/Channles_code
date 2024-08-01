@@ -32,6 +32,7 @@ import {
   COMMENT_TYPE,
   LIKE_TYPE,
   PAGINATION_SEARCH_PAGE_SIZE,
+  PAGINATION_BLOG_PAGE_SIZE,
 } from '../utils/constants.json';
 import {appReducer, initialState} from './UserReducer';
 import types from './ActionTypes';
@@ -123,7 +124,9 @@ export const KirusaProvider = ({children}: any) => {
 
       fetchBlogs: async (data?: any) => {
         console.log('BLOBOLOSL', data?.blogger_id);
+        let callback = data?.callback;
         let errorCallback = data?.errorCallback;
+        delete data.callback;
         delete data.errorCallback;
         try {
           const res = await Api({
@@ -134,12 +137,14 @@ export const KirusaProvider = ({children}: any) => {
             iv_user_id: 11921400,
             last_blog_id: 19119283,
             fetch_pic_uri_type: '1',
-            page_size: 3,
+            page_size: PAGINATION_BLOG_PAGE_SIZE,
+            page_no: data.page_no,
             dt_sort_order: data?.dt_sort_order,
             image_base64: false,
           });
           if (res) {
             if (res.blog_msgs) {
+              callback?.(res.no_more_record);
               data?.type == 'user_blog'
                 ? dispatch({
                     type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,

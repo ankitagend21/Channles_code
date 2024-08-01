@@ -75,6 +75,11 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(33),
   },
+  Poppins_600_20: {
+    fontSize: pixelRatioFontSize(20),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(30),
+  },
   Poppins_600_18: {
     fontSize: pixelRatioFontSize(18),
     fontFamily: FONTFAMILY.Poppins_600,
