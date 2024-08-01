@@ -15,7 +15,7 @@ import {
 import React, { useState, useContext, useEffect } from 'react';
 import ImagePicker from 'react-native-image-crop-picker';
 import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
-import { Blog, CommentsComponent, Header } from '../../components';
+import { Blog, AppLoader, Header } from '../../components';
 import { ArrowBack, Microphone, PNG, Send, Camera, ProfileGallery } from '../../assets';
 import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
@@ -30,6 +30,7 @@ const EditProfile = ({ route }) => {
   const [about, setAbout] = useState('');
   const [profileImgUrl, setProfileImgUrl] = useState('');
   const [profileImageData, setProfileImageData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     // console.log('usesffect_edit_profile', state.profileData);
@@ -41,6 +42,7 @@ const EditProfile = ({ route }) => {
   }, [state.profileData]);
 
   const onSave = () => {
+    setIsLoading(true);
     let data = {
       screen_name: username,
       about_me: about,
@@ -52,6 +54,7 @@ const EditProfile = ({ route }) => {
 
   const getCallback = (cbRes: any) => {
     if (cbRes !== undefined) {
+      setIsLoading(false);
       navigation.goBack();
     }
   }
@@ -180,6 +183,10 @@ const EditProfile = ({ route }) => {
     );
   };
 
+  const LoaderView = ({style}: any) => {
+    return <AppLoader containerStyle={style ?? undefined} />;
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar
@@ -192,13 +199,16 @@ const EditProfile = ({ route }) => {
         isLeftIconEnabled
         LeftIcon={ArrowBack}
       />
+      {!isLoading ?
       <KeyboardAvoidingView style={{flex: 1}}>
       <ScrollView style={{flex: 1}} scrollEnabled overScrollMode='never' keyboardShouldPersistTaps='handled'>
         <View style={styles.subContainer2}>
           <UserProfileDetailsView />
         </View>
       </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardAvoidingView> :
+      <LoaderView style={{flex: 1}} />
+      }
     </View>
   );
 };

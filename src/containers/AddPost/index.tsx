@@ -46,12 +46,17 @@ function AddPost(): React.JSX.Element {
 
   const [postMesage, setPostMesage] = useState('');
   const [postImageUrl, setPostImageUrl] = useState('');
+  const [postVideoUrl, setPostVideoUrl] = useState('');
   const [isImageAdded, setIsImageAdded] = useState(false);
-  const [profileImageData, setProfileImageData] = useState({});
+  const [isVideoAdded, setIsVideoAdded] = useState(false);
+  const [postImageData, setPostImageData] = useState({});
+  const [postVideoData, setPostVideoData] = useState({});
 
   const onPost = () => {
     if (isImageAdded) {
       postImage();
+    } else if (isVideoAdded) {
+      postVideo();
     } else if (postMesage !== '') {
       postText();
     }
@@ -60,7 +65,7 @@ function AddPost(): React.JSX.Element {
   const postText = () => {
     let data = {
       msg_text: postMesage,
-      callback: getImgPostCallback,
+      callback: getPostCallback,
     }
     console.log('postText data-->', data);
     postTextBlog(data);
@@ -68,15 +73,25 @@ function AddPost(): React.JSX.Element {
 
   const postImage = () => {
     let data = {
-      ...profileImageData,
-      callback: getImgPostCallback,
+      ...postImageData,
+      callback: getPostCallback,
     }
 
     console.log('postImage data-->', data);
     postImageBlog(data);
   }
 
-  const getImgPostCallback = (imgRes: any) => {
+  const postVideo = () => {
+    let data = {
+      ...postVideoData,
+      callback: getPostCallback,
+    }
+
+    console.log('postVideo data-->', data);
+    // postImageBlog(data);
+  }
+
+  const getPostCallback = (imgRes: any) => {
     // console.log('imgRes', imgRes);
     if (!!imgRes && imgRes !== undefined) {
       navigation.goBack();
@@ -92,6 +107,22 @@ function AddPost(): React.JSX.Element {
 
   const onClickCamera = () => {
     ImagePicker.openCamera({
+      mediaType: 'any',
+      compressImageQuality: 0.9,
+      sortOrder: 'none',
+      cropperStatusBarColor: 'white',
+      cropperToolbarColor: 'white',
+      cropperActiveWidgetColor: 'white',
+      cropperToolbarWidgetColor: COLORS.KPrimary,
+      cropping: true,
+    }).then(result => {
+      console.log('selected image-->', result);
+      processImage(result);
+    });
+  }
+
+  const onClickGallery = () => {
+    ImagePicker.openPicker({
       mediaType: 'photo',
       compressImageQuality: 0.9,
       sortOrder: 'none',
@@ -103,6 +134,16 @@ function AddPost(): React.JSX.Element {
     }).then(result => {
       console.log('selected image-->', result);
       processImage(result);
+    });
+  }
+
+  const onClickVideo = () => {
+    ImagePicker.openPicker({
+      mediaType: 'video',
+      sortOrder: 'none',
+    }).then(result => {
+      console.log('selected video-->', result);
+      processVideo(result);
     });
   }
 
@@ -122,14 +163,31 @@ function AddPost(): React.JSX.Element {
       };
       console.log('data-->', data);
       setPostImageUrl(fileUri);
-      setProfileImageData(data);
+      setPostImageData(data);
       setIsImageAdded(true);
     }
   };
 
-  const openMediaMenu = () => {
-    console.log('open media');
-  }
+  const processVideo = (response: any) => {
+    if (response?.error) {
+      console.log('ImagePicker Error: ', response?.error);
+    } else {
+      let fileUri = response?.path;
+      let fileName =
+        Platform.OS === 'ios'
+          ? response.filename
+          : response?.path.split('/')[response.path.split('/').length - 1];
+      let data = {
+        uri: fileUri,
+        type: response?.mime,
+        fileName: fileName,
+      };
+      console.log('video data-->', data);
+      setPostVideoUrl(fileUri);
+      setPostVideoData(data);
+      setIsVideoAdded(true);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -169,10 +227,10 @@ function AddPost(): React.JSX.Element {
         </ScrollView>
 
         <View style={styles.textInputContainer}>
-          {/* <TouchableOpacity onPress={openMediaMenu} style={{padding: 5}}>
+          {/* <TouchableOpacity style={{padding: 5}}>
             <AddPlus />
           </TouchableOpacity> */}
-          <PostMenu />
+          <PostMenu openCamera={onClickCamera} openGallery={onClickGallery} openVideo={onClickVideo} />
           <TextInput
             value={postMesage}
             multiline
