@@ -426,29 +426,44 @@ export const KirusaProvider = ({children}: any) => {
           delete data.callback;
 
           const formData = new FormData();
-          formData.append('data', {
+          formData.append('file', {
             uri: data.uri,
             name: data.fileName,
             type: data.type,
           });
 
-          const res = await Api(
-            {
-              cmd: SEND_IMAGE_BLOG,
-              iv_user_id: 11921400,
-              user_secure_key:
-                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-              msg_type: 'i',
-            },
-            {
-              'Content-Type': 'multipart/form-data',
-            },
-            true,
-            formData,
-          );
+          const res = await Api({
+            cmd: SEND_IMAGE_BLOG,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            msg_type: "i",
+            type: "vb",
+            guid: "280212-1122195529580954301-1722497428950",
+            contact_ids: [
+              {
+                contact: 11921400,
+                type: "iv"
+              }
+            ],
+            page_size: 1,
+            image_base64: false,
+            dt_sort_order: "ASC",
+            last_blog_id: 19682601,
+            // file_name: data?.fileName,
+            // file_type: 'jpeg',
+            annotation: 'Test Image Blog',
+          },
+          {
+            'Content-Type': 'multipart/form-data',
+            'emoji': true,
+          },
+          true,
+          formData);
 
           if (!!res && callback !== null) {
             console.log('postImageBlog res:- ', JSON.stringify(res));
+            console.log('MsgContent res:- ', JSON.parse(res?.blog_msgs?.[0]?.msg_content));
             callback(res);
           }
         } catch (error) {

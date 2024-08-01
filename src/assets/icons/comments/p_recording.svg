@@ -1,0 +1,9 @@
+<svg width="126" height="126" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle opacity="0.1" cx="63" cy="63" r="63" fill="#F63955"/>
+<circle opacity="0.36" cx="62.5" cy="63.5" r="52.5" fill="#F63955"/>
+<g opacity="0.6">
+<circle cx="62.5" cy="63.5" r="33.5" fill="#F63955"/>
+<path d="M68.7978 52.95C68.7978 49.6639 65.9771 47 62.4978 47C59.0184 47 56.1978 49.6639 56.1978 52.95V64.0001C56.1978 67.2862 59.0184 69.9501 62.4978 69.9501C65.9771 69.9501 68.7978 67.2862 68.7978 64.0001V52.95Z" stroke="#FCFCFD" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M49 63.1499C49 70.1913 55.0444 75.9 62.5 75.9M62.5 75.9C69.9556 75.9 76 70.1913 76 63.1499M62.5 75.9V81" stroke="#FCFCFD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
