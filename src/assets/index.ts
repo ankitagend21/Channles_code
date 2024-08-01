@@ -42,6 +42,13 @@ export {default as Terms} from '../assets/icons/drawer/terms.svg';
 export {default as ProfileGallery} from '../assets/icons/profile/gallery.svg';
 export {default as Liked} from '../assets/icons/blog/liked.svg';
 export {default as ProfilePlaceholder} from '../assets/icons/profile/profile_placeholder.svg';
+export {default as AddPlus} from '../assets/icons/comments/plus.svg';
+export {default as PostGallery} from '../assets/icons/comments/p_gallery.svg';
+export {default as PostVideo} from '../assets/icons/comments/p_video.svg';
+export {default as Pause} from '../assets/icons/comments/p_pause.svg';
+export {default as Recording} from '../assets/icons/comments/p_recording.svg';
+export {default as Wave} from '../assets/icons/comments/p_wave.svg';
+export {default as Trash} from '../assets/icons/comments/p_trash.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

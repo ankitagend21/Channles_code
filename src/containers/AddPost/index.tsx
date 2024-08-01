@@ -32,9 +32,9 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import { Close, Microphone, Camera } from '../../assets';
+import { Close, Microphone, Camera, AddPlus } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
-import { Header } from '../../components';
+import { Header, PostMenu } from '../../components';
 import {KirusaContext} from '../../../context/UserContext';
 
 function AddPost(): React.JSX.Element {
@@ -42,6 +42,7 @@ function AddPost(): React.JSX.Element {
   const {postTextBlog, postImageBlog, state} = useContext(KirusaContext);
   const navigation = useNavigation();
   const scrollRef = useRef(null);
+  const inputRef = useRef<TextInput>(null);
 
   const [postMesage, setPostMesage] = useState('');
   const [postImageUrl, setPostImageUrl] = useState('');
@@ -49,10 +50,10 @@ function AddPost(): React.JSX.Element {
   const [profileImageData, setProfileImageData] = useState({});
 
   const onPost = () => {
-    if (postMesage !== '') {
-      postText();
-    } else if (isImageAdded) {
+    if (isImageAdded) {
       postImage();
+    } else if (postMesage !== '') {
+      postText();
     }
   };
 
@@ -83,7 +84,10 @@ function AddPost(): React.JSX.Element {
   }
 
   const focusInput = () => {
-    scrollRef.current.scrollToEnd();
+    // scrollRef.current.scrollToEnd();
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
   }
 
   const onClickCamera = () => {
@@ -123,6 +127,10 @@ function AddPost(): React.JSX.Element {
     }
   };
 
+  const openMediaMenu = () => {
+    console.log('open media');
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -140,6 +148,9 @@ function AddPost(): React.JSX.Element {
       <KeyboardAvoidingView style={{ flex: 1 }}>
         <ScrollView ref={scrollRef} style={{ flex: 1 }} scrollEnabled overScrollMode='never' keyboardShouldPersistTaps='handled'>
           <View>
+          <View style={styles.mediaCaptionContainer}>
+              <Text onPress={focusInput} style={styles.captionStyle}>{postMesage !== '' ? postMesage : 'Type here....'}</Text>
+            </View>
             <View style={styles.mediaContainer}>
               {!!postImageUrl && postImageUrl !== '' &&
                 <Image
@@ -149,27 +160,29 @@ function AddPost(): React.JSX.Element {
                 />
               }
             </View>
-            <View style={styles.mediaListContainer}>
+            {/* <View style={styles.mediaListContainer}>
               <TouchableOpacity onPress={onClickCamera} style={styles.cameraButton}>
                 <Camera height={24} width={25} />
               </TouchableOpacity>
-            </View>
-            <View style={styles.mediaCaptionContainer}>
-              <Text style={styles.captionStyle}>{postMesage !== '' ? postMesage : 'Type here....'}</Text>
-            </View>
+            </View> */}
           </View>
-
         </ScrollView>
+
         <View style={styles.textInputContainer}>
+          {/* <TouchableOpacity onPress={openMediaMenu} style={{padding: 5}}>
+            <AddPlus />
+          </TouchableOpacity> */}
+          <PostMenu />
           <TextInput
             value={postMesage}
             multiline
+            ref={inputRef}
             textAlignVertical='center'
             onChangeText={setPostMesage}
-            style={styles.captionStyle}
+            style={{...styles.captionStyle, marginLeft: pixelRatioLayoutSize(10)}}
             placeholder="Add a text"
             placeholderTextColor={COLORS[700]}
-            onFocus={focusInput}
+            // onFocus={focusInput}
           />
           <Microphone
             height={pixelRatioLayoutSize(26)}

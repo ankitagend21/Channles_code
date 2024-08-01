@@ -82,7 +82,7 @@ export const Api = (
     try {
       const response = await fetch(url, options);
       const json = await response.json();
-      // console.log('response-->', JSON.stringify(json));
+      // console.log('response-->', JSON.stringify(json), 'apiBody--> ', JSON.stringify(apiBody));
       if (json.status) {
         if (json.status.toUpperCase() === 'ERROR') {
           reject(json.error_reason);
