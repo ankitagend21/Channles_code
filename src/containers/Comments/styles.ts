@@ -8,7 +8,23 @@ import {
 
 export const styles = StyleSheet.create({
   repliesListContainer: {paddingHorizontal: pixelRatioLayoutSize(15)},
-
+  emptyViewcontainer: {
+    ...STYLES.alignCenterBoth,
+    marginTop: pixelRatioLayoutSize(27),
+    marginBottom: pixelRatioLayoutSize(36),
+  },
+  emptyViewTitle: {
+    ...FONTS.Poppins_600_16,
+    color: COLORS[900],
+    marginBottom: pixelRatioLayoutSize(9),
+  },
+  emptyViewDesc: {
+    ...FONTS.Poppins_400_14,
+    color: COLORS[900],
+    textAlign: 'center',
+    width: pixelRatioLayoutSize(275),
+    alignSelf: 'center',
+  },
   commentsSectionContainer: {
     backgroundColor: COLORS.White,
   },

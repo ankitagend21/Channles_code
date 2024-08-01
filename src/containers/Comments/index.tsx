@@ -199,6 +199,16 @@ const Comments = ({route}) => {
   };
   const keyExtractor = (item: CommentInterface) => item.id;
 
+  const EmptyView = () => {
+    return (
+      <View style={[styles.emptyViewcontainer]}>
+        <Text style={styles.emptyViewTitle}>No comments Yet</Text>
+        <Text style={{...styles.emptyViewDesc}}>
+          Be the first to leave a comment on this post
+        </Text>
+      </View>
+    );
+  };
   const renderComments = ({
     item,
     index,
@@ -221,7 +231,7 @@ const Comments = ({route}) => {
         isLeftIconEnabled
         LeftIcon={ArrowBack}
       />
-      <ScrollView>
+      <ScrollView overScrollMode='never'>
         <Blog
           blogItem={blogItem}
           blogIndex={blogIndex}
@@ -230,24 +240,27 @@ const Comments = ({route}) => {
         <View style={styles.divider} />
         <View style={styles.commentsSectionContainer}>
           <Text style={[styles.commentsSectionTitle]}>{'Comments'}</Text>
-          <View
-            colors={[COLORS[25], COLORS[100]]}
-            style={styles.buttonsContainer}>
-            <TouchableOpacity
-              style={[
-                styles.activeButtonContainer,
-                {marginRight: pixelRatioLayoutSize(6)},
-              ]}>
-              <Text style={styles.activeButtonTitle}>Latest</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.inactiveButtonContainer}>
-              <Text style={styles.inactiveButtonTitle}>Oldest</Text>
-            </TouchableOpacity>
-          </View>
+          {comments?.length > 0 && (
+            <View
+              colors={[COLORS[25], COLORS[100]]}
+              style={styles.buttonsContainer}>
+              <TouchableOpacity
+                style={[
+                  styles.activeButtonContainer,
+                  {marginRight: pixelRatioLayoutSize(6)},
+                ]}>
+                <Text style={styles.activeButtonTitle}>Latest</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.inactiveButtonContainer}>
+                <Text style={styles.inactiveButtonTitle}>Oldest</Text>
+              </TouchableOpacity>
+            </View>
+          )}
           <FlatList
             data={comments}
             keyExtractor={keyExtractor}
             renderItem={renderComments}
+            ListEmptyComponent={<EmptyView />}
           />
         </View>
       </ScrollView>
