@@ -308,25 +308,27 @@ const Blog: React.FC<BlogProps> = ({
         <Text style={[styles.time]}>{blogItem?.posted_on} days ago</Text>
       </View>
       <View style={styles.detailsContainer}>
-        <TouchableOpacity
-          onPress={navigateToLikes}
-          style={styles.likesGroupContainer}>
-          {blogItem?.likes_group?.map((item, index) => {
-            return (
-              <Image
-                source={
-                  blogItem?.profile_picture_thumbnail_URI
-                    ? {uri: blogItem?.profile_picture_thumbnail_URI}
-                    : PNG.BlogPlaceHolder
-                }
-                style={styles.likesGroupImageStyle}
-              />
-            );
-          })}
-          <Text style={[styles.likes, styles.likedGroupCount]}>
-            {'Liked by Hima.chan & 399 others'}
-          </Text>
-        </TouchableOpacity>
+        {blogItem.like_cnt > 0 && (
+          <TouchableOpacity
+            onPress={navigateToLikes}
+            style={styles.likesGroupContainer}>
+            {blogItem?.likes_group?.map((item, index) => {
+              return (
+                <Image
+                  source={
+                    blogItem?.profile_picture_thumbnail_URI
+                      ? {uri: blogItem?.profile_picture_thumbnail_URI}
+                      : PNG.BlogPlaceHolder
+                  }
+                  style={styles.likesGroupImageStyle}
+                />
+              );
+            })}
+            <Text style={[styles.likes, styles.likedGroupCount]}>
+              {'Liked by Hima.chan & 399 others'}
+            </Text>
+          </TouchableOpacity>
+        )}
         <Text style={[styles.caption]}>
           {blogItem?.isCaptionExpanded
             ? blogItem?.annotation
@@ -352,15 +354,26 @@ const Blog: React.FC<BlogProps> = ({
         )}
       </View>
       <View style={styles.commentsContainer}>
-        <Image
-          source={
-            blogItem?.comments?.[0]?.profile_picture_thumbnail_URI
-              ? {uri: blogItem?.comments?.[0]?.profile_picture_thumbnail_URI}
-              : PNG.BlogPlaceHolder
-          }
-          resizeMode="cover"
-          style={styles.commentProfileImageStyle}
-        />
+        {blogItem?.comments?.[0]?.profile_picture_thumbnail_URI ? (
+          <Image
+            source={{
+              uri: blogItem?.comments?.[0]?.profile_picture_thumbnail_URI,
+            }}
+            resizeMode="cover"
+            style={styles.commentProfileImageStyle}
+          />
+        ) : (
+          <View
+            style={[
+              styles.commentProfileImageStyle,
+              styles.profileImagePlaceholder,
+            ]}>
+            <ProfilePlaceholder
+              height={pixelRatioLayoutSize(33)}
+              width={pixelRatioLayoutSize(33)}
+            />
+          </View>
+        )}
         <View style={styles.profileNameContainer}>
           <Text style={[styles.commentName]}>
             {blogItem?.comments?.[0]?.name}

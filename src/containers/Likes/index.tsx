@@ -9,9 +9,15 @@ import {
   Image,
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
-import {COLORS, STYLES} from '../../../utils/theme';
-import {Blog, Header} from '../../components';
-import {ArrowBack, PNG} from '../../assets';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import {
+  AppLoader,
+  Blog,
+  Header,
+  SecondaryFilledButton,
+  SecondaryOutlinedButton,
+} from '../../components';
+import {ArrowBack, PNG, ProfilePlaceholder} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {KirusaContext} from '../../../context/UserContext';
@@ -22,6 +28,7 @@ const Likes = ({route}) => {
     useContext(KirusaContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const [likesLoader, setLikesLoader] = useState(false);
   const [likes, setLikes] = useState([
     {
       blogger_activity_id: 96046988,
@@ -102,10 +109,16 @@ const Likes = ({route}) => {
   const blogItem = route.params.blogItem;
   const blogIndex = route.params.blogIndex;
   useEffect(() => {
-    fetchBlogActivities?.({type: LIKE_TYPE, blog_id: blogItem.msg_id});
+    fetchLikes(1);
   }, []);
+  const fetchLikes = (page: number) => {
+    setLikesLoader(true)
+    fetchBlogActivities?.({type: LIKE_TYPE, blog_id: blogItem.msg_id});
+  };
   useEffect(() => {
     setLikes(state.blogLikes);
+    setLikesLoader(false)
+
   }, [state.blogLikes]);
   const keyExtractor = (item: LikeInterface) => item?.id;
   const followBlogger = (type, blogger_id) => {
@@ -117,32 +130,52 @@ const Likes = ({route}) => {
   const renderLikes = ({item, index}) => {
     return (
       <View style={styles.profileDetailsContainer}>
-       { <Image
-          source={
-            item.profile_picture_thumbnail_URI
-              ? {uri: item.profile_picture_thumbnail_URI}
-              : PNG.BlogPlaceHolder
-          }
-          resizeMode="cover"
-          style={styles.likeProfileImageStyle}
-        />}
+        {item.profile_picture_thumbnail_URI ? (
+          <Image
+            source={{uri: item.profile_picture_thumbnail_URI}}
+            resizeMode="cover"
+            style={styles.likeProfileImageStyle}
+          />
+        ) : (
+          <View
+            style={[
+              styles.likeProfileImageStyle,
+              styles.profileImagePlaceholder,
+            ]}>
+            <ProfilePlaceholder
+              height={pixelRatioLayoutSize(41)}
+              width={pixelRatioLayoutSize(41)}
+            />
+          </View>
+        )}
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
             <Text style={[styles.name]}>{item.blogger_display_name}</Text>
           </View>
         </View>
-        <TouchableOpacity
-          onPress={() => {
-            // followBlogger(
-            //   item.follow_status == FOLLOW ? FOLLOW : UNFOLLOW,
-            //   item.blogger_id,
-            // )
-          }}
-          style={styles.followButtonStyle}>
-          <Text style={styles.followButtonTitleStyle}>
-            {item.follow_status == FOLLOW ? 'Follow' : 'Unfollow'}
-          </Text>
-        </TouchableOpacity>
+        {item.follow_state == FOLLOW ? (
+          <SecondaryFilledButton
+            onPress={() => {
+              // followBlogger(
+              //    FOLLOW ,
+              //   item.blogger_id,
+              // )
+            }}
+            buttonContainerStyle={styles.followButtonStyle}
+            title={'Following'}
+          />
+        ) : (
+          <SecondaryOutlinedButton
+            onPress={() => {
+              // followBlogger(
+              //     UNFOLLOW,
+              //   item.blogger_id,
+              // )
+            }}
+            buttonContainerStyle={styles.followButtonStyle}
+            title={'Following'}
+          />
+        )}
       </View>
     );
   };
@@ -165,14 +198,14 @@ const Likes = ({route}) => {
           setBlogItem={() => {}}
         />
         <View style={styles.divider} />
-
-        <View style={styles.likesSectionContainer}>
+         <View style={styles.likesSectionContainer}>
           <Text style={[styles.likesSectionTitle]}>{'Likes'}</Text>
           <FlatList
             data={likes}
             keyExtractor={keyExtractor}
             renderItem={renderLikes}
             style={styles.likesListContainer}
+            ListFooterComponent={!!likesLoader && <AppLoader />}
           />
         </View>
       </ScrollView>

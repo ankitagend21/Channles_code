@@ -5,15 +5,21 @@ import styles from './styles';
 type indexProps = {
   buttonContainerStyle?: ViewStyle;
   buttonTextStyle?: ViewStyle;
+  title: string;
+  onPress: () => void;
 };
 
 const index: React.FC<indexProps> = ({
   buttonContainerStyle,
   buttonTextStyle,
+  title,
+  onPress,
 }) => {
   return (
-    <TouchableOpacity style={[styles.button, buttonContainerStyle]}>
-      <Text style={[styles.buttonText, buttonTextStyle]}>{'Follow'}</Text>
+    <TouchableOpacity
+      onPress={() => onPress?.()}
+      style={[styles.button, buttonContainerStyle]}>
+      <Text style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
     </TouchableOpacity>
   );
 };

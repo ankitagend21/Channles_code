@@ -7,6 +7,11 @@ import {
 } from '../../../utils/theme';
 
 export const styles = StyleSheet.create({
+  profileImagePlaceholder: {
+    backgroundColor: COLORS.White,
+    overflow: 'hidden',
+    borderRadius: 20,
+  },
   container: {
     flex: 1,
     backgroundColor: COLORS.White,
@@ -33,13 +38,26 @@ export const styles = StyleSheet.create({
   followButtonStyle: {
     height: pixelRatioLayoutSize(29),
     width: pixelRatioLayoutSize(82),
-    backgroundColor: COLORS.KPrimary,
-    borderRadius: 3,
+    // backgroundColor: COLORS.KPrimary,
+    // borderRadius: 3,
+    // ...STYLES.alignCenterBoth,
+  },
+  followingButtonStyle: {
+    height: pixelRatioLayoutSize(29),
+    width: pixelRatioLayoutSize(82),
+    // backgroundColor: COLORS.White,
+    // borderRadius: 3,
+    // borderWidth: 1,
+    // borderColor: COLORS.KPrimary,
     ...STYLES.alignCenterBoth,
   },
   followButtonTitleStyle: {
     ...FONTS.Poppins_500_10,
     color: COLORS[25],
+  },
+  followingButtonTitleStyle: {
+    ...FONTS.Poppins_500_10,
+    color: COLORS.KPrimary,
   },
   profileDetailsContainer: {
     ...STYLES.flexRow,
