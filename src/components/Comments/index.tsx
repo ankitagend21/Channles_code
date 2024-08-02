@@ -77,14 +77,14 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
             )
           )}
         </View>
-        <TouchableOpacity style={styles.likesCountContainer}>
+        {/* <TouchableOpacity style={styles.likesCountContainer}>
           <Likes
             height={pixelRatioLayoutSize(12)}
             width={pixelRatioLayoutSize(14)}
             color={COLORS.White}
           />
           <Text style={[styles.likes]}>{comment?.like_cnt}</Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </View>
     </>
   );

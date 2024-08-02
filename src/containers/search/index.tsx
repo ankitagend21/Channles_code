@@ -30,7 +30,7 @@ import {
 } from '../../../utils/theme';
 import styles from './style';
 import {AppLoader, Header} from '../../components';
-import {Close, PNG, Search} from '../../assets';
+import {Clear, Close, PNG, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
 
@@ -93,7 +93,7 @@ function SearchScreen(): React.JSX.Element {
   const navigateToCelebProfile = (blogger_id: any) => {
     navigation.navigate('CelebProfile', {
       isCelebrity: true,
-      user_id: blogger_id,
+      blogger_id: blogger_id,
     });
   };
   const renderSearchResultItems = ({
@@ -141,9 +141,14 @@ function SearchScreen(): React.JSX.Element {
           placeholder=""
           style={styles.searhcKeyStyle}
         />
-        {/* <TouchableOpacity>
-          <Close color={COLORS.KPrimary}/>
-        </TouchableOpacity> */}
+        {searchKey?.length > 0 && (
+          <TouchableOpacity
+            onPress={() => {
+              setSearchKey('');
+            }}>
+            <Clear color={COLORS[900]} height={24} width={24} />
+          </TouchableOpacity>
+        )}
       </View>
       {searchKey?.length > 1 && (
         <View style={styles.searchListContainer}>

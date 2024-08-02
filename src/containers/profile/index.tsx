@@ -79,7 +79,7 @@ function Profile({route}): React.JSX.Element {
     message: '',
   });
   const {width} = Dimensions.get('window');
-  const [bloggerId, setBloggerID] = useState(route?.params?.user_id ?? '');
+  const [bloggerId, setBloggerId] = useState(route?.params?.blogger_id ?? '');
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
@@ -99,12 +99,12 @@ function Profile({route}): React.JSX.Element {
       isSelected: false,
       order_type: ASCENDING,
     },
-    {
-      id: 3,
-      title: 'Popular',
-      isSelected: false,
-      order_type: '',
-    },
+    // {
+    //   id: 3,
+    //   title: 'Popular',
+    //   isSelected: false,
+    //   order_type: '',
+    // },
   ]);
   const [blogs, setBlogs] = useState([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -291,9 +291,14 @@ function Profile({route}): React.JSX.Element {
               : COLORS[100],
           }}
           ItemSeparatorComponent={<View style={styles.divider} />}
-          ListEmptyComponent={!blogLoader && <EmptyView />}
+          ListEmptyComponent={
+            !blogLoader &&
+            state.user_id == profileInfo?.user_id && <EmptyView />
+          }
           ListFooterComponent={
-            <LoaderView style={{flex: 1, backgrounColor: 'Red'}} />
+            !!blogLoader && (
+              <LoaderView style={{flex: 1, backgrounColor: 'Red'}} />
+            )
           }
           renderItem={renderBlogs}
         />
@@ -360,6 +365,7 @@ function Profile({route}): React.JSX.Element {
   const navigateToAccounts = (title: string) => {
     navigation.navigate('AccountsListing', {
       title: title,
+      bloggerId: profileInfo?.user_id == state.user_id ? undefined : bloggerId,
     });
   };
   const UserProfileDetailsView = () => {

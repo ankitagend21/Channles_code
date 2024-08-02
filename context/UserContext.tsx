@@ -31,8 +31,14 @@ import {
 import {
   COMMENT_TYPE,
   LIKE_TYPE,
+  FOLLOW,
   PAGINATION_SEARCH_PAGE_SIZE,
   PAGINATION_BLOG_PAGE_SIZE,
+  PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
+  IMAGE_TYPE,
+  VIDEO_TYPE,
+  AUDEO_TYPE,
+  ASCENDING,
 } from '../utils/constants.json';
 import {appReducer, initialState} from './UserReducer';
 import types from './ActionTypes';
@@ -121,7 +127,6 @@ export const KirusaProvider = ({children}: any) => {
         console.log('Signing in with datkkka:', data);
         dispatch({type: types.signin, value: data});
       },
-
       fetchBlogs: async (data?: any) => {
         console.log('BLOBOLOSL', data?.blogger_id);
         let callback = data?.callback;
@@ -444,7 +449,7 @@ export const KirusaProvider = ({children}: any) => {
               iv_user_id: 11921400,
               user_secure_key:
                 'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-              msg_type: 'i',
+              msg_type: IMAGE_TYPE,
               type: 'vb',
               guid: '280212-1122195529580954301-1722497428950',
               contact_ids: [
@@ -455,7 +460,7 @@ export const KirusaProvider = ({children}: any) => {
               ],
               page_size: 1,
               image_base64: false,
-              dt_sort_order: 'ASC',
+              dt_sort_order: ASCENDING,
               last_blog_id: 19682601,
               // file_name: data?.fileName,
               // file_type: 'jpeg',
@@ -479,6 +484,44 @@ export const KirusaProvider = ({children}: any) => {
           }
         } catch (error) {
           logError('postImageBlog error' + error);
+        }
+      },
+      fetchMoreCategoryBlogs: async (data: any) => {
+        try {
+          let callback = data?.callback ?? null;
+          delete data.callback;
+
+          const res = await Api({
+            cmd: FETCH_MORE_CATEGORY_BLOG,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            image_base64: false,
+            category_profile_cnt: '0',
+            category_id: -1,
+            page_size: PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
+            page_no: data.page,
+            ...data,
+          });
+
+          if (!!res?.more_category_list && callback) {
+            // let resultArray = res.more_category_list?.filter((item, index) => {
+              //   return data?.account_type == 'followers'
+              //     ? item.is_follower == true
+              //     : item.follow_status == FOLLOW;
+              // });
+            let resultArray = res.more_category_list.filter((item) => {
+              if (data?.account_type === 'followers') {
+                return item.is_follower === true;
+              } else {
+                return item.follow_status === FOLLOW;
+              }
+            });
+            alert("ll"+resultArray?.length);
+            callback(resultArray);
+          }
+        } catch (error) {
+          logError('fetchmore category blog error' + error);
         }
       },
     };

@@ -13,6 +13,11 @@ export default StyleSheet.create({
     textAlign: 'center',
     color: COLORS[500],
   },
+  accountsListContainer: {
+    paddingVertical: pixelRatioLayoutSize(19),
+    marginBottom: pixelRatioLayoutSize(20),
+  },
+
   emptyViewContainer: {
     marginHorizontal: pixelRatioLayoutSize(43),
     marginTop: pixelRatioLayoutSize(79),

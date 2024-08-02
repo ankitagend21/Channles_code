@@ -6,7 +6,7 @@ import {
   useColorScheme,
   Image,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import styles from './styles';
 import {
   AppLoader,
@@ -18,13 +18,32 @@ import {ArrowBack, FollowerPlaceholder, ProfilePlaceholder} from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
+import {KirusaContext} from '../../../context/UserContext';
 
 const Accounts = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const {title} = route?.params;
+  const {fetchMoreCategoryBlogs, state} = useContext(KirusaContext);
+  const {title, bloggerId} = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(false);
   const [accounts, setAccounts] = useState([]);
+  useEffect(() => {
+    fetchAccounts();
+  }, []);
+
+  const fetchAccountsCallback = (res: any) => {
+    setAccounts(res);
+    setAccountsLoader(false);
+  };
+  const fetchAccounts = () => {
+    setAccountsLoader(true);
+    fetchMoreCategoryBlogs?.({
+      account_type: title?.toLowerCase(),
+      blogger_id: bloggerId ?? undefined,
+      callback: fetchAccountsCallback,
+    });
+  };
+
   const EmptyView = () => {
     return (
       <View style={styles.emptyViewContainer}>
@@ -60,7 +79,7 @@ const Accounts = ({route}) => {
         )}
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
-            <Text style={[styles.name]}>{item.blogger_display_name}</Text>
+            <Text style={[styles.name]}>{item.display_name}</Text>
           </View>
         </View>
         {item.follow_state == FOLLOW ? (
@@ -105,8 +124,9 @@ const Accounts = ({route}) => {
       />
       <FlatList
         data={accounts}
+        overScrollMode="never"
         keyExtractor={keyExtractor}
-        // style={styles.likesListContainer}
+        style={styles.accountsListContainer}
         ListFooterComponent={!!accountsLoader && <AppLoader />}
         ListEmptyComponent={!accountsLoader && <EmptyView />}
         renderItem={renderAccountItem}
