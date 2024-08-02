@@ -16,6 +16,8 @@ import {
   SEND_VIDEO_BLOG,
   FETCH_VOBOLOS,
   BLOG_ACTIVITY,
+  FETCH_USR_FOLLOWER,
+  FETCH_USR_FOLLOWING,
   FETCH_BLOG_ACTIVITY,
   UPDATE_PROFILE_INFO,
   GENERATE_VERI_CODE,
@@ -542,13 +544,42 @@ export const KirusaProvider = ({children}: any) => {
           logError('postVideoBlog error' + error);
         }
       },
-      fetchMoreCategoryBlogs: async (data: any) => {
+      fetchFollowerList: async (data: any) => {
+        let callback = data?.callback ?? null;
+        delete data.callback;
+        let errorCallback = data?.errorCallback ?? null;
+        delete data.errorCallback;
         try {
-          let callback = data?.callback ?? null;
-          delete data.callback;
-
           const res = await Api({
-            cmd: FETCH_MORE_CATEGORY_BLOG,
+            cmd: FETCH_USR_FOLLOWER,
+            iv_user_id: 11921400,
+            user_secure_key:
+              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            image_base64: false,
+            category_profile_cnt: '0',
+            category_id: -1,
+            page_size: PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
+            blogger_id: data.blogger_id,
+            page_no: data.page,
+            ...data,
+          });
+
+          if (!!res?.followers_list && callback) {
+            callback(res?.followers_list);
+          }
+        } catch (error) {
+          errorCallback?.();
+          logError('fetchmore category blog error' + error);
+        }
+      },
+      fetchFollowingList: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
+        try {
+          const res = await Api({
+            cmd: FETCH_USR_FOLLOWING,
             iv_user_id: 11921400,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
@@ -557,21 +588,16 @@ export const KirusaProvider = ({children}: any) => {
             category_id: -1,
             page_size: PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
             page_no: data.page,
+            blogger_id: data.blogger_id,
             ...data,
           });
 
-          if (!!res?.more_category_list && callback) {
-            let resultArray = res.more_category_list.filter(item => {
-              if (data?.account_type === 'followers') {
-                return item.is_follower === true;
-              } else {
-                return item.follow_status === FOLLOW;
-              }
-            });
+          if (!!res?.following_list && callback) {
             // alert("ll"+resultArray?.length);
-            callback(resultArray);
+            callback(res?.following_list);
           }
         } catch (error) {
+          errorCallback?.();
           logError('fetchmore category blog error' + error);
         }
       },

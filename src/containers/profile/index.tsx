@@ -365,7 +365,7 @@ function Profile({route}): React.JSX.Element {
   const navigateToAccounts = (title: string) => {
     navigation.navigate('AccountsListing', {
       title: title,
-      bloggerId: profileInfo?.user_id == state.user_id ? undefined : bloggerId,
+      bloggerId: bloggerId,
     });
   };
   const UserProfileDetailsView = () => {

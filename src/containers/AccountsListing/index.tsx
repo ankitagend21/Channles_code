@@ -5,6 +5,7 @@ import {
   FlatList,
   useColorScheme,
   Image,
+  Alert,
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 import styles from './styles';
@@ -23,7 +24,8 @@ import {KirusaContext} from '../../../context/UserContext';
 const Accounts = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const {fetchMoreCategoryBlogs, state} = useContext(KirusaContext);
+  const {fetchFollowerList, fetchFollowingList, state} =
+    useContext(KirusaContext);
   const {title, bloggerId} = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(false);
   const [accounts, setAccounts] = useState([]);
@@ -35,13 +37,24 @@ const Accounts = ({route}) => {
     setAccounts(res);
     setAccountsLoader(false);
   };
+  const fetchAccountsErrorCallback = (res: any) => {
+    setAccountsLoader(false);
+  };
   const fetchAccounts = () => {
     setAccountsLoader(true);
-    fetchMoreCategoryBlogs?.({
-      account_type: title?.toLowerCase(),
-      blogger_id: bloggerId ?? undefined,
-      callback: fetchAccountsCallback,
-    });
+    title?.toLowerCase() == 'followers'
+      ? fetchFollowerList?.({
+          account_type: title?.toLowerCase(),
+          blogger_id: !!bloggerId ? bloggerId : state.user_id,
+          callback: fetchAccountsCallback,
+          errorCallback: fetchAccountsErrorCallback,
+        })
+      : fetchFollowingList?.({
+          account_type: title?.toLowerCase(),
+          blogger_id: !!bloggerId ? bloggerId : state.user_id,
+          callback: fetchAccountsCallback,
+          errorCallback: fetchAccountsErrorCallback,
+        });
   };
 
   const EmptyView = () => {
