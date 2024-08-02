@@ -24,6 +24,7 @@ import {
 } from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
 import { useNavigation } from '@react-navigation/native';
+import Video from 'react-native-video';
 import {
   COLORS,
   FONTS,
@@ -34,12 +35,12 @@ import {
 import styles from './style';
 import { Close, Microphone, Camera, AddPlus } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
-import { Header, PostMenu } from '../../components';
+import { Header, PostMenu, AppLoader } from '../../components';
 import {KirusaContext} from '../../../context/UserContext';
 
 function AddPost(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const {postTextBlog, postImageBlog, state} = useContext(KirusaContext);
+  const {postTextBlog, postImageBlog, postVideoBlog, state} = useContext(KirusaContext);
   const navigation = useNavigation();
   const scrollRef = useRef(null);
   const inputRef = useRef<TextInput>(null);
@@ -51,6 +52,7 @@ function AddPost(): React.JSX.Element {
   const [isVideoAdded, setIsVideoAdded] = useState(false);
   const [postImageData, setPostImageData] = useState({});
   const [postVideoData, setPostVideoData] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
 
   const onPost = () => {
     if (isImageAdded) {
@@ -63,6 +65,7 @@ function AddPost(): React.JSX.Element {
   };
 
   const postText = () => {
+    setIsLoading(true);
     let data = {
       msg_text: postMesage,
       callback: getPostCallback,
@@ -72,7 +75,9 @@ function AddPost(): React.JSX.Element {
   }
 
   const postImage = () => {
+    setIsLoading(true);
     let data = {
+      annotation: postMesage,
       ...postImageData,
       callback: getPostCallback,
     }
@@ -82,17 +87,20 @@ function AddPost(): React.JSX.Element {
   }
 
   const postVideo = () => {
+    setIsLoading(true);
     let data = {
+      annotation: postMesage,
       ...postVideoData,
       callback: getPostCallback,
     }
 
     console.log('postVideo data-->', data);
-    // postImageBlog(data);
+    postVideoBlog(data);
   }
 
   const getPostCallback = (imgRes: any) => {
     // console.log('imgRes', imgRes);
+    setIsLoading(false);
     if (!!imgRes && imgRes !== undefined) {
       navigation.goBack();
     }
@@ -162,6 +170,10 @@ function AddPost(): React.JSX.Element {
         fileName: fileName,
       };
       console.log('data-->', data);
+      setIsVideoAdded(false);
+      setPostVideoUrl('');
+      setPostVideoData('');
+
       setPostImageUrl(fileUri);
       setPostImageData(data);
       setIsImageAdded(true);
@@ -181,12 +193,21 @@ function AddPost(): React.JSX.Element {
         uri: fileUri,
         type: response?.mime,
         fileName: fileName,
+        duration: response?.duration,
       };
       console.log('video data-->', data);
+      setPostImageUrl('');
+      setPostImageData('');
+      setIsImageAdded(false);
+
       setPostVideoUrl(fileUri);
       setPostVideoData(data);
       setIsVideoAdded(true);
     }
+  };
+
+  const LoaderView = ({style}: any) => {
+    return <AppLoader containerStyle={style ?? undefined} />;
   };
 
   return (
@@ -203,6 +224,7 @@ function AddPost(): React.JSX.Element {
         isLeftIconEnabled={true}
         isRightIconEnabled={true}
       />
+      {!isLoading ?
       <KeyboardAvoidingView style={{ flex: 1 }}>
         <ScrollView ref={scrollRef} style={{ flex: 1 }} scrollEnabled overScrollMode='never' keyboardShouldPersistTaps='handled'>
           <View>
@@ -210,11 +232,23 @@ function AddPost(): React.JSX.Element {
               <Text onPress={focusInput} style={styles.captionStyle}>{postMesage !== '' ? postMesage : 'Type here....'}</Text>
             </View>
             <View style={styles.mediaContainer}>
-              {!!postImageUrl && postImageUrl !== '' &&
+              {isImageAdded && !!postImageUrl && postImageUrl !== '' &&
                 <Image
                   source={{ uri: postImageUrl }}
                   style={styles.imageContainer}
                   resizeMode='cover'
+                />
+              }
+              {isVideoAdded && !!postVideoUrl && postVideoUrl !== '' &&
+                <Video
+                  paused={false}
+                  source={{
+                    uri: postVideoUrl,
+                  }}
+                  // muted={isMuted}
+                  resizeMode="cover"
+                  style={styles.imageContainer}
+                  controls={true}
                 />
               }
             </View>
@@ -248,7 +282,9 @@ function AddPost(): React.JSX.Element {
             color={COLORS.KPrimary}
           />
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardAvoidingView> :
+      <LoaderView style={{flex: 1}} /> 
+      }
     </SafeAreaView>
   );
 }
