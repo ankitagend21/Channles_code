@@ -49,6 +49,7 @@ export {default as Pause} from '../assets/icons/comments/p_pause.svg';
 export {default as Recording} from '../assets/icons/comments/p_recording.svg';
 export {default as Wave} from '../assets/icons/comments/p_wave.svg';
 export {default as Trash} from '../assets/icons/comments/p_trash.svg';
+export {default as FollowerPlaceholder} from '../assets/img/follower_placeholder.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

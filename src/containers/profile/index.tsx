@@ -11,6 +11,7 @@ import {
   Dimensions,
   FlatList,
   Image,
+  TouchableOpacity,
   RefreshControl,
   SafeAreaView,
   ScrollView,
@@ -55,7 +56,6 @@ import {
   UNFOLLOW,
   PENDING,
   ASCENDING,
-  DESCENDING,
 } from '../../../utils/constants.json';
 
 function Profile({route}): React.JSX.Element {
@@ -357,6 +357,11 @@ function Profile({route}): React.JSX.Element {
       </>
     );
   };
+  const navigateToAccounts = (title: string) => {
+    navigation.navigate('AccountsListing', {
+      title: title,
+    });
+  };
   const UserProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner1}>
@@ -382,14 +387,18 @@ function Profile({route}): React.JSX.Element {
             <Text style={styles.title}>{profileInfo?.blog_post_cnt ?? 0}</Text>
             <Text style={styles.value}>Post</Text>
           </View>
-          <View style={styles.itemContainer}>
+          <TouchableOpacity
+            onPress={() => navigateToAccounts('Followers')}
+            style={styles.itemContainer}>
             <Text style={styles.title}>{profileInfo?.follower_cnt ?? 0}</Text>
             <Text style={styles.value}>Followers</Text>
-          </View>
-          <View style={styles.itemContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => navigateToAccounts('Following')}
+            style={styles.itemContainer}>
             <Text style={styles.title}>{profileInfo?.following_cnt ?? 0}</Text>
             <Text style={styles.value}>Following</Text>
-          </View>
+          </TouchableOpacity>
         </View>
       </View>
     );
@@ -440,14 +449,18 @@ function Profile({route}): React.JSX.Element {
             <Text style={styles.title}>{profileInfo?.blog_post_cnt ?? 0}</Text>
             <Text style={styles.value}>Post</Text>
           </View>
-          <View style={styles.itemContainer}>
+          <TouchableOpacity
+            onPress={() => navigateToAccounts('Followers')}
+            style={styles.itemContainer}>
             <Text style={styles.title}>{profileInfo?.follower_cnt ?? 0}</Text>
             <Text style={styles.value}>Followers</Text>
-          </View>
-          <View style={styles.itemContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => navigateToAccounts('Following')}
+            style={styles.itemContainer}>
             <Text style={styles.title}>{profileInfo?.following_Cnt ?? 0}</Text>
             <Text style={styles.value}>Following</Text>
-          </View>
+          </TouchableOpacity>
         </View>
       </View>
     );

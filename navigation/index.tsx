@@ -12,6 +12,7 @@ import {
   ProfileScreen,
   LikesScreen,
   CommentsScreen,
+  AccountsListing,
   EditProfileScreen,
   AccountSettings,
 } from '../src/containers';
@@ -54,6 +55,11 @@ const Navigation = () => {
         options={{headerShown: false}}
         name="Comments"
         component={CommentsScreen}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="AccountsListing"
+        component={AccountsListing}
       />
       <Stack.Screen
         options={{headerShown: false}}
