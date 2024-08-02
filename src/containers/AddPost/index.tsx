@@ -25,6 +25,7 @@ import {
 import ImagePicker from 'react-native-image-crop-picker';
 import { useNavigation } from '@react-navigation/native';
 import Video from 'react-native-video';
+import Modal from 'react-native-modal';
 import {
   COLORS,
   FONTS,
@@ -33,7 +34,7 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import { Close, Microphone, Camera, AddPlus } from '../../assets';
+import { Close, Microphone, Camera, AddPlus, Recording, Pause, Wave, Trash } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import { Header, PostMenu, AppLoader } from '../../components';
 import {KirusaContext} from '../../../context/UserContext';
@@ -53,6 +54,7 @@ function AddPost(): React.JSX.Element {
   const [postImageData, setPostImageData] = useState({});
   const [postVideoData, setPostVideoData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const [recordModalVisible, setRecordModalVisible] = useState(false);
 
   const onPost = () => {
     if (isImageAdded) {
@@ -210,6 +212,10 @@ function AddPost(): React.JSX.Element {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
 
+  const onCloseModal = () => {
+    setRecordModalVisible(!recordModalVisible);
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -276,15 +282,48 @@ function AddPost(): React.JSX.Element {
             placeholderTextColor={COLORS[700]}
             // onFocus={focusInput}
           />
+          <TouchableOpacity onPress={() => setRecordModalVisible(true)} style={{padding: 5, paddingRight: 0}}>
           <Microphone
             height={pixelRatioLayoutSize(26)}
             width={pixelRatioLayoutSize(20)}
             color={COLORS.KPrimary}
           />
+          </TouchableOpacity>
         </View>
       </KeyboardAvoidingView> :
       <LoaderView style={{flex: 1}} /> 
       }
+      <Modal
+        animationIn="bounceIn"
+        animationOut={'bounceOutDown'}
+        isVisible={recordModalVisible}
+        useNativeDriverForBackdrop={true}
+        backdropColor={'rgba(0,0,0,0.3)'}
+        // backdropOpacity={0.8}
+        avoidKeyboard={true}
+        style={{ margin: 0, justifyContent: 'flex-end' }}
+      // onBackdropPress={onCloseModal}
+      // onBackButtonPress={onCloseModal}
+      >
+        <View style={styles.modalContainer}>
+          <View style={{ ...styles.trashContainer }}>
+            <TouchableOpacity onPress={onCloseModal} style={{ padding: 5 }}>
+              <Trash />
+            </TouchableOpacity>
+          </View>
+          <View style={{ ...STYLES.alignCenterBoth, marginTop: -15 }}>
+            <Recording />
+            <Text style={{ ...styles.recordTimeTxt, marginTop: pixelRatioLayoutSize(10), marginBottom: pixelRatioLayoutSize(2) }}>00:00</Text>
+            <Wave />
+            <TouchableOpacity style={{ paddingHorizontal: pixelRatioLayoutSize(8), marginVertical: pixelRatioLayoutSize(5) }}>
+              <Pause />
+            </TouchableOpacity>
+            <TouchableOpacity style={{ ...styles.stopBtn }}>
+              <Text style={{ ...styles.stopBtnTxt }}>Stop Recording</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
