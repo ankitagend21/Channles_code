@@ -464,7 +464,7 @@ export const KirusaProvider = ({children}: any) => {
               last_blog_id: 19682601,
               // file_name: data?.fileName,
               // file_type: 'jpeg',
-              annotation: 'Test Image Blog',
+              annotation: data?.annotation ?? '',
             },
             {
               'Content-Type': 'multipart/form-data',
@@ -486,6 +486,62 @@ export const KirusaProvider = ({children}: any) => {
           logError('postImageBlog error' + error);
         }
       },
+      postVideoBlog: async (data: any) => {
+        try {
+          let callback = data?.callback ?? null;
+          delete data.callback;
+
+          const formData = new FormData();
+          formData.append('file', {
+            uri: data.uri,
+            name: data.fileName,
+            type: data.type,
+          });
+
+          const res = await Api(
+            {
+              cmd: SEND_VIDEO_BLOG,
+              iv_user_id: 11921400,
+              user_secure_key:
+                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              msg_type: 'v',
+              type: 'vb',
+              guid: '280212-1122195529580954301-1722497428950',
+              contact_ids: [
+                {
+                  contact: 11921400,
+                  type: 'iv',
+                },
+              ],
+              page_size: 1,
+              image_base64: false,
+              dt_sort_order: 'ASC',
+              last_blog_id: 19682601,
+              // file_name: data?.fileName,
+              // file_type: 'jpeg',
+              annotation: data?.annotation ?? '',
+              duration: data?.duration,
+            },
+            {
+              'Content-Type': 'multipart/form-data',
+              emoji: true,
+            },
+            true,
+            formData,
+          );
+
+          if (!!res && callback !== null) {
+            console.log('postVideoBlog res:- ', JSON.stringify(res));
+            console.log(
+              'MsgContent res:- ',
+              JSON.parse(res?.blog_msgs?.[0]?.msg_content),
+            );
+            callback(res);
+          }
+        } catch (error) {
+          logError('postVideoBlog error' + error);
+        }
+      },
       fetchMoreCategoryBlogs: async (data: any) => {
         try {
           let callback = data?.callback ?? null;
@@ -505,19 +561,14 @@ export const KirusaProvider = ({children}: any) => {
           });
 
           if (!!res?.more_category_list && callback) {
-            // let resultArray = res.more_category_list?.filter((item, index) => {
-              //   return data?.account_type == 'followers'
-              //     ? item.is_follower == true
-              //     : item.follow_status == FOLLOW;
-              // });
-            let resultArray = res.more_category_list.filter((item) => {
+            let resultArray = res.more_category_list.filter(item => {
               if (data?.account_type === 'followers') {
                 return item.is_follower === true;
               } else {
                 return item.follow_status === FOLLOW;
               }
             });
-            alert("ll"+resultArray?.length);
+            // alert("ll"+resultArray?.length);
             callback(resultArray);
           }
         } catch (error) {

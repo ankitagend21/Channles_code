@@ -51,6 +51,8 @@ export {default as Wave} from '../assets/icons/comments/p_wave.svg';
 export {default as Trash} from '../assets/icons/comments/p_trash.svg';
 export {default as FollowerPlaceholder} from '../assets/img/follower_placeholder.svg';
 export {default as Clear} from '../assets/icons/clear.svg';
+export {default as FBLogo} from '../assets/icons/drawer/ss_fb.svg';
+export {default as TwitterLogo} from '../assets/icons/drawer/ss_twitter.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

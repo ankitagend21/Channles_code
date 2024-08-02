@@ -73,7 +73,10 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
           id: 1,
           name: 'Social Sharing',
           icon: Share,
-          onPress: () => {},
+          onPress: () => {
+            toggleDrawer?.();
+            navigation.navigate('SocialSharing');
+          },
         },
         {
           id: 2,

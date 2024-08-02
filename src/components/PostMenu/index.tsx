@@ -7,31 +7,22 @@ import { COLORS } from '../../../utils/theme';
 
 type MenuProps = {
   icons?: any;
-  follow?: () => void;
-  unFollow?: () => void;
-  hide?: () => void;
-  report?: () => void;
-  deleteBlog?: () => void;
+  openCamera?: () => void;
+  openGallery?: () => void;
+  openVideo?: () => void;
 };
 
 const PostMenu = ({
   icons,
-  follow,
-  unFollow,
-  hide,
-  report,
-  deleteBlog,
+  openCamera,
+  openGallery,
+  openVideo,
 }: MenuProps) => {
   const [visible, setVisible] = React.useState(false);
 
   const openMenu = () => setVisible(true);
   const closeMenu = () => setVisible(false);
 
-  // let isFollowButton = icons.some((item: string) => item === 'follow');
-  // let isUnFollowButton = icons.some((item: string) => item === 'unfollow');
-  // let isReportButton = icons.some((item: string) => item === 'report');
-  // let isHideButton = icons.some((item: string) => item === 'hide');
-  // let isDeleteButton = icons.some((item: string) => item === 'delete');
   return (
     <View style={styles.menuContainer}>
       <Menu
@@ -53,6 +44,7 @@ const PostMenu = ({
           leadingIcon={Camera}
           onPress={() => {
             closeMenu();
+            openCamera?.();
           }}
           title="Camera"
           titleStyle={styles.titleStyle}
@@ -62,6 +54,7 @@ const PostMenu = ({
           leadingIcon={PostVideo}
           onPress={() => {
             closeMenu();
+            openVideo?.();
           }}
           title="Video"
           titleStyle={styles.titleStyle}
@@ -71,6 +64,7 @@ const PostMenu = ({
           leadingIcon={PostGallery}
           onPress={() => {
             closeMenu();
+            openGallery?.();
           }}
           title="Gallery"
           titleStyle={styles.titleStyle}
