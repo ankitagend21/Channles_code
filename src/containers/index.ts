@@ -9,6 +9,7 @@ import LikesScreen from './Likes';
 import CommentsScreen from './Comments';
 import EditProfileScreen from './EditProfile';
 import AccountSettings from './AccountSettings';
+import SocialSharing from './SocialSharing';
 
 export {
   SplashScreen,
@@ -22,4 +23,5 @@ export {
   CommentsScreen,
   EditProfileScreen,
   AccountSettings,
+  SocialSharing,
 };

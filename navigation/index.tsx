@@ -14,6 +14,7 @@ import {
   CommentsScreen,
   EditProfileScreen,
   AccountSettings,
+  SocialSharing
 } from '../src/containers';
 import {COLORS, pixelRatioLayoutSize} from '../utils/theme';
 import {ProfileTabIcon, SearchTabIcon, HomeTabIcon} from '../src/assets';
@@ -74,6 +75,11 @@ const Navigation = () => {
         options={{headerShown: false}}
         name="AccountSettings"
         component={AccountSettings}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="SocialSharing"
+        component={SocialSharing}
       />
     </Stack.Navigator>
   );
