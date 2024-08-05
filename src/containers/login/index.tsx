@@ -38,9 +38,11 @@ function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [keyboardStatus, setKeyboardStatus] = useState(false);
+  const [isOTPSent, setIsOTPSent] = useState(false);
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
-  const {signin, state, setUserData} = useContext(KirusaContext);
+  const [cc, setCC] = useState('91');
+  const {signin, state, setUserData, joinUser} = useContext(KirusaContext);
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
@@ -67,7 +69,12 @@ function Login(): React.JSX.Element {
     //  else if (code?.length != 6) {
     //   alert('Enter a valid code');
     // } else {
-    else signin?.();
+    else
+      joinUser?.({
+        login_id: cc + phone,
+        phone_num_edited: true,
+        country_code: cc,
+      });
     setUserData?.();
     navigation.navigate('Main');
     // }
@@ -105,23 +112,26 @@ function Login(): React.JSX.Element {
               value={phone}
               onChangeText={setPhone}
               maxLength={10}
+              onChangeCountryCode={setCC}
               title="Mobile Number"
               inputFieldContainerStyle={styles.mobileContainer}
             />
-            <TextInputComponent
-              value={code}
-              onChangeText={setCode}
-              isValidationCode
-              title="Validation Code"
-              inputFieldContainerStyle={styles.validationContainer}
-            />
+            {isOTPSent && (
+              <TextInputComponent
+                value={code}
+                onChangeText={setCode}
+                isValidationCode
+                title="Validation Code"
+                inputFieldContainerStyle={styles.validationContainer}
+              />
+            )}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
       {!keyboardStatus && (
         <PrimaryButton
           onPress={checkValidation}
-          title="Sign In"
+          title={!isOTPSent ? 'Send OTP' : 'Sign In'}
           buttonContainerStyle={{backgroundColor: COLORS.KPrimary}}
           buttonTextStyle={{color: COLORS.White}}
         />

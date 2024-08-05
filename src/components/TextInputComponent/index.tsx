@@ -53,6 +53,7 @@ type indexProps = {
   title: string;
   onChangeText: any;
   autoFocus?: boolean;
+  onChangeCountryCode?: Function;
   value: string;
 };
 
@@ -67,6 +68,7 @@ const index: React.FC<indexProps> = ({
   maxLength,
   ref,
   autoFocus,
+  onChangeCountryCode,
 
   ...props
 }) => {
@@ -161,7 +163,9 @@ const index: React.FC<indexProps> = ({
           },
         }}
         pickerButtonOnPress={item => {
-          setCountryCode(item.dial_code.slice(1));
+          let cc = item.dial_code.slice(1);
+          onChangeCountryCode?.(cc);
+          setCountryCode(cc);
           setShow(false);
         }}
       />

@@ -11,6 +11,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   SIGN_IN,
   JOIN_USER,
+  VERIFY_USER,
   SEND_VOICE_BLOG,
   SEND_TEXT_BLOG,
   SEND_IMAGE_BLOG,
@@ -134,7 +135,9 @@ export const KirusaProvider = ({children}: any) => {
           },
         });
       },
-      signin: async (data: any) => {
+      joinUser: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
         try {
           const res = Api({
             cmd: JOIN_USER,
@@ -144,13 +147,52 @@ export const KirusaProvider = ({children}: any) => {
             // pwd: 'Nanthana#123',
           });
           if (res) {
+            callback?.(res);
             console.log(JSON.stringify(res));
           }
         } catch (error) {
           // logError(error);
         }
         console.log('Signing in with datkkka:', data);
-        dispatch({type: types.signin, value: data});
+        dispatch({type: types.JOIN_USER, value: data});
+      },
+      signIn: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
+        try {
+          const res = Api({
+            cmd: VERIFY_USER,
+            device_id: data.device_id,
+            pin: data.pin,
+          });
+          if (res) {
+            callback?.(res);
+            console.log(JSON.stringify(res));
+          }
+        } catch (error) {
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+        dispatch({type: types.SIGNIN, value: data});
+      },
+      regenerateCode: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
+        try {
+          const res = Api({
+            cmd: GENERATE_VERI_CODE,
+            send_pin_by: 'otp',
+            device_id: data.device_id,
+          });
+          if (res) {
+            callback?.(res);
+            console.log(JSON.stringify(res));
+          }
+        } catch (error) {
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+        dispatch({type: types.RESEND_OTP, value: data});
       },
       fetchBlogs: async (data?: any) => {
         console.log('BLOBOLOSL', data?.blogger_id);
