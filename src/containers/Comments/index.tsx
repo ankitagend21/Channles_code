@@ -63,8 +63,7 @@ const Comments = ({route}) => {
     fetchComments(1);
   }, []);
   const fetchComments = (page: number = pageNo) => {
-    alert("ll") 
-       setCommentsLoader(true);
+    setCommentsLoader(true);
     fetchBlogActivities?.({
       type: COMMENT_TYPE,
       blog_id: blogItem.msg_id,
@@ -182,7 +181,13 @@ const Comments = ({route}) => {
             keyExtractor={keyExtractor}
             renderItem={renderComments}
             ListEmptyComponent={!commentsLoader && <EmptyView />}
-            ListFooterComponent={commentsLoader && <AppLoader />}
+            ListFooterComponent={
+              commentsLoader && (
+                <AppLoader
+                  containerStyle={{marginTop: pixelRatioLayoutSize(20)}}
+                />
+              )
+            }
           />
         </View>
       </ScrollView>

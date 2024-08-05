@@ -95,7 +95,7 @@ const Blog: React.FC<BlogProps> = ({
     });
     let newBlogItem = {...blogItem};
     newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
-    newBlogItem.is_self_liked ? newBlogItem.like_cnt++:newBlogItem.like_cnt--;
+    newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
     setBlogItem?.(newBlogItem, blogIndex);
   };
   const shareBlog = () => {
