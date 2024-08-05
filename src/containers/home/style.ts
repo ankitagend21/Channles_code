@@ -12,9 +12,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS[25],
   },
-  loaderStyle: {
-   },
-  listContainerStyle: {},
+  loaderStyle: {},
+  listContainerStyle: {backgroundColor: COLORS.White},
   divider: {
     height: 1,
     width: '100%',

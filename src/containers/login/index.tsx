@@ -63,18 +63,18 @@ function Login(): React.JSX.Element {
     };
   }, []);
   const checkValidation = () => {
-    if (!phone || !phoneValadation(phone)) {
-      alert('Enter a valid mobile number');
-    }
-    //  else if (code?.length != 6) {
-    //   alert('Enter a valid code');
-    // } else {
-    else
-      joinUser?.({
-        login_id: cc + phone,
-        phone_num_edited: true,
-        country_code: cc,
-      });
+    // if (!phone || !phoneValadation(phone)) {
+    //   alert('Enter a valid mobile number');
+    // }
+    // //  else if (code?.length != 6) {
+    // //   alert('Enter a valid code');
+    // // } else {
+    // else
+    //   joinUser?.({
+    //     login_id: cc + phone,
+    //     phone_num_edited: true,
+    //     country_code: cc,
+    //   });
     setUserData?.();
     navigation.navigate('Main');
     // }
