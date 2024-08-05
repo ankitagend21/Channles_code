@@ -64,6 +64,7 @@ function Profile({route}): React.JSX.Element {
     fetchBlogs,
     signOutUser,
     state,
+    resetBlogs,
     followOrUnFollowBlogger,
   } = useContext(KirusaContext);
   const navigation = useNavigation();
@@ -117,17 +118,20 @@ function Profile({route}): React.JSX.Element {
 
   useEffect(() => {
     const refresh = navigation.addListener('focus', () => {
+      setBlogLoader(true);
+      resetBlogs();
       setBlogs([]);
       getProfile();
     });
 
     return refresh;
   }, [navigation]);
-  const getProfile = () => {
+  const getProfile = async () => {
     setProfileLoader(true);
     getProfileInfo?.({
       blogger_id: bloggerId,
       errorCallback: profileFetchErrorCallback,
+      callback: profileSuccessCallback,
     });
   };
   const profileFetchErrorCallback = error => {
@@ -137,41 +141,24 @@ function Profile({route}): React.JSX.Element {
     setBlogLoader(false);
   };
 
-  const successCallback = (no_more_record: boolean) => {
+  const successCallback = (no_more_record: boolean, res: any) => {
+    setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
+    setBlogLoader(false);
     setIsNoMoreRecord(no_more_record);
   };
-  const getBlogs = (page: number = pageNo, type?: string) => {
+  const getBlogs = async (page: number = pageNo, type?: string) => {
     setBlogLoader(true);
     fetchBlogs?.({
-      blogger_id: bloggerId,
+      blogger_id: !!bloggerId ? bloggerId : profileInfo?.user_id,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
-      dt_sort_order: type ?? undefined,
+      dt_sort_order: !!type ? type : undefined,
       page_no: page,
-      fetch_profile_posted: bloggerId ? true : undefined,
+      fetch_profile_posted: true, //!!bloggerId ? true : false,
       errorCallback: blogFetchErrorCallback,
       callback: successCallback,
     });
-    console.log(
-      JSON.stringify({
-        blogger_id: bloggerId,
-        type: isCelebrity ? 'celeb_blog' : 'user_blog',
-        dt_sort_order: type ?? undefined,
-        page_no: page,
-        fetch_profile_posted: bloggerId ? true : undefined, //true=> to fetch his blogs
-        errorCallback: blogFetchErrorCallback,
-        callback: successCallback,
-      }),
-    );
   };
-  useEffect(() => {
-    setBlogLoader(false);
-    if (isCelebrity)
-      setBlogs(
-        pageNo === 1 ? state.celebBlogs : [...blogs, ...state.celebBlogs],
-      );
-    else
-      setBlogs(pageNo === 1 ? state.userBlogs : [...blogs, ...state.userBlogs]);
-  }, [state.celebBlogs, state.userBlogs]);
+
   const setUpdatedBlogs = (value: object, j: number) => {
     const updatedBlogs = [...blogs];
     updatedBlogs.splice(j, 1, value);
@@ -184,12 +171,13 @@ function Profile({route}): React.JSX.Element {
     navigation.goBack();
   };
 
-  useEffect(() => {
-    // console.log('usesffect_profileData', state.profileData);
+  const profileSuccessCallback = () => {
+    console.log('usesffect_profileData', state.profileData);
     setProfileInfo(state.profileData);
     setProfileLoader(false);
+    setBlogLoader(true);
     getBlogs?.(1);
-  }, [state.profileData]);
+  };
 
   const goToAddNewPost = () => {
     navigation.navigate('AddPost');
@@ -210,12 +198,18 @@ function Profile({route}): React.JSX.Element {
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
-        <Text style={styles.emptyViewTitle}>You do not have post</Text>
-        <Text
-          onPress={goToAddNewPost}
-          style={{...styles.emptyViewButton, paddingBottom: 10}}>
-          Create your first post
-        </Text>
+        {state.user_id == profileInfo?.user_id ? (
+          <Text style={styles.emptyViewTitle}>You do not have post</Text>
+        ) : (
+          <Text style={styles.emptyViewTitle}>No posts yet!</Text>
+        )}
+        {state.user_id == profileInfo?.user_id && (
+          <Text
+            onPress={goToAddNewPost}
+            style={{...styles.emptyViewButton, paddingBottom: 10}}>
+            Create your first post
+          </Text>
+        )}
       </View>
     );
   };
@@ -292,14 +286,13 @@ function Profile({route}): React.JSX.Element {
           }}
           ItemSeparatorComponent={<View style={styles.divider} />}
           ListEmptyComponent={
-            !blogLoader &&
-            state.user_id == profileInfo?.user_id && <EmptyView />
-          }
-          ListFooterComponent={
-            !!blogLoader && (
-              <LoaderView style={{flex: 1, backgrounColor: 'Red'}} />
+            !blogLoader && (
+              // &&
+              // state.user_id == profileInfo?.user_id
+              <EmptyView />
             )
           }
+          ListFooterComponent={!!blogLoader && <LoaderView style={{}} />}
           renderItem={renderBlogs}
         />
       </>

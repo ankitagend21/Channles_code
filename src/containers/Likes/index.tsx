@@ -112,14 +112,18 @@ const Likes = ({route}) => {
     fetchLikes(1);
   }, []);
   const fetchLikes = (page: number) => {
-    setLikesLoader(true)
-    fetchBlogActivities?.({type: LIKE_TYPE, blog_id: blogItem.msg_id});
+    setLikesLoader(true);
+    fetchBlogActivities?.({
+      type: LIKE_TYPE,
+      blog_id: blogItem.msg_id,
+      callback: successCallback,
+    });
   };
-  useEffect(() => {
-    setLikes(state.blogLikes);
-    setLikesLoader(false)
 
-  }, [state.blogLikes]);
+  const successCallback = (res: any) => {
+    setLikes(state.blogLikes);
+    setLikesLoader(false);
+  };
   const keyExtractor = (item: LikeInterface) => item?.id;
   const followBlogger = (type, blogger_id) => {
     followOrUnFollowBlogger({
@@ -127,7 +131,7 @@ const Likes = ({route}) => {
       blogger_id,
     });
   };
-  
+
   const renderLikes = ({item, index}) => {
     return (
       <View style={styles.profileDetailsContainer}>
@@ -199,7 +203,7 @@ const Likes = ({route}) => {
           setBlogItem={() => {}}
         />
         <View style={styles.divider} />
-         <View style={styles.likesSectionContainer}>
+        <View style={styles.likesSectionContainer}>
           <Text style={[styles.likesSectionTitle]}>{'Likes'}</Text>
           <FlatList
             data={likes}

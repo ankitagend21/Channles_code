@@ -33,8 +33,10 @@ const Home = () => {
     reloadBlogs(1);
   }, []);
 
-  const successCallback = no_more_record => {
+  const successCallback = (no_more_record, res) => {
     setIsNoMoreRecord(no_more_record);
+    setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
+    setBlogLoader(false);
   };
   const blogFetchErrorCallback = () => {
     setBlogLoader(false);
@@ -47,11 +49,7 @@ const Home = () => {
       callback: successCallback,
     });
   };
-  useEffect(() => {
-    setBlogs(pageNo === 1 ? state.blogs : [...blogs, ...state.blogs]);
-    // setBlogs(state.blogs);
-    setBlogLoader(false);
-  }, [state.blogs]);
+
   const setUpdatedBlogs = (value: object, j: number) => {
     const updatedBlogs = [...blogs];
     updatedBlogs.splice(j, 1, value);
@@ -93,14 +91,13 @@ const Home = () => {
         onRefresh={handleRefresh}
         renderItem={renderBlogs}
         ItemSeparatorComponent={<View style={styles.divider} />}
-        style={styles.listContainerStyle}
+        style={[styles.listContainerStyle]}
         keyExtractor={(item, index) => index.toString()}
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }
       />
-
-      <LinearGradient
+       <LinearGradient
         colors={['#F63955', '#FFFFFF']}
         style={{
           ...styles.addButtonBorder,

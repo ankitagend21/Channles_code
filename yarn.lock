@@ -2839,6 +2839,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@simform_solutions/react-native-audio-waveform@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "@simform_solutions/react-native-audio-waveform@npm:2.0.0"
+  dependencies:
+    lodash: ^4.17.21
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: e84be41dcb3a933c1258ae55db606207e9c66d4d7a2f1f1f1c177becd15962ea048a1adc00de8bf7148b512d2254f4f68ed102b37f30081bc492b163a48c93d0
+  languageName: node
+  linkType: hard
+
 "@sinclair/typebox@npm:^0.27.8":
   version: 0.27.8
   resolution: "@sinclair/typebox@npm:0.27.8"
@@ -7206,6 +7218,7 @@ __metadata:
     "@react-navigation/drawer": ^6.7.1
     "@react-navigation/native": ^6.1.17
     "@react-navigation/stack": ^6.4.0
+    "@simform_solutions/react-native-audio-waveform": ^2.0.0
     "@types/react": ^18.2.6
     "@types/react-test-renderer": ^18.0.0
     babel-jest: ^29.6.3

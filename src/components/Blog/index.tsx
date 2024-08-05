@@ -95,6 +95,7 @@ const Blog: React.FC<BlogProps> = ({
     });
     let newBlogItem = {...blogItem};
     newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
+    newBlogItem.is_self_liked ? newBlogItem.like_cnt++:newBlogItem.like_cnt--;
     setBlogItem?.(newBlogItem, blogIndex);
   };
   const shareBlog = () => {
@@ -178,6 +179,30 @@ const Blog: React.FC<BlogProps> = ({
       callback: reportBlogContent,
     });
     setConfirmationModalVisibility(true);
+  };
+  const timeSince = (timestamp: number) => {
+    const now = Date.now();
+    const secondsPast = (now - timestamp) / 1000;
+
+    if (secondsPast < 60) {
+      return `${Math.round(secondsPast)}s ago`;
+    }
+    if (secondsPast < 3600) {
+      return `${Math.round(secondsPast / 60)}m ago`;
+    }
+    if (secondsPast < 86400) {
+      return `${Math.round(secondsPast / 3600)}h ago`;
+    }
+    if (secondsPast < 604800) {
+      return `${Math.round(secondsPast / 86400)}d ago`;
+    }
+    if (secondsPast < 2592000) {
+      return `${Math.round(secondsPast / 604800)}w ago`;
+    }
+    if (secondsPast < 31536000) {
+      return `${Math.round(secondsPast / 2592000)}mo ago`;
+    }
+    return `${Math.round(secondsPast / 31536000)}y ago`;
   };
   const convertSecondsToMinutes = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
@@ -310,7 +335,7 @@ const Blog: React.FC<BlogProps> = ({
           </TouchableOpacity>
         </View>
 
-        <Text style={[styles.time]}>{blogItem?.posted_on} days ago</Text>
+        <Text style={[styles.time]}>{timeSince(blogItem?.msg_dt)}</Text>
       </View>
       <View style={styles.detailsContainer}>
         {blogItem.like_cnt > 0 && (
@@ -334,20 +359,22 @@ const Blog: React.FC<BlogProps> = ({
             </Text>
           </TouchableOpacity>
         )}
-        <Text style={[styles.caption]}>
-          {blogItem?.isCaptionExpanded
-            ? blogItem?.annotation
-            : blogItem?.annotation?.substring(0, 60)}
-          {blogItem?.annotation?.length > 60 && (
-            <Text
-              onPress={() => {
-                setCaptionVisibility();
-              }}
-              style={[styles.more]}>
-              {blogItem?.isCaptionExpanded ? ' ...Less' : '...More'}
-            </Text>
-          )}
-        </Text>
+        {!!blogItem?.caption && (
+          <Text style={[styles.caption]}>
+            {blogItem?.isCaptionExpanded
+              ? blogItem?.annotation
+              : blogItem?.annotation?.substring(0, 60)}
+            {blogItem?.annotation?.length > 60 && (
+              <Text
+                onPress={() => {
+                  setCaptionVisibility();
+                }}
+                style={[styles.more]}>
+                {blogItem?.isCaptionExpanded ? ' ...Less' : '...More'}
+              </Text>
+            )}
+          </Text>
+        )}
         {blogItem?.comment_cnt > 0 && !disableComment && (
           <Text
             style={[styles.viewComments]}
@@ -358,41 +385,43 @@ const Blog: React.FC<BlogProps> = ({
           </Text>
         )}
       </View>
-      {!disableComment && (
-        <View style={styles.commentsContainer}>
-          {blogItem?.comments?.[0]?.profile_picture_thumbnail_URI ? (
-            <Image
-              source={{
-                uri: blogItem?.comments?.[0]?.profile_picture_thumbnail_URI,
-              }}
-              resizeMode="cover"
-              style={styles.commentProfileImageStyle}
-            />
-          ) : (
-            <View
-              style={[
-                styles.commentProfileImageStyle,
-                styles.profileImagePlaceholder,
-              ]}>
-              <ProfilePlaceholder
-                height={pixelRatioLayoutSize(33)}
-                width={pixelRatioLayoutSize(33)}
+      {!disableComment &&
+        !!blogItem?.recent_comment &&
+        !!blogItem?.recent_commenter && (
+          <View style={styles.commentsContainer}>
+            {blogItem?.recent_commenter_profile_pic ? (
+              <Image
+                source={{
+                  uri: blogItem?.recent_commenter_profile_pic,
+                }}
+                resizeMode="cover"
+                style={styles.commentProfileImageStyle}
               />
+            ) : (
+              <View
+                style={[
+                  styles.commentProfileImageStyle,
+                  styles.profileImagePlaceholder,
+                ]}>
+                <ProfilePlaceholder
+                  height={pixelRatioLayoutSize(33)}
+                  width={pixelRatioLayoutSize(33)}
+                />
+              </View>
+            )}
+            <View style={styles.profileNameContainer}>
+              <Text style={[styles.commentName]}>
+                {blogItem?.recent_commenter}k
+              </Text>
+              <Text style={[styles.commentValue]}>
+                {blogItem?.recent_comment}
+              </Text>
             </View>
-          )}
-          <View style={styles.profileNameContainer}>
-            <Text style={[styles.commentName]}>
-              {blogItem?.comments?.[0]?.name}
-            </Text>
-            <Text style={[styles.commentValue]}>
-              {blogItem?.comments?.[0]?.comment}
+            <Text style={[styles.commentPostedTime]}>
+              {timeSince(blogItem?.recent_comment_date)}
             </Text>
           </View>
-          <Text style={[styles.commentPostedTime]}>
-            {blogItem?.comments?.[0]?.time}
-          </Text>
-        </View>
-      )}
+        )}
       {confirmationModalVisibility && (
         <AppConfirmationModal
           dismissModal={() => setConfirmationModalVisibility(false)}

@@ -24,33 +24,57 @@ import {KirusaContext} from '../../../context/UserContext';
 const Accounts = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const {fetchFollowerList, fetchFollowingList, state} =
+  const {resetAccountsList, fetchFollowerList, fetchFollowingList, state} =
     useContext(KirusaContext);
   const {title, bloggerId} = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(false);
+  const [pageNo, setPageNo] = useState(1);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [accounts, setAccounts] = useState([]);
   useEffect(() => {
-    fetchAccounts();
+    setAccountsLoader(true);
+    resetAccountsList();
+    // setAccounts([]);
+    fetchAccounts(1);
   }, []);
 
-  const fetchAccountsCallback = (res: any) => {
-    setAccounts(res);
-    setAccountsLoader(false);
+  const fetchAccountsCallback = (no_more_record: any) => {
+    setIsNoMoreRecord(no_more_record);
   };
   const fetchAccountsErrorCallback = (res: any) => {
     setAccountsLoader(false);
   };
-  const fetchAccounts = () => {
+  useEffect(() => {
+    setAccountsLoader(false);
+    // alert(state.accounts + ' ' + pageNo + ' ' + isNoMoreRecord);
+    setAccounts(
+      pageNo === 1 ? state.accounts : [...accounts, ...state.accounts],
+    );
+  }, [state.accounts]);
+
+  const handleLoadMore = () => {
+    // setPageNo(pageNo + 1);
+    // fetchAccounts(pageNo + 1);
+  };
+
+  const handleRefresh = () => {
+    setRefreshing(true);
+    setPageNo(1);
+    fetchAccounts(1);
+    setRefreshing(false);
+  };
+  const fetchAccounts = async (page = pageNo) => {
     setAccountsLoader(true);
     title?.toLowerCase() == 'followers'
       ? fetchFollowerList?.({
-          account_type: title?.toLowerCase(),
+          page: page,
           blogger_id: !!bloggerId ? bloggerId : state.user_id,
           callback: fetchAccountsCallback,
           errorCallback: fetchAccountsErrorCallback,
         })
       : fetchFollowingList?.({
-          account_type: title?.toLowerCase(),
+          page: page,
           blogger_id: !!bloggerId ? bloggerId : state.user_id,
           callback: fetchAccountsCallback,
           errorCallback: fetchAccountsErrorCallback,
@@ -138,6 +162,10 @@ const Accounts = ({route}) => {
       <FlatList
         data={accounts}
         overScrollMode="never"
+        onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+        onEndReachedThreshold={0.001}
+        refreshing={refreshing}
+        onRefresh={handleRefresh}
         keyExtractor={keyExtractor}
         style={styles.accountsListContainer}
         ListFooterComponent={!!accountsLoader && <AppLoader />}

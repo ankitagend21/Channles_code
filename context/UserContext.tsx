@@ -89,6 +89,20 @@ export const KirusaProvider = ({children}: any) => {
           console.error('Error saving data to AsyncStorage', e);
         }
       },
+      resetBlogs: async () => {
+        dispatch({
+          type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
+          value: {
+            blogs: [],
+          },
+        });
+        dispatch({
+          type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
+          value: {
+            blogs: [],
+          },
+        });
+      },
       resetComments: async () => {
         dispatch({
           type: `${types.FETCH_BLOGS_ACTIVITY_COMMENTS}_${types.SUCCESS}`,
@@ -103,6 +117,12 @@ export const KirusaProvider = ({children}: any) => {
           value: {
             likes: [],
           },
+        });
+      },
+      resetAccountsList: async () => {
+        dispatch({
+          type: `${types.FETCH_ACCOUNTS}_${types.SUCCESS}`,
+          value: [],
         });
       },
       resetSearchResullt: async () => {
@@ -133,14 +153,15 @@ export const KirusaProvider = ({children}: any) => {
         console.log('BLOBOLOSL', data?.blogger_id);
         let callback = data?.callback;
         let errorCallback = data?.errorCallback;
+        let type = data?.type;
         delete data.callback;
+        delete data.type;
         delete data.errorCallback;
         try {
           const res = await Api({
             cmd: FETCH_VOBOLOS,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            blogger_id: data?.blogger_id,
             iv_user_id: 11921400,
             fetch_pic_uri_type: '1',
             page_size: PAGINATION_BLOG_PAGE_SIZE,
@@ -148,21 +169,19 @@ export const KirusaProvider = ({children}: any) => {
             dt_sort_order: data?.dt_sort_order,
             image_base64: false,
             fetch_blog_deleted: false,
-
             ...data,
           });
           if (res) {
             if (res.blog_msgs) {
-              // alert(JSON.stringify(res))
-              callback?.(res.no_more_record);
-              data?.type == 'user_blog'
+              callback?.(res.no_more_record, res.blog_msgs);
+              type == 'user_blog'
                 ? dispatch({
                     type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
                     value: {
                       blogs: res.blog_msgs,
                     },
                   })
-                : data?.type == 'celeb_blog'
+                : type == 'celeb_blog'
                 ? dispatch({
                     type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
                     value: {
@@ -185,7 +204,9 @@ export const KirusaProvider = ({children}: any) => {
       },
       getProfileInfo: async (data: any) => {
         let errorCallback = data?.errorCallback;
+        let callback = data?.callback;
         delete data.errorCallback;
+        delete data.callback;
         try {
           const res = await Api({
             cmd: GET_PROFILE_INFO,
@@ -198,6 +219,7 @@ export const KirusaProvider = ({children}: any) => {
           });
           if (!!res && res?.login_id) {
             console.log('getProfileInfo res:- ', JSON.stringify(res));
+            callback?.(res);
             dispatch({
               type: `${types.GET_USER_PROFILE}_${types.SUCCESS}`,
               value: {
@@ -303,6 +325,8 @@ export const KirusaProvider = ({children}: any) => {
         console.log('Signing in with datkkka:', data);
       },
       fetchBlogActivities: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
         try {
           const res = await Api({
             cmd: FETCH_BLOG_ACTIVITY,
@@ -314,17 +338,12 @@ export const KirusaProvider = ({children}: any) => {
             fetch_pic_uri_type: 2,
             user_secure_key:
               'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            ...data,
           });
           if (res?.activity_data?.activity_data) {
-            console.log(JSON.stringify(res));
             let result = res?.activity_data?.activity_data;
-            // ?.filter(
-            //   (item, index) => {
-            //     item.activity_type == data.type;
-            //   },
-            // );
             console.log(JSON.stringify(result));
-
+            callback?.(result);
             if (data.type == COMMENT_TYPE) {
               /**
                * filter and set comments array
@@ -565,7 +584,11 @@ export const KirusaProvider = ({children}: any) => {
           });
 
           if (!!res?.followers_list && callback) {
-            callback(res?.followers_list);
+            dispatch({
+              type: `${types.FETCH_ACCOUNTS}_${types.SUCCESS}`,
+              value: res.followers_list,
+            });
+            callback(res.no_more_record);
           }
         } catch (error) {
           errorCallback?.();
@@ -594,7 +617,11 @@ export const KirusaProvider = ({children}: any) => {
 
           if (!!res?.following_list && callback) {
             // alert("ll"+resultArray?.length);
-            callback(res?.following_list);
+            dispatch({
+              type: `${types.FETCH_ACCOUNTS}_${types.SUCCESS}`,
+              value: res.following_list,
+            });
+            callback(res.no_more_record);
           }
         } catch (error) {
           errorCallback?.();
