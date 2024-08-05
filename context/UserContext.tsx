@@ -10,6 +10,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
   SIGN_IN,
+  JOIN_USER,
   SEND_VOICE_BLOG,
   SEND_TEXT_BLOG,
   SEND_IMAGE_BLOG,
@@ -136,9 +137,11 @@ export const KirusaProvider = ({children}: any) => {
       signin: async (data: any) => {
         try {
           const res = Api({
-            cmd: SIGN_IN,
-            pwd: 'Nanthana#123',
-            login_id: '918940771996',
+            cmd: JOIN_USER,
+            login_id: data.login_id,
+            phone_num_edited: true,
+            country_code: data.country_code,
+            // pwd: 'Nanthana#123',
           });
           if (res) {
             console.log(JSON.stringify(res));

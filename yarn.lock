@@ -7228,6 +7228,7 @@ __metadata:
     prettier: 2.8.8
     react: 18.2.0
     react-native: 0.74.3
+    react-native-country-codes-picker: ^2.3.5
     react-native-device-info: ^11.1.0
     react-native-gesture-handler: ^2.17.1
     react-native-image-crop-picker: ^0.41.2
@@ -8700,6 +8701,16 @@ __metadata:
   dependencies:
     prop-types: ^15.7.2
   checksum: eb35821de36ae4eb00f97d99fc22ed79bd017248092ff1299f9d46a7ab946de16d2e6d6bfbf4cab5ef77d0d3bf47684aec761a7670ec7d36aae8d77ab8ddd171
+  languageName: node
+  linkType: hard
+
+"react-native-country-codes-picker@npm:^2.3.5":
+  version: 2.3.5
+  resolution: "react-native-country-codes-picker@npm:2.3.5"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 3b07665ecdf3b54ca60233e6e2540b98aa24734970bae920d0c3c9a36727b32b852f01a2ac11a0cebe4e2ef0b9fc61ad10c5bd6eeb7b4c724f0188c07d8b8420
   languageName: node
   linkType: hard
 

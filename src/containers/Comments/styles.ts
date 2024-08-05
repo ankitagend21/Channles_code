@@ -7,6 +7,35 @@ import {
 } from '../../../utils/theme';
 
 export const styles = StyleSheet.create({
+  modalContainer: {
+    backgroundColor: COLORS.White,
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+    minHeight: pixelRatioLayoutSize(200),
+  },
+  trashContainer: {
+    marginTop: pixelRatioLayoutSize(15),
+    alignItems: 'flex-end',
+    paddingRight: pixelRatioLayoutSize(8),
+  },
+  recordTimeTxt: {
+    color: COLORS[900],
+    ...FONTS.Poppins_600_14,
+  },
+  stopBtn: {
+    backgroundColor: COLORS.KPrimary,
+    borderRadius: 12,
+    paddingVertical: pixelRatioLayoutSize(10),
+    paddingHorizontal: pixelRatioLayoutSize(50),
+    ...STYLES.alignCenterBoth,
+    marginTop: pixelRatioLayoutSize(12),
+    marginBottom: pixelRatioLayoutSize(40),
+  },
+  stopBtnTxt: {
+    color: COLORS[25],
+    ...FONTS.Poppins_500_14,
+    textAlign: 'center',
+  },
   profileImagePlaceholder: {
     backgroundColor: COLORS.White,
     overflow: 'hidden',

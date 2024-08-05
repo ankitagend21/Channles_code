@@ -21,6 +21,7 @@
     "moment": "^2.30.1",
     "react": "18.2.0",
     "react-native": "0.74.3",
+    "react-native-country-codes-picker": "^2.3.5",
     "react-native-device-info": "^11.1.0",
     "react-native-gesture-handler": "^2.17.1",
     "react-native-image-crop-picker": "^0.41.2",

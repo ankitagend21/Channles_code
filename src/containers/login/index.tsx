@@ -61,12 +61,13 @@ function Login(): React.JSX.Element {
     };
   }, []);
   const checkValidation = () => {
-    // if (!phone || !phoneValadation(phone)) {
-    //   alert('Enter a valid mobile number');
-    // } else if (code?.length != 6) {
+    if (!phone || !phoneValadation(phone)) {
+      alert('Enter a valid mobile number');
+    }
+    //  else if (code?.length != 6) {
     //   alert('Enter a valid code');
     // } else {
-    //   // signin?.();
+    else signin?.();
     setUserData?.();
     navigation.navigate('Main');
     // }

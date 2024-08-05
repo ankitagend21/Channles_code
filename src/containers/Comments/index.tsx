@@ -11,14 +11,18 @@ import {
   FlatList,
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
-import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {AppLoader, Blog, CommentsComponent, Header} from '../../components';
 import {
   ArrowBack,
   Microphone,
+  Pause,
   PNG,
   ProfilePlaceholder,
+  Recording,
   Send,
+  Trash,
+  Wave,
 } from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
@@ -28,6 +32,7 @@ import {
   TEXT_TYPE,
   ASCENDING,
 } from '../../../utils/constants.json';
+import Modal from 'react-native-modal';
 
 const Comments = ({route}) => {
   const {
@@ -45,6 +50,7 @@ const Comments = ({route}) => {
   const [profileInfo, setProfileInfo] = useState(null);
   const [commentsLoader, setCommentsLoader] = useState(false);
   const [isCreatingComment, setIsCreatingComment] = useState(false);
+  const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState(1);
   const [replies, setReplies] = useState([
     {message: 'Hi'},
@@ -106,6 +112,9 @@ const Comments = ({route}) => {
   };
   const keyExtractor = (item: CommentInterface) => item.id;
 
+  const onCloseModal = () => {
+    setRecordModalVisible(false);
+  };
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
@@ -184,7 +193,7 @@ const Comments = ({route}) => {
             ListFooterComponent={
               commentsLoader && (
                 <AppLoader
-                  containerStyle={{marginTop: pixelRatioLayoutSize(20)}}
+                  containerStyle={{marginTop: pixelRatioLayoutSize(50)}}
                 />
               )
             }
@@ -229,7 +238,10 @@ const Comments = ({route}) => {
               }}
               style={styles.inputStyle}
             />
-            <TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                setRecordModalVisible(true);
+              }}>
               <Microphone color={COLORS.Black} />
             </TouchableOpacity>
           </View>
@@ -244,6 +256,48 @@ const Comments = ({route}) => {
           </TouchableOpacity>
         </View>
       </View>
+      <Modal
+        animationIn="bounceIn"
+        animationOut={'bounceOutDown'}
+        isVisible={recordModalVisible}
+        useNativeDriverForBackdrop={true}
+        backdropColor={'rgba(0,0,0,0.3)'}
+        // backdropOpacity={0.8}
+        avoidKeyboard={true}
+        style={{margin: 0, justifyContent: 'flex-end'}}
+        // onBackdropPress={onCloseModal}
+        // onBackButtonPress={onCloseModal}
+      >
+        <View style={styles.modalContainer}>
+          <View style={{...styles.trashContainer}}>
+            <TouchableOpacity onPress={onCloseModal} style={{padding: 5}}>
+              <Trash />
+            </TouchableOpacity>
+          </View>
+          <View style={{...STYLES.alignCenterBoth, marginTop: -15}}>
+            <Recording />
+            <Text
+              style={{
+                ...styles.recordTimeTxt,
+                marginTop: pixelRatioLayoutSize(10),
+                marginBottom: pixelRatioLayoutSize(2),
+              }}>
+              00:00
+            </Text>
+            <Wave />
+            <TouchableOpacity
+              style={{
+                paddingHorizontal: pixelRatioLayoutSize(8),
+                marginVertical: pixelRatioLayoutSize(5),
+              }}>
+              <Pause />
+            </TouchableOpacity>
+            <TouchableOpacity style={{...styles.stopBtn}}>
+              <Text style={{...styles.stopBtnTxt}}>Stop Recording</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 };

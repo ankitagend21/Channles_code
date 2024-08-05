@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   Image,
   Text,
@@ -9,8 +9,39 @@ import {
 } from 'react-native';
 import styles from './styles';
 import {ArrowDown, Eye} from '../../assets';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import {
+  COLORS,
+  pixelRatioFontSize,
+  pixelRatioLayoutSize,
+  STYLES,
+} from '../../../utils/theme';
 import OTPTextInput from 'react-native-otp-textinput';
+import {
+  CountryButton,
+  CountryPicker,
+  CountryList,
+} from 'react-native-country-codes-picker';
+
+const ListHeaderComponent = ({countries, lang, onPress}) => {
+  return (
+    <View
+      style={{
+        paddingBottom: 20,
+      }}>
+      <Text>Popular countries</Text>
+      {countries?.map((country, index) => {
+        return (
+          <CountryButton
+            key={index}
+            item={country}
+            name={country?.name?.[lang || 'en']}
+            onPress={() => onPress(country)}
+          />
+        );
+      })}
+    </View>
+  );
+};
 
 type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
@@ -39,19 +70,25 @@ const index: React.FC<indexProps> = ({
 
   ...props
 }) => {
+  const [show, setShow] = useState(false);
+  const [countryCode, setCountryCode] = useState('91');
+
   return (
     <View style={[inputFieldContainerStyle]}>
       <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
       {!!isMobile ? (
         <View style={[STYLES.flexRow]}>
-          <View style={[styles.countryCodeContainer, STYLES.flexRow]}>
+          <TouchableOpacity
+            onPress={() => setShow(true)}
+            style={[styles.countryCodeContainer, STYLES.flexRow]}>
             <TextInput
-              value="91"
+              editable={false}
+              value={countryCode}
               onChangeText={value => {}}
               style={styles.countryCode}
             />
             <ArrowDown style={styles.iconStyle} />
-          </View>
+          </TouchableOpacity>
           <View style={[styles.inputContainer1]}>
             <TextInput
               maxLength={10}
@@ -85,6 +122,49 @@ const index: React.FC<indexProps> = ({
           <Eye />
         </View>
       )}
+      <CountryPicker
+        show={show}
+        lang={'en'}
+        onRequestClose={() => setShow(false)}
+        onBackdropPress={() => setShow(false)}
+        style={{
+          // Styles for whole modal [View]
+          modal: {
+            height: '70%',
+            backgroundColor: COLORS.White,
+            paddingHorizontal: 20,
+          },
+          // Styles for modal backdrop [View]
+          backdrop: {},
+          // Styles for bottom input line [View]
+          line: {height: 0},
+          // Styles for list of countries [FlatList]
+          itemsList: {},
+          // Styles for input [TextInput]
+          textInput: {...styles.input, marginHorizontal: 0},
+          // Styles for country button [TouchableOpacity]
+          countryButtonStyles: {
+            height: pixelRatioFontSize(50),
+            backgroundColor: undefined,
+          },
+          // Styles for search message [Text]
+          searchMessageText: {color: COLORS.KPrimary},
+          // Styles for search message container [View]
+          countryMessageContainer: {},
+          // Flag styles [Text]
+          flag: {},
+          // Dial code styles [Text]
+          dialCode: {color: COLORS.Black},
+          // Country name styles [Text]
+          countryName: {
+            color: COLORS.Black,
+          },
+        }}
+        pickerButtonOnPress={item => {
+          setCountryCode(item.dial_code.slice(1));
+          setShow(false);
+        }}
+      />
     </View>
   );
 };
