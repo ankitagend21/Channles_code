@@ -10,9 +10,13 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {AppLoader, Blog, CommentsComponent, Header} from '../../components';
+import {
+  Waveform,
+  type IWaveformRef,
+} from '@simform_solutions/react-native-audio-waveform';
 import {
   ArrowBack,
   Microphone,
@@ -42,6 +46,7 @@ const Comments = ({route}) => {
     state,
     getProfileInfo,
   } = useContext(KirusaContext);
+  const audioRef = useRef<IWaveformRef>(null);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const blogItem = route.params.blogItem;
@@ -147,6 +152,17 @@ const Comments = ({route}) => {
         LeftIcon={ArrowBack}
       />
       <ScrollView overScrollMode="never">
+        <Waveform
+          mode="static"
+          ref={audioRef}
+          path={''}
+          candleSpace={2}
+          candleWidth={4}
+          scrubColor="white"
+          onPlayerStateChange={playerState => console.log(playerState)}
+          onPanStateChange={isMoving => console.log(isMoving)}
+        />
+        ;
         <Blog
           blogItem={blogItem}
           blogIndex={blogIndex}

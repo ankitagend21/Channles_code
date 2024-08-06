@@ -242,7 +242,7 @@ export const KirusaProvider = ({children}: any) => {
             }
           }
         } catch (error) {
-          errorCallback?.(error);
+           errorCallback?.(error);
           logError(JSON.stringify(error));
         }
         // dispatch({type: `${types.FETCH_BLOGS}_${types.SUCCESS}`, value: data});

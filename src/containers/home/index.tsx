@@ -46,7 +46,7 @@ const Home = () => {
   const reloadBlogs = (page = pageNo) => {
     setBlogLoader(true);
     fetchBlogs?.({
-      errorCalback: blogFetchErrorCallback,
+      errorCallback: blogFetchErrorCallback,
       page_no: page,
       callback: successCallback,
     });
