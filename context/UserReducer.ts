@@ -22,7 +22,7 @@ export interface AuthAction {
 
 export const initialState: AuthState = {
   // initial state properties
-  user_id: '',
+  user_id: '11921400',
   blogs: [],
   userBlogs: [],
   celebBlogs: [],

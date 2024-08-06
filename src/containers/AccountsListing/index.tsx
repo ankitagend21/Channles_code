@@ -24,8 +24,13 @@ import {KirusaContext} from '../../../context/UserContext';
 const Accounts = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const {resetAccountsList, fetchFollowerList, fetchFollowingList, state} =
-    useContext(KirusaContext);
+  const {
+    resetAccountsList,
+    followOrUnFollowBlogger,
+    fetchFollowerList,
+    fetchFollowingList,
+    state,
+  } = useContext(KirusaContext);
   const {title, bloggerId} = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(false);
   const [pageNo, setPageNo] = useState(1);
@@ -39,20 +44,14 @@ const Accounts = ({route}) => {
     fetchAccounts(1);
   }, []);
 
-  const fetchAccountsCallback = (no_more_record: any) => {
+  const fetchAccountsCallback = (no_more_record: any, res: any) => {
     setIsNoMoreRecord(no_more_record);
+    setAccountsLoader(false);
+    setAccounts(pageNo === 1 ? res : [...accounts, ...res]);
   };
   const fetchAccountsErrorCallback = (res: any) => {
     setAccountsLoader(false);
   };
-  useEffect(() => {
-    setAccountsLoader(false);
-    // alert(state.accounts + ' ' + pageNo + ' ' + isNoMoreRecord);
-    setAccounts(
-      pageNo === 1 ? state.accounts : [...accounts, ...state.accounts],
-    );
-  }, [state.accounts]);
-
   const handleLoadMore = () => {
     // setPageNo(pageNo + 1);
     // fetchAccounts(pageNo + 1);
@@ -119,24 +118,24 @@ const Accounts = ({route}) => {
             <Text style={[styles.name]}>{item.display_name}</Text>
           </View>
         </View>
-        {item.follow_state == FOLLOW ? (
+        {item.follow_status == FOLLOW ? (
           <SecondaryFilledButton
             onPress={() => {
-              // followBlogger(
-              //    FOLLOW ,
-              //   item.blogger_id,
-              // )
+              followOrUnFollowBlogger({
+                type: FOLLOW,
+                blogger_id: item.blogger_id,
+              });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Following'}
+            title={'Follow'}
           />
         ) : (
           <SecondaryOutlinedButton
             onPress={() => {
-              // followBlogger(
-              //     UNFOLLOW,
-              //   item.blogger_id,
-              // )
+              followOrUnFollowBlogger({
+                type: UNFOLLOW,
+                blogger_id: item.blogger_id,
+              });
             }}
             buttonContainerStyle={styles.followButtonStyle}
             title={'Following'}

@@ -115,6 +115,7 @@ function Profile({route}): React.JSX.Element {
   const [pageNo, setPageNo] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+  const [user_id, setUserId] = useState(11921400);
 
   useEffect(() => {
     const refresh = navigation.addListener('focus', () => {
@@ -171,11 +172,11 @@ function Profile({route}): React.JSX.Element {
     navigation.goBack();
   };
 
-  const profileSuccessCallback = () => {
-    console.log('usesffect_profileData', state.profileData);
-    setProfileInfo(state.profileData);
-    setProfileLoader(false);
+  const profileSuccessCallback = res => {
+    console.log('usesffect_profileData', res);
     setBlogLoader(true);
+    setProfileInfo(res);
+    setProfileLoader(false);
     getBlogs?.(1);
   };
 
@@ -198,12 +199,12 @@ function Profile({route}): React.JSX.Element {
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
-        {state.user_id == profileInfo?.user_id ? (
+        {user_id == profileInfo?.user_id ? (
           <Text style={styles.emptyViewTitle}>You do not have post</Text>
         ) : (
           <Text style={styles.emptyViewTitle}>No posts yet!</Text>
         )}
-        {state.user_id == profileInfo?.user_id && (
+        {user_id == profileInfo?.user_id && (
           <Text
             onPress={goToAddNewPost}
             style={{...styles.emptyViewButton, paddingBottom: 10}}>
@@ -288,7 +289,7 @@ function Profile({route}): React.JSX.Element {
           ListEmptyComponent={
             !blogLoader && (
               // &&
-              // state.user_id == profileInfo?.user_id
+              // user_id == profileInfo?.user_id
               <EmptyView />
             )
           }
@@ -332,14 +333,12 @@ function Profile({route}): React.JSX.Element {
           isLeftIconEnabled={true}
           isRightIconEnabled={true}
           LeftIcon={
-            isCelebrity && profileInfo?.user_id == state.user_id
-              ? ArrowBack
-              : Menu
+            isCelebrity && profileInfo?.user_id == user_id ? ArrowBack : Menu
           }
           containerStyle={styles.headerContainerStyle}
           PrimaryButtonIcon={Pencil}
           leftButtonPress={() => {
-            isCelebrity && profileInfo?.user_id == state.user_id
+            isCelebrity && profileInfo?.user_id == user_id
               ? goBack?.()
               : toggleDrawer?.();
           }}
@@ -437,10 +436,10 @@ function Profile({route}): React.JSX.Element {
           }
           title={
             profileInfo?.follow_status == FOLLOW
-              ? 'Following'
+              ? 'Follow'
               : profileInfo?.follow_status == PENDING
               ? 'Pending'
-              : 'Follow'
+              : 'Following'
           }
         />
         <View style={styles.profileDetailsContainer2}>
@@ -485,7 +484,7 @@ function Profile({route}): React.JSX.Element {
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
           }>
-          {profileInfo?.user_id == state.user_id ? (
+          {profileInfo?.user_id == user_id ? (
             <UserProfileView />
           ) : (
             <CelebrityProfileView />

@@ -18,7 +18,7 @@ import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
 
 const Home = () => {
-  const {fetchBlogs, state} = useContext(KirusaContext);
+  const {setUserData, fetchBlogs, state} = useContext(KirusaContext);
   const navigation = useNavigation();
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(1);
@@ -30,6 +30,8 @@ const Home = () => {
   const [blogLoader, setBlogLoader] = useState(false);
 
   useEffect(() => {
+    setUserData?.();
+
     reloadBlogs(1);
   }, []);
 
@@ -97,7 +99,7 @@ const Home = () => {
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }
       />
-       <LinearGradient
+      <LinearGradient
         colors={['#F63955', '#FFFFFF']}
         style={{
           ...styles.addButtonBorder,

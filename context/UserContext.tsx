@@ -633,7 +633,7 @@ export const KirusaProvider = ({children}: any) => {
               type: `${types.FETCH_ACCOUNTS}_${types.SUCCESS}`,
               value: res.followers_list,
             });
-            callback(res.no_more_record);
+            callback(res.no_more_record, res.followers_list);
           }
         } catch (error) {
           errorCallback?.();
@@ -666,7 +666,7 @@ export const KirusaProvider = ({children}: any) => {
               type: `${types.FETCH_ACCOUNTS}_${types.SUCCESS}`,
               value: res.following_list,
             });
-            callback(res.no_more_record);
+            callback(res.no_more_record, res.following_list);
           }
         } catch (error) {
           errorCallback?.();
