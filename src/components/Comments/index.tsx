@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {
   Image,
   StyleSheet,
@@ -28,12 +28,19 @@ import {
   AUDEO_TYPE,
   TEXT_TYPE,
 } from '../../../utils/constants.json';
+import {
+  Waveform,
+  type IWaveformRef,
+} from '@simform_solutions/react-native-audio-waveform';
+import {Play} from '../../assets';
 type indexProps = {
   comment?: object;
   blogItem?: object;
 };
 
 const index: React.FC<indexProps> = ({comment, blogItem}) => {
+  const audioRef = useRef<IWaveformRef>(null);
+
   return (
     <>
       <View style={styles.profileDetailsContainer}>
@@ -62,18 +69,35 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
               {comment.activity_age}
             </Text>
           </View>
+
           {comment.comments_type == TEXT_TYPE ? (
             <Text style={[styles.comment]}>{comment.comments}</Text>
           ) : (
             comment.comments_type == AUDEO_TYPE && (
-              <Image
-                source={PNG.AudioFrame}
-                style={{
-                  height: pixelRatioLayoutSize(58),
-                  width: pixelRatioLayoutSize(259),
-                  marginTop: pixelRatioLayoutSize(16),
-                }}
-              />
+              <View style={styles.audioContainer}>
+                <TouchableOpacity
+                  onPress={() => {
+                    audioRef?.current?.startPlayer();
+                  }}>
+                  <Play />
+                </TouchableOpacity>
+                <Waveform
+                  mode="static"
+                  ref={audioRef}
+                  path={'https://samplelib.com/lib/preview/mp3/sample-9s.mp3'}
+                  candleSpace={2}
+                  candleWidth={3.3}
+                  scrubColor={COLORS.KPrimary}
+                  waveColor={COLORS[300]}
+                  candleHeightScale={7}
+                  containerStyle={{width: pixelRatioLayoutSize(152)}}
+                  onPlayerStateChange={playerState => console.log(playerState)}
+                  onPanStateChange={isMoving => console.log(isMoving)}
+                />
+                <View style={styles.speedContollerContainer}>
+                  <Text style={styles.speedContol}>2x</Text>
+                </View>
+              </View>
             )
           )}
         </View>

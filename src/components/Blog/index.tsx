@@ -30,7 +30,7 @@ import {
   FOLLOW,
   UNFOLLOW,
   VIDEO_TYPE,
-  AUDEO_TYPE,
+  AUDIO_TYPE,
   TEXT_TYPE,
   HIDE_TYPE,
   REPORT_TYPE,
@@ -226,7 +226,7 @@ const Blog: React.FC<BlogProps> = ({
         <View style={[styles.textBlogContainer]}>
           <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
         </View>
-      ) : (
+      ) : blogItem?.msg_content_type == VIDEO_TYPE ? (
         <Video
           paused={false}
           source={{
@@ -237,7 +237,7 @@ const Blog: React.FC<BlogProps> = ({
           style={styles.imageStyle}
           // controls={true}
         />
-      )}
+      ) : null}
 
       <View style={styles.profileDetailsContainer}>
         <TouchableOpacity

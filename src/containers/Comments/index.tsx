@@ -9,18 +9,24 @@ import {
   TouchableOpacity,
   StyleSheet,
   FlatList,
+  Platform,
+  PermissionsAndroid,
 } from 'react-native';
-import React, {useContext, useEffect, useRef, useState} from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {AppLoader, Blog, CommentsComponent, Header} from '../../components';
 import {
-  Waveform,
-  type IWaveformRef,
-} from '@simform_solutions/react-native-audio-waveform';
-import {
+  Animation,
   ArrowBack,
   Microphone,
   Pause,
+  Play,
   PNG,
   ProfilePlaceholder,
   Recording,
@@ -31,12 +37,28 @@ import {
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {KirusaContext} from '../../../context/UserContext';
+import DeviceInfo from 'react-native-device-info';
 import {
   COMMENT_TYPE,
   TEXT_TYPE,
   ASCENDING,
 } from '../../../utils/constants.json';
 import Modal from 'react-native-modal';
+import {
+  type IWaveformRef,
+  Waveform,
+} from '@simform_solutions/react-native-audio-waveform';
+import LottieView from 'lottie-react-native';
+// import KeepAwake from 'react-native-keep-awake';
+import AudioRecorderPlayer, {
+  AVEncoderAudioQualityIOSType,
+  AVEncodingOption,
+  AudioEncoderAndroidType,
+  AudioSet,
+  AudioSourceAndroidType,
+} from 'react-native-audio-recorder-player';
+import RNFetchBlob from 'rn-fetch-blob';
+import RNFS from 'react-native-fs';
 
 const Comments = ({route}) => {
   const {
@@ -46,7 +68,9 @@ const Comments = ({route}) => {
     state,
     getProfileInfo,
   } = useContext(KirusaContext);
-  const audioRef = useRef<IWaveformRef>(null);
+  const audioRecorderPlayer = new AudioRecorderPlayer();
+  audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
+
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const blogItem = route.params.blogItem;
@@ -63,9 +87,19 @@ const Comments = ({route}) => {
     {message: 'Congratulations'},
     {message: 'Welcome'},
   ]);
+  const [recording, setRecording] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [recordSecs, setRecordSecs] = useState(0);
+  const [recordTime, setRecordTime] = useState('00:00:00');
+  const [currentFilePath, setCurrentFilePath] = useState('');
+  const [recordedFiles, setRecordedFiles] = useState([]);
+  const [recordingPaused, setRecordingPaused] = useState(false);
+  const [currentPositionSec, setCurrentPositionSec] = useState(0);
+  const [currentDurationSec, setCurrentDurationSec] = useState(0);
+  const [playTime, setPlayTime] = useState('00:00:00');
+  const [duration, setDuration] = useState('00:00:00');
   const [reply, setReply] = useState('');
   const [comments, setCommets] = useState([]);
-
   useEffect(() => {
     setCommentsLoader(true);
     setCommets([]);
@@ -73,6 +107,7 @@ const Comments = ({route}) => {
     getProfileInfo?.();
     fetchComments(1);
   }, []);
+
   const fetchComments = (page: number = pageNo) => {
     setCommentsLoader(true);
     fetchBlogActivities?.({
@@ -118,6 +153,9 @@ const Comments = ({route}) => {
   const keyExtractor = (item: CommentInterface) => item.id;
 
   const onCloseModal = () => {
+    setRecordTime('00:00:00');
+    setRecording(false);
+    setRecordingPaused(false);
     setRecordModalVisible(false);
   };
   const EmptyView = () => {
@@ -129,6 +167,158 @@ const Comments = ({route}) => {
         </Text>
       </View>
     );
+  };
+  const onPauseRecorder = async () => {
+    const result = await audioRecorderPlayer.pauseRecorder();
+    // audioRecorderPlayer.removeRecordBackListener();
+    // setRecordedFiles(prev => [...prev, currentFilePath]);
+    setRecording(false);
+    setRecordingPaused(true);
+    console.log(result);
+  };
+
+  const onResumeRecorder = async () => {
+    setRecording(true);
+    setRecordingPaused(false);
+    const uri = await audioRecorderPlayer.resumeRecorder();
+    setRecordTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
+    // console.log(uri);
+  };
+  const startRecord = async () => {
+    setRecording(true);
+
+    const audioSet = {
+      AudioEncoderAndroid: AudioEncoderAndroidType.AAC,
+      AudioSourceAndroid: AudioSourceAndroidType.MIC,
+      AVEncoderAudioQualityKeyIOS: AVEncoderAudioQualityIOSType.high,
+      AVNumberOfChannelsKeyIOS: 2,
+      AVFormatIDKeyIOS: AVEncodingOption.aac,
+    };
+
+    const path =
+      Platform.OS === 'android'
+        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.opus`
+        : `/voice${Date.now()}.opus`;
+
+    const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
+    audioRecorderPlayer.addRecordBackListener(e => {
+      setRecordTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
+    });
+  };
+
+  const onStartRecord = React.useCallback(async () => {
+    // KeepAwake.activate();
+    if (Platform.OS === 'android' && Platform?.constants?.Release >= 13) {
+      try {
+        const grants = await PermissionsAndroid.requestMultiple([
+          PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+        ]);
+        console.log('new external stroage', grants);
+        if (
+          grants['android.permission.RECORD_AUDIO'] ===
+          PermissionsAndroid.RESULTS.GRANTED
+        ) {
+          console.log('permissions granted');
+          startRecord();
+        } else {
+          console.log('All required permissions not granted');
+          return;
+        }
+      } catch (err) {
+        console.warn(err, 'error');
+        return;
+      }
+    } else if (Platform.OS === 'android' && Platform?.constants?.Release < 13) {
+      try {
+        const grants = await PermissionsAndroid.requestMultiple([
+          PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+          PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
+          PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+        ]);
+        console.log('old external stroage', grants);
+        if (
+          grants['android.permission.WRITE_EXTERNAL_STORAGE'] ===
+            PermissionsAndroid.RESULTS.GRANTED &&
+          grants['android.permission.READ_EXTERNAL_STORAGE'] ===
+            PermissionsAndroid.RESULTS.GRANTED &&
+          grants['android.permission.RECORD_AUDIO'] ===
+            PermissionsAndroid.RESULTS.GRANTED
+        ) {
+          console.log('permissions granted');
+          startRecord();
+        } else {
+          console.log('All required permissions not granted');
+          return;
+        }
+      } catch (err) {
+        console.warn(err, 'error');
+        return;
+      }
+    } else {
+      startRecord();
+    }
+  }, []);
+
+  const onStopRecord = useCallback(async value => {
+    setRecording(false);
+    const result = await audioRecorderPlayer.stopRecorder();
+    audioRecorderPlayer.removeRecordBackListener();
+    setRecordTime('00:00:00');
+
+    console.log('Chat View', value, result);
+
+    if (value) {
+      var filename = result.substring(
+        result.lastIndexOf('/') + 1,
+        result.length,
+      );
+
+      const file = {
+        uri: result,
+        name: filename,
+        type: 'audio/opus',
+      };
+      const msg = await audioRecorderPlayer.startPlayer(file.uri);
+    }
+  }, []);
+  const mergeAudioFiles = async outputPath => {
+    // await RNFS.copyFile(recordedFiles[0], outputPath);
+  };
+  const onStartPlay = async () => {
+    setPlaying(true);
+
+    const mergedPath =
+      Platform.OS === 'android'
+        ? `${RNFetchBlob.fs.dirs.CacheDir}/mergedRecording-${Date.now()}.opus`
+        : `/mergedRecording${Date.now()}.opus`;
+    await mergeAudioFiles(mergedPath);
+    console.log('onStartPlay');
+    const path = 'comment.m4a';
+    const msg = await audioRecorderPlayer.startPlayer(path);
+    audioRecorderPlayer.setVolume(1.0);
+    console.log(msg);
+    audioRecorderPlayer.addPlayBackListener(e => {
+      if (e.currentPosition === e.duration) {
+        console.log('finished');
+        audioRecorderPlayer.stopPlayer();
+      }
+      setCurrentPositionSec(e.currentPosition);
+      setCurrentDurationSec(e.duration);
+      setPlayTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
+      setDuration(audioRecorderPlayer.mmssss(Math.floor(e.duration)));
+    });
+  };
+
+  const onPausePlay = async () => {
+    await audioRecorderPlayer.pausePlayer();
+  };
+
+  const onStopPlay = async () => {
+    const result = await audioRecorderPlayer.stopPlayer();
+    audioRecorderPlayer.removePlayBackListener();
+    setPlaying(false);
+    setCurrentPositionSec(0);
+    console.log(result);
   };
   const renderComments = ({
     item,
@@ -152,17 +342,6 @@ const Comments = ({route}) => {
         LeftIcon={ArrowBack}
       />
       <ScrollView overScrollMode="never">
-        <Waveform
-          mode="static"
-          ref={audioRef}
-          path={''}
-          candleSpace={2}
-          candleWidth={4}
-          scrubColor="white"
-          onPlayerStateChange={playerState => console.log(playerState)}
-          onPanStateChange={isMoving => console.log(isMoving)}
-        />
-        ;
         <Blog
           blogItem={blogItem}
           blogIndex={blogIndex}
@@ -273,8 +452,9 @@ const Comments = ({route}) => {
         </View>
       </View>
       <Modal
-        animationIn="bounceIn"
-        animationOut={'bounceOutDown'}
+        animationIn="slideInUp"
+        animationOut={'slideOutDown'}
+        animationOutTiming={500}
         isVisible={recordModalVisible}
         useNativeDriverForBackdrop={true}
         backdropColor={'rgba(0,0,0,0.3)'}
@@ -298,18 +478,31 @@ const Comments = ({route}) => {
                 marginTop: pixelRatioLayoutSize(10),
                 marginBottom: pixelRatioLayoutSize(2),
               }}>
-              00:00
+              {recordTime}
             </Text>
-            <Wave />
+            {playing && <Wave />}
+            {/* <LottieView source={Animation.AudioWave} autoPlay loop /> */}
+
+            {
+              <TouchableOpacity
+                onPress={() => {
+                  !recordingPaused ? onPauseRecorder() : onResumeRecorder();
+                }}
+                style={{
+                  paddingHorizontal: pixelRatioLayoutSize(8),
+                  marginVertical: pixelRatioLayoutSize(5),
+                }}>
+                {!recordingPaused ? <Pause /> : <Play />}
+              </TouchableOpacity>
+            }
             <TouchableOpacity
-              style={{
-                paddingHorizontal: pixelRatioLayoutSize(8),
-                marginVertical: pixelRatioLayoutSize(5),
-              }}>
-              <Pause />
-            </TouchableOpacity>
-            <TouchableOpacity style={{...styles.stopBtn}}>
-              <Text style={{...styles.stopBtnTxt}}>Stop Recording</Text>
+              onPress={() => {
+                recording ? onStopRecord(true) : onStartRecord();
+              }}
+              style={{...styles.stopBtn}}>
+              <Text style={{...styles.stopBtnTxt}}>
+                {recording ? 'Stop Recording' : 'Start Recording'}
+              </Text>
             </TouchableOpacity>
           </View>
         </View>

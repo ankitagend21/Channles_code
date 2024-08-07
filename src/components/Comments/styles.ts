@@ -6,6 +6,31 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  speedContollerContainer: {
+    ...STYLES.alignCenterBoth,
+    backgroundColor: COLORS[25],
+    borderRadius: 9,
+    borderWidth: 1,
+    borderColor: COLORS[200],
+    padding: pixelRatioLayoutSize(12),
+  },
+  speedContol: {
+    color: COLORS[800],
+    ...FONTS.Poppins_600_12,
+  },
+  audioContainer: {
+    ...STYLES.flexRow,
+    justifyContent:'space-between',
+    width: pixelRatioLayoutSize(259),
+    height: pixelRatioLayoutSize(58),
+    backgroundColor: COLORS[100],
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: COLORS[100],
+    marginTop: pixelRatioLayoutSize(16),
+    paddingLeft: pixelRatioLayoutSize(13),
+    paddingRight: pixelRatioLayoutSize(11),
+  },
   profileImagePlaceholder: {
     backgroundColor: COLORS.White,
     overflow: 'hidden',

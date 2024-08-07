@@ -15,7 +15,7 @@ export {default as Mute} from '../assets/icons/blog/mute.svg';
 export {default as Camera} from '../assets/icons/blog/camera.svg';
 export {default as Gallery} from '../assets/icons/blog/gallery.svg';
 export {default as Microphone} from '../assets/icons/comments/microphone.svg';
-export {default as play} from '../assets/icons/comments/play.svg';
+export {default as Play} from '../assets/icons/comments/play.svg';
 export {default as Send} from '../assets/icons/comments/send.svg';
 export {default as Menu} from '../assets/icons/profile/menu.svg';
 export {default as Pencil} from '../assets/icons/profile/pencil.svg';
@@ -61,4 +61,9 @@ export const PNG = {
   SearchPlaceHolder: require('../assets/img/search_not_found.png'),
   SignInPlaceHolder: require('../assets/img/signin_placeholder.png'),
   AudioFrame: require('../assets/img/audio_frame.png'),
+  AudioWave: require('../assets/animation/audio_wave.json'),
+};
+
+export const Animation = {
+  AudioWave: require('../assets/animation/audio_wave.json'),
 };

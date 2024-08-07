@@ -50,7 +50,7 @@ export const Api = (
       apiBody = {
         app_secure_key: APP_SECURE_KEY,
         client_os: Platform.OS == 'android' ? ANDROID : IOS,
-        client_os_ver: CLIENT_OS_VERSION,
+        client_os_ver: Platform.Version,//CLIENT_OS_VERSION,
         client_app_ver: CLIENT_APP_VERSION,
         api_ver: API_VERSION,
         device_id: DEVICE_ID,
