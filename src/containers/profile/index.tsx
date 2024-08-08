@@ -143,18 +143,24 @@ function Profile({route}): React.JSX.Element {
   };
 
   const successCallback = (no_more_record: boolean, res: any) => {
+    // alert(res.length)
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
     setIsNoMoreRecord(no_more_record);
   };
   const getBlogs = async (page: number = pageNo, type?: string) => {
     setBlogLoader(true);
+
     fetchBlogs?.({
-      blogger_id: !!bloggerId ? bloggerId : profileInfo?.user_id,
+      blogger_id: bloggerId == state.user_id ? undefined : bloggerId, // : profileInfo?.user_id,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
       dt_sort_order: !!type ? type : undefined,
       page_no: page,
-      fetch_profile_posted: true, //!!bloggerId ? true : false,
+      fetch_profile_posted: !!bloggerId
+        ? bloggerId == state.user_id
+          ? false
+          : true
+        : false,
       errorCallback: blogFetchErrorCallback,
       callback: successCallback,
     });
@@ -247,7 +253,7 @@ function Profile({route}): React.JSX.Element {
   };
   const followBlogger = () => {
     followOrUnFollowBlogger({
-      type: profileInfo?.follow_status == FOLLOW ? UNFOLLOW : FOLLOW,
+      type: profileInfo?.follow_status == FOLLOW ? FOLLOW : UNFOLLOW,
       blogger_id: bloggerId,
     });
   };
@@ -422,7 +428,7 @@ function Profile({route}): React.JSX.Element {
         </Text>
         <SecondaryOutlinedButton
           buttonTextStyle={
-            profileInfo?.follow_status == UNFOLLOW
+            profileInfo?.follow_status == FOLLOW
               ? styles.followButtonTitleStyle
               : undefined
           }
@@ -430,7 +436,7 @@ function Profile({route}): React.JSX.Element {
             followBlogger();
           }}
           buttonContainerStyle={
-            profileInfo?.follow_status == UNFOLLOW
+            profileInfo?.follow_status == FOLLOW
               ? styles.followButtonStyle
               : undefined
           }

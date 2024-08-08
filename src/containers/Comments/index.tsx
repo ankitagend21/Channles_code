@@ -41,6 +41,7 @@ import DeviceInfo from 'react-native-device-info';
 import {
   COMMENT_TYPE,
   TEXT_TYPE,
+  AUDIO_TYPE,
   ASCENDING,
 } from '../../../utils/constants.json';
 import Modal from 'react-native-modal';
@@ -58,7 +59,6 @@ import AudioRecorderPlayer, {
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
 import RNFetchBlob from 'rn-fetch-blob';
-import RNFS from 'react-native-fs';
 
 const Comments = ({route}) => {
   const {
@@ -73,8 +73,11 @@ const Comments = ({route}) => {
 
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+
   const blogItem = route.params.blogItem;
   const blogIndex = route.params.blogIndex;
+  const setBlogItem = route.params.setBlogItem;
+
   const [pageNo, setPageNo] = useState(1);
   const [profileInfo, setProfileInfo] = useState(null);
   const [commentsLoader, setCommentsLoader] = useState(false);
@@ -87,17 +90,11 @@ const Comments = ({route}) => {
     {message: 'Congratulations'},
     {message: 'Welcome'},
   ]);
+  const [audioFile, setAudioFile] = useState('');
   const [recording, setRecording] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [recordSecs, setRecordSecs] = useState(0);
-  const [recordTime, setRecordTime] = useState('00:00:00');
-  const [currentFilePath, setCurrentFilePath] = useState('');
-  const [recordedFiles, setRecordedFiles] = useState([]);
+  const [recordTime, setRecordTime] = useState('00:00');
   const [recordingPaused, setRecordingPaused] = useState(false);
-  const [currentPositionSec, setCurrentPositionSec] = useState(0);
-  const [currentDurationSec, setCurrentDurationSec] = useState(0);
-  const [playTime, setPlayTime] = useState('00:00:00');
-  const [duration, setDuration] = useState('00:00:00');
   const [reply, setReply] = useState('');
   const [comments, setCommets] = useState([]);
   useEffect(() => {
@@ -118,19 +115,29 @@ const Comments = ({route}) => {
     });
   };
   const commentsSuccessCallback = (res: any) => {
+    res.map((item, index) => {
+      // item.id = index + 1;
+      // item.url =
+      //   index == 0
+      //     ? 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3'
+      //     : index == 1
+      //     ? 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'
+      //     : 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3';
+    });
     setCommets(res);
     setCommentsLoader(false);
   };
   useEffect(() => {
     setProfileInfo(state.profileData);
   }, [state?.profileData]);
-  const createComment = () => {
+  const createComment = file => {
     setIsCreatingComment(true);
     createBlogActivities({
-      type: COMMENT_TYPE,
+      type: file ? AUDIO_TYPE : COMMENT_TYPE,
       comment: reply,
       blog_id: blogItem?.msg_id,
       comment_type: TEXT_TYPE,
+      file: !!file ? file : undefined,
       callback: successCallback,
     });
   };
@@ -153,7 +160,7 @@ const Comments = ({route}) => {
   const keyExtractor = (item: CommentInterface) => item.id;
 
   const onCloseModal = () => {
-    setRecordTime('00:00:00');
+    setRecordTime('00:00');
     setRecording(false);
     setRecordingPaused(false);
     setRecordModalVisible(false);
@@ -202,7 +209,9 @@ const Comments = ({route}) => {
 
     const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
     audioRecorderPlayer.addRecordBackListener(e => {
-      setRecordTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
+      setRecordTime(
+        audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)).slice(0, 5),
+      );
     });
   };
 
@@ -259,67 +268,25 @@ const Comments = ({route}) => {
     }
   }, []);
 
-  const onStopRecord = useCallback(async value => {
+  const onStopRecord = useCallback(async () => {
     setRecording(false);
     const result = await audioRecorderPlayer.stopRecorder();
     audioRecorderPlayer.removeRecordBackListener();
-    setRecordTime('00:00:00');
+    setRecordTime('00:00');
 
-    console.log('Chat View', value, result);
+    var filename = result.substring(result.lastIndexOf('/') + 1, result.length);
 
-    if (value) {
-      var filename = result.substring(
-        result.lastIndexOf('/') + 1,
-        result.length,
-      );
-
-      const file = {
-        uri: result,
-        name: filename,
-        type: 'audio/opus',
-      };
-      const msg = await audioRecorderPlayer.startPlayer(file.uri);
-    }
+    const file = {
+      uri: result,
+      name: filename,
+      type: 'audio/opus',
+    };
+    setAudioFile(file);
+    createComment(file);
+    // const msg = await audioRecorderPlayer.startPlayer(file.uri);
+    onCloseModal();
   }, []);
-  const mergeAudioFiles = async outputPath => {
-    // await RNFS.copyFile(recordedFiles[0], outputPath);
-  };
-  const onStartPlay = async () => {
-    setPlaying(true);
 
-    const mergedPath =
-      Platform.OS === 'android'
-        ? `${RNFetchBlob.fs.dirs.CacheDir}/mergedRecording-${Date.now()}.opus`
-        : `/mergedRecording${Date.now()}.opus`;
-    await mergeAudioFiles(mergedPath);
-    console.log('onStartPlay');
-    const path = 'comment.m4a';
-    const msg = await audioRecorderPlayer.startPlayer(path);
-    audioRecorderPlayer.setVolume(1.0);
-    console.log(msg);
-    audioRecorderPlayer.addPlayBackListener(e => {
-      if (e.currentPosition === e.duration) {
-        console.log('finished');
-        audioRecorderPlayer.stopPlayer();
-      }
-      setCurrentPositionSec(e.currentPosition);
-      setCurrentDurationSec(e.duration);
-      setPlayTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
-      setDuration(audioRecorderPlayer.mmssss(Math.floor(e.duration)));
-    });
-  };
-
-  const onPausePlay = async () => {
-    await audioRecorderPlayer.pausePlayer();
-  };
-
-  const onStopPlay = async () => {
-    const result = await audioRecorderPlayer.stopPlayer();
-    audioRecorderPlayer.removePlayBackListener();
-    setPlaying(false);
-    setCurrentPositionSec(0);
-    console.log(result);
-  };
   const renderComments = ({
     item,
     index,
@@ -345,7 +312,9 @@ const Comments = ({route}) => {
         <Blog
           blogItem={blogItem}
           blogIndex={blogIndex}
-          setBlogItem={() => {}}
+          setBlogItem={() => {
+            setBlogItem(blogItem, blogIndex);
+          }}
           disableComment={true}
         />
         <View style={styles.divider} />
@@ -442,7 +411,7 @@ const Comments = ({route}) => {
           </View>
           <TouchableOpacity
             disabled={isCreatingComment}
-            onPress={createComment}
+            onPress={() => createComment(null)}
             style={[
               styles.sendButtonCotnainer,
               {opacity: isCreatingComment ? 0.4 : 1},
@@ -466,7 +435,12 @@ const Comments = ({route}) => {
       >
         <View style={styles.modalContainer}>
           <View style={{...styles.trashContainer}}>
-            <TouchableOpacity onPress={onCloseModal} style={{padding: 5}}>
+            <TouchableOpacity
+              onPress={() => {
+                setAudioFile('');
+                onCloseModal();
+              }}
+              style={{padding: 5}}>
               <Trash />
             </TouchableOpacity>
           </View>
@@ -497,7 +471,7 @@ const Comments = ({route}) => {
             }
             <TouchableOpacity
               onPress={() => {
-                recording ? onStopRecord(true) : onStartRecord();
+                recording ? onStopRecord() : onStartRecord();
               }}
               style={{...styles.stopBtn}}>
               <Text style={{...styles.stopBtnTxt}}>

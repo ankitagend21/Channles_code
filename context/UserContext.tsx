@@ -84,7 +84,7 @@ export const KirusaProvider = ({children}: any) => {
           dispatch({
             type: `${types.SET_USER_DATA}_${types.SUCCESS}`,
             value: {
-              user_id: value ?? 11921400,
+              user_id: !!value ? value : 11921400,
             },
           });
         } catch (e) {
@@ -242,7 +242,7 @@ export const KirusaProvider = ({children}: any) => {
             }
           }
         } catch (error) {
-           errorCallback?.(error);
+          errorCallback?.(error);
           logError(JSON.stringify(error));
         }
         // dispatch({type: `${types.FETCH_BLOGS}_${types.SUCCESS}`, value: data});
@@ -328,17 +328,48 @@ export const KirusaProvider = ({children}: any) => {
       createBlogActivities: async (data: any) => {
         let callback = data?.callback;
         delete data.callback;
-        try {
-          const res = await Api({
-            cmd: BLOG_ACTIVITY,
-            blog_id: data.blog_id,
-            activity: data.type,
-            // iv_user_id: 11921400,//logged in user test
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            ...data,
+
+        let formData = new FormData();
+        if (data.file) {
+          formData.append('file', {
+            uri: data.file?.uri,
+            name: data.file?.fileName,
+            type: data.file?.type,
           });
+        }
+        try {
+          const res = data.file
+            ? await Api(
+                {
+                  cmd: BLOG_ACTIVITY,
+                  blog_id: data.blog_id,
+                  activity: data.type,
+                  iv_user_id: 11921400,
+                  user_secure_key:
+                    'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+                  ...data,
+                },
+                {
+                  'Content-Type': 'multipart/form-data',
+                  emoji: true,
+                },
+                // true,
+                // formData,
+              )
+            : await Api(
+                {
+                  cmd: BLOG_ACTIVITY,
+                  blog_id: data.blog_id,
+                  activity: data.type,
+                  iv_user_id: 11921400,
+                  user_secure_key:
+                    'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+                  ...data,
+                },
+                {
+                  emoji: true,
+                },
+              );
           if (res) {
             console.log(JSON.stringify(res));
             if (callback) {
@@ -347,6 +378,7 @@ export const KirusaProvider = ({children}: any) => {
           }
         } catch (error) {
           // logError(error);
+          console.log('Signing in with datkkka:', error);
         }
         console.log('Signing in with datkkka:', data);
       },

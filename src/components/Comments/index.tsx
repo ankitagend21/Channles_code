@@ -33,6 +33,7 @@ import {
   type IWaveformRef,
 } from '@simform_solutions/react-native-audio-waveform';
 import {Play} from '../../assets';
+import {AudioPlayer} from '..';
 type indexProps = {
   comment?: object;
   blogItem?: object;
@@ -74,30 +75,7 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
             <Text style={[styles.comment]}>{comment.comments}</Text>
           ) : (
             comment.comments_type == AUDEO_TYPE && (
-              <View style={styles.audioContainer}>
-                <TouchableOpacity
-                  onPress={() => {
-                    audioRef?.current?.startPlayer();
-                  }}>
-                  <Play />
-                </TouchableOpacity>
-                <Waveform
-                  mode="static"
-                  ref={audioRef}
-                  path={'https://samplelib.com/lib/preview/mp3/sample-9s.mp3'}
-                  candleSpace={2}
-                  candleWidth={3.3}
-                  scrubColor={COLORS.KPrimary}
-                  waveColor={COLORS[300]}
-                  candleHeightScale={7}
-                  containerStyle={{width: pixelRatioLayoutSize(152)}}
-                  onPlayerStateChange={playerState => console.log(playerState)}
-                  onPanStateChange={isMoving => console.log(isMoving)}
-                />
-                <View style={styles.speedContollerContainer}>
-                  <Text style={styles.speedContol}>2x</Text>
-                </View>
-              </View>
+              <AudioPlayer item={comment} />
             )
           )}
         </View>

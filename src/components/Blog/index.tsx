@@ -80,12 +80,14 @@ const Blog: React.FC<BlogProps> = ({
     navigation.navigate('Comments', {
       blogItem,
       blogIndex,
+      setBlogItem,
     });
   };
   const navigateToLikes = () => {
     navigation.navigate('Likes', {
       blogIndex,
       blogItem,
+      setBlogItem,
     });
   };
   const toggleLike = () => {
@@ -243,24 +245,33 @@ const Blog: React.FC<BlogProps> = ({
         <TouchableOpacity
           onPress={navigateToCelebProfile}
           style={styles.profileDetailsSubContainer}>
-          {blogItem?.profile_picture_thumbnail_URI ? (
-            <Image
-              source={{uri: blogItem?.profile_picture_thumbnail_URI}}
-              resizeMode="cover"
-              style={styles.profileImageStyle}
-            />
-          ) : (
-            <View
-              style={[
-                styles.profileImageStyle,
-                styles.profileImagePlaceholder,
-              ]}>
-              <ProfilePlaceholder
-                height={pixelRatioLayoutSize(39)}
-                width={pixelRatioLayoutSize(39)}
+          {
+            // blogItem?.by_profile_picture_thumbnail_URI ||
+            blogItem?.profile_picture_thumbnail_URI ? (
+              <Image
+                source={{
+                  uri:
+                    //  blogItem?.by_profile_picture_thumbnail_URI
+                    //   ? blogItem?.by_profile_picture_thumbnail_URI
+                    // :
+                    blogItem?.profile_picture_thumbnail_URI,
+                }}
+                resizeMode="cover"
+                style={styles.profileImageStyle}
               />
-            </View>
-          )}
+            ) : (
+              <View
+                style={[
+                  styles.profileImageStyle,
+                  styles.profileImagePlaceholder,
+                ]}>
+                <ProfilePlaceholder
+                  height={pixelRatioLayoutSize(39)}
+                  width={pixelRatioLayoutSize(39)}
+                />
+              </View>
+            )
+          }
           <View style={styles.profileNameContainer}>
             <Text
               style={[
@@ -272,7 +283,9 @@ const Blog: React.FC<BlogProps> = ({
                       : COLORS[50],
                 },
               ]}>
-              {blogItem?.blogger_display_name}
+              {blogItem?.by_blogger_display_name
+                ? blogItem?.by_blogger_display_name
+                : blogItem?.blogger_display_name}
             </Text>
             {!!blogItem?.duration && (
               <Text
