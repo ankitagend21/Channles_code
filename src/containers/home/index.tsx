@@ -1,4 +1,10 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   FlatList,
   SafeAreaView,
@@ -7,9 +13,10 @@ import {
   View,
   Text,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import {useColorScheme} from 'react-native';
-import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
+import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 import styles from './style';
 import {Menu, Blog, Header, AppLoader} from '../../components';
 import {PNG} from '../../assets';
@@ -18,7 +25,7 @@ import {useNavigation} from '@react-navigation/native';
 import {KirusaContext} from '../../../context/UserContext';
 
 const Home = () => {
-  const {setUserData, fetchBlogs, state} = useContext(KirusaContext);
+  const {fetchBlogs, state} = useContext(KirusaContext);
   const navigation = useNavigation();
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(1);
@@ -28,12 +35,34 @@ const Home = () => {
   const isDarkMode = useColorScheme() === 'dark';
   const [blogs, setBlogs] = useState([]);
   const [blogLoader, setBlogLoader] = useState(false);
+  const [playingIndex, setPlayingIndex] = useState(null);
+  const [mutedIndex, setMutedIndex] = useState(null);
 
   useEffect(() => {
-    setUserData?.();
-
+    // alert('jhjgb');
+    // alert(JSON.stringify(state.user_id) + ' ' + state.user_secure_key);
     reloadBlogs(1);
   }, []);
+
+  const onViewableItemsChanged = useRef(({viewableItems}) => {
+    if (viewableItems.length > 0) {
+      // Iterate through viewableItems to find the first one with a significant portion visible
+      viewableItems.forEach(viewableItem => {
+        const {index, isViewable} = viewableItem;
+
+        // If the item is viewable (determined by itemVisiblePercentThreshold)
+        if (isViewable) {
+          setPlayingIndex(index);
+        } else if (playingIndex === index) {
+          setPlayingIndex(null); // Pause video if it's no longer viewable
+        }
+      });
+    }
+  });
+
+  const viewabilityConfig = useRef({
+    itemVisiblePercentThreshold: 50, // video should be 50% visible to be considered "focused"
+  });
 
   const successCallback = (no_more_record, res) => {
     setIsNoMoreRecord(no_more_record);
@@ -42,6 +71,7 @@ const Home = () => {
   };
   const blogFetchErrorCallback = () => {
     setBlogLoader(false);
+    setIsNoMoreRecord(true);
   };
   const reloadBlogs = (page = pageNo) => {
     setBlogLoader(true);
@@ -52,14 +82,23 @@ const Home = () => {
     });
   };
 
-  const setUpdatedBlogs = (value: object, j: number) => {
+  const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
     const updatedBlogs = [...blogs];
-    updatedBlogs.splice(j, 1, value);
+    if (remove) {
+      updatedBlogs.splice(j, 1);
+    } else updatedBlogs.splice(j, 1, value);
     setBlogs(updatedBlogs);
   };
 
   const renderBlogs = ({item, index}) => (
-    <Blog blogItem={item} blogIndex={index} setBlogItem={setUpdatedBlogs} />
+    <Blog
+      blogItem={item}
+      blogIndex={index}
+      setBlogItem={setUpdatedBlogs}
+      mutedIndex={mutedIndex}
+      playingIndex={playingIndex}
+      setMutedIndex={setMutedIndex}
+    />
   );
 
   const goToAddNewPost = () => {
@@ -95,34 +134,37 @@ const Home = () => {
         ItemSeparatorComponent={<View style={styles.divider} />}
         style={[styles.listContainerStyle]}
         keyExtractor={(item, index) => index.toString()}
+        onViewableItemsChanged={onViewableItemsChanged.current}
+        viewabilityConfig={{
+          itemVisiblePercentThreshold: 50, // Trigger when 50% of the item is visible
+        }}
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }
       />
-      <LinearGradient
-        colors={['#F63955', '#FFFFFF']}
-        style={{
-          ...styles.addButtonBorder,
-          padding: 5,
-          opacity: 0.6,
-        }}></LinearGradient>
-      <LinearGradient
-        colors={['#F53955', '#8F2132']}
-        style={{...styles.addButton, opacity: 0.4}}>
-        <TouchableOpacity onPress={goToAddNewPost} style={{}}>
-          <Text style={{...styles.addButtonText, opacity: 0}}>Add</Text>
-        </TouchableOpacity>
-      </LinearGradient>
-      <Text
+
+      <TouchableOpacity
         onPress={goToAddNewPost}
-        style={{
-          ...styles.addButtonText,
-          position: 'absolute',
-          bottom: 75,
-          left: 2,
-        }}>
-        Add
-      </Text>
+        style={[styles.buttonContainer]}>
+        <Image
+          source={PNG.BlogPlaceHolder}
+          resizeMode="cover"
+          style={{
+            position: 'absolute',
+            right: 0,
+            top: 0,
+            bottom: 0,
+            left: -2,
+          }}
+        />
+        <Text
+          onPress={goToAddNewPost}
+          style={{
+            ...styles.addButtonText,
+          }}>
+          Add
+        </Text>
+      </TouchableOpacity>
     </SafeAreaView>
   );
 };

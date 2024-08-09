@@ -21,6 +21,7 @@ import {
   PNG,
   ProfilePlaceholder,
   Repost,
+  UnMute,
 } from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
@@ -34,6 +35,7 @@ import {
   TEXT_TYPE,
   HIDE_TYPE,
   REPORT_TYPE,
+  DELETE_TYPE,
   LIKE_TYPE,
   REPOST_TYPE,
 } from '../../../utils/constants.json';
@@ -47,6 +49,9 @@ type BlogProps = {
   blogIndex?: number;
   disableComment?: boolean;
   setBlogItem: Function;
+  mutedIndex: number;
+  playingIndex: number;
+  setMutedIndex: Function;
 };
 
 const Blog: React.FC<BlogProps> = ({
@@ -55,6 +60,9 @@ const Blog: React.FC<BlogProps> = ({
   setBlogItem,
   blogIndex,
   disableComment,
+  mutedIndex,
+  playingIndex,
+  setMutedIndex,
 }) => {
   const {state, createBlogActivities, followOrUnFollowBlogger} =
     useContext(KirusaContext);
@@ -67,6 +75,7 @@ const Blog: React.FC<BlogProps> = ({
   const [visible, setVisible] = useState(false);
 
   const [appModalMessage, setAppModalMessage] = useState('');
+  const [isMuted, setIsMuted] = useState(true);
   const [messageModalVisibility, setAppMessageModalVisibility] =
     useState(false);
   const navigation = useNavigation();
@@ -75,6 +84,10 @@ const Blog: React.FC<BlogProps> = ({
     let item = {...blogItem};
     item.isCaptionExpanded = !item.isCaptionExpanded;
     setBlogItem(item, blogIndex);
+  };
+
+  const removeBlogFromList = () => {
+    setBlogItem(blogItem, blogIndex, true);
   };
   const navigateToComments = () => {
     navigation.navigate('Comments', {
@@ -129,6 +142,7 @@ const Blog: React.FC<BlogProps> = ({
       callback: () => {
         setAppModalMessage('Post has been hidden');
         setAppMessageModalVisibility(true);
+        removeBlogFromList();
       },
     });
   };
@@ -146,6 +160,7 @@ const Blog: React.FC<BlogProps> = ({
       callback: () => {
         setAppModalMessage('Post has been deleted');
         setAppMessageModalVisibility(true);
+        removeBlogFromList();
       },
     });
   };
@@ -230,11 +245,12 @@ const Blog: React.FC<BlogProps> = ({
         </View>
       ) : blogItem?.msg_content_type == VIDEO_TYPE ? (
         <Video
-          paused={false}
+          paused={playingIndex !== blogIndex}
           source={{
-            uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
+            // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
+            uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
           }}
-          // muted={isMuted}
+          muted={mutedIndex == blogIndex}
           resizeMode="cover"
           style={styles.imageStyle}
           // controls={true}
@@ -298,7 +314,9 @@ const Blog: React.FC<BlogProps> = ({
                         : COLORS[50],
                   },
                 ]}>
-                {convertSecondsToMinutes(blogItem?.duration)} Mins
+                {blogItem.msg_content_type != TEXT_TYPE
+                  ? `${convertSecondsToMinutes(blogItem?.duration)} Mins`
+                  : ''}
               </Text>
             )}
           </View>
@@ -307,7 +325,7 @@ const Blog: React.FC<BlogProps> = ({
           icons={
             blogItem?.from_blogger_id == state.user_id
               ? ['delete']
-              : ['follow', 'hide', 'report']
+              : ['hide', 'report']
           }
           follow={followBlogger}
           unFollow={unFollowBlogger}
@@ -317,8 +335,17 @@ const Blog: React.FC<BlogProps> = ({
         />
       </View>
 
-      {blogItem?.msg_content_type == VIDEO_TYPE && (
-        <Mute style={styles.muteIconStyle} />
+      {blogItem?.msg_content_type != VIDEO_TYPE && (
+        <TouchableOpacity
+          onPress={() =>
+            setMutedIndex(mutedIndex === blogIndex ? null : blogIndex)
+          }>
+          {mutedIndex != blogIndex ? (
+            <UnMute style={styles.muteIconStyle} />
+          ) : (
+            <Mute style={styles.muteIconStyle} />
+          )}
+        </TouchableOpacity>
       )}
       <View style={[STYLES.flexRow, styles.likesContainer]}>
         <View style={[STYLES.flexRow, {flex: 1}]}>
@@ -328,22 +355,35 @@ const Blog: React.FC<BlogProps> = ({
             }}
             style={styles.likesCountContainer}>
             {!!blogItem?.is_self_liked ? (
-              <Liked color={COLORS.KPrimary} />
+              <Liked
+                height={pixelRatioLayoutSize(20)}
+                width={pixelRatioLayoutSize(20)}
+                color={COLORS.KPrimary}
+              />
             ) : (
-              <Likes />
+              <Likes
+                height={pixelRatioLayoutSize(20)}
+                width={pixelRatioLayoutSize(20)}
+              />
             )}
             <Text style={[styles.likes]}>{blogItem?.like_cnt}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={navigateToComments}
             style={styles.likesCountContainer}>
-            <Comments />
+            <Comments
+              height={pixelRatioLayoutSize(20)}
+              width={pixelRatioLayoutSize(20)}
+            />
             <Text style={[styles.likes]}>{blogItem?.comment_cnt}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={repostBlog}
             style={styles.likesCountContainer}>
-            <Repost />
+            <Repost
+              height={pixelRatioLayoutSize(20)}
+              width={pixelRatioLayoutSize(20)}
+            />
             <Text style={[styles.likes]}>{blogItem?.shares_cnt}</Text>
           </TouchableOpacity>
         </View>

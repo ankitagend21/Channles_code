@@ -12,6 +12,7 @@ export {default as Likes} from '../assets/icons/blog/like.svg';
 export {default as Comments} from '../assets/icons/blog/comments.svg';
 export {default as Repost} from '../assets/icons/blog/repost.svg';
 export {default as Mute} from '../assets/icons/blog/mute.svg';
+export {default as UnMute} from '../assets/icons/blog/unmute.svg';
 export {default as Camera} from '../assets/icons/blog/camera.svg';
 export {default as Gallery} from '../assets/icons/blog/gallery.svg';
 export {default as Microphone} from '../assets/icons/comments/microphone.svg';
@@ -63,6 +64,8 @@ export const PNG = {
   SignInPlaceHolder: require('../assets/img/signin_placeholder.png'),
   AudioFrame: require('../assets/img/audio_frame.png'),
   AudioWave: require('../assets/animation/audio_wave.json'),
+  Unmute: require('../assets/icons/blog/unmute.png'),
+  AddBG: require('../assets/img/add_bg.png'),
 };
 
 export const Animation = {

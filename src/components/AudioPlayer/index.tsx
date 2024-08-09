@@ -17,11 +17,11 @@ const url = 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3';
 const url2 = 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3';
 const url3 = 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3';
 
-const Index = ({item, key = item.id}) => {
+const Index = ({item, key}) => {
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
   let meteringEnabled = true;
-  const [path, setPath] = useState(item?.url);
+  const [path, setPath] = useState(item?.blog_comment_vbc_uri);
   const [rate, setRate] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [metering, setMetering] = useState([
@@ -89,12 +89,11 @@ const Index = ({item, key = item.id}) => {
       setPlaying(true);
 
       let duraiton = await TrackPlayer.getDuration();
-      alert(JSON.stringify(duraiton));
       // Add a track to the queue
       await TrackPlayer.add({
-        id: key,
-        url: item.url,
-        title: item.url,
+        id: item.blogger_activity_id,
+        url: item.blog_comment_vbc_uri,
+        title: item.blog_comment_vbc_uri,
         // artist: 'Track Artist',
         // artwork: require('track.png'),
       });
@@ -116,7 +115,7 @@ const Index = ({item, key = item.id}) => {
   const playbackState = usePlaybackState()?.state;
   console.log(playbackState);
   return (
-    <View key={key} style={styles.audioContainer}>
+    <View key={item.blogger_activity_id} style={styles.audioContainer}>
       <TouchableOpacity
         disabled={playbackState == State.Buffering}
         onPress={() => {

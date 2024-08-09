@@ -115,16 +115,16 @@ function Profile({route}): React.JSX.Element {
   const [pageNo, setPageNo] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
-  const [user_id, setUserId] = useState(11921400);
+  const [user_id, setUserId] = useState(state.user_id);
 
   useEffect(() => {
     const refresh = navigation.addListener('focus', () => {
       setBlogLoader(true);
       resetBlogs();
       setBlogs([]);
+      setUserId(state.user_id);
       getProfile();
     });
-
     return refresh;
   }, [navigation]);
   const getProfile = async () => {
@@ -140,6 +140,7 @@ function Profile({route}): React.JSX.Element {
   };
   const blogFetchErrorCallback = error => {
     setBlogLoader(false);
+    setIsNoMoreRecord(true);
   };
 
   const successCallback = (no_more_record: boolean, res: any) => {
@@ -251,10 +252,14 @@ function Profile({route}): React.JSX.Element {
       />
     );
   };
+  const followSuccessCallback = () => {
+    getProfile();
+  };
   const followBlogger = () => {
     followOrUnFollowBlogger({
       type: profileInfo?.follow_status == FOLLOW ? FOLLOW : UNFOLLOW,
       blogger_id: bloggerId,
+      callback: followSuccessCallback,
     });
   };
 

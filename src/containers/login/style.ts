@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   gradient: {height: '80%', position: 'absolute', top: 0, right: 0, left: 0},
-  inputFieldsContainer: {marginTop: pixelRatioLayoutSize(35)},
+  inputFieldsContainer: {marginTop: pixelRatioLayoutSize(29)},
   validationContainer: {
     paddingHorizontal: 0,
     marginTop: pixelRatioLayoutSize(30),
@@ -19,15 +19,14 @@ const styles = StyleSheet.create({
   mobileContainer: {paddingHorizontal: 0},
   signInTitle: {
     color: COLORS[900],
-    ...FONTS.Poppins_600_22,
-    textAlign: 'center',
-    marginTop: pixelRatioLayoutSize(20),
+    ...FONTS.Poppins_600_20,
+    textAlign: 'left',
   },
   signInDesc: {
-    textAlign: 'center',
-    color: COLORS.Black,
-    ...FONTS.Poppins_400_12,
-    marginTop: pixelRatioLayoutSize(10),
+    textAlign: 'left',
+    color: COLORS[600],
+    ...FONTS.Poppins_300_14,
+    marginTop: pixelRatioLayoutSize(16),
   },
   hello: {
     color: COLORS[25],
@@ -35,11 +34,6 @@ const styles = StyleSheet.create({
   },
   subContainer1: {
     flex: 1,
-    backgroundColor: COLORS[100],
-    borderTopLeftRadius: 15,
-    borderTopRightRadius: 15,
-    marginTop: -pixelRatioLayoutSize(22),
-    paddingHorizontal: pixelRatioLayoutSize(22),
   },
   placeholderImage: {
     height: pixelRatioLayoutSize(250),
@@ -54,6 +48,10 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+    paddingTop: pixelRatioLayoutSize(71),
+    paddingBottom: pixelRatioLayoutSize(91),
+    paddingHorizontal: pixelRatioLayoutSize(17),
+    backgroundColor: COLORS.White,
   },
   subContainer: {
     maxWidth: '70%',

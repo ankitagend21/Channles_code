@@ -3,6 +3,7 @@ import types from './ActionTypes';
 // UserReducer.ts
 export interface AuthState {
   user_id?: any;
+  user_secure_key?: any;
   blogs?: any;
   userBlogs?: any;
   celebBlogs?: any;
@@ -22,7 +23,8 @@ export interface AuthAction {
 
 export const initialState: AuthState = {
   // initial state properties
-  user_id: '11921400',
+  user_id: '',
+  user_secure_key: '',
   blogs: [],
   userBlogs: [],
   celebBlogs: [],
@@ -37,7 +39,11 @@ export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
     case types.SIGNIN:
       return {...state};
     case `${types.SET_USER_DATA}_${types.SUCCESS}`:
-      return {...state, user_id: action.value?.user_id};
+      return {
+        ...state,
+        user_id: action.value?.user_id,
+        user_secure_key: action.value?.user_secure_key,
+      };
     case `${types.FETCH_BLOGS}_${types.SUCCESS}`:
       return {...state, blogs: action.value?.blogs};
     case `${types.FETCH_BLOGS_ACTIVITY_COMMENTS}_${types.SUCCESS}`:

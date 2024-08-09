@@ -51,6 +51,7 @@ const Accounts = ({route}) => {
   };
   const fetchAccountsErrorCallback = (res: any) => {
     setAccountsLoader(false);
+    setIsNoMoreRecord(true);
   };
   const handleLoadMore = () => {
     // setPageNo(pageNo + 1);
@@ -92,6 +93,9 @@ const Accounts = ({route}) => {
       </View>
     );
   };
+  const successCallback = () => {
+    fetchAccounts(1);
+  };
   const renderAccountItem = ({item, index}) => {
     return (
       <View style={styles.profileDetailsContainer}>
@@ -124,6 +128,7 @@ const Accounts = ({route}) => {
               followOrUnFollowBlogger({
                 type: FOLLOW,
                 blogger_id: item.blogger_id,
+                callback: successCallback,
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
@@ -135,6 +140,7 @@ const Accounts = ({route}) => {
               followOrUnFollowBlogger({
                 type: UNFOLLOW,
                 blogger_id: item.blogger_id,
+                callback: successCallback,
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}

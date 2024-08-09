@@ -47,6 +47,7 @@ import {
 import {appReducer, initialState} from './UserReducer';
 import types from './ActionTypes';
 import {Api, logError} from '../utils';
+import DeviceInfo from 'react-native-device-info';
 
 /**
  * Creating the Context with Type Safety
@@ -73,18 +74,33 @@ export const KirusaProvider = ({children}: any) => {
     return {
       storeData: async (value: any) => {
         try {
-          const jsonValue = JSON.stringify(value);
-          await AsyncStorage.setItem('@userData', jsonValue);
+          await AsyncStorage.multiSet([
+            ['@iv_user_id', value.iv_user_id],
+            ['@user_secure_key', value.user_secure_key],
+          ]).then(() => {});
         } catch (e) {
           console.error('Error saving data to AsyncStorage', e);
         }
       },
-      setUserData: async (value: any) => {
+      getStoreData: async () => {
+        try {
+          let storeData = await AsyncStorage.multiGet([
+            '@iv_user_id',
+            '@user_secure_key',
+          ]);
+
+          return storeData;
+        } catch (e) {
+          console.error('Error saving data to AsyncStorage', e);
+        }
+      },
+      setUserData: async (value?: any) => {
         try {
           dispatch({
             type: `${types.SET_USER_DATA}_${types.SUCCESS}`,
             value: {
-              user_id: !!value ? value : 11921400,
+              user_id: value.user_id ? value.user_id : '',
+              user_secure_key: value.user_id ? value.user_id : '',
             },
           });
         } catch (e) {
@@ -139,10 +155,11 @@ export const KirusaProvider = ({children}: any) => {
         let callback = data?.callback;
         delete data.callback;
         try {
-          const res = Api({
+          const res = await Api({
             cmd: JOIN_USER,
-            login_id: data.login_id,
+            phone_num: data.login_id,
             phone_num_edited: true,
+            opr_info_edited: true,
             country_code: data.country_code,
             // pwd: 'Nanthana#123',
           });
@@ -158,19 +175,22 @@ export const KirusaProvider = ({children}: any) => {
       },
       signIn: async (data: any) => {
         let callback = data?.callback;
+        let errorCallback = data?.errorCallback;
         delete data.callback;
+        delete data.errorCallback;
         try {
-          const res = Api({
+          const res = await Api({
             cmd: VERIFY_USER,
-            device_id: data.device_id,
             pin: data.pin,
+            reg_secure_key: data.reg_secure_key,
           });
           if (res) {
             callback?.(res);
-            console.log(JSON.stringify(res));
+            console.log(res);
           }
         } catch (error) {
-          // logError(error);
+          logError(error);
+          errorCallback?.(error);
         }
         console.log('Signing in with datkkka:', data);
         dispatch({type: types.SIGNIN, value: data});
@@ -179,7 +199,7 @@ export const KirusaProvider = ({children}: any) => {
         let callback = data?.callback;
         delete data.callback;
         try {
-          const res = Api({
+          const res = await Api({
             cmd: GENERATE_VERI_CODE,
             send_pin_by: 'otp',
             device_id: data.device_id,
@@ -205,9 +225,9 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: FETCH_VOBOLOS,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            iv_user_id: 11921400,
+            user_secure_key: state.user_secure_key,
+
+            iv_user_id: state.user_id,
             fetch_pic_uri_type: '1',
             page_size: PAGINATION_BLOG_PAGE_SIZE,
             page_no: data.page_no,
@@ -255,9 +275,9 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: GET_PROFILE_INFO,
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            iv_user_id: state.user_id,
+            user_secure_key: state.user_secure_key,
+
             for_iv_user_id: !!data?.blogger_id
               ? data?.blogger_id
               : state.user_id,
@@ -284,9 +304,9 @@ export const KirusaProvider = ({children}: any) => {
 
           const res = await Api({
             cmd: UPDATE_PROFILE_INFO,
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            iv_user_id: state.user_id,
+            user_secure_key: state.user_secure_key,
+
             ...data,
           });
           if (!!res && callback !== null) {
@@ -303,12 +323,11 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: BLOGGER_SEARCH,
-            iv_user_id: 11921400,
+            iv_user_id: state.user_id,
             search_string: data.searchKey,
             page_size: PAGINATION_SEARCH_PAGE_SIZE,
             page_no: data.page_no,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            user_secure_key: state.user_secure_key,
           });
           if (res) {
             console.log(JSON.stringify(res));
@@ -344,9 +363,9 @@ export const KirusaProvider = ({children}: any) => {
                   cmd: BLOG_ACTIVITY,
                   blog_id: data.blog_id,
                   activity: data.type,
-                  iv_user_id: 11921400,
-                  user_secure_key:
-                    'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+                  iv_user_id: state.user_id,
+                  user_secure_key: state.user_secure_key,
+
                   ...data,
                 },
                 {
@@ -361,9 +380,9 @@ export const KirusaProvider = ({children}: any) => {
                   cmd: BLOG_ACTIVITY,
                   blog_id: data.blog_id,
                   activity: data.type,
-                  iv_user_id: 11921400,
-                  user_secure_key:
-                    'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+                  iv_user_id: state.user_id,
+                  user_secure_key: state.user_secure_key,
+
                   ...data,
                 },
                 {
@@ -383,21 +402,26 @@ export const KirusaProvider = ({children}: any) => {
         console.log('Signing in with datkkka:', data);
       },
       followOrUnFollowBlogger: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
         try {
           const res = await Api({
             cmd: FOLLOW_REQUEST_BLOG,
             blogger_id: data.blogger_id,
             action: data.type,
-            // iv_user_id: 11921400,//logged in user test
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            // iv_user_id: state.user_id,//logged in user test
+            iv_user_id: state.user_id,
+            user_secure_key: state.user_secure_key,
           });
           if (res) {
+            alert(JSON.stringify(res));
+            if (callback) {
+              callback?.();
+            }
             console.log(JSON.stringify(res));
           }
         } catch (error) {
-          // logError(error);
+          logError(error);
         }
         console.log('Signing in with datkkka:', data);
       },
@@ -407,14 +431,14 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: FETCH_BLOG_ACTIVITY,
-            // iv_user_id: 11921400,//logged in user test
-            iv_user_id: 11921400,
+            // iv_user_id: state.user_id,//logged in user test
+            iv_user_id: state.user_id,
             blog_id: data.blog_id,
             activity: data.type,
             page_size: 5,
             fetch_pic_uri_type: 2,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            user_secure_key: state.user_secure_key,
+
             ...data,
           });
           if (res?.activity_data?.activity_data) {
@@ -452,9 +476,9 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: SIGN_OUT,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
-            iv_user_id: 11921400,
+            user_secure_key: state.user_secure_key,
+
+            iv_user_id: state.user_id,
           });
           if (!!res) {
             console.log('signOut res:- ', JSON.stringify(res));
@@ -482,9 +506,9 @@ export const KirusaProvider = ({children}: any) => {
           const res = await Api(
             {
               cmd: UPLOAD_PIC,
-              iv_user_id: 11921400,
-              user_secure_key:
-                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              iv_user_id: state.user_id,
+              user_secure_key: state.user_secure_key,
+
               file_name: data?.fileName,
               file_type: 'jpeg',
             },
@@ -511,9 +535,9 @@ export const KirusaProvider = ({children}: any) => {
           const res = await Api(
             {
               cmd: SEND_TEXT_BLOG,
-              iv_user_id: 11921400,
-              user_secure_key:
-                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              iv_user_id: state.user_id,
+              user_secure_key: state.user_secure_key,
+
               ...data,
             },
             {
@@ -544,15 +568,15 @@ export const KirusaProvider = ({children}: any) => {
           const res = await Api(
             {
               cmd: SEND_IMAGE_BLOG,
-              iv_user_id: 11921400,
-              user_secure_key:
-                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              iv_user_id: state.user_id,
+              user_secure_key: state.user_secure_key,
+
               msg_type: IMAGE_TYPE,
               type: 'vb',
               guid: '280212-1122195529580954301-1722497428950',
               contact_ids: [
                 {
-                  contact: 11921400,
+                  contact: state.user_id,
                   type: 'iv',
                 },
               ],
@@ -599,15 +623,15 @@ export const KirusaProvider = ({children}: any) => {
           const res = await Api(
             {
               cmd: SEND_VIDEO_BLOG,
-              iv_user_id: 11921400,
-              user_secure_key:
-                'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+              iv_user_id: state.user_id,
+              user_secure_key: state.user_secure_key,
+
               msg_type: 'v',
               type: 'vb',
               guid: '280212-1122195529580954301-1722497428950',
               contact_ids: [
                 {
-                  contact: 11921400,
+                  contact: state.user_id,
                   type: 'iv',
                 },
               ],
@@ -648,9 +672,9 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: FETCH_USR_FOLLOWER,
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            iv_user_id: state.user_id,
+            user_secure_key: state.user_secure_key,
+
             image_base64: false,
             category_profile_cnt: '0',
             category_id: -1,
@@ -680,9 +704,9 @@ export const KirusaProvider = ({children}: any) => {
         try {
           const res = await Api({
             cmd: FETCH_USR_FOLLOWING,
-            iv_user_id: 11921400,
-            user_secure_key:
-              'b2ff39658db492a3dd3544eec500bed71658eb16a4b91aad5bedcfd38ba4a35a86ee9b54e4ba889c',
+            iv_user_id: state.user_id,
+            user_secure_key: state.user_secure_key,
+
             image_base64: false,
             category_profile_cnt: '0',
             category_id: -1,

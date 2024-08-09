@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     marginRight: -pixelRatioLayoutSize(10),
   },
   likesCountContainer: {
-    marginRight: pixelRatioLayoutSize(18),
+    marginRight: pixelRatioLayoutSize(12),
     ...STYLES.alignCenterBoth,
   },
   likesGroupContainer: {

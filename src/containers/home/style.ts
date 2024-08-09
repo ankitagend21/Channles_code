@@ -7,6 +7,34 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  buttonContainer: {
+    height: pixelRatioLayoutSize(62),
+    width: pixelRatioLayoutSize(35),
+    position: 'absolute',
+    overflow:'hidden',
+    bottom: 50,
+    left: -2,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  innerContainer: {
+    flex: 1,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: 'transparent',
+    backgroundColor: 'transparent',
+    borderColor: 'linear-gradient(#F63955, #FFFFFF)', // This will not work directly
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: 'white',
+    fontSize: 18,
+    transform: [{rotate: '90deg'}], // Rotates the text vertically
+  },
+
   logoText: {},
   container: {
     flex: 1,
@@ -50,16 +78,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addButtonBorder: {
-    position: 'absolute',
-    paddingHorizontal: 20,
-    paddingVertical: 39,
-    bottom: 49,
-    left: 0,
     borderTopRightRadius: 9,
     borderBottomRightRadius: 9,
+    borderWidth: 1,
+    opacity: 1,
   },
   addButtonText: {
-    ...FONTS.Poppins_500_16,
+    ...FONTS.Poppins_500_14,
     color: COLORS[25],
     transform: [{rotate: '270deg'}],
   },

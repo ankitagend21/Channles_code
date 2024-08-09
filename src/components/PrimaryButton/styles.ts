@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: COLORS[900],
-    ...FONTS.Poppins_600_18,
+    ...FONTS.Inter_600_16,
   },
 });
 export default styles;

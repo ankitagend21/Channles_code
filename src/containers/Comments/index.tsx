@@ -115,16 +115,17 @@ const Comments = ({route}) => {
     });
   };
   const commentsSuccessCallback = (res: any) => {
-    res.map((item, index) => {
-      // item.id = index + 1;
-      // item.url =
-      //   index == 0
-      //     ? 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3'
-      //     : index == 1
-      //     ? 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'
-      //     : 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3';
-    });
+    // res.map((item, index) => {
+    // item.id = index + 1;
+    // item.url =
+    //   index == 0
+    //     ? 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3'
+    //     : index == 1
+    //     ? 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'
+    //     : 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3';
+    // });
     setCommets(res);
+    console.log('COMMMM', JSON.stringify(res));
     setCommentsLoader(false);
   };
   useEffect(() => {
@@ -132,18 +133,29 @@ const Comments = ({route}) => {
   }, [state?.profileData]);
   const createComment = file => {
     setIsCreatingComment(true);
-    createBlogActivities({
-      type: file ? AUDIO_TYPE : COMMENT_TYPE,
+    let data = {
+      type: COMMENT_TYPE,
       comment: reply,
       blog_id: blogItem?.msg_id,
       comment_type: TEXT_TYPE,
-      file: !!file ? file : undefined,
       callback: successCallback,
-    });
+    };
+    if (file) {
+      data = {
+        ...data,
+        comment_type: AUDIO_TYPE,
+        file: file,
+        comment_type: AUDIO_TYPE,
+        duration: 3,
+        msg_format: 'opus',
+      };
+    }
+    createBlogActivities(data);
   };
   const successCallback = () => {
     setIsCreatingComment(false);
     setReply('');
+    setAudioFile('');
     fetchComments(1);
   };
   const renderReplyItem = ({item}) => {
@@ -204,8 +216,8 @@ const Comments = ({route}) => {
 
     const path =
       Platform.OS === 'android'
-        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.opus`
-        : `/voice${Date.now()}.opus`;
+        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.iv`
+        : `/voice${Date.now()}.iv`;
 
     const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
     audioRecorderPlayer.addRecordBackListener(e => {
@@ -274,12 +286,15 @@ const Comments = ({route}) => {
     audioRecorderPlayer.removeRecordBackListener();
     setRecordTime('00:00');
 
-    var filename = result.substring(result.lastIndexOf('/') + 1, result.length);
+    var filename = `aud_${state.user_id}_${blogItem.msg_id}_${Math.floor(
+      Date.now() / 1000,
+    )}`;
+    // result.substring(result.lastIndexOf('/') + 1, result.length);
 
     const file = {
       uri: result,
       name: filename,
-      type: 'audio/opus',
+      type: 'audio/iv',
     };
     setAudioFile(file);
     createComment(file);

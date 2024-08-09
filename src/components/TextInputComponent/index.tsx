@@ -55,6 +55,7 @@ type indexProps = {
   autoFocus?: boolean;
   onChangeCountryCode?: Function;
   value: string;
+  countryCode?: string;
 };
 
 const index: React.FC<indexProps> = ({
@@ -69,15 +70,16 @@ const index: React.FC<indexProps> = ({
   ref,
   autoFocus,
   onChangeCountryCode,
-
+  countryCode,
   ...props
 }) => {
   const [show, setShow] = useState(false);
-  const [countryCode, setCountryCode] = useState('91');
 
   return (
     <View style={[inputFieldContainerStyle]}>
-      <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
+      {!!title && (
+        <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
+      )}
       {!!isMobile ? (
         <View style={[STYLES.flexRow]}>
           <TouchableOpacity
@@ -89,7 +91,7 @@ const index: React.FC<indexProps> = ({
               onChangeText={value => {}}
               style={styles.countryCode}
             />
-            <ArrowDown style={styles.iconStyle} />
+            {/* <ArrowDown style={styles.iconStyle} /> */}
           </TouchableOpacity>
           <View style={[styles.inputContainer1]}>
             <TextInput
@@ -102,12 +104,12 @@ const index: React.FC<indexProps> = ({
           </View>
         </View>
       ) : !!isValidationCode ? (
-        <View>
+        <View style={{marginTop: -40}}>
           <OTPTextInput
             ref={ref}
-            inputCount={6}
+            inputCount={4}
             offTintColor={COLORS[25]}
-            tintColor={COLORS[25]}
+            tintColor={COLORS[300]}
             textInputStyle={styles.otpTextStyle}
             handleTextChange={onChangeText}
             keyboardType="number-pad"
@@ -165,7 +167,6 @@ const index: React.FC<indexProps> = ({
         pickerButtonOnPress={item => {
           let cc = item.dial_code.slice(1);
           onChangeCountryCode?.(cc);
-          setCountryCode(cc);
           setShow(false);
         }}
       />

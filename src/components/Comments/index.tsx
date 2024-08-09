@@ -25,7 +25,7 @@ import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {
   IMAGE_TYPE,
   VIDEO_TYPE,
-  AUDEO_TYPE,
+  AUDIO_TYPE,
   TEXT_TYPE,
 } from '../../../utils/constants.json';
 import {
@@ -41,7 +41,6 @@ type indexProps = {
 
 const index: React.FC<indexProps> = ({comment, blogItem}) => {
   const audioRef = useRef<IWaveformRef>(null);
-
   return (
     <>
       <View style={styles.profileDetailsContainer}>
@@ -74,7 +73,7 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
           {comment.comments_type == TEXT_TYPE ? (
             <Text style={[styles.comment]}>{comment.comments}</Text>
           ) : (
-            comment.comments_type == AUDEO_TYPE && (
+            comment.comments_type == AUDIO_TYPE && (
               <AudioPlayer item={comment} />
             )
           )}
