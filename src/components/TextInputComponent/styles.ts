@@ -6,14 +6,19 @@ const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(46),
     paddingHorizontal: pixelRatioLayoutSize(17),
   },
+  otpContainerStyle: {
+    width: '58%',
+    marginTop: pixelRatioLayoutSize(29),
+  },
   otpTextStyle: {
-    // backgroundColor: COLORS.White,
-    borderWidth: 3,
+    borderWidth: 1,
+    borderBottomWidth: 1,
     borderRadius: 8,
     height: pixelRatioLayoutSize(50),
     width: pixelRatioLayoutSize(44),
-    borderColor: COLORS.KPrimary,
     marginHorizontal: 0,
+    ...FONTS.Poppins_600_16,
+    color: COLORS[900],
   },
   inputContainer: {
     // borderWidth: 1,
@@ -34,7 +39,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(11),
   },
   countryCodeContainer: {
-    marginRight: pixelRatioLayoutSize(10),
+    marginRight: pixelRatioLayoutSize(7),
     borderWidth: 1,
     paddingHorizontal: pixelRatioLayoutSize(6),
     borderColor: COLORS[200],
@@ -45,14 +50,14 @@ const styles = StyleSheet.create({
   iconStyle: {marginLeft: -8},
   input: {
     marginHorizontal: pixelRatioLayoutSize(8),
-    color: COLORS[600],
-    ...FONTS.Poppins_400_16,
+    color: COLORS[900],
+    ...FONTS.Poppins_500_14,
     marginTop: 4,
     height: pixelRatioLayoutSize(46),
   },
   countryCode: {
-    color: COLORS.Black,
-    ...FONTS.Poppins_400_16,
+    color: COLORS[900],
+    ...FONTS.Poppins_500_14,
     height: pixelRatioLayoutSize(46),
   },
   title: {

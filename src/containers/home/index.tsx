@@ -22,10 +22,11 @@ import {Menu, Blog, Header, AppLoader} from '../../components';
 import {PNG} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
-import {KirusaContext} from '../../../context/UserContext';
+import {BlogContext, LoginContext} from '../../../contexts';
 
 const Home = () => {
-  const {fetchBlogs, state} = useContext(KirusaContext);
+  const {fetchBlogs} = useContext(BlogContext);
+  const {state} = useContext(LoginContext);
   const navigation = useNavigation();
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(1);
@@ -39,29 +40,21 @@ const Home = () => {
   const [mutedIndex, setMutedIndex] = useState(null);
 
   useEffect(() => {
-    // alert('jhjgb');
-    // alert(JSON.stringify(state.user_id) + ' ' + state.user_secure_key);
     reloadBlogs(1);
   }, []);
 
   const onViewableItemsChanged = useRef(({viewableItems}) => {
     if (viewableItems.length > 0) {
-      // Iterate through viewableItems to find the first one with a significant portion visible
       viewableItems.forEach(viewableItem => {
         const {index, isViewable} = viewableItem;
 
-        // If the item is viewable (determined by itemVisiblePercentThreshold)
         if (isViewable) {
           setPlayingIndex(index);
         } else if (playingIndex === index) {
-          setPlayingIndex(null); // Pause video if it's no longer viewable
+          setPlayingIndex(null);
         }
       });
     }
-  });
-
-  const viewabilityConfig = useRef({
-    itemVisiblePercentThreshold: 50, // video should be 50% visible to be considered "focused"
   });
 
   const successCallback = (no_more_record, res) => {
@@ -79,6 +72,7 @@ const Home = () => {
       errorCallback: blogFetchErrorCallback,
       page_no: page,
       callback: successCallback,
+      loginState: state,
     });
   };
 
@@ -107,7 +101,7 @@ const Home = () => {
   const handleRefresh = () => {
     setRefreshing(true);
     setPageNo(1);
-    reloadBlogs(1);
+    reloadBlogs(1, true);
     setRefreshing(false);
   };
 
@@ -147,14 +141,12 @@ const Home = () => {
         onPress={goToAddNewPost}
         style={[styles.buttonContainer]}>
         <Image
-          source={PNG.BlogPlaceHolder}
-          resizeMode="cover"
+          source={require('../../assets/img/add_bg.png')}
+          resizeMode="contain"
           style={{
+            height: pixelRatioLayoutSize(248),
+            width: pixelRatioLayoutSize(140),
             position: 'absolute',
-            right: 0,
-            top: 0,
-            bottom: 0,
-            left: -2,
           }}
         />
         <Text

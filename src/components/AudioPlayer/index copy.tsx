@@ -71,7 +71,6 @@ const Index = ({item, key}) => {
 
   const togglePlayback = async () => {
     let st = await TrackPlayer.getPlaybackState();
-    alert(JSON.stringify(st));
     if (playing) {
       await TrackPlayer.pause();
     } else {
@@ -91,7 +90,6 @@ const Index = ({item, key}) => {
       artist: 'comment',
       // artwork: require('track.png'),
     });
-    alert(TrackPlayer.getDuration());
 
     // Start playing it
     // await TrackPlayer.play();

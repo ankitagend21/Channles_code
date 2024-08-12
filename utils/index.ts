@@ -41,12 +41,12 @@ export const Api = (
       method: 'POST',
       headers: {
         accept: 'application/json',
-        'Content-Type': 'application/json',
-        // Authorization: token,
+        'Content-Type': 'multipart/form-data',
         ...headers,
       },
     };
     let apiBody = {};
+    let formData = new FormData();
     if (body) {
       apiBody = {
         app_secure_key: APP_SECURE_KEY,
@@ -54,10 +54,6 @@ export const Api = (
         client_os_ver: Platform.Version, //CLIENT_OS_VERSION,
         client_app_ver: CLIENT_APP_VERSION,
         api_ver: API_VERSION,
-        device_id:
-          Platform.OS == 'ios'
-            ? DeviceInfo.getDeviceId()
-            : `vb${DeviceInfo.getDeviceId()}`,
         device_model: DeviceInfo.getModel(),
         device_mac_addr: DEVICE_MAC_ADDRESS,
         device_resolution: DEVICE_RESOLUTION,
@@ -73,20 +69,24 @@ export const Api = (
         cloud_secure_key: CLOUD_SECURE_KEY,
         ...body,
       };
+      formData.append('data', JSON.stringify(apiBody));
 
-      if (isFormdata) {
-        options = {...options, body: formDataBody};
-      } else {
-        options = {...options, body: JSON.stringify(apiBody)};
+      if (isFormdata && formDataBody) {
+        for (const key in formDataBody) {
+          if (formDataBody.hasOwnProperty(key)) {
+            formData.append(key, formDataBody[key]);
+          }
+        }
       }
+
+      options = {...options, body: formData};
     }
-    const dataQuery = encodeURIComponent(JSON.stringify(apiBody));
-    const url = `${STAGING_URL}?data=${dataQuery}`;
-    console.log('url---> ', url, ' options--> ', options);
+    const url = `${STAGING_URL}`;
+    console.log('url---> ', url, ' body--> ', JSON.stringify(apiBody));
     try {
       const response = await fetch(url, options);
       const json = await response.json();
-      console.log('response-->', JSON.stringify(json), 'apiBody--> ', apiBody);
+      console.log('response-->', JSON.stringify(json));
       if (json.status) {
         if (json.status.toUpperCase() === 'ERROR') {
           reject(json.error_reason);

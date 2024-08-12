@@ -8,6 +8,17 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  followListSubContainer: {
+    marginTop: pixelRatioLayoutSize(16),
+  },
+  followListContainer: {
+    paddingTop: pixelRatioLayoutSize(23),
+  },
+  followLabel: {
+    ...FONTS.Poppins_600_16,
+    color: COLORS[900],
+    marginLeft: pixelRatioLayoutSize(9),
+  },
   placeholderStyle: {
     height: pixelRatioLayoutSize(130),
     width: pixelRatioLayoutSize(130),
@@ -72,7 +83,7 @@ const styles = StyleSheet.create({
     paddingVertical: pixelRatioLayoutSize(21),
     marginTop: pixelRatioLayoutSize(15),
     marginBottom: pixelRatioLayoutSize(70),
-    maxHeight: SIZES.height * 0.7
+    maxHeight: SIZES.height * 0.7,
   },
 
   profileImageStyle: {

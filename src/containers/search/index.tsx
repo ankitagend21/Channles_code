@@ -32,10 +32,10 @@ import styles from './style';
 import {AppLoader, Header} from '../../components';
 import {Clear, Close, PNG, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
-import {KirusaContext} from '../../../context/UserContext';
+import {SearchContext} from '../../../contexts';
 
 function SearchScreen(): React.JSX.Element {
-  const {state, searchBlogger} = useContext(KirusaContext);
+  const {state, searchBlogger} = useContext(SearchContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [searchKey, setSearchKey] = useState('');
@@ -122,6 +122,28 @@ function SearchScreen(): React.JSX.Element {
       </TouchableOpacity>
     );
   };
+  const followList = () => {
+    return (
+      <View style={styles.followListContainer}>
+        <Text style={styles.followLabel}>Follow</Text>
+        <FlatList
+          keyboardShouldPersistTaps="always"
+          data={[1, 1, 1, 1]}
+          keyExtractor={keyExtractor}
+          overScrollMode="never"
+          ListFooterComponent={
+            <View style={{height: pixelRatioLayoutSize(70), width: '100%'}} />
+          }
+          renderItem={renderSearchResultItems}
+          onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+          onEndReachedThreshold={0.5}
+          refreshing={refreshing}
+          onRefresh={handleRefresh}
+          style={styles.followListSubContainer}
+        />
+      </View>
+    );
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -150,7 +172,7 @@ function SearchScreen(): React.JSX.Element {
           </TouchableOpacity>
         )}
       </View>
-      {searchKey?.length > 1 && (
+      {searchKey?.length > 1 ? (
         <View style={styles.searchListContainer}>
           <FlatList
             keyboardShouldPersistTaps="always"
@@ -182,6 +204,8 @@ function SearchScreen(): React.JSX.Element {
           />
           {isLoading && <AppLoader />}
         </View>
+      ) : (
+        searchKey?.length == 0 && followList()
       )}
     </SafeAreaView>
   );

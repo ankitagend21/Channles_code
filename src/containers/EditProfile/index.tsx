@@ -26,11 +26,10 @@ import {
 } from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-import {KirusaContext} from '../../../context/UserContext';
+import {UserContext} from '../../../contexts';
 
 const EditProfile = ({route}) => {
-  const {updateProfileInfo, uploadProfilePic, state} =
-    useContext(KirusaContext);
+  const {updateProfileInfo, uploadProfilePic, state} = useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 

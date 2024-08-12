@@ -5,8 +5,8 @@
  * @format
  */
 
-import React, { useState, useRef, useContext } from 'react';
-import type { PropsWithChildren } from 'react';
+import React, {useState, useRef, useContext, useEffect} from 'react';
+import type {PropsWithChildren} from 'react';
 import {
   Image,
   SafeAreaView,
@@ -23,7 +23,7 @@ import {
   Platform,
 } from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import Video from 'react-native-video';
 import Modal from 'react-native-modal';
 import {
@@ -34,14 +34,24 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import { Close, Microphone, Camera, AddPlus, Recording, Pause, Wave, Trash } from '../../assets';
+import {
+  Close,
+  Microphone,
+  Camera,
+  AddPlus,
+  Recording,
+  Pause,
+  Wave,
+  Trash,
+} from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
-import { Header, PostMenu, AppLoader } from '../../components';
-import {KirusaContext} from '../../../context/UserContext';
+import {Header, PostMenu, AppLoader} from '../../components';
+import {CreateBlogContext} from '../../../contexts';
 
 function AddPost(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const {postTextBlog, postImageBlog, postVideoBlog, state} = useContext(KirusaContext);
+  const {postTextBlog, postImageBlog, postVideoBlog, state} =
+    useContext(CreateBlogContext);
   const navigation = useNavigation();
   const scrollRef = useRef(null);
   const inputRef = useRef<TextInput>(null);
@@ -71,10 +81,10 @@ function AddPost(): React.JSX.Element {
     let data = {
       msg_text: postMesage,
       callback: getPostCallback,
-    }
+    };
     console.log('postText data-->', data);
     postTextBlog(data);
-  }
+  };
 
   const postImage = () => {
     setIsLoading(true);
@@ -82,11 +92,11 @@ function AddPost(): React.JSX.Element {
       annotation: postMesage,
       ...postImageData,
       callback: getPostCallback,
-    }
+    };
 
     console.log('postImage data-->', data);
     postImageBlog(data);
-  }
+  };
 
   const postVideo = () => {
     setIsLoading(true);
@@ -94,11 +104,11 @@ function AddPost(): React.JSX.Element {
       annotation: postMesage,
       ...postVideoData,
       callback: getPostCallback,
-    }
+    };
 
     console.log('postVideo data-->', data);
     postVideoBlog(data);
-  }
+  };
 
   const getPostCallback = (imgRes: any) => {
     // console.log('imgRes', imgRes);
@@ -106,14 +116,14 @@ function AddPost(): React.JSX.Element {
     if (!!imgRes && imgRes !== undefined) {
       navigation.goBack();
     }
-  }
+  };
 
   const focusInput = () => {
     // scrollRef.current.scrollToEnd();
     if (inputRef.current) {
       inputRef.current.focus();
     }
-  }
+  };
 
   const onClickCamera = () => {
     ImagePicker.openCamera({
@@ -129,7 +139,7 @@ function AddPost(): React.JSX.Element {
       console.log('selected image-->', result);
       processImage(result);
     });
-  }
+  };
 
   const onClickGallery = () => {
     ImagePicker.openPicker({
@@ -145,7 +155,7 @@ function AddPost(): React.JSX.Element {
       console.log('selected image-->', result);
       processImage(result);
     });
-  }
+  };
 
   const onClickVideo = () => {
     ImagePicker.openPicker({
@@ -155,7 +165,7 @@ function AddPost(): React.JSX.Element {
       console.log('selected video-->', result);
       processVideo(result);
     });
-  }
+  };
 
   const processImage = (response: any) => {
     if (response?.error) {
@@ -214,8 +224,8 @@ function AddPost(): React.JSX.Element {
 
   const onCloseModal = () => {
     setRecordModalVisible(!recordModalVisible);
-  }
-
+  };
+  // useEffect(() => {});
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -230,69 +240,86 @@ function AddPost(): React.JSX.Element {
         isLeftIconEnabled={true}
         isRightIconEnabled={true}
       />
-      {!isLoading ?
-      <KeyboardAvoidingView style={{ flex: 1 }}>
-        <ScrollView ref={scrollRef} style={{ flex: 1 }} scrollEnabled overScrollMode='never' keyboardShouldPersistTaps='handled'>
-          <View>
-          <View style={styles.mediaCaptionContainer}>
-              <Text onPress={focusInput} style={styles.captionStyle}>{postMesage !== '' ? postMesage : 'Type here....'}</Text>
-            </View>
-            <View style={styles.mediaContainer}>
-              {isImageAdded && !!postImageUrl && postImageUrl !== '' &&
-                <Image
-                  source={{ uri: postImageUrl }}
-                  style={styles.imageContainer}
-                  resizeMode='cover'
-                />
-              }
-              {isVideoAdded && !!postVideoUrl && postVideoUrl !== '' &&
-                <Video
-                  paused={false}
-                  source={{
-                    uri: postVideoUrl,
-                  }}
-                  // muted={isMuted}
-                  resizeMode="cover"
-                  style={styles.imageContainer}
-                  controls={true}
-                />
-              }
-            </View>
-            {/* <View style={styles.mediaListContainer}>
+      {!isLoading ? (
+        <KeyboardAvoidingView style={{flex: 1}}>
+          <ScrollView
+            ref={scrollRef}
+            style={{flex: 1}}
+            scrollEnabled
+            overScrollMode="never"
+            keyboardShouldPersistTaps="handled">
+            <View>
+              <View style={styles.mediaCaptionContainer}>
+                <Text onPress={focusInput} style={styles.captionStyle}>
+                  {postMesage !== '' ? postMesage : 'Type here....'}
+                </Text>
+              </View>
+              <View style={styles.mediaContainer}>
+                {isImageAdded && !!postImageUrl && postImageUrl !== '' && (
+                  <Image
+                    source={{uri: postImageUrl}}
+                    style={styles.imageContainer}
+                    resizeMode="cover"
+                  />
+                )}
+                {isVideoAdded && !!postVideoUrl && postVideoUrl !== '' && (
+                  <Video
+                    paused={false}
+                    source={{
+                      uri: postVideoUrl,
+                    }}
+                    // muted={isMuted}
+                    resizeMode="cover"
+                    style={styles.imageContainer}
+                    controls={true}
+                  />
+                )}
+              </View>
+              {/* <View style={styles.mediaListContainer}>
               <TouchableOpacity onPress={onClickCamera} style={styles.cameraButton}>
                 <Camera height={24} width={25} />
               </TouchableOpacity>
             </View> */}
-          </View>
-        </ScrollView>
+            </View>
+          </ScrollView>
 
-        <View style={styles.textInputContainer}>
-          {/* <TouchableOpacity style={{padding: 5}}>
+          <View style={styles.textInputContainer}>
+            {/* <TouchableOpacity style={{padding: 5}}>
             <AddPlus />
           </TouchableOpacity> */}
-          <PostMenu openCamera={onClickCamera} openGallery={onClickGallery} openVideo={onClickVideo} />
-          <TextInput
-            value={postMesage}
-            multiline
-            ref={inputRef}
-            textAlignVertical='center'
-            onChangeText={setPostMesage}
-            style={{...styles.captionStyle, marginLeft: pixelRatioLayoutSize(10)}}
-            placeholder="Add a text"
-            placeholderTextColor={COLORS[700]}
-            // onFocus={focusInput}
-          />
-          <TouchableOpacity onPress={() => setRecordModalVisible(true)} style={{padding: 5, paddingRight: 0}}>
-          <Microphone
-            height={pixelRatioLayoutSize(26)}
-            width={pixelRatioLayoutSize(20)}
-            color={COLORS.KPrimary}
-          />
-          </TouchableOpacity>
-        </View>
-      </KeyboardAvoidingView> :
-      <LoaderView style={{flex: 1}} /> 
-      }
+            <PostMenu
+              openCamera={onClickCamera}
+              openGallery={onClickGallery}
+              openVideo={onClickVideo}
+            />
+            <TextInput
+              value={postMesage}
+              multiline
+              ref={inputRef}
+              textAlignVertical="center"
+              onChangeText={setPostMesage}
+              style={{
+                ...styles.captionStyle,
+                marginLeft: pixelRatioLayoutSize(10),
+              }}
+              placeholder="Add a text"
+              placeholderTextColor={COLORS[700]}
+              // onFocus={focusInput}
+            />
+            <TouchableOpacity
+              onPress={() => setRecordModalVisible(true)}
+              style={{padding: 5, paddingRight: 0}}>
+              <Microphone
+                height={pixelRatioLayoutSize(26)}
+                width={pixelRatioLayoutSize(20)}
+                color={COLORS.KPrimary}
+              />
+            </TouchableOpacity>
+          </View>
+        </KeyboardAvoidingView>
+      ) : (
+        <LoaderView style={{flex: 1}} />
+      )}
       <Modal
         animationIn="bounceIn"
         animationOut={'bounceOutDown'}
@@ -301,25 +328,36 @@ function AddPost(): React.JSX.Element {
         backdropColor={'rgba(0,0,0,0.3)'}
         // backdropOpacity={0.8}
         avoidKeyboard={true}
-        style={{ margin: 0, justifyContent: 'flex-end' }}
-      // onBackdropPress={onCloseModal}
-      // onBackButtonPress={onCloseModal}
+        style={{margin: 0, justifyContent: 'flex-end'}}
+        // onBackdropPress={onCloseModal}
+        // onBackButtonPress={onCloseModal}
       >
         <View style={styles.modalContainer}>
-          <View style={{ ...styles.trashContainer }}>
-            <TouchableOpacity onPress={onCloseModal} style={{ padding: 5 }}>
+          <View style={{...styles.trashContainer}}>
+            <TouchableOpacity onPress={onCloseModal} style={{padding: 5}}>
               <Trash />
             </TouchableOpacity>
           </View>
-          <View style={{ ...STYLES.alignCenterBoth, marginTop: -15 }}>
+          <View style={{...STYLES.alignCenterBoth, marginTop: -15}}>
             <Recording />
-            <Text style={{ ...styles.recordTimeTxt, marginTop: pixelRatioLayoutSize(10), marginBottom: pixelRatioLayoutSize(2) }}>00:00</Text>
+            <Text
+              style={{
+                ...styles.recordTimeTxt,
+                marginTop: pixelRatioLayoutSize(10),
+                marginBottom: pixelRatioLayoutSize(2),
+              }}>
+              00:00
+            </Text>
             <Wave />
-            <TouchableOpacity style={{ paddingHorizontal: pixelRatioLayoutSize(8), marginVertical: pixelRatioLayoutSize(5) }}>
+            <TouchableOpacity
+              style={{
+                paddingHorizontal: pixelRatioLayoutSize(8),
+                marginVertical: pixelRatioLayoutSize(5),
+              }}>
               <Pause />
             </TouchableOpacity>
-            <TouchableOpacity style={{ ...styles.stopBtn }}>
-              <Text style={{ ...styles.stopBtnTxt }}>Stop Recording</Text>
+            <TouchableOpacity style={{...styles.stopBtn}}>
+              <Text style={{...styles.stopBtnTxt}}>Stop Recording</Text>
             </TouchableOpacity>
           </View>
         </View>

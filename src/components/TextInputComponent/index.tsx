@@ -53,9 +53,11 @@ type indexProps = {
   title: string;
   onChangeText: any;
   autoFocus?: boolean;
+  isOTPError?: boolean;
   onChangeCountryCode?: Function;
   value: string;
   countryCode?: string;
+  onSubmitEditing?: Function;
 };
 
 const index: React.FC<indexProps> = ({
@@ -69,8 +71,10 @@ const index: React.FC<indexProps> = ({
   maxLength,
   ref,
   autoFocus,
+  isOTPError,
   onChangeCountryCode,
   countryCode,
+  onSubmitEditing,
   ...props
 }) => {
   const [show, setShow] = useState(false);
@@ -87,7 +91,7 @@ const index: React.FC<indexProps> = ({
             style={[styles.countryCodeContainer, STYLES.flexRow]}>
             <TextInput
               editable={false}
-              value={countryCode}
+              value={`+${countryCode}`}
               onChangeText={value => {}}
               style={styles.countryCode}
             />
@@ -95,10 +99,12 @@ const index: React.FC<indexProps> = ({
           </TouchableOpacity>
           <View style={[styles.inputContainer1]}>
             <TextInput
+              value={value}
               maxLength={10}
               keyboardType="number-pad"
               onChangeText={onChangeText}
               style={styles.input}
+              returnKeyType="go"
               {...props}
             />
           </View>
@@ -108,8 +114,9 @@ const index: React.FC<indexProps> = ({
           <OTPTextInput
             ref={ref}
             inputCount={4}
-            offTintColor={COLORS[25]}
-            tintColor={COLORS[300]}
+            offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+            tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+            containerStyle={styles.otpContainerStyle}
             textInputStyle={styles.otpTextStyle}
             handleTextChange={onChangeText}
             keyboardType="number-pad"

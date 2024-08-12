@@ -17,7 +17,7 @@ import { Blog, CommentsComponent, Header } from '../../components';
 import { ArrowBack, Microphone, PNG, Send, Camera, Pencil } from '../../assets';
 import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
-import {KirusaContext} from '../../../context/UserContext';
+import {KirusaContext} from '../../../contexts/UserContext';
 
 const AccountSettings = ({ route }) => {
   const {updateProfileInfo, state} = useContext(KirusaContext);

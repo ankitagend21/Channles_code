@@ -40,8 +40,8 @@ import {
   REPOST_TYPE,
 } from '../../../utils/constants.json';
 import {AppConfirmationModal, AppMessageModal} from '..';
-import {KirusaContext} from '../../../context/UserContext';
 import Video from 'react-native-video';
+import {BlogContext} from '../../../contexts';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -65,7 +65,7 @@ const Blog: React.FC<BlogProps> = ({
   setMutedIndex,
 }) => {
   const {state, createBlogActivities, followOrUnFollowBlogger} =
-    useContext(KirusaContext);
+    useContext(BlogContext);
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
   const [confirmationModal, setConfirmationModal] = useState({
@@ -323,7 +323,7 @@ const Blog: React.FC<BlogProps> = ({
         </TouchableOpacity>
         <Menu
           icons={
-            blogItem?.from_blogger_id == state.user_id
+            blogItem?.from_blogger_id == state.iv_user_id
               ? ['delete']
               : ['hide', 'report']
           }
@@ -335,7 +335,7 @@ const Blog: React.FC<BlogProps> = ({
         />
       </View>
 
-      {blogItem?.msg_content_type != VIDEO_TYPE && (
+      {blogItem?.msg_content_type == VIDEO_TYPE && (
         <TouchableOpacity
           onPress={() =>
             setMutedIndex(mutedIndex === blogIndex ? null : blogIndex)

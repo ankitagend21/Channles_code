@@ -1,8 +1,9 @@
-import types from './ActionTypes';
+import types from '../actions/ActionTypes';
 
 // UserReducer.ts
-export interface AuthState {
-  user_id?: any;
+export interface BlogState {
+  iv_user_id?: any;
+  iv_user_device_id?: any;
   user_secure_key?: any;
   blogs?: any;
   userBlogs?: any;
@@ -15,35 +16,22 @@ export interface AuthState {
   // other state properties
 }
 
-export interface AuthAction {
+export interface BlogAction {
   type: string;
   value?: object;
   // other action properties
 }
 
-export const initialState: AuthState = {
-  // initial state properties
-  user_id: '',
-  user_secure_key: '',
+export const initialState: BlogState = {
   blogs: [],
   userBlogs: [],
   celebBlogs: [],
   blogComments: [],
   blogLikes: [],
-  profileData: {},
-  accounts: {},
 };
 
-export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
+export const appReducer = (state: BlogState, action: BlogAction): BlogState => {
   switch (action.type) {
-    case types.SIGNIN:
-      return {...state};
-    case `${types.SET_USER_DATA}_${types.SUCCESS}`:
-      return {
-        ...state,
-        user_id: action.value?.user_id,
-        user_secure_key: action.value?.user_secure_key,
-      };
     case `${types.FETCH_BLOGS}_${types.SUCCESS}`:
       return {...state, blogs: action.value?.blogs};
     case `${types.FETCH_BLOGS_ACTIVITY_COMMENTS}_${types.SUCCESS}`:
@@ -54,16 +42,9 @@ export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
       return {...state, userBlogs: action.value?.blogs};
     case `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`:
       return {...state, celebBlogs: action.value?.blogs};
-    case `${types.SEARCH_BLOGGER}_${types.SUCCESS}`:
-      return {...state, bloggerSearchResult: action.value?.result};
-    case `${types.GET_USER_PROFILE}_${types.SUCCESS}`:
-      return {...state, profileData: action.value?.profileData};
-    case `${types.SIGNOUT}_${types.SUCCESS}`:
-      return initialState;
-    case `${types.FETCH_ACCOUNTS}_${types.SUCCESS}`:
-      return {...state, accounts: action.value};
 
     default:
       return state;
   }
 };
+export default appReducer;

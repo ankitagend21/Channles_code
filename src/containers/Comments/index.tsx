@@ -36,7 +36,7 @@ import {
 } from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-import {KirusaContext} from '../../../context/UserContext';
+import {KirusaContext} from '../../../contexts/UserContext';
 import DeviceInfo from 'react-native-device-info';
 import {
   COMMENT_TYPE,
@@ -286,7 +286,7 @@ const Comments = ({route}) => {
     audioRecorderPlayer.removeRecordBackListener();
     setRecordTime('00:00');
 
-    var filename = `aud_${state.user_id}_${blogItem.msg_id}_${Math.floor(
+    var filename = `aud_${state.iv_user_id}_${blogItem.msg_id}_${Math.floor(
       Date.now() / 1000,
     )}`;
     // result.substring(result.lastIndexOf('/') + 1, result.length);

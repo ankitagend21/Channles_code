@@ -20,12 +20,12 @@ import {
 import {ArrowBack, PNG, ProfilePlaceholder} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-import {KirusaContext} from '../../../context/UserContext';
+import {BlogContext} from '../../../contexts';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
 
 const Likes = ({route}) => {
   const {fetchBlogActivities, state, followOrUnFollowBlogger} =
-    useContext(KirusaContext);
+    useContext(BlogContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [likesLoader, setLikesLoader] = useState(false);

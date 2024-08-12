@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(62),
     width: pixelRatioLayoutSize(35),
     position: 'absolute',
-    overflow:'hidden',
+    // overflow:'hidden',
     bottom: 50,
     left: -2,
     borderTopRightRadius: 9,
@@ -86,6 +86,7 @@ const styles = StyleSheet.create({
   addButtonText: {
     ...FONTS.Poppins_500_14,
     color: COLORS[25],
+    marginBottom: 12,
     transform: [{rotate: '270deg'}],
   },
 });

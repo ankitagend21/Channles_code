@@ -30,27 +30,54 @@ import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
 import {PNG} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
-import {KirusaContext} from '../../../context/UserContext';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {LoginContext} from '../../../contexts';
 
 function Splash(props: any) {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const {getStoreData, state, setUserData} = useContext(KirusaContext);
+  const {
+    getStoreData,
+    iv_user_id,
+    iv_user_device_id,
+    user_secure_key,
+    setUserData,
+  } = useContext(LoginContext)!;
   useEffect(() => {
-    setTimeout(async () => {
-      let storeData = await getStoreData();
-      let user_id = storeData[0][1];
-      let user_secure_key = storeData[1][1];
-      setUserData({
-        user_id,
-        user_secure_key,
-      });
-       if (!!user_id && !!user_secure_key) {
-        navigation.navigate('Main');
-      } else navigation.navigate('Login');
-    }, 2000);
+    setData();
   }, []);
+
+  useEffect(() => {
+    if (!!iv_user_id && !!user_secure_key && !!iv_user_device_id) {
+      setTimeout(async () => {
+        navigation.navigate('Main');
+      }, 2000);
+    }
+  }, [iv_user_id, iv_user_device_id, user_secure_key]);
+
+  const setData = async () => {
+    let storeData = await getStoreData();
+    let iv_user_id = storeData[0][1];
+    let user_secure_key = storeData[1][1];
+    let iv_user_device_id = storeData[2][1];
+    let isLoggedIn = storeData[3][1];
+
+    if (
+      isLoggedIn == 1 &&
+      !!iv_user_id &&
+      !!user_secure_key &&
+      !!iv_user_device_id
+    ) {
+      await setUserData({
+        iv_user_id,
+        user_secure_key,
+        iv_user_device_id,
+      });
+    } else {
+      setTimeout(async () => {
+        navigation.navigate('Login');
+      }, 2000);
+    }
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar

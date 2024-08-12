@@ -7,6 +7,22 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  timer: {...FONTS.Poppins_600_16, color: COLORS[900]},
+  resend: {...FONTS.Poppins_400_16},
+  resentScreenDesc: {
+    ...FONTS.Inter_600_14,
+    color: COLORS[900],
+    marginTop: pixelRatioLayoutSize(16),
+  },
+  editNumberLabel: {
+    ...FONTS.Inter_600_14,
+    color: COLORS.KPrimary,
+  },
+  timerContainer: {
+    ...STYLES.flexRow,
+    justifyContent: 'space-between',
+    marginTop: pixelRatioLayoutSize(20),
+  },
   titleContainer: {
     alignSelf: 'center',
   },

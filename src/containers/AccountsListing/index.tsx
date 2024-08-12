@@ -19,7 +19,7 @@ import {ArrowBack, FollowerPlaceholder, ProfilePlaceholder} from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
-import {KirusaContext} from '../../../context/UserContext';
+import {UserContext} from '../../../contexts';
 
 const Accounts = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
@@ -30,7 +30,7 @@ const Accounts = ({route}) => {
     fetchFollowerList,
     fetchFollowingList,
     state,
-  } = useContext(KirusaContext);
+  } = useContext(UserContext);
   const {title, bloggerId} = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(false);
   const [pageNo, setPageNo] = useState(1);
@@ -69,13 +69,13 @@ const Accounts = ({route}) => {
     title?.toLowerCase() == 'followers'
       ? fetchFollowerList?.({
           page: page,
-          blogger_id: !!bloggerId ? bloggerId : state.user_id,
+          blogger_id: !!bloggerId ? bloggerId : state.iv_user_id,
           callback: fetchAccountsCallback,
           errorCallback: fetchAccountsErrorCallback,
         })
       : fetchFollowingList?.({
           page: page,
-          blogger_id: !!bloggerId ? bloggerId : state.user_id,
+          blogger_id: !!bloggerId ? bloggerId : state.iv_user_id,
           callback: fetchAccountsCallback,
           errorCallback: fetchAccountsErrorCallback,
         });

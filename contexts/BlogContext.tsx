@@ -1,0 +1,282 @@
+import React, {
+  useReducer,
+  createContext,
+  useMemo,
+  useEffect,
+  ReactNode,
+  FC,
+  useContext,
+} from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import {
+  SIGN_IN,
+  JOIN_USER,
+  VERIFY_USER,
+  SEND_VOICE_BLOG,
+  SEND_TEXT_BLOG,
+  SEND_IMAGE_BLOG,
+  SEND_VIDEO_BLOG,
+  FETCH_VOBOLOS,
+  BLOG_ACTIVITY,
+  FETCH_USR_FOLLOWER,
+  FETCH_USR_FOLLOWING,
+  FETCH_BLOG_ACTIVITY,
+  UPDATE_PROFILE_INFO,
+  GENERATE_VERI_CODE,
+  SET_DEVICE_INFO,
+  SIGN_OUT,
+  GET_PROFILE_INFO,
+  FOLLOW_REQUEST_BLOG,
+  FETCH_MORE_CATEGORY_BLOG,
+  BLOGGER_SEARCH,
+  SEND_VOICE,
+  UPLOAD_PIC,
+} from '../utils/commands.json';
+import {
+  COMMENT_TYPE,
+  LIKE_TYPE,
+  FOLLOW,
+  PAGINATION_SEARCH_PAGE_SIZE,
+  PAGINATION_BLOG_PAGE_SIZE,
+  PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
+  IMAGE_TYPE,
+  VIDEO_TYPE,
+  AUDIO_TYPE,
+  ASCENDING,
+} from '../utils/constants.json';
+import {appReducer, initialState} from '../reducers/BlogReducer';
+import types from '../actions/ActionTypes';
+import {Api, logError} from '../utils';
+import DeviceInfo from 'react-native-device-info';
+import {Platform} from 'react-native';
+import {LoginContext, useLoginContext} from './LoginContext';
+
+/**
+ * Creating the Context with Type Safety
+ */
+export interface BlogContextValue {
+  state: any;
+  resetBlogs: () => Promise<void>;
+  fetchBlogs: (data?: any) => Promise<void>;
+  createBlogActivities: (data?: any) => Promise<void>;
+  fetchBlogActivities: (data?: any) => Promise<void>;
+}
+export type ActivityType = {
+  activity_type: string;
+};
+
+export const BlogContext = createContext<BlogContextValue | null>(null);
+
+/**
+ * Creating the Provider with Improved Structure
+ */
+
+export const BlogProvider = ({children}: any) => {
+  const [state, dispatch] = useReducer(appReducer, initialState);
+  const {iv_user_id, iv_user_device_id, user_secure_key} =
+    useContext(LoginContext);
+  const myContext = useMemo(() => {
+    return {
+      resetBlogs: async () => {
+        dispatch({
+          type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
+          value: {
+            blogs: [],
+          },
+        });
+        dispatch({
+          type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
+          value: {
+            blogs: [],
+          },
+        });
+      },
+
+      fetchBlogs: async (data?: any) => {
+        // let loginState = data.loginState;
+        // delete data.loginState;
+        let callback = data?.callback;
+        let errorCallback = data?.errorCallback;
+        let type = data?.type;
+        delete data.callback;
+        delete data.type;
+        delete data.errorCallback;
+        try {
+          const res = await Api({
+            device_id: !!iv_user_device_id
+              ? iv_user_device_id
+              : Platform.OS == 'ios'
+              ? DeviceInfo.getDeviceId()
+              : `vb${DeviceInfo.getDeviceId()}`,
+            cmd: FETCH_VOBOLOS,
+            user_secure_key: user_secure_key,
+
+            iv_user_id: iv_user_id,
+            fetch_pic_uri_type: '1',
+            page_size: PAGINATION_BLOG_PAGE_SIZE,
+            page_no: data.page_no,
+            dt_sort_order: data?.dt_sort_order,
+            image_base64: false,
+            fetch_blog_deleted: false,
+            ...data,
+          });
+          if (res) {
+            if (res.blog_msgs) {
+              callback?.(res.no_more_record, res.blog_msgs);
+              type == 'user_blog'
+                ? dispatch({
+                    type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
+                    value: {
+                      blogs: res.blog_msgs,
+                    },
+                  })
+                : type == 'celeb_blog'
+                ? dispatch({
+                    type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
+                    value: {
+                      blogs: res.blog_msgs,
+                    },
+                  })
+                : dispatch({
+                    type: `${types.FETCH_BLOGS}_${types.SUCCESS}`,
+                    value: {
+                      blogs: res.blog_msgs,
+                    },
+                  });
+            }
+          }
+        } catch (error) {
+          errorCallback?.(error);
+          logError(JSON.stringify(error));
+        }
+        // dispatch({type: `${types.FETCH_BLOGS}_${types.SUCCESS}`, value: data});
+      },
+      createBlogActivities: async (data: any) => {
+        let loginState = data.loginState;
+        delete data.loginState;
+
+        let callback = data?.callback;
+        delete data.callback;
+
+        let formData = new FormData();
+        if (data.file) {
+          formData.append('file', {
+            uri: data.file?.uri,
+            name: data.file?.fileName,
+            type: data.file?.type,
+          });
+        }
+        try {
+          const res = data.file
+            ? await Api(
+                {
+                  cmd: BLOG_ACTIVITY,
+                  blog_id: data.blog_id,
+                  activity: data.type,
+                  iv_user_id: iv_user_id,
+                  user_secure_key: user_secure_key,
+
+                  ...data,
+                },
+                {
+                  'Content-Type': 'multipart/form-data',
+                  emoji: true,
+                },
+                // true,
+                // formData,
+              )
+            : await Api(
+                {
+                  cmd: BLOG_ACTIVITY,
+                  blog_id: data.blog_id,
+                  activity: data.type,
+                  iv_user_id: iv_user_id,
+                  user_secure_key: user_secure_key,
+
+                  ...data,
+                },
+                {
+                  emoji: true,
+                },
+              );
+          if (res) {
+            console.log(JSON.stringify(res));
+            if (callback) {
+              callback?.();
+            }
+          }
+        } catch (error) {
+          // logError(error);
+          console.log('Signing in with datkkka:', error);
+        }
+        console.log('Signing in with datkkka:', data);
+      },
+
+      fetchBlogActivities: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
+        let loginState = data.loginState;
+        delete data.loginState;
+
+        try {
+          const res = await Api({
+            device_id: iv_user_device_id
+              ? iv_user_device_id
+              : Platform.OS == 'ios'
+              ? DeviceInfo.getDeviceId()
+              : `vb${DeviceInfo.getDeviceId()}`,
+            cmd: FETCH_BLOG_ACTIVITY,
+            iv_user_id: iv_user_id,
+            blog_id: data.blog_id,
+            activity: data.type,
+            page_size: 5,
+            fetch_pic_uri_type: 2,
+            user_secure_key: user_secure_key,
+
+            ...data,
+          });
+          if (res?.activity_data?.activity_data) {
+            let result = res?.activity_data?.activity_data;
+            console.log(JSON.stringify(result));
+            callback?.(result);
+            if (data.type == COMMENT_TYPE) {
+              /**
+               * filter and set comments array
+               */
+
+              dispatch({
+                type: `${types.FETCH_BLOGS_ACTIVITY_COMMENTS}_${types.SUCCESS}`,
+                value: {
+                  comments: result,
+                },
+              });
+            } else if (data.type == LIKE_TYPE) {
+              /**
+               * filter and set likes array
+               */
+              dispatch({
+                type: `${types.FETCH_BLOGS_ACTIVITY_LIKES}_${types.SUCCESS}`,
+                value: {
+                  likes: result,
+                },
+              });
+            }
+          }
+        } catch (error) {
+          // logError(error);
+        }
+      },
+    };
+  }, []);
+
+  useEffect(() => {
+    console.log('State updat ed:', state);
+  }, [state]);
+
+  return (
+    <BlogContext.Provider value={{...myContext, state}}>
+      {children}
+    </BlogContext.Provider>
+  );
+};

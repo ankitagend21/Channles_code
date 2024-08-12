@@ -50,7 +50,7 @@ import {
   ProfilePlaceholder,
 } from '../../assets';
 import {useNavigation} from '@react-navigation/native';
-import {KirusaContext} from '../../../context/UserContext';
+import {BlogContext, LoginContext, UserContext} from '../../../contexts';
 import {
   FOLLOW,
   UNFOLLOW,
@@ -59,14 +59,11 @@ import {
 } from '../../../utils/constants.json';
 
 function Profile({route}): React.JSX.Element {
-  const {
-    getProfileInfo,
-    fetchBlogs,
-    signOutUser,
-    state,
-    resetBlogs,
-    followOrUnFollowBlogger,
-  } = useContext(KirusaContext);
+  const {getProfileInfo, fetchBlogs, followOrUnFollowBlogger} =
+    useContext(UserContext);
+  const {resetBlogs} = useContext(BlogContext);
+  const {signOutUser} = useContext(LoginContext);
+  let loginState = useContext(LoginContext)?.state;
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
@@ -79,6 +76,7 @@ function Profile({route}): React.JSX.Element {
     isVisible: false,
     message: '',
   });
+
   const {width} = Dimensions.get('window');
   const [bloggerId, setBloggerId] = useState(route?.params?.blogger_id ?? '');
   const [tabItems, setTabItems] = useState([
@@ -115,16 +113,17 @@ function Profile({route}): React.JSX.Element {
   const [pageNo, setPageNo] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
-  const [user_id, setUserId] = useState(state.user_id);
+  const [iv_user_id, setUserId] = useState(loginState?.iv_user_id);
 
   useEffect(() => {
     const refresh = navigation.addListener('focus', () => {
       setBlogLoader(true);
-      resetBlogs();
+      resetBlogs?.();
       setBlogs([]);
-      setUserId(state.user_id);
+      // setUserId(iv_user_id);
       getProfile();
     });
+
     return refresh;
   }, [navigation]);
   const getProfile = async () => {
@@ -144,7 +143,6 @@ function Profile({route}): React.JSX.Element {
   };
 
   const successCallback = (no_more_record: boolean, res: any) => {
-    // alert(res.length)
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
     setIsNoMoreRecord(no_more_record);
@@ -153,12 +151,12 @@ function Profile({route}): React.JSX.Element {
     setBlogLoader(true);
 
     fetchBlogs?.({
-      blogger_id: bloggerId == state.user_id ? undefined : bloggerId, // : profileInfo?.user_id,
+      blogger_id: bloggerId == iv_user_id ? undefined : bloggerId, // : profileInfo?.user_id,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
       dt_sort_order: !!type ? type : undefined,
       page_no: page,
       fetch_profile_posted: !!bloggerId
-        ? bloggerId == state.user_id
+        ? bloggerId == iv_user_id
           ? false
           : true
         : false,
@@ -206,12 +204,12 @@ function Profile({route}): React.JSX.Element {
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
-        {user_id == profileInfo?.user_id ? (
+        {iv_user_id == profileInfo?.user_id ? (
           <Text style={styles.emptyViewTitle}>You do not have post</Text>
         ) : (
           <Text style={styles.emptyViewTitle}>No posts yet!</Text>
         )}
-        {user_id == profileInfo?.user_id && (
+        {iv_user_id == profileInfo?.user_id && (
           <Text
             onPress={goToAddNewPost}
             style={{...styles.emptyViewButton, paddingBottom: 10}}>
@@ -300,7 +298,7 @@ function Profile({route}): React.JSX.Element {
           ListEmptyComponent={
             !blogLoader && (
               // &&
-              // user_id == profileInfo?.user_id
+              // iv_user_id == profileInfo?.user_id
               <EmptyView />
             )
           }
@@ -344,12 +342,14 @@ function Profile({route}): React.JSX.Element {
           isLeftIconEnabled={true}
           isRightIconEnabled={true}
           LeftIcon={
-            isCelebrity && profileInfo?.user_id == user_id ? ArrowBack : Menu
+            isCelebrity && profileInfo?.user_id == iv_user_id
+              ? ArrowBack
+              : Menu
           }
           containerStyle={styles.headerContainerStyle}
           PrimaryButtonIcon={Pencil}
           leftButtonPress={() => {
-            isCelebrity && profileInfo?.user_id == user_id
+            isCelebrity && profileInfo?.user_id == iv_user_id
               ? goBack?.()
               : toggleDrawer?.();
           }}
@@ -495,7 +495,7 @@ function Profile({route}): React.JSX.Element {
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
           }>
-          {profileInfo?.user_id == user_id ? (
+          {profileInfo?.user_id == iv_user_id ? (
             <UserProfileView />
           ) : (
             <CelebrityProfileView />
