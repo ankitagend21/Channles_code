@@ -25,7 +25,6 @@ import {LoginContext} from './LoginContext';
  * Creating the Context with Type Safety
  */
 export interface SearchContextValue {
-  // myContext: () => {signin: (data: any) => Promise<void>};
   state: any;
 }
 export type ActivityType = {
@@ -71,11 +70,11 @@ export const SearchProvider = ({children}: any) => {
           });
           if (res) {
             console.log(JSON.stringify(res));
-            if (res.more_blogger_list) {
-              callback?.(res.no_more_record);
+            if (res.more_category_list) {
+              callback?.(res.no_more_record, res.more_category_list);
               dispatch({
-                type: `${types.SEARCH_BLOGGER}_${types.SUCCESS}`,
-                value: {result: res.more_blogger_list},
+                type: `${types.MORE_CATEGORY_BLOGGER}_${types.SUCCESS}`,
+                value: {result: res.more_category_list},
               });
             }
           }
@@ -123,7 +122,7 @@ export const SearchProvider = ({children}: any) => {
   }, [state]);
 
   return (
-    <SearchContext.Provider value={{...myContext, state}}>
+    <SearchContext.Provider value={{...myContext, ...state}}>
       {children}
     </SearchContext.Provider>
   );

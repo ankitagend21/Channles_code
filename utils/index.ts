@@ -166,11 +166,7 @@ export const Api = (
       if (json.status) {
         if (json.status.toUpperCase() === 'ERROR') {
           reject(json.error_reason);
-        } else if (
-          json.status?.toLowerCase() == 'ok' ||
-          json.status?.toLowerCase() == 'f' ||
-          json.status?.toLowerCase() == 'g'
-        ) {
+        } else if (json.status?.toLowerCase() == 'ok') {
           resolve(json);
         }
       } else {

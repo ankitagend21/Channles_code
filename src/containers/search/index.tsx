@@ -38,19 +38,23 @@ import {
 import {FOLLOW, UNFOLLOW} from '../../../utils/constants.json';
 import {Clear, Close, PNG, ProfilePlaceholder, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
-import {SearchContext} from '../../../contexts';
+import {SearchContext, UserContext} from '../../../contexts';
 function SearchScreen(): React.JSX.Element {
-  const {state, searchBlogger, fetchExploreList} = useContext(SearchContext);
+  const {bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList} =
+    useContext(SearchContext);
+  const {followOrUnFollowBlogger} = useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [searchKey, setSearchKey] = useState('');
   const [pageNo, setPageNo] = useState(1);
   const [searchResult, setSearchResult] = useState([]);
+  const [moreCatList, setMoreCatList] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [followLoader, setFollowLoader] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(1);
 
   const [refreshing, setRefreshing] = useState(false);
-
+  const [selectedUser, setSelecteUSer] = useState(-1);
   const keyExtractor = (item: LikeInterface) => item.id;
 
   const successCallback = no_more_record => {
@@ -64,6 +68,25 @@ function SearchScreen(): React.JSX.Element {
     setIsLoading(true);
     searchBlogger({searchKey, page_no: page, callback: successCallback});
   };
+  const fetchMoreCat = (page = pageNo) => {
+    /**
+     * Get more category blogs to follow
+     */
+    setPageNo(page);
+    setIsLoading(true);
+    fetchExploreList({
+      callback: fetchExploreListSuccess,
+      errorCallback: fetchExploreListError,
+    });
+  };
+  useEffect(() => {
+    if (selectedUser > -1) {
+      let follows = [...moreCatList];
+      follows[selectedUser].follow_status =
+        follows[selectedUser].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
+      setMoreCatList(follows);
+    }
+  }, [selectedUser]);
   useEffect(() => {
     if (searchKey?.length > 1) {
       setPageNo(1);
@@ -72,41 +95,61 @@ function SearchScreen(): React.JSX.Element {
     } else if (searchKey == '') {
       setPageNo(1);
       setSearchResult([]);
-      fetchExploreList({
-        callback: fetchExploreListSuccess,
-        errorCallback: fetchExploreListError,
-      });
+      fetchMoreCat(1);
     }
   }, [searchKey]);
-  const fetchExploreListSuccess = res => {
-    alert(JSON.stringify(res));
+  const fetchExploreListSuccess = (no_more_record, array) => {
+    setMoreCatList(array);
+    setIsNoMoreRecord(no_more_record);
   };
   const fetchExploreListError = res => {};
   const handleRefresh = () => {
     setRefreshing(true);
     setPageNo(1);
-    filterPeople(1);
+    searchKey?.length == 0 ? fetchMoreCat(1) : filterPeople(1);
     setRefreshing(false);
   };
 
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
-    filterPeople(pageNo + 1);
+    searchKey?.length == 0
+      ? fetchMoreCat(pageNo + 1)
+      : filterPeople(pageNo + 1);
   };
   useEffect(() => {
     setSearchResult(
       pageNo === 1
-        ? state.bloggerSearchResult
-        : [...searchResult, ...state.bloggerSearchResult],
+        ? bloggerSearchResult
+        : [...searchResult, ...bloggerSearchResult],
     );
-    // setSearchResult(state.bloggerSearchResult);
+    // setSearchResult(bloggerSearchResult);
 
     setIsLoading(false);
-  }, [state.bloggerSearchResult]);
+  }, [bloggerSearchResult]);
+  useEffect(() => {
+    setMoreCatList(
+      pageNo === 1 ? moreCateList : [...moreCatList, ...moreCateList],
+    );
+    setIsLoading(false);
+  }, [moreCateList]);
   const navigateToCelebProfile = (blogger_id: any) => {
     navigation.navigate('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
+    });
+  };
+  const followSuccessCallback = () => {
+    setFollowLoader(false);
+  };
+  const followErrorCallback = () => {
+    setFollowLoader(false);
+  };
+  const followBlogger = (status, blogger_id) => {
+    followOrUnFollowBlogger({
+      type: status,
+      blogger_id: blogger_id,
+      callback: followSuccessCallback,
+      errorCallback: followErrorCallback,
     });
   };
   const renderSearchFollowItems = ({
@@ -138,14 +181,15 @@ function SearchScreen(): React.JSX.Element {
           </View>
         )}
 
-        <Text style={[styles.name]}>{item?.display_name}</Text>
-        {item.follow_state == FOLLOW ? (
+        <Text style={[styles.name]}>
+          {item?.display_name}
+          {item.follow_status}
+        </Text>
+        {item.follow_status == FOLLOW ? (
           <SecondaryFilledButton
             onPress={() => {
-              // followBlogger(
-              //    FOLLOW ,
-              //   item.blogger_id,
-              // )
+              setSelecteUSer(index);
+              followBlogger(FOLLOW, item.blogger_id);
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
@@ -154,10 +198,8 @@ function SearchScreen(): React.JSX.Element {
         ) : (
           <SecondaryOutlinedButton
             onPress={() => {
-              // followBlogger(
-              //     UNFOLLOW,
-              //   item.blogger_id,
-              // )
+              setSelecteUSer(index);
+              followBlogger(UNFOLLOW, item.blogger_id);
             }}
             buttonContainerStyle={styles.followingButtonStyle}
             title={'Unsubscribe'}
@@ -198,14 +240,16 @@ function SearchScreen(): React.JSX.Element {
         <Text style={styles.followLabel}>Subscribe</Text>
         <FlatList
           keyboardShouldPersistTaps="always"
-          data={[1, 1, 1, 1]}
+          data={moreCatList}
           keyExtractor={keyExtractor}
           overScrollMode="never"
           ListFooterComponent={
-            <View style={{height: pixelRatioLayoutSize(70), width: '100%'}} />
+            <View style={{height: pixelRatioLayoutSize(90), width: '100%'}} />
           }
           renderItem={renderSearchFollowItems}
-          onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+          onEndReached={() => {
+            !isNoMoreRecord ? handleLoadMore() : null;
+          }}
           onEndReachedThreshold={0.5}
           refreshing={refreshing}
           onRefresh={handleRefresh}
@@ -275,7 +319,7 @@ function SearchScreen(): React.JSX.Element {
           {isLoading && <AppLoader />}
         </View>
       ) : (
-        searchKey?.length == 0 && followList()
+        searchKey?.length == 0 && moreCatList?.length > 0 && followList()
       )}
     </SafeAreaView>
   );

@@ -4,6 +4,7 @@ import types from '../actions/ActionTypes';
 export interface SearchState {
   // other state properties
   bloggerSearchResult: any;
+  moreCateList: any;
 }
 
 export interface SearchAction {
@@ -15,6 +16,7 @@ export interface SearchAction {
 export const initialState: SearchState = {
   // initial state properties
   bloggerSearchResult: [],
+  moreCateList: [],
 };
 
 export const appReducer = (
@@ -24,10 +26,11 @@ export const appReducer = (
   switch (action.type) {
     case `${types.SEARCH_BLOGGER}_${types.SUCCESS}`:
       return {...state, bloggerSearchResult: action.value?.result};
+    case `${types.MORE_CATEGORY_BLOGGER}_${types.SUCCESS}`:
+      return {...state, moreCateList: action.value?.result};
 
     default:
       return state;
   }
 };
 export default appReducer;
-
