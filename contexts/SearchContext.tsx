@@ -116,7 +116,7 @@ export const SearchProvider = ({children}: any) => {
         console.log('Signing in with datkkka:', data);
       },
     };
-  }, []);
+  }, [iv_user_id, iv_user_device_id, user_secure_key]);
 
   useEffect(() => {
     console.log('State updated:', state);

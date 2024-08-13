@@ -5,6 +5,7 @@ import React, {
   useEffect,
   ReactNode,
   FC,
+  useContext,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -31,6 +32,7 @@ import types from '../actions/ActionTypes';
 import {Api, logError} from '../utils';
 import DeviceInfo from 'react-native-device-info';
 import {Platform} from 'react-native';
+import {LoginContext} from './LoginContext';
 
 /**
  * Creating the Context with Type Safety
@@ -52,7 +54,8 @@ export const CreateBlogContext = createContext<CreateBlogContextValue | null>(
  */
 export const CreateBlogProvider = ({children}: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
-
+  const {iv_user_id, iv_user_device_id, user_secure_key} =
+    useContext(LoginContext);
   const myContext = useMemo(() => {
     return {
       postTextBlog: async (data: any) => {
@@ -193,7 +196,7 @@ export const CreateBlogProvider = ({children}: any) => {
         }
       },
     };
-  }, []);
+  }, [iv_user_id, iv_user_device_id, user_secure_key]);
 
   useEffect(() => {
     console.log('State updated:', state);
