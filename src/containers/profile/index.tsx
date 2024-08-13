@@ -262,6 +262,7 @@ function Profile({route}): React.JSX.Element {
     getBlogs?.(pageNo);
   }, [pageNo]);
   useEffect(() => {
+    setBlogs([]);
     setBlogLoader(true);
     let tabs = [...tabItems];
     let item = tabs.filter((item, index) => item.isSelected)[0];

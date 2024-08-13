@@ -33,6 +33,7 @@ import {LoginContext} from './LoginContext';
  */
 export interface UserContextValue {
   // myContext: () => {signin: (data: any) => Promise<void>};
+  fetchFollowerList?: any;
   state: any;
 }
 export type ActivityType = {
@@ -109,7 +110,12 @@ export const UserProvider = ({children}: any) => {
           logError('updateProfileInfo error' + error);
         }
       },
-
+      resetAccountsList: async () => {
+        dispatch({
+          type: `${types.FETCH_ACCOUNTS}_${types.SUCCESS}`,
+          value: [],
+        });
+      },
       followOrUnFollowBlogger: async (data: any) => {
         let callback = data?.callback;
         delete data.callback;
@@ -176,9 +182,10 @@ export const UserProvider = ({children}: any) => {
       },
 
       fetchFollowerList: async (data: any) => {
-        let callback = data?.callback ?? null;
+        alert("MMM")
+        let callback = data?.callback;
         delete data.callback;
-        let errorCallback = data?.errorCallback ?? null;
+        let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
           const res = await Api({
@@ -199,6 +206,7 @@ export const UserProvider = ({children}: any) => {
             page_no: data.page,
             ...data,
           });
+          alert('jll' + JSON.stringify(res));
 
           if (!!res?.followers_list && callback) {
             dispatch({
