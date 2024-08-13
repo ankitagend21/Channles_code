@@ -301,9 +301,11 @@ function Profile({route}): React.JSX.Element {
   };
 
   const renderBlogs = ({item, index}) => {
+    console.log(unMutedIndex + ' ' + playingIndex);
     return (
       <Blog
         blogItem={item}
+        blogIndex={index}
         setBlogItem={setUpdatedBlogs}
         containerStyle={styles.blogContainerStyle}
         unMutedIndex={unMutedIndex}

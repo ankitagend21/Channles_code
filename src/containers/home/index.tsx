@@ -168,11 +168,12 @@ const Home = () => {
       />
       <Header isAppHeader={true} />
 
-      <PanGestureHandler
+      {/* <PanGestureHandler
         onGestureEvent={onGestureEvent}
         onHandlerStateChange={onHandlerStateChange}>
-        <Animated.View style={[styles.container, {transform: [{translateX}]}]}>
+        <Animated.FlatList style={[styles.container, {transform: [{translateX}]}]}> */}
           <FlatList
+            nestedScrollEnabled
             data={blogs}
             overScrollMode="never"
             onEndReached={!isNoMoreRecord ? handleLoadMore : null}
@@ -191,8 +192,8 @@ const Home = () => {
               blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
             }
           />
-        </Animated.View>
-      </PanGestureHandler>
+        {/* </Animated.FlatList>
+      </PanGestureHandler> */}
       <TouchableOpacity
         onPress={goToAddNewPost}
         style={[styles.buttonContainer]}>

@@ -31,7 +31,8 @@ import {LoginContext, UserContext} from '../../../contexts';
 import {getImageFileName} from '../../../utils';
 
 const EditProfile = ({route}) => {
-  const {updateProfileInfo, uploadProfilePic, state} = useContext(UserContext);
+  const {updateProfileInfo, uploadProfilePic, profileData} =
+    useContext(UserContext);
   const {iv_user_id} = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
@@ -44,13 +45,12 @@ const EditProfile = ({route}) => {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    // console.log('usesffect_edit_profile', state.profileData);
-    if (state?.profileData && state?.profileData !== undefined) {
-      setUsername(state?.profileData?.screen_name ?? '');
-      setAbout(state?.profileData?.about_me ?? '');
-      setProfileImgUrl(state?.profileData?.profile_pic_uri ?? '');
+    if (profileData && profileData !== undefined) {
+      setUsername(profileData?.screen_name ?? '');
+      setAbout(profileData?.about_me ?? '');
+      setProfileImgUrl(profileData?.profile_pic_uri ?? '');
     }
-  }, [state.profileData]);
+  }, [profileData]);
 
   const onSave = () => {
     setIsLoading(true);
@@ -95,24 +95,27 @@ const EditProfile = ({route}) => {
   };
 
   const processImage = (response: any) => {
-    if (response?.error) {
-      console.log('ImagePicker Error: ', response?.error);
-    } else {
-      let fileUri = item?.uri;
-      let type = item?.type;
-      let fileName = getImageFileName(iv_user_id);
-      let data = {
-        uri: fileUri,
-        type: type,
-        fileName: fileName,
-        callback: getProfileImgCallback,
-      };
+     try {
+      if (response?.error) {
+        console.log('ImagePicker Error: ', response?.error);
+      } else {
+        let item = response.assets[0];
+        let fileUri = item?.uri;
+        let type = item?.type;
+        let fileName = getImageFileName(iv_user_id);
+        let data = {
+          uri: fileUri,
+          type: type,
+          fileName: fileName,
+          callback: getProfileImgCallback,
+        };
 
-      console.log('data-->', data);
-      setProfileImgUrl(fileUri);
-      setProfileImageData(data);
-      uploadProfilePic(data);
-    }
+        console.log('data-->', data);
+        setProfileImgUrl(fileUri);
+        setProfileImageData(data);
+        uploadProfilePic(data);
+      }
+    } catch (error) {}
   };
 
   const getProfileImgCallback = (cbRes: any) => {

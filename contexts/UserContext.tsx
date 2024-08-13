@@ -160,13 +160,8 @@ export const UserProvider = ({children}: any) => {
               cmd: UPLOAD_PIC,
               iv_user_id: iv_user_id,
               user_secure_key: user_secure_key,
-
-              file_name: data?.fileName,
-              file_type: 'jpeg',
             },
-            {
-              'Content-Type': 'multipart/form-data',
-            },
+            {},
             true,
             file,
             IMAGE_TYPE,
@@ -182,7 +177,7 @@ export const UserProvider = ({children}: any) => {
       },
 
       fetchFollowerList: async (data: any) => {
-        alert("MMM")
+        alert('MMM');
         let callback = data?.callback;
         delete data.callback;
         let errorCallback = data?.errorCallback;
