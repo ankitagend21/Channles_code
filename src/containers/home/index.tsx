@@ -14,7 +14,9 @@ import {
   Text,
   TouchableOpacity,
   Image,
+  Animated,
 } from 'react-native';
+import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import {
   UPDATE_COMMENT_COUNT,
   UPDATE_LIKE_COUNT,
@@ -50,7 +52,24 @@ const Home = () => {
   const [blogLoader, setBlogLoader] = useState(false);
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
+  const translateX = new Animated.Value(0);
 
+  const onGestureEvent = Animated.event(
+    [{nativeEvent: {translationX: translateX}}],
+    {useNativeDriver: true},
+  );
+
+  const onHandlerStateChange = ({nativeEvent}) => {
+    if (nativeEvent.state === State.END) {
+      if (nativeEvent.translationX > 50) {
+        navigation.navigate('AddPost');
+      }
+      Animated.spring(translateX, {
+        toValue: 0,
+        useNativeDriver: true,
+      }).start();
+    }
+  };
   useEffect(() => {
     reloadBlogs(1);
   }, []);
@@ -149,26 +168,31 @@ const Home = () => {
       />
       <Header isAppHeader={true} />
 
-      <FlatList
-        data={blogs}
-        overScrollMode="never"
-        onEndReached={!isNoMoreRecord ? handleLoadMore : null}
-        onEndReachedThreshold={0.001}
-        refreshing={refreshing}
-        onRefresh={handleRefresh}
-        renderItem={renderBlogs}
-        ItemSeparatorComponent={<View style={styles.divider} />}
-        style={[styles.listContainerStyle]}
-        keyExtractor={(item, index) => index.toString()}
-        onViewableItemsChanged={onViewableItemsChanged.current}
-        viewabilityConfig={{
-          itemVisiblePercentThreshold: 50, // Trigger when 50% of the item is visible
-        }}
-        ListFooterComponent={
-          blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
-        }
-      />
-
+      <PanGestureHandler
+        onGestureEvent={onGestureEvent}
+        onHandlerStateChange={onHandlerStateChange}>
+        <Animated.View style={[styles.container, {transform: [{translateX}]}]}>
+          <FlatList
+            data={blogs}
+            overScrollMode="never"
+            onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+            onEndReachedThreshold={0.001}
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            renderItem={renderBlogs}
+            ItemSeparatorComponent={<View style={styles.divider} />}
+            style={[styles.listContainerStyle]}
+            keyExtractor={(item, index) => index.toString()}
+            onViewableItemsChanged={onViewableItemsChanged.current}
+            viewabilityConfig={{
+              itemVisiblePercentThreshold: 50, // Trigger when 50% of the item is visible
+            }}
+            ListFooterComponent={
+              blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
+            }
+          />
+        </Animated.View>
+      </PanGestureHandler>
       <TouchableOpacity
         onPress={goToAddNewPost}
         style={[styles.buttonContainer]}>

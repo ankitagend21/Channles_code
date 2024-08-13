@@ -19,4 +19,3 @@ export {default as AppErrorMessage} from './AppErrorMessage';
 export {default as AudioRecordModal} from './AudioRecordModal';
 export {default as MediaPickerModal} from './MediaPickerModal';
 export {default as BlurImageLoader} from './BlurImageLoader';
-export {default as LikeButton} from './LikeButton';
