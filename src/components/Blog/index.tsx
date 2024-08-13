@@ -228,7 +228,6 @@ const Blog: React.FC<BlogProps> = ({
       .toString()
       .padStart(2, '0')}`;
   };
-  // console.log(JSON.parse(blogItem.msg_content))
   return (
     <View style={[styles.container, containerStyle]}>
       {blogItem?.msg_content_type == IMAGE_TYPE ? (
@@ -250,7 +249,7 @@ const Blog: React.FC<BlogProps> = ({
             // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
             uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
           }}
-          muted={mutedIndex == blogIndex}
+          muted={mutedIndex != blogIndex}
           resizeMode="cover"
           style={styles.imageStyle}
           // controls={true}
@@ -340,7 +339,7 @@ const Blog: React.FC<BlogProps> = ({
           onPress={() =>
             setMutedIndex(mutedIndex === blogIndex ? null : blogIndex)
           }>
-          {mutedIndex != blogIndex ? (
+          {mutedIndex == blogIndex ? (
             <UnMute style={styles.muteIconStyle} />
           ) : (
             <Mute style={styles.muteIconStyle} />
