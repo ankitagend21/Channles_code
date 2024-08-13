@@ -385,19 +385,19 @@ function Profile({route}): React.JSX.Element {
   const UserProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner1}>
-        {profileInfo?.profile_pic_uri ? (
+         {!!profileInfo?.profile_pic_uri ? (
           <Image
             source={{uri: profileInfo?.profile_pic_uri}}
             style={styles.profileImage1}
             resizeMode="cover"
           />
         ) : (
-          <Image
-            source={PNG.BlogPlaceHolder}
-            style={styles.profileImage1}
-            resizeMode="cover"
+          <ProfilePlaceholder
+            height={pixelRatioLayoutSize(98)}
+            width={pixelRatioLayoutSize(102)}
           />
         )}
+        
         <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
         <Text style={styles.desc1}>
           {profileInfo?.about_me ?? 'About - Not Provided'}
