@@ -37,7 +37,7 @@ const Home = () => {
   const [blogs, setBlogs] = useState([]);
   const [blogLoader, setBlogLoader] = useState(false);
   const [playingIndex, setPlayingIndex] = useState(null);
-  const [mutedIndex, setMutedIndex] = useState(null);
+  const [unMutedIndex, setUnMutedIndex] = useState(null);
 
   useEffect(() => {
     reloadBlogs(1);
@@ -89,9 +89,9 @@ const Home = () => {
       blogItem={item}
       blogIndex={index}
       setBlogItem={setUpdatedBlogs}
-      mutedIndex={mutedIndex}
+      unMutedIndex={unMutedIndex}
       playingIndex={playingIndex}
-      setMutedIndex={setMutedIndex}
+      setUnMutedIndex={setUnMutedIndex}
     />
   );
 

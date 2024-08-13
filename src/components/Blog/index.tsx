@@ -49,9 +49,9 @@ type BlogProps = {
   blogIndex?: number;
   disableComment?: boolean;
   setBlogItem: Function;
-  mutedIndex: number;
+  unMutedIndex: number;
   playingIndex: number;
-  setMutedIndex: Function;
+  setUnMutedIndex: Function;
 };
 
 const Blog: React.FC<BlogProps> = ({
@@ -60,9 +60,9 @@ const Blog: React.FC<BlogProps> = ({
   setBlogItem,
   blogIndex,
   disableComment,
-  mutedIndex,
+  unMutedIndex,
   playingIndex,
-  setMutedIndex,
+  setUnMutedIndex,
 }) => {
   const {state, createBlogActivities, followOrUnFollowBlogger} =
     useContext(BlogContext);
@@ -249,7 +249,7 @@ const Blog: React.FC<BlogProps> = ({
             // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
             uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
           }}
-          muted={mutedIndex != blogIndex}
+          muted={unMutedIndex != blogIndex}
           resizeMode="cover"
           style={styles.imageStyle}
           // controls={true}
@@ -337,9 +337,9 @@ const Blog: React.FC<BlogProps> = ({
       {blogItem?.msg_content_type == VIDEO_TYPE && (
         <TouchableOpacity
           onPress={() =>
-            setMutedIndex(mutedIndex === blogIndex ? null : blogIndex)
+            setUnMutedIndex(unMutedIndex === blogIndex ? null : blogIndex)
           }>
-          {mutedIndex == blogIndex ? (
+          {unMutedIndex == blogIndex ? (
             <UnMute style={styles.muteIconStyle} />
           ) : (
             <Mute style={styles.muteIconStyle} />
