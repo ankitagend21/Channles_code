@@ -107,6 +107,10 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginRight: -pixelRatioLayoutSize(10),
   },
+  heartContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   likesCountContainer: {
     marginRight: pixelRatioLayoutSize(12),
     ...STYLES.alignCenterBoth,

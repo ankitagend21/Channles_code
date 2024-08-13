@@ -11,6 +11,7 @@ import EditProfileScreen from './EditProfile';
 import AccountSettings from './AccountSettings';
 import AccountsListing from './AccountsListing';
 import SocialSharing from './SocialSharing';
+import PushNotifications from './PushNotifications';
 
 export {
   SplashScreen,
@@ -26,4 +27,5 @@ export {
   AccountSettings,
   AccountsListing,
   SocialSharing,
+  PushNotifications,
 };

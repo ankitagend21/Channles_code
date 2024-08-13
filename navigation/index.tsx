@@ -15,7 +15,8 @@ import {
   AccountsListing,
   EditProfileScreen,
   AccountSettings,
-  SocialSharing
+  SocialSharing,
+  PushNotifications,
 } from '../src/containers';
 import {COLORS, pixelRatioLayoutSize} from '../utils/theme';
 import {ProfileTabIcon, SearchTabIcon, HomeTabIcon} from '../src/assets';
@@ -86,6 +87,11 @@ const Navigation = () => {
         options={{headerShown: false}}
         name="SocialSharing"
         component={SocialSharing}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="PushNotifications"
+        component={PushNotifications}
       />
     </Stack.Navigator>
   );

@@ -82,7 +82,10 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
           id: 2,
           name: 'Push Notifications',
           icon: Bell,
-          onPress: () => {},
+          onPress: () => {
+            toggleDrawer?.();
+            navigation.navigate('PushNotifications');
+          },
         },
         {
           id: 3,
@@ -201,7 +204,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
       isVisible={isDrawerOpen}
       animationIn={'slideInLeft'}
       animationOut={'slideOutLeft'}
-      animationInTiming={500}
+      animationInTiming={100}
       backdropOpacity={0.2}
       onBackButtonPress={toggleDrawer}
       onBackdropPress={toggleDrawer}

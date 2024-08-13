@@ -9,6 +9,7 @@ import {
   ViewStyle,
   Platform,
   Appearance,
+  Animated,
 } from 'react-native';
 import styles from './styles';
 import {
@@ -25,7 +26,7 @@ import {
 } from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
-import {BlogPlayer, BlurImageLoader, Menu} from '..';
+import {BlogPlayer, BlurImageLoader, LikeButton, Menu} from '..';
 import {
   IMAGE_TYPE,
   FOLLOW,
@@ -116,10 +117,7 @@ const Blog: React.FC<BlogProps> = ({
   };
 
   const successCallback = () => {
-    let newBlogItem = {...blogItem};
-    newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
-    newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
-    updateBlog(newBlogItem);
+    blogItem?.is_self_liked ? resetLike() : animateLike();
   };
   const shareBlog = () => {
     createBlogActivities({
@@ -239,7 +237,33 @@ const Blog: React.FC<BlogProps> = ({
       .toString()
       .padStart(2, '0')}`;
   };
+  const scaleValue = new Animated.Value(1);
 
+  const animateLike = () => {
+    Animated.sequence([
+      Animated.timing(scaleValue, {
+        toValue: 2,
+        duration: 30,
+        useNativeDriver: true,
+      }),
+      Animated.spring(scaleValue, {
+        toValue: 1,
+        friction: 3,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      resetLike();
+    });
+  };
+  const resetLike = async () => {
+    let newBlogItem = {...blogItem};
+    newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
+    newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
+    updateBlog(newBlogItem);
+  };
+  const heartStyle = {
+    transform: [{scale: scaleValue}],
+  };
   const getLikesCount = () => {
     let c = blogItem.like_cnt - blogItem?.recent_likers?.length;
     if (c > 0) return `& {}  others`;
@@ -404,18 +428,21 @@ const Blog: React.FC<BlogProps> = ({
               toggleLike();
             }}
             style={styles.likesCountContainer}>
-            {!!blogItem?.is_self_liked ? (
-              <Liked
-                height={pixelRatioLayoutSize(20)}
-                width={pixelRatioLayoutSize(20)}
-                color={COLORS.KPrimary}
-              />
-            ) : (
-              <Likes
-                height={pixelRatioLayoutSize(20)}
-                width={pixelRatioLayoutSize(20)}
-              />
-            )}
+            <Animated.View style={[styles.heartContainer, heartStyle]}>
+              {!!blogItem?.is_self_liked ? (
+                <Liked
+                  height={pixelRatioLayoutSize(20)}
+                  width={pixelRatioLayoutSize(20)}
+                  color={COLORS.KPrimary}
+                />
+              ) : (
+                <Likes
+                  height={pixelRatioLayoutSize(20)}
+                  width={pixelRatioLayoutSize(20)}
+                />
+              )}
+            </Animated.View>
+
             <Text style={[styles.likes]}>{blogItem?.like_cnt}</Text>
           </TouchableOpacity>
           <TouchableOpacity
