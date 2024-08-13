@@ -1,4 +1,4 @@
-import {PixelRatio, StyleSheet} from 'react-native';
+import {PixelRatio, Platform, StyleSheet} from 'react-native';
 import {
   COLORS,
   FONTS,
@@ -33,9 +33,42 @@ const styles = StyleSheet.create({
     borderColor: COLORS[200],
     padding: pixelRatioLayoutSize(12),
   },
+  speedContollerContainer1: {
+    ...STYLES.alignCenterBoth,
+    backgroundColor: COLORS[25],
+    borderRadius: 25,
+    borderWidth: 1,
+    height: pixelRatioLayoutSize(39),
+    width: pixelRatioLayoutSize(40),
+    borderColor: COLORS[200],
+    ...(Platform.OS == 'ios'
+      ? {
+          shadowColor: 'rgba(12, 12, 13, 0.05)',
+          shadowOffset: {
+            width: 0,
+            height: 1,
+          },
+          shadowOpacity: 0.4,
+          shadowRadius: 3,
+        }
+      : {elevation: 1}),
+  },
   speedContol: {
     color: COLORS[800],
     ...FONTS.Poppins_600_12,
+  },
+  audioContainer1: {
+    ...STYLES.flexRow,
+    justifyContent: 'space-between',
+    width: '100%',
+    height: pixelRatioLayoutSize(75),
+    backgroundColor: COLORS[200],
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: COLORS[100],
+    marginTop: pixelRatioLayoutSize(16),
+    paddingLeft: pixelRatioLayoutSize(13),
+    paddingRight: pixelRatioLayoutSize(11),
   },
   audioContainer: {
     ...STYLES.flexRow,

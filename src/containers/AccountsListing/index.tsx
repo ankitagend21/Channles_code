@@ -132,7 +132,7 @@ const Accounts = ({route}) => {
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Follow'}
+            title={'Subscribe'}
           />
         ) : (
           <SecondaryOutlinedButton
@@ -144,7 +144,7 @@ const Accounts = ({route}) => {
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Following'}
+            title={'Unsubscribe'}
           />
         )}
       </View>

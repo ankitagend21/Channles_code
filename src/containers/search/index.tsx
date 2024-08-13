@@ -40,7 +40,7 @@ import {Clear, Close, PNG, ProfilePlaceholder, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {SearchContext} from '../../../contexts';
 function SearchScreen(): React.JSX.Element {
-  const {state, searchBlogger} = useContext(SearchContext);
+  const {state, searchBlogger, fetchExploreList} = useContext(SearchContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [searchKey, setSearchKey] = useState('');
@@ -72,8 +72,16 @@ function SearchScreen(): React.JSX.Element {
     } else if (searchKey == '') {
       setPageNo(1);
       setSearchResult([]);
+      fetchExploreList({
+        callback: fetchExploreListSuccess,
+        errorCallback: fetchExploreListError,
+      });
     }
   }, [searchKey]);
+  const fetchExploreListSuccess = res => {
+    alert(JSON.stringify(res));
+  };
+  const fetchExploreListError = res => {};
   const handleRefresh = () => {
     setRefreshing(true);
     setPageNo(1);
@@ -141,7 +149,7 @@ function SearchScreen(): React.JSX.Element {
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Follow'}
+            title={'Subscribe'}
           />
         ) : (
           <SecondaryOutlinedButton
@@ -152,7 +160,7 @@ function SearchScreen(): React.JSX.Element {
               // )
             }}
             buttonContainerStyle={styles.followingButtonStyle}
-            title={'Following'}
+            title={'Unsubscribe'}
           />
         )}
       </TouchableOpacity>
@@ -187,7 +195,7 @@ function SearchScreen(): React.JSX.Element {
   const followList = () => {
     return (
       <View style={styles.followListContainer}>
-        <Text style={styles.followLabel}>Follow</Text>
+        <Text style={styles.followLabel}>Subscribe</Text>
         <FlatList
           keyboardShouldPersistTaps="always"
           data={[1, 1, 1, 1]}

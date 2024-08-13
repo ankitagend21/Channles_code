@@ -25,7 +25,7 @@ import {
 } from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
-import {Menu} from '../../components';
+import {BlogPlayer, BlurImageLoader, Menu} from '..';
 import {
   IMAGE_TYPE,
   FOLLOW,
@@ -41,7 +41,7 @@ import {
 } from '../../../utils/constants.json';
 import {AppConfirmationModal, AppMessageModal} from '..';
 import Video from 'react-native-video';
-import {BlogContext} from '../../../contexts';
+import {BlogContext, LoginContext} from '../../../contexts';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -64,8 +64,9 @@ const Blog: React.FC<BlogProps> = ({
   playingIndex,
   setUnMutedIndex,
 }) => {
-  const {state, createBlogActivities, followOrUnFollowBlogger} =
+  const {createBlogActivities, followOrUnFollowBlogger} =
     useContext(BlogContext);
+  const {iv_user_id} = useContext(LoginContext);
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
   const [confirmationModal, setConfirmationModal] = useState({
@@ -228,17 +229,32 @@ const Blog: React.FC<BlogProps> = ({
       .toString()
       .padStart(2, '0')}`;
   };
+  let jsonContent =
+    blogItem?.msg_content_type != TEXT_TYPE &&
+    blogItem?.msg_content_type != AUDIO_TYPE
+      ? JSON.parse(blogItem?.msg_content)
+      : null;
   return (
     <View style={[styles.container, containerStyle]}>
       {blogItem?.msg_content_type == IMAGE_TYPE ? (
-        <Image
+        <BlurImageLoader
           source={
-            blogItem?.pic_uri ? {uri: blogItem?.pic_uri} : PNG.BlogPlaceHolder
+            jsonContent.img?.[0]?.url
+              ? {uri: jsonContent.img?.[0]?.url}
+              : PNG.BlogPlaceHolder
           }
           style={styles.imageStyle}
-          resizeMode="cover"
         />
-      ) : blogItem?.msg_content_type == TEXT_TYPE ? (
+      ) : // <Image
+      //   source={
+      //     jsonContent.img?.[0]?.url
+      //       ? {uri: jsonContent.img?.[0]?.url}
+      //       : PNG.BlogPlaceHolder
+      //   }
+      //   style={styles.imageStyle}
+      //   resizeMode="cover"
+      // />
+      blogItem?.msg_content_type == TEXT_TYPE ? (
         <View style={[styles.textBlogContainer]}>
           <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
         </View>
@@ -246,14 +262,25 @@ const Blog: React.FC<BlogProps> = ({
         <Video
           paused={playingIndex !== blogIndex}
           source={{
+            uri: jsonContent.vid[0].url,
             // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
-            uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
+            // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
           }}
           muted={unMutedIndex != blogIndex}
           resizeMode="cover"
           style={styles.imageStyle}
           // controls={true}
         />
+      ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
+        <View style={styles.audioContainer}>
+          <BlogPlayer
+            key={blogIndex}
+            item={blogItem}
+            // containerStyle={{
+            //   width: '100%',
+            // }}
+          />
+        </View>
       ) : null}
 
       <View style={styles.profileDetailsContainer}>
@@ -293,7 +320,8 @@ const Blog: React.FC<BlogProps> = ({
                 styles.name,
                 {
                   color:
-                    blogItem.msg_content_type == TEXT_TYPE
+                    blogItem.msg_content_type == TEXT_TYPE ||
+                    blogItem.msg_content_type == AUDIO_TYPE
                       ? COLORS[900]
                       : COLORS[50],
                 },
@@ -308,7 +336,8 @@ const Blog: React.FC<BlogProps> = ({
                   styles.duration,
                   {
                     color:
-                      blogItem.msg_content_type == TEXT_TYPE
+                      blogItem.msg_content_type == TEXT_TYPE ||
+                      blogItem.msg_content_type == AUDIO_TYPE
                         ? COLORS[900]
                         : COLORS[50],
                   },
@@ -322,10 +351,11 @@ const Blog: React.FC<BlogProps> = ({
         </TouchableOpacity>
         <Menu
           icons={
-            blogItem?.from_blogger_id == state.iv_user_id
+            blogItem?.from_blogger_id == iv_user_id
               ? ['delete']
               : ['hide', 'report']
           }
+          type={blogItem?.msg_content_type}
           follow={followBlogger}
           unFollow={unFollowBlogger}
           report={reportBlog}
@@ -411,8 +441,12 @@ const Blog: React.FC<BlogProps> = ({
             </Text>
           </TouchableOpacity>
         )}
-        {!!blogItem?.caption && (
-          <Text style={[styles.caption]}>
+        {!!blogItem?.annotation && (
+          <Text
+            style={[
+              styles.caption,
+              {marginTop: blogItem.like_cnt > 0 ? pixelRatioLayoutSize(11) : 0},
+            ]}>
             {blogItem?.isCaptionExpanded
               ? blogItem?.annotation
               : blogItem?.annotation?.substring(0, 60)}

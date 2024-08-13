@@ -32,6 +32,8 @@ const Home = () => {
   const [pageNo, setPageNo] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+  const [nextBlogId, setNextBlogId] = useState('');
+  const [beforeBlogId, setBeforeBlogId] = useState('');
 
   const isDarkMode = useColorScheme() === 'dark';
   const [blogs, setBlogs] = useState([]);
@@ -57,8 +59,10 @@ const Home = () => {
     }
   });
 
-  const successCallback = (no_more_record, res) => {
+  const successCallback = (no_more_record, before_blog_id, res) => {
     setIsNoMoreRecord(no_more_record);
+    // setNextBlogId(res.next_blog_id);
+    setBeforeBlogId(before_blog_id);
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
   };
@@ -67,12 +71,14 @@ const Home = () => {
     setIsNoMoreRecord(true);
   };
   const reloadBlogs = (page = pageNo) => {
+    console.log('reloadBlogs');
     setBlogLoader(true);
     fetchBlogs?.({
+      // page_no: page,
+      // next_blog_id: nextBlogId ? nextBlogId : undefined,
+      before_blog_id: beforeBlogId ? beforeBlogId : undefined,
       errorCallback: blogFetchErrorCallback,
-      page_no: page,
       callback: successCallback,
-      loginState: state,
     });
   };
 
@@ -96,7 +102,9 @@ const Home = () => {
   );
 
   const goToAddNewPost = () => {
-    navigation.navigate('AddPost');
+    navigation.navigate('AddPost', {
+      handleRefresh: handleRefresh,
+    });
   };
   const handleRefresh = () => {
     setRefreshing(true);

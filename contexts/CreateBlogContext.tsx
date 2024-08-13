@@ -66,9 +66,8 @@ export const CreateBlogProvider = ({children}: any) => {
           const res = await Api(
             {
               cmd: SEND_TEXT_BLOG,
-              iv_user_id: state.iv_user_id,
-              user_secure_key: state.user_secure_key,
-
+              iv_user_id: iv_user_id,
+              user_secure_key: user_secure_key,
               ...data,
             },
             {
@@ -85,38 +84,29 @@ export const CreateBlogProvider = ({children}: any) => {
         }
       },
       postImageBlog: async (data: any) => {
+        let errorCallback = data?.errorCallback ?? null;
+        delete data.errorCallback;
         try {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          const formData = new FormData();
-          formData.append('image_file', {
-            uri: data.uri,
-            name: data.fileName,
-            type: data.type,
-          });
+          let file = {uri: data.uri, name: data.fileName, type: data.type};
 
           const res = await Api(
             {
               cmd: SEND_IMAGE_BLOG,
-              iv_user_id: state.iv_user_id,
-              user_secure_key: state.user_secure_key,
+              iv_user_id: iv_user_id,
+              user_secure_key: user_secure_key,
 
               msg_type: IMAGE_TYPE,
               type: 'vb',
-              guid: '280212-1122195529580954301-1722497428950',
               contact_ids: [
                 {
-                  contact: state.iv_user_id,
+                  contact: iv_user_id,
                   type: 'iv',
                 },
               ],
-              page_size: 1,
               image_base64: false,
-              dt_sort_order: ASCENDING,
-              last_blog_id: 19682601,
-              // file_name: data?.fileName,
-              // file_type: 'jpeg',
               annotation: data?.annotation ?? '',
             },
             {
@@ -124,7 +114,8 @@ export const CreateBlogProvider = ({children}: any) => {
               emoji: true,
             },
             true,
-            formData,
+            file,
+            IMAGE_TYPE,
           );
 
           if (!!res && callback !== null) {
@@ -136,42 +127,34 @@ export const CreateBlogProvider = ({children}: any) => {
             callback(res);
           }
         } catch (error) {
+          errorCallback?.(error);
           logError('postImageBlog error' + error);
         }
       },
       postVideoBlog: async (data: any) => {
+        let errorCallback = data?.errorCallback ?? null;
+        delete data.errorCallback;
         try {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          const formData = new FormData();
-          formData.append('file', {
-            uri: data.uri,
-            name: data.fileName,
-            type: data.type,
-          });
+          let file = {uri: data.uri, name: data.fileName, type: data.type};
 
           const res = await Api(
             {
               cmd: SEND_VIDEO_BLOG,
-              iv_user_id: state.iv_user_id,
-              user_secure_key: state.user_secure_key,
+              iv_user_id: iv_user_id,
+              user_secure_key: user_secure_key,
 
               msg_type: 'v',
               type: 'vb',
-              guid: '280212-1122195529580954301-1722497428950',
               contact_ids: [
                 {
-                  contact: state.iv_user_id,
+                  contact: iv_user_id,
                   type: 'iv',
                 },
               ],
-              page_size: 1,
               image_base64: false,
-              dt_sort_order: 'ASC',
-              last_blog_id: 19682601,
-              // file_name: data?.fileName,
-              // file_type: 'jpeg',
               annotation: data?.annotation ?? '',
               duration: data?.duration,
             },
@@ -180,18 +163,59 @@ export const CreateBlogProvider = ({children}: any) => {
               emoji: true,
             },
             true,
-            formData,
+            file,
+            VIDEO_TYPE,
           );
 
           if (!!res && callback !== null) {
-            console.log('postVideoBlog res:- ', JSON.stringify(res));
-            console.log(
-              'MsgContent res:- ',
-              JSON.parse(res?.blog_msgs?.[0]?.msg_content),
-            );
             callback(res);
           }
         } catch (error) {
+          errorCallback?.(error);
+          logError('postVideoBlog error' + error);
+        }
+      },
+      postAudioBlog: async (data: any) => {
+        let errorCallback = data?.errorCallback ?? null;
+        delete data.errorCallback;
+        try {
+          let callback = data?.callback ?? null;
+          delete data.callback;
+
+          let file = {uri: data.uri, name: data.fileName, type: data.type};
+
+          const res = await Api(
+            {
+              cmd: SEND_VOICE_BLOG,
+              iv_user_id: iv_user_id,
+              user_secure_key: user_secure_key,
+
+              msg_type: 'a',
+              type: 'vb',
+              contact_ids: [
+                {
+                  contact: iv_user_id,
+                  type: 'iv',
+                },
+              ],
+              image_base64: false,
+              annotation: data?.annotation ?? '',
+              duration: data?.duration,
+            },
+            {
+              'Content-Type': 'multipart/form-data',
+              emoji: true,
+            },
+            true,
+            file,
+            VIDEO_TYPE,
+          );
+
+          if (!!res && callback !== null) {
+            callback(res);
+          }
+        } catch (error) {
+          errorCallback?.(error);
           logError('postVideoBlog error' + error);
         }
       },

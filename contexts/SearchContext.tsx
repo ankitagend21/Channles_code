@@ -67,6 +67,7 @@ export const SearchProvider = ({children}: any) => {
             page_size: PAGINATION_MORE_CATEGORY_BLOG_PAGE_SIZE,
             page_no: data.page_no,
             user_secure_key: user_secure_key,
+            category_id: -1,
           });
           if (res) {
             console.log(JSON.stringify(res));
@@ -81,7 +82,6 @@ export const SearchProvider = ({children}: any) => {
         } catch (error) {
           // logError(error);
         }
-        console.log('Signing in with datkkka:', data);
       },
       searchBlogger: async (data: any) => {
         let callback = data.callback;

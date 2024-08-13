@@ -22,7 +22,7 @@ import {
   TextInput,
   Platform,
 } from 'react-native';
-import ImagePicker from 'react-native-image-crop-picker';
+import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import {useNavigation} from '@react-navigation/native';
 import Video from 'react-native-video';
 import Modal from 'react-native-modal';
@@ -43,15 +43,23 @@ import {
   Pause,
   Wave,
   Trash,
+  AddPlaceholder,
 } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
-import {Header, PostMenu, AppLoader} from '../../components';
-import {CreateBlogContext} from '../../../contexts';
+import {
+  Header,
+  PostMenu,
+  AppLoader,
+  AudioRecordModal,
+  MediaPickerModal,
+} from '../../components';
+import {BlogContext, CreateBlogContext, LoginContext} from '../../../contexts';
 
-function AddPost(): React.JSX.Element {
+function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const {postTextBlog, postImageBlog, postVideoBlog, state} =
+  const {postTextBlog, postImageBlog, postVideoBlog} =
     useContext(CreateBlogContext);
+  const {iv_user_id} = useContext(LoginContext);
   const navigation = useNavigation();
   const scrollRef = useRef(null);
   const inputRef = useRef<TextInput>(null);
@@ -65,6 +73,7 @@ function AddPost(): React.JSX.Element {
   const [postVideoData, setPostVideoData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
+  const [pickerModalVisible, setPickerModal] = useState(false);
 
   const onPost = () => {
     if (isImageAdded) {
@@ -81,6 +90,7 @@ function AddPost(): React.JSX.Element {
     let data = {
       msg_text: postMesage,
       callback: getPostCallback,
+      errorCallback: getPostErrorCallback,
     };
     console.log('postText data-->', data);
     postTextBlog(data);
@@ -92,6 +102,7 @@ function AddPost(): React.JSX.Element {
       annotation: postMesage,
       ...postImageData,
       callback: getPostCallback,
+      errorCallback: getPostErrorCallback,
     };
 
     console.log('postImage data-->', data);
@@ -104,16 +115,21 @@ function AddPost(): React.JSX.Element {
       annotation: postMesage,
       ...postVideoData,
       callback: getPostCallback,
+      errorCallback: getPostErrorCallback,
     };
 
     console.log('postVideo data-->', data);
     postVideoBlog(data);
   };
 
-  const getPostCallback = (imgRes: any) => {
+  const getPostErrorCallback = async (imgRes: any) => {
+    setIsLoading(false);
+  };
+  const getPostCallback = async (imgRes: any) => {
     // console.log('imgRes', imgRes);
     setIsLoading(false);
     if (!!imgRes && imgRes !== undefined) {
+      await route?.params?.handleRefresh?.();
       navigation.goBack();
     }
   };
@@ -126,39 +142,35 @@ function AddPost(): React.JSX.Element {
   };
 
   const onClickCamera = () => {
-    ImagePicker.openCamera({
-      mediaType: 'any',
-      compressImageQuality: 0.9,
-      sortOrder: 'none',
-      cropperStatusBarColor: 'white',
-      cropperToolbarColor: 'white',
-      cropperActiveWidgetColor: 'white',
-      cropperToolbarWidgetColor: COLORS.KPrimary,
-      cropping: true,
+    launchCamera({
+      mediaType: 'mixed',
+      quality: 0.9,
+      videoQuality: 'high',
+      durationLimit: 300,
     }).then(result => {
       console.log('selected image-->', result);
-      processImage(result);
+      const fileSize = result?.assets[0].fileSize;
+      if (fileSize >= 20000000) {
+        alert(`Please select a media of size less than 20 MB `);
+      } else processImage(result);
     });
   };
 
   const onClickGallery = () => {
-    ImagePicker.openPicker({
-      mediaType: 'photo',
-      compressImageQuality: 0.9,
-      sortOrder: 'none',
-      cropperStatusBarColor: 'white',
-      cropperToolbarColor: 'white',
-      cropperActiveWidgetColor: 'white',
-      cropperToolbarWidgetColor: COLORS.KPrimary,
-      cropping: true,
+    launchImageLibrary({
+      mediaType: 'mixed',
+      quality: 0.9,
+      videoQuality: 'high',
     }).then(result => {
-      console.log('selected image-->', result);
-      processImage(result);
+      const fileSize = result?.assets[0].fileSize;
+      if (fileSize >= 20000000) {
+        alert(`Please select a media of size less than 20 MB `);
+      } else processImage(result);
     });
   };
 
   const onClickVideo = () => {
-    ImagePicker.openPicker({
+    openPicker({
       mediaType: 'video',
       sortOrder: 'none',
     }).then(result => {
@@ -166,29 +178,53 @@ function AddPost(): React.JSX.Element {
       processVideo(result);
     });
   };
+  const getImageFileName = () => {
+    // img_ivuserid_timestamp
+    return `img_${iv_user_id}_${Math.floor(Date.now() / 1000)}.png`;
+  };
+  const getVideoFileName = () => {
+    // vid_ivuserid_timestamp
+    return `vid_${iv_user_id}_${Math.floor(Date.now() / 1000)}.mp4`;
+  };
+  const getAudioFileName = () => {
+    // aud_ivuserid_timestamp
+    return `aud_${iv_user_id}_${Math.floor(Date.now() / 1000)}.iv`;
+  };
+  const processImage = async (response: any) => {
+    setPostImageUrl('');
+    setPostImageData('');
+    setIsImageAdded(false);
+    setIsVideoAdded(false);
+    setPostVideoUrl('');
+    setPostVideoData('');
 
-  const processImage = (response: any) => {
+    console.log('ImagePicker resL: ', response);
+    let item = response.assets[0];
     if (response?.error) {
       console.log('ImagePicker Error: ', response?.error);
     } else {
-      let fileUri = response?.path;
-      let fileName =
-        Platform.OS === 'ios'
-          ? response.filename
-          : response?.path.split('/')[response.path.split('/').length - 1];
+      let fileUri = item?.uri;
+      let type = item?.type;
+      let fileName = type?.includes('audio')
+        ? getAudioFileName()
+        : type?.includes('video')
+        ? getVideoFileName()
+        : getImageFileName();
       let data = {
         uri: fileUri,
-        type: response?.mime,
+        type: type,
         fileName: fileName,
       };
       console.log('data-->', data);
-      setIsVideoAdded(false);
-      setPostVideoUrl('');
-      setPostVideoData('');
-
-      setPostImageUrl(fileUri);
-      setPostImageData(data);
-      setIsImageAdded(true);
+      if (data.type?.includes('video')) {
+        setIsVideoAdded(true);
+        setPostVideoUrl(fileUri);
+        setPostVideoData(data);
+      } else {
+        setPostImageUrl(fileUri);
+        setPostImageData(data);
+        setIsImageAdded(true);
+      }
     }
   };
 
@@ -225,7 +261,11 @@ function AddPost(): React.JSX.Element {
   const onCloseModal = () => {
     setRecordModalVisible(!recordModalVisible);
   };
-  // useEffect(() => {});
+
+  const onClosePickerModal = () => {
+    setPickerModal(!pickerModalVisible);
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -235,8 +275,10 @@ function AddPost(): React.JSX.Element {
       <Header
         title={'New Post'}
         isTitleCenterAligned={false}
-        primaryButtonTitle="Post"
-        primaryButtonPress={onPost}
+        primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
+        primaryButtonPress={() => {
+          !isLoading ? onPost() : null;
+        }}
         isLeftIconEnabled={true}
         isRightIconEnabled={true}
       />
@@ -255,16 +297,15 @@ function AddPost(): React.JSX.Element {
                 </Text>
               </View>
               <View style={styles.mediaContainer}>
-                {isImageAdded && !!postImageUrl && postImageUrl !== '' && (
+                {isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
                   <Image
                     source={{uri: postImageUrl}}
                     style={styles.imageContainer}
                     resizeMode="cover"
                   />
-                )}
-                {isVideoAdded && !!postVideoUrl && postVideoUrl !== '' && (
+                ) : isVideoAdded && !!postVideoUrl && postVideoUrl !== '' ? (
                   <Video
-                    paused={false}
+                    paused={true}
                     source={{
                       uri: postVideoUrl,
                     }}
@@ -273,6 +314,8 @@ function AddPost(): React.JSX.Element {
                     style={styles.imageContainer}
                     controls={true}
                   />
+                ) : (
+                  <AddPlaceholder style={styles.addPlaceholder} />
                 )}
               </View>
               {/* <View style={styles.mediaListContainer}>
@@ -284,14 +327,18 @@ function AddPost(): React.JSX.Element {
           </ScrollView>
 
           <View style={styles.textInputContainer}>
-            {/* <TouchableOpacity style={{padding: 5}}>
-            <AddPlus />
-          </TouchableOpacity> */}
-            <PostMenu
+            <TouchableOpacity
+              style={styles.menuAnchorContainer}
+              onPress={() => {
+                setPickerModal(true);
+              }}>
+              <AddPlus />
+            </TouchableOpacity>
+            {/* <PostMenu
               openCamera={onClickCamera}
               openGallery={onClickGallery}
               openVideo={onClickVideo}
-            />
+            /> */}
             <TextInput
               value={postMesage}
               multiline
@@ -320,48 +367,16 @@ function AddPost(): React.JSX.Element {
       ) : (
         <LoaderView style={{flex: 1}} />
       )}
-      <Modal
-        animationIn="bounceIn"
-        animationOut={'bounceOutDown'}
-        isVisible={recordModalVisible}
-        useNativeDriverForBackdrop={true}
-        backdropColor={'rgba(0,0,0,0.3)'}
-        // backdropOpacity={0.8}
-        avoidKeyboard={true}
-        style={{margin: 0, justifyContent: 'flex-end'}}
-        // onBackdropPress={onCloseModal}
-        // onBackButtonPress={onCloseModal}
-      >
-        <View style={styles.modalContainer}>
-          <View style={{...styles.trashContainer}}>
-            <TouchableOpacity onPress={onCloseModal} style={{padding: 5}}>
-              <Trash />
-            </TouchableOpacity>
-          </View>
-          <View style={{...STYLES.alignCenterBoth, marginTop: -15}}>
-            <Recording />
-            <Text
-              style={{
-                ...styles.recordTimeTxt,
-                marginTop: pixelRatioLayoutSize(10),
-                marginBottom: pixelRatioLayoutSize(2),
-              }}>
-              00:00
-            </Text>
-            <Wave />
-            <TouchableOpacity
-              style={{
-                paddingHorizontal: pixelRatioLayoutSize(8),
-                marginVertical: pixelRatioLayoutSize(5),
-              }}>
-              <Pause />
-            </TouchableOpacity>
-            <TouchableOpacity style={{...styles.stopBtn}}>
-              <Text style={{...styles.stopBtnTxt}}>Stop Recording</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+      <AudioRecordModal
+        recordModalVisible={recordModalVisible}
+        onCloseModal={onCloseModal}
+      />
+      <MediaPickerModal
+        openCamera={onClickCamera}
+        openGallery={onClickGallery}
+        isVisible={pickerModalVisible}
+        onCloseModal={onClosePickerModal}
+      />
     </SafeAreaView>
   );
 }

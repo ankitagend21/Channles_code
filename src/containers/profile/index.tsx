@@ -59,25 +59,20 @@ import {
 } from '../../../utils/constants.json';
 
 function Profile({route}): React.JSX.Element {
-  const {getProfileInfo, fetchBlogs, followOrUnFollowBlogger} =
-    useContext(UserContext);
-  const {resetBlogs} = useContext(BlogContext);
-  const {signOutUser, removeStoreData} = useContext(LoginContext);
-  let loginState = useContext(LoginContext)?.state;
+  const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
+  const {resetBlogs, fetchBlogs} = useContext(BlogContext);
+  const {iv_user_id, signOutUser, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
     route?.params?.isCelebrity ?? false,
   );
-  const [blogItem, setblogItem] = useState(route?.params?.blogItem ?? null);
   const [profileInfo, setProfileInfo] = useState('');
-  const [isVisible, setIsVisible] = useState(false);
   const [appModalData, setAppModalData] = useState({
     isVisible: false,
     message: '',
   });
 
-  const {width} = Dimensions.get('window');
   const [bloggerId, setBloggerId] = useState(route?.params?.blogger_id ?? '');
   const [tabItems, setTabItems] = useState([
     {
@@ -111,9 +106,9 @@ function Profile({route}): React.JSX.Element {
   const [blogLoader, setBlogLoader] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(1);
-  const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
-  const [iv_user_id, setUserId] = useState(loginState?.iv_user_id);
+  const [playingIndex, setPlayingIndex] = useState(null);
+  const [unMutedIndex, setUnMutedIndex] = useState(null);
 
   useEffect(() => {
     const refresh = navigation.addListener('focus', () => {
@@ -151,7 +146,7 @@ function Profile({route}): React.JSX.Element {
     setBlogLoader(true);
 
     fetchBlogs?.({
-      blogger_id: bloggerId == iv_user_id ? undefined : bloggerId, // : profileInfo?.user_id,
+      blogger_id: bloggerId == iv_user_id ? undefined : bloggerId,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
       dt_sort_order: !!type ? type : undefined,
       page_no: page,
@@ -165,9 +160,11 @@ function Profile({route}): React.JSX.Element {
     });
   };
 
-  const setUpdatedBlogs = (value: object, j: number) => {
+  const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
     const updatedBlogs = [...blogs];
-    updatedBlogs.splice(j, 1, value);
+    if (remove) {
+      updatedBlogs.splice(j, 1);
+    } else updatedBlogs.splice(j, 1, value);
     setBlogs(updatedBlogs);
   };
   const toggleDrawer = () => {
@@ -178,7 +175,7 @@ function Profile({route}): React.JSX.Element {
   };
 
   const profileSuccessCallback = res => {
-    console.log('usesffect_profileData', res);
+    console.log('usesffect_profileData' + res.user_id);
     setBlogLoader(true);
     setProfileInfo(res);
     setProfileLoader(false);
@@ -196,6 +193,19 @@ function Profile({route}): React.JSX.Element {
     getBlogs(1);
     setRefreshing(false);
   };
+  const onViewableItemsChanged = useRef(({viewableItems}) => {
+    if (viewableItems.length > 0) {
+      viewableItems.forEach(viewableItem => {
+        const {index, isViewable} = viewableItem;
+
+        if (isViewable) {
+          setPlayingIndex(index);
+        } else if (playingIndex === index) {
+          setPlayingIndex(null);
+        }
+      });
+    }
+  });
 
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
@@ -267,6 +277,9 @@ function Profile({route}): React.JSX.Element {
         blogItem={item}
         setBlogItem={setUpdatedBlogs}
         containerStyle={styles.blogContainerStyle}
+        unMutedIndex={unMutedIndex}
+        playingIndex={playingIndex}
+        setUnMutedIndex={setUnMutedIndex}
       />
     );
   };
@@ -293,6 +306,10 @@ function Profile({route}): React.JSX.Element {
               : data?.length > 0
               ? COLORS.White
               : COLORS[100],
+          }}
+          onViewableItemsChanged={onViewableItemsChanged.current}
+          viewabilityConfig={{
+            itemVisiblePercentThreshold: 50, // Trigger when 50% of the item is visible
           }}
           ItemSeparatorComponent={<View style={styles.divider} />}
           ListEmptyComponent={
@@ -340,11 +357,9 @@ function Profile({route}): React.JSX.Element {
     );
   };
   const userSignOut = () => {
-    // signOutUser?.({
-    //   callback:
-    //    signoutCallback,
-    //   });
-    signoutCallback();
+    signOutUser?.({
+      callback: signoutCallback,
+    });
   };
   const UserProfileView = () => {
     return (
@@ -385,7 +400,7 @@ function Profile({route}): React.JSX.Element {
   const UserProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner1}>
-         {!!profileInfo?.profile_pic_uri ? (
+        {!!profileInfo?.profile_pic_uri ? (
           <Image
             source={{uri: profileInfo?.profile_pic_uri}}
             style={styles.profileImage1}
@@ -397,7 +412,7 @@ function Profile({route}): React.JSX.Element {
             width={pixelRatioLayoutSize(102)}
           />
         )}
-        
+
         <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
         <Text style={styles.desc1}>
           {profileInfo?.about_me ?? 'About - Not Provided'}
@@ -458,10 +473,10 @@ function Profile({route}): React.JSX.Element {
           }
           title={
             profileInfo?.follow_status == FOLLOW
-              ? 'Follow'
+              ? 'Subscribe'
               : profileInfo?.follow_status == PENDING
               ? 'Pending'
-              : 'Following'
+              : 'Unsubscribe'
           }
         />
         <View style={styles.profileDetailsContainer2}>

@@ -4,6 +4,7 @@ import {Button, Menu, Divider, PaperProvider} from 'react-native-paper';
 import {Bin, Hide, Options, Report, UnFollow} from '../../assets';
 import styles from './styles';
 import {COLORS} from '../../../utils/theme';
+import {TEXT_TYPE, AUDIO_TYPE} from '../../../utils/constants.json';
 type MenuProps = {
   icons: any;
   follow?: () => void;
@@ -11,6 +12,7 @@ type MenuProps = {
   hide?: () => void;
   report?: () => void;
   deleteBlog?: () => void;
+  type?: string;
 };
 const MenuComponent = ({
   icons,
@@ -19,6 +21,7 @@ const MenuComponent = ({
   hide,
   report,
   deleteBlog,
+  type = '',
 }: MenuProps) => {
   const [visible, setVisible] = React.useState(false);
 
@@ -45,7 +48,14 @@ const MenuComponent = ({
             onPress={() => {
               openMenu();
             }}>
-            <Options style={styles.optonsIconStyle} color={COLORS.White} />
+            <Options
+              style={styles.optonsIconStyle}
+              color={
+                type == TEXT_TYPE || type == AUDIO_TYPE
+                  ? COLORS[900]
+                  : COLORS.White
+              }
+            />
           </TouchableOpacity>
         }>
         {isFollowButton && (
@@ -55,7 +65,7 @@ const MenuComponent = ({
               closeMenu();
               follow?.();
             }}
-            title="Follow"
+            title="Subscribe"
             titleStyle={styles.titleStyle}
           />
         )}

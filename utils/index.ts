@@ -21,6 +21,9 @@ import {
   SIM_OPR_NM,
   SIM_SERIAL_NUM,
   STAGING_URL,
+  VIDEO_TYPE,
+  IMAGE_TYPE,
+  AUDIO_TYPE,
 } from '../utils/constants.json';
 import DeviceInfo from 'react-native-device-info';
 export const logError = (err: any): void => {
@@ -34,7 +37,8 @@ export const Api = (
   body?: object,
   headers?: {},
   isFormdata?: boolean,
-  formDataBody?: FormData,
+  file?: object,
+  file_type?: string,
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
     let options: RequestInit = {
@@ -71,12 +75,12 @@ export const Api = (
       };
       formData.append('data', JSON.stringify(apiBody));
 
-      if (isFormdata && formDataBody) {
-        for (const key in formDataBody) {
-          if (formDataBody.hasOwnProperty(key)) {
-            formData.append(key, formDataBody[key]);
-          }
-        }
+      if (isFormdata && file) {
+        file_type == IMAGE_TYPE
+          ? formData.append('image_file', file)
+          : file_type == VIDEO_TYPE
+          ? formData.append('video_file', file)
+          : file_type == AUDIO_TYPE && formData.append('audio_file', file);
       }
 
       options = {...options, body: formData};

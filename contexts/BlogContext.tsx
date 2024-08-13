@@ -89,15 +89,16 @@ export const BlogProvider = ({children}: any) => {
             iv_user_id: iv_user_id,
             fetch_pic_uri_type: '1',
             page_size: PAGINATION_BLOG_PAGE_SIZE,
-            page_no: data.page_no,
+            // page_no: data.page_no,
             dt_sort_order: data?.dt_sort_order,
             image_base64: false,
             fetch_blog_deleted: false,
+
             ...data,
           });
           if (res) {
             if (res.blog_msgs) {
-              callback?.(res.no_more_record, res.blog_msgs);
+              callback?.(res.no_more_record, res.before_blog_id, res.blog_msgs);
               type == 'user_blog'
                 ? dispatch({
                     type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,

@@ -7,6 +7,13 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  audioContainer: {
+    alignItems:'center',
+    justifyContent:'center',
+    marginTop: pixelRatioLayoutSize(50),
+    paddingBottom: pixelRatioLayoutSize(20),
+    marginHorizontal: pixelRatioLayoutSize(35),
+  },
   profileImagePlaceholder: {
     backgroundColor: COLORS.White,
     overflow: 'hidden',
@@ -18,7 +25,7 @@ const styles = StyleSheet.create({
     color: COLORS[800],
     textAlign: 'justify',
     marginLeft: pixelRatioLayoutSize(22),
-    marginRight: pixelRatioLayoutSize(6),
+    marginRight: pixelRatioLayoutSize(22),
   },
   menuItem: {
     flexDirection: 'row',
@@ -183,7 +190,6 @@ const styles = StyleSheet.create({
   caption: {
     color: COLORS[900],
     ...FONTS.Poppins_500_12,
-    marginTop: pixelRatioLayoutSize(11),
   },
   more: {
     color: COLORS[400],
