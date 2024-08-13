@@ -57,13 +57,20 @@ function Login(): React.JSX.Element {
   });
   const [code, setCode] = useState('');
   const [cc, setCC] = useState('91');
-  const {signIn, state, setUserData, regenerateCode, joinUser, storeData} =
-    useContext(LoginContext);
+  const {
+    signIn,
+    state,
+    setUserData,
+    regenerateCode,
+    joinUser,
+    setDeviceInfo,
+    storeData,
+  } = useContext(LoginContext);
   const [endTime, setEndTime] = useState<Date | null>(null);
-  const [timeLeft, setTimeLeft] = useState<number>(20);
+  const [timeLeft, setTimeLeft] = useState<number>(59);
   useEffect(() => {
     const startTime = new Date();
-    const timerEndTime = new Date(startTime.getTime() + 20000);
+    const timerEndTime = new Date(startTime.getTime() + 59000);
     setEndTime(timerEndTime);
     setIsResendEnabled(false);
   }, [isOTPSent]);
@@ -149,7 +156,7 @@ function Login(): React.JSX.Element {
       iv_user_device_id: res.iv_user_device_id,
     });
     setIsloading(false);
-
+    setDeviceInfo?.();
     navigation.navigate('Main');
   };
   const onCloseModal = () => {
@@ -293,7 +300,7 @@ function Login(): React.JSX.Element {
             width: pixelRatioLayoutSize(256),
             height: pixelRatioLayoutSize(42),
           }}
-          buttonTextStyle={{color: COLORS[200]}}
+          buttonTextStyle={{color:  COLORS[200]}}
         />
       )}
       <AppErrorMessage

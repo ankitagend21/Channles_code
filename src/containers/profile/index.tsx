@@ -49,7 +49,7 @@ import {
   PNG,
   ProfilePlaceholder,
 } from '../../assets';
-import {useNavigation} from '@react-navigation/native';
+import {CommonActions, useNavigation} from '@react-navigation/native';
 import {BlogContext, LoginContext, UserContext} from '../../../contexts';
 import {
   FOLLOW,
@@ -62,7 +62,7 @@ function Profile({route}): React.JSX.Element {
   const {getProfileInfo, fetchBlogs, followOrUnFollowBlogger} =
     useContext(UserContext);
   const {resetBlogs} = useContext(BlogContext);
-  const {signOutUser} = useContext(LoginContext);
+  const {signOutUser, removeStoreData} = useContext(LoginContext);
   let loginState = useContext(LoginContext)?.state;
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -330,8 +330,21 @@ function Profile({route}): React.JSX.Element {
     navigation.navigate('EditProfile');
   };
 
+  const signoutCallback = async () => {
+    await removeStoreData();
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 1,
+        routes: [{name: 'Login'}],
+      }),
+    );
+  };
   const userSignOut = () => {
-    signOutUser?.();
+    // signOutUser?.({
+    //   callback:
+    //    signoutCallback,
+    //   });
+    signoutCallback();
   };
   const UserProfileView = () => {
     return (
@@ -342,9 +355,7 @@ function Profile({route}): React.JSX.Element {
           isLeftIconEnabled={true}
           isRightIconEnabled={true}
           LeftIcon={
-            isCelebrity && profileInfo?.user_id == iv_user_id
-              ? ArrowBack
-              : Menu
+            isCelebrity && profileInfo?.user_id == iv_user_id ? ArrowBack : Menu
           }
           containerStyle={styles.headerContainerStyle}
           PrimaryButtonIcon={Pencil}

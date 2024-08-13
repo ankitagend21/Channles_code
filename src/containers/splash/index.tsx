@@ -29,7 +29,7 @@ import {
 import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
 import {PNG} from '../../assets';
-import {useNavigation} from '@react-navigation/native';
+import {CommonActions, useNavigation} from '@react-navigation/native';
 import {LoginContext} from '../../../contexts';
 
 function Splash(props: any) {
@@ -49,7 +49,13 @@ function Splash(props: any) {
   useEffect(() => {
     if (!!iv_user_id && !!user_secure_key && !!iv_user_device_id) {
       setTimeout(async () => {
-        navigation.navigate('Main');
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 1,
+            routes: [{name: 'Main'}],
+          }),
+        );
+        // navigation.navigate('Main');
       }, 2000);
     }
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
@@ -74,7 +80,13 @@ function Splash(props: any) {
       });
     } else {
       setTimeout(async () => {
-        navigation.navigate('Login');
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 1,
+            routes: [{name: 'Login'}],
+          }),
+        );
+        // navigation.navigate('Login');
       }, 2000);
     }
   };

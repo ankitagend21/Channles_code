@@ -29,11 +29,16 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import {AppLoader, Header} from '../../components';
-import {Clear, Close, PNG, Search} from '../../assets';
+import {
+  AppLoader,
+  Header,
+  SecondaryFilledButton,
+  SecondaryOutlinedButton,
+} from '../../components';
+import {FOLLOW, UNFOLLOW} from '../../../utils/constants.json';
+import {Clear, Close, PNG, ProfilePlaceholder, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {SearchContext} from '../../../contexts';
-
 function SearchScreen(): React.JSX.Element {
   const {state, searchBlogger} = useContext(SearchContext);
   const isDarkMode = useColorScheme() === 'dark';
@@ -96,6 +101,63 @@ function SearchScreen(): React.JSX.Element {
       blogger_id: blogger_id,
     });
   };
+  const renderSearchFollowItems = ({
+    item,
+    index,
+  }: {
+    item: LikeInterface;
+    index: number;
+  }) => {
+    return (
+      <TouchableOpacity
+        onPress={() => {
+          navigateToCelebProfile(item.blogger_id);
+        }}
+        style={styles.profileDetailsContainer}>
+        {item?.profile_picture_thumbnail_URI ? (
+          <Image
+            source={{uri: item?.profile_picture_thumbnail_URI}}
+            resizeMode="cover"
+            style={styles.ProfileImageStyle}
+          />
+        ) : (
+          <View
+            style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
+            <ProfilePlaceholder
+              height={pixelRatioLayoutSize(41)}
+              width={pixelRatioLayoutSize(41)}
+            />
+          </View>
+        )}
+
+        <Text style={[styles.name]}>{item?.display_name}</Text>
+        {item.follow_state == FOLLOW ? (
+          <SecondaryFilledButton
+            onPress={() => {
+              // followBlogger(
+              //    FOLLOW ,
+              //   item.blogger_id,
+              // )
+            }}
+            buttonTextStyle={styles.followButtonTitleStyle}
+            buttonContainerStyle={styles.followButtonStyle}
+            title={'Follow'}
+          />
+        ) : (
+          <SecondaryOutlinedButton
+            onPress={() => {
+              // followBlogger(
+              //     UNFOLLOW,
+              //   item.blogger_id,
+              // )
+            }}
+            buttonContainerStyle={styles.followingButtonStyle}
+            title={'Following'}
+          />
+        )}
+      </TouchableOpacity>
+    );
+  };
   const renderSearchResultItems = ({
     item,
     index,
@@ -134,7 +196,7 @@ function SearchScreen(): React.JSX.Element {
           ListFooterComponent={
             <View style={{height: pixelRatioLayoutSize(70), width: '100%'}} />
           }
-          renderItem={renderSearchResultItems}
+          renderItem={renderSearchFollowItems}
           onEndReached={!isNoMoreRecord ? handleLoadMore : null}
           onEndReachedThreshold={0.5}
           refreshing={refreshing}

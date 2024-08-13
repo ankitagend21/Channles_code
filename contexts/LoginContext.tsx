@@ -10,41 +10,13 @@ import React, {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
-  SIGN_IN,
   JOIN_USER,
   VERIFY_USER,
-  SEND_VOICE_BLOG,
-  SEND_TEXT_BLOG,
-  SEND_IMAGE_BLOG,
-  SEND_VIDEO_BLOG,
-  FETCH_VOBOLOS,
-  BLOG_ACTIVITY,
-  FETCH_USR_FOLLOWER,
-  FETCH_USR_FOLLOWING,
-  FETCH_BLOG_ACTIVITY,
-  UPDATE_PROFILE_INFO,
   GENERATE_VERI_CODE,
   SET_DEVICE_INFO,
   SIGN_OUT,
-  GET_PROFILE_INFO,
-  FOLLOW_REQUEST_BLOG,
-  FETCH_MORE_CATEGORY_BLOG,
-  BLOGGER_SEARCH,
-  SEND_VOICE,
-  UPLOAD_PIC,
 } from '../utils/commands.json';
-import {
-  COMMENT_TYPE,
-  LIKE_TYPE,
-  FOLLOW,
-  PAGINATION_SEARCH_PAGE_SIZE,
-  PAGINATION_BLOG_PAGE_SIZE,
-  PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
-  IMAGE_TYPE,
-  VIDEO_TYPE,
-  AUDIO_TYPE,
-  ASCENDING,
-} from '../utils/constants.json';
+
 import {appReducer, initialState} from '../reducers/LoginReducer';
 import types from '../actions/ActionTypes';
 import {Api, logError} from '../utils';
@@ -62,7 +34,9 @@ export interface LoginContextValue {
   joinUser: (data: any) => Promise<void>;
   signIn: (data: any) => Promise<void>;
   regenerateCode: (data: any) => Promise<void>;
+  setDeviceInfo: (data: any) => Promise<void>;
   signOutUser: (data: any) => Promise<void>;
+  removeStoreData: (data: any) => Promise<void>;
 }
 export type ActivityType = {
   activity_type: string;
@@ -86,6 +60,13 @@ export const LoginProvider = ({children}: any) => {
             ['@iv_user_device_id', data.iv_user_device_id?.toString()],
             ['@isLoggedIn', data.isLoggedIn],
           ]).then(() => {});
+        } catch (e) {
+          console.error('Error saving data to AsyncStorage', e);
+        }
+      },
+      removeStoreData: async () => {
+        try {
+          await AsyncStorage.clear();
         } catch (e) {
           console.error('Error saving data to AsyncStorage', e);
         }
@@ -191,9 +172,7 @@ export const LoginProvider = ({children}: any) => {
               : `vb${DeviceInfo.getDeviceId()}`,
             cmd: GENERATE_VERI_CODE,
             send_pin_by: 'otp',
-            device_id: state.iv_user_device_id
-              ? state.iv_user_device_id
-              : data.device_id,
+
             ...data,
           });
           if (res) {
@@ -207,7 +186,34 @@ export const LoginProvider = ({children}: any) => {
         console.log('Signing in with datkkka:', data);
         dispatch({type: types.RESEND_OTP, value: data});
       },
+      setDeviceInfo: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
+        try {
+          const res = await Api({
+            device_id: state.iv_user_device_id
+              ? state.iv_user_device_id
+              : Platform.OS == 'ios'
+              ? DeviceInfo.getDeviceId()
+              : `vb${DeviceInfo.getDeviceId()}`,
+            cmd: SET_DEVICE_INFO,
+          });
+          if (res) {
+            callback?.(res);
+            console.log(JSON.stringify(res));
+          }
+        } catch (error) {
+          errorCallback?.(error);
+          // logError(error);
+        }
+        console.log('Signing in with datkkka:', data);
+        dispatch({type: types.RESEND_OTP, value: data});
+      },
       signOutUser: async (data: any) => {
+        let callback = data.callback;
+        delete data.callback;
         try {
           const res = await Api({
             device_id: state.iv_user_device_id
@@ -221,10 +227,8 @@ export const LoginProvider = ({children}: any) => {
           });
           if (!!res) {
             console.log('signOut res:- ', JSON.stringify(res));
-            // dispatch({
-            //   type: `${types.SIGNOUT}_${types.SUCCESS}`,
-            //   data: {},
-            // });
+
+            callback?.();
           }
         } catch (error) {
           logError('signOut err:-' + error);
@@ -243,4 +247,3 @@ export const LoginProvider = ({children}: any) => {
     </LoginContext.Provider>
   );
 };
- 

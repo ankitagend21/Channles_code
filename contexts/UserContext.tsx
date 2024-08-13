@@ -10,41 +10,14 @@ import React, {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
-  SIGN_IN,
-  JOIN_USER,
-  VERIFY_USER,
-  SEND_VOICE_BLOG,
-  SEND_TEXT_BLOG,
-  SEND_IMAGE_BLOG,
-  SEND_VIDEO_BLOG,
-  FETCH_VOBOLOS,
-  BLOG_ACTIVITY,
   FETCH_USR_FOLLOWER,
   FETCH_USR_FOLLOWING,
-  FETCH_BLOG_ACTIVITY,
   UPDATE_PROFILE_INFO,
-  GENERATE_VERI_CODE,
-  SET_DEVICE_INFO,
-  SIGN_OUT,
   GET_PROFILE_INFO,
   FOLLOW_REQUEST_BLOG,
-  FETCH_MORE_CATEGORY_BLOG,
-  BLOGGER_SEARCH,
-  SEND_VOICE,
   UPLOAD_PIC,
 } from '../utils/commands.json';
-import {
-  COMMENT_TYPE,
-  LIKE_TYPE,
-  FOLLOW,
-  PAGINATION_SEARCH_PAGE_SIZE,
-  PAGINATION_BLOG_PAGE_SIZE,
-  PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
-  IMAGE_TYPE,
-  VIDEO_TYPE,
-  AUDIO_TYPE,
-  ASCENDING,
-} from '../utils/constants.json';
+import {PAGINATION_CATEGORY_BLOG_PAGE_SIZE} from '../utils/constants.json';
 import {appReducer, initialState} from '../reducers/UserReducer';
 import types from '../actions/ActionTypes';
 import {Api, logError} from '../utils';

@@ -8,6 +8,32 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  followingButtonTitleStyle: {
+    ...FONTS.Poppins_500_10,
+    color: COLORS.KPrimary,
+  },
+  profileImagePlaceholder: {
+    backgroundColor: COLORS.White,
+    overflow: 'hidden',
+    borderRadius: 20,
+  },
+  followButtonStyle: {
+    height: pixelRatioLayoutSize(29),
+    width: pixelRatioLayoutSize(82),
+    backgroundColor: COLORS.KPrimary,
+  },
+  followingButtonStyle: {
+    height: pixelRatioLayoutSize(29),
+    width: pixelRatioLayoutSize(82),
+    borderWidth: 1,
+    borderColor: COLORS.KPrimary,
+  },
+  ProfileImageStyle: {
+    height: pixelRatioLayoutSize(41),
+    width: pixelRatioLayoutSize(41),
+    borderRadius: 40,
+    marginRight: pixelRatioLayoutSize(13),
+  },
   followListSubContainer: {
     marginTop: pixelRatioLayoutSize(16),
   },
@@ -101,9 +127,9 @@ const styles = StyleSheet.create({
 
   profileDetailsContainer: {
     ...STYLES.flexRow,
-    paddingHorizontal: pixelRatioLayoutSize(15),
+    paddingRight: pixelRatioLayoutSize(18),
     marginBottom: pixelRatioLayoutSize(20),
-    paddingLeft: pixelRatioLayoutSize(18),
+    paddingLeft: pixelRatioLayoutSize(16),
   },
 });
 export default styles;

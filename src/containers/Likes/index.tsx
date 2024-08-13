@@ -169,8 +169,8 @@ const Likes = ({route}) => {
               //   item.blogger_id,
               // )
             }}
-            buttonContainerStyle={styles.followButtonStyle}
-            title={'Following'}
+            buttonContainerStyle={styles.followButtonTitleStyle}
+            title={'Follow'}
           />
         ) : (
           <SecondaryOutlinedButton
