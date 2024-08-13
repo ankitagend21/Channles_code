@@ -54,6 +54,11 @@ import {
   MediaPickerModal,
 } from '../../components';
 import {BlogContext, CreateBlogContext, LoginContext} from '../../../contexts';
+import {
+  getAudioFileName,
+  getImageFileName,
+  getVideoFileName,
+} from '../../../utils';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -178,18 +183,7 @@ function AddPost({route}): React.JSX.Element {
       processVideo(result);
     });
   };
-  const getImageFileName = () => {
-    // img_ivuserid_timestamp
-    return `img_${iv_user_id}_${Math.floor(Date.now() / 1000)}.png`;
-  };
-  const getVideoFileName = () => {
-    // vid_ivuserid_timestamp
-    return `vid_${iv_user_id}_${Math.floor(Date.now() / 1000)}.mp4`;
-  };
-  const getAudioFileName = () => {
-    // aud_ivuserid_timestamp
-    return `aud_${iv_user_id}_${Math.floor(Date.now() / 1000)}.iv`;
-  };
+
   const processImage = async (response: any) => {
     setPostImageUrl('');
     setPostImageData('');
@@ -206,10 +200,10 @@ function AddPost({route}): React.JSX.Element {
       let fileUri = item?.uri;
       let type = item?.type;
       let fileName = type?.includes('audio')
-        ? getAudioFileName()
+        ? getAudioFileName(iv_user_id)
         : type?.includes('video')
-        ? getVideoFileName()
-        : getImageFileName();
+        ? getVideoFileName(iv_user_id)
+        : getImageFileName(iv_user_id);
       let data = {
         uri: fileUri,
         type: type,

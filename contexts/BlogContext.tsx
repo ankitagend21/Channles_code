@@ -31,10 +31,12 @@ import {LoginContext} from './LoginContext';
  */
 export interface BlogContextValue {
   state: any;
+  updatedBlog: any;
   resetBlogs: () => Promise<void>;
   fetchBlogs: (data?: any) => Promise<void>;
   createBlogActivities: (data?: any) => Promise<void>;
   fetchBlogActivities: (data?: any) => Promise<void>;
+  updateBlog: (data?: any) => Promise<void>;
 }
 export type ActivityType = {
   activity_type: string;
@@ -52,6 +54,20 @@ export const BlogProvider = ({children}: any) => {
     useContext(LoginContext);
   const myContext = useMemo(() => {
     return {
+      updateBlog: async (data: any) => {
+        dispatch({
+          type: `${types.UPDATE_BLOG}_${types.SUCCESS}`,
+          value: {
+            blog: data,
+          },
+        });
+        dispatch({
+          type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
+          value: {
+            blogs: [],
+          },
+        });
+      },
       resetBlogs: async () => {
         dispatch({
           type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
@@ -128,7 +144,6 @@ export const BlogProvider = ({children}: any) => {
         // dispatch({type: `${types.FETCH_BLOGS}_${types.SUCCESS}`, value: data});
       },
       createBlogActivities: async (data: any) => {
-        let loginState = data.loginState;
         delete data.loginState;
 
         let callback = data?.callback;
@@ -250,7 +265,7 @@ export const BlogProvider = ({children}: any) => {
   }, [state]);
 
   return (
-    <BlogContext.Provider value={{...myContext, state}}>
+    <BlogContext.Provider value={{...myContext, ...state}}>
       {children}
     </BlogContext.Provider>
   );

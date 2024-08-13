@@ -36,7 +36,7 @@ import {
 } from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-import {KirusaContext} from '../../../contexts/UserContext';
+import {KirusaContext, UserContext} from '../../../contexts/UserContext';
 import DeviceInfo from 'react-native-device-info';
 import {
   COMMENT_TYPE,
@@ -59,24 +59,21 @@ import AudioRecorderPlayer, {
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
 import RNFetchBlob from 'rn-fetch-blob';
+import {BlogContext} from '../../../contexts';
 
 const Comments = ({route}) => {
-  const {
-    resetComments,
-    fetchBlogActivities,
-    createBlogActivities,
-    state,
-    getProfileInfo,
-  } = useContext(KirusaContext);
+  const {profileData, getProfileInfo} = useContext(UserContext);
+  const {fetchBlogActivities, createBlogActivities, updateBlog, updatedBlog} =
+    useContext(BlogContext);
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
-  const blogItem = route.params.blogItem;
+  const [blogItem, setBlogItem] = useState(route.params.blogItem);
   const blogIndex = route.params.blogIndex;
-  const setBlogItem = route.params.setBlogItem;
+  // const setBlogItem = route.params.setBlogItem;
 
   const [pageNo, setPageNo] = useState(1);
   const [profileInfo, setProfileInfo] = useState(null);
@@ -100,8 +97,7 @@ const Comments = ({route}) => {
   useEffect(() => {
     setCommentsLoader(true);
     setCommets([]);
-    resetComments([]);
-    getProfileInfo?.();
+    !profileData && getProfileInfo?.();
     fetchComments(1);
   }, []);
 
@@ -129,8 +125,8 @@ const Comments = ({route}) => {
     setCommentsLoader(false);
   };
   useEffect(() => {
-    setProfileInfo(state.profileData);
-  }, [state?.profileData]);
+    setProfileInfo(profileData);
+  }, [profileData]);
   const createComment = file => {
     setIsCreatingComment(true);
     let data = {
@@ -157,6 +153,9 @@ const Comments = ({route}) => {
     setReply('');
     setAudioFile('');
     fetchComments(1);
+    blogItem.comment_cnt++;
+    setBlogItem(blogItem)
+    updateBlog(blogItem);
   };
   const renderReplyItem = ({item}) => {
     return (
@@ -301,7 +300,11 @@ const Comments = ({route}) => {
     // const msg = await audioRecorderPlayer.startPlayer(file.uri);
     onCloseModal();
   }, []);
-
+  useEffect(() => {
+    if (updatedBlog) {
+      setBlogItem(updatedBlog);
+    }
+  }, [updatedBlog]);
   const renderComments = ({
     item,
     index,
@@ -328,7 +331,7 @@ const Comments = ({route}) => {
           blogItem={blogItem}
           blogIndex={blogIndex}
           setBlogItem={() => {
-            setBlogItem(blogItem, blogIndex);
+            // setBlogItem(blogItem, blogIndex);
           }}
           disableComment={true}
         />

@@ -213,7 +213,7 @@ export const BlogPlayer = ({item, key}) => {
   const setup = async () => {
     const isSetup = await TrackPlayer.isServiceRunning();
     if (!isSetup) {
-      await TrackPlayer.setupPlayer();
+      // await TrackPlayer.setupPlayer();
     }
   };
   useEffect(() => {

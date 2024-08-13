@@ -7,6 +7,16 @@ import {
 } from '../../../utils/theme';
 
 export const styles = StyleSheet.create({
+  editContainer: {
+    position: 'absolute',
+    bottom: -pixelRatioLayoutSize(11),
+    right: pixelRatioLayoutSize(17),
+    backgroundColor: COLORS[25],
+    borderWidth: 1,
+    borderRadius: 46,
+    padding: pixelRatioLayoutSize(16),
+    borderColor: COLORS[100],
+  },
   inputStyle: {
     flex: 1,
     color: COLORS[800],
@@ -39,7 +49,7 @@ export const styles = StyleSheet.create({
     marginTop: pixelRatioLayoutSize(11),
     marginBottom: pixelRatioLayoutSize(7),
     backgroundColor: '#D9D9D9',
-    opacity: 0.35
+    opacity: 0.35,
   },
   profileImage2: {
     height: pixelRatioLayoutSize(98),
@@ -47,7 +57,7 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     marginBottom: pixelRatioLayoutSize(7),
   },
-  cameraButton:{
+  cameraButton: {
     ...STYLES.alignCenterBoth,
     backgroundColor: COLORS[25],
     // backgroundColor: 'orange',
@@ -70,9 +80,9 @@ export const styles = StyleSheet.create({
     }),
   },
   contentContainer: {
-    width: '100%', 
-    paddingHorizontal: 15, 
-    marginTop: pixelRatioLayoutSize(20)
+    width: '100%',
+    paddingHorizontal: 15,
+    marginTop: pixelRatioLayoutSize(49),
   },
   titleText: {
     ...FONTS.Poppins_500_16,
@@ -85,7 +95,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     ...STYLES.alignCenterBoth,
     paddingHorizontal: pixelRatioLayoutSize(50),
-    paddingVertical: pixelRatioLayoutSize(10)
+    paddingVertical: pixelRatioLayoutSize(10),
   },
   saveBtnText: {
     ...FONTS.Poppins_500_16,

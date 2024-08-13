@@ -15,6 +15,15 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
+import {
+  UPDATE_COMMENT_COUNT,
+  UPDATE_LIKE_COUNT,
+  UPDATE_REPOST_COUNT,
+  REMOVE,
+  REPORT,
+  HIDE,
+  UPDATE_COUNT,
+} from '../../../utils/blogActionContants.json';
 import {useColorScheme} from 'react-native';
 import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 import styles from './style';
@@ -23,9 +32,10 @@ import {PNG} from '../../assets';
 import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
 import {BlogContext, LoginContext} from '../../../contexts';
+import {setUpdatedBlogItem} from '../../../utils';
 
 const Home = () => {
-  const {fetchBlogs} = useContext(BlogContext);
+  const {fetchBlogs, updatedBlog} = useContext(BlogContext);
   const {state} = useContext(LoginContext);
   const navigation = useNavigation();
   const [refreshing, setRefreshing] = useState(false);
@@ -58,7 +68,27 @@ const Home = () => {
       });
     }
   });
-
+  useEffect(() => {
+    if (updatedBlog) {
+      resetBlogArray(updatedBlog);
+    }
+  }, [updatedBlog]);
+  const resetBlogArray = async (updatedBlog: any) => {
+    const updatedBlogs = await setUpdatedBlogItem(
+      [...blogs],
+      updatedBlog,
+      updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
+    );
+    // alert(JSON.stringify(updatedBlogs[0].like_cnt));
+    setBlogs(updatedBlogs);
+  };
+  const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
+    const updatedBlogs = [...blogs];
+    if (remove) {
+      updatedBlogs.splice(j, 1);
+    } else updatedBlogs.splice(j, 1, value);
+    setBlogs(updatedBlogs);
+  };
   const successCallback = (no_more_record, before_blog_id, res) => {
     setIsNoMoreRecord(no_more_record);
     // setNextBlogId(res.next_blog_id);
@@ -73,7 +103,7 @@ const Home = () => {
   const reloadBlogs = (page = pageNo) => {
     console.log('reloadBlogs');
     setBlogLoader(true);
-     fetchBlogs?.({
+    fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
       before_blog_id:
@@ -81,14 +111,6 @@ const Home = () => {
       errorCallback: blogFetchErrorCallback,
       callback: successCallback,
     });
-  };
-
-  const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
-    const updatedBlogs = [...blogs];
-    if (remove) {
-      updatedBlogs.splice(j, 1);
-    } else updatedBlogs.splice(j, 1, value);
-    setBlogs(updatedBlogs);
   };
 
   const renderBlogs = ({item, index}) => (

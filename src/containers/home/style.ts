@@ -8,11 +8,12 @@ import {
 
 const styles = StyleSheet.create({
   buttonContainer: {
-    height: pixelRatioLayoutSize(62),
-    width: pixelRatioLayoutSize(35),
+    height: pixelRatioLayoutSize(80),
+    width: pixelRatioLayoutSize(40),
     position: 'absolute',
-    // overflow:'hidden',
-    bottom: 50,
+    overflow:'hidden',
+    // borderWidth:2,
+    bottom: 44,
     left: -2,
     borderTopRightRadius: 9,
     borderBottomRightRadius: 9,

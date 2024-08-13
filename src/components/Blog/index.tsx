@@ -49,8 +49,8 @@ type BlogProps = {
   blogIndex?: number;
   disableComment?: boolean;
   setBlogItem: Function;
-  unMutedIndex: number;
-  playingIndex: number;
+  unMutedIndex: any;
+  playingIndex: any;
   setUnMutedIndex: Function;
 };
 
@@ -64,7 +64,7 @@ const Blog: React.FC<BlogProps> = ({
   playingIndex,
   setUnMutedIndex,
 }) => {
-  const {createBlogActivities, followOrUnFollowBlogger} =
+  const {createBlogActivities, updateBlog, followOrUnFollowBlogger} =
     useContext(BlogContext);
   const {iv_user_id} = useContext(LoginContext);
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
@@ -84,11 +84,14 @@ const Blog: React.FC<BlogProps> = ({
   const setCaptionVisibility = () => {
     let item = {...blogItem};
     item.isCaptionExpanded = !item.isCaptionExpanded;
-    setBlogItem(item, blogIndex);
+    updateBlog(item);
+    // setBlogItem(item, blogIndex);
   };
 
   const removeBlogFromList = () => {
-    setBlogItem(blogItem, blogIndex, true);
+    blogItem.is_remove = true;
+    updateBlog(blogItem);
+    // setBlogItem(blogItem, blogIndex, true);
   };
   const navigateToComments = () => {
     navigation.navigate('Comments', {
@@ -108,11 +111,15 @@ const Blog: React.FC<BlogProps> = ({
     createBlogActivities({
       type: LIKE_TYPE,
       blog_id: blogItem?.msg_id,
+      callback: successCallback,
     });
+  };
+
+  const successCallback = () => {
     let newBlogItem = {...blogItem};
     newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
     newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
-    setBlogItem?.(newBlogItem, blogIndex);
+    updateBlog(newBlogItem);
   };
   const shareBlog = () => {
     createBlogActivities({
@@ -123,6 +130,9 @@ const Blog: React.FC<BlogProps> = ({
         setAppMessageModalVisibility(true);
       },
     });
+    let newBlogItem = {...blogItem};
+    newBlogItem.shares_cnt++;
+    updateBlog(newBlogItem);
   };
   const followBlogger = () => {
     followOrUnFollowBlogger({
@@ -236,7 +246,9 @@ const Blog: React.FC<BlogProps> = ({
     return ``;
   };
   const getUserName = () => {
-    return blogItem?.recent_likers?.[0]?.display_name;
+    let name = blogItem?.recent_likers?.[0]?.display_name;
+    let id = blogItem?.recent_likers?.[0]?.blogger_id;
+    return id == iv_user_id ? 'You' : name;
   };
   let jsonContent =
     blogItem?.msg_content_type != TEXT_TYPE &&
@@ -245,7 +257,7 @@ const Blog: React.FC<BlogProps> = ({
       : null;
   return (
     <View style={[styles.container, containerStyle]}>
-      {blogItem?.msg_content_type == IMAGE_TYPE ? (
+      {blogItem?.msg_content_type == IMAGE_TYPE && jsonContent.img[0].url ? (
         <BlurImageLoader
           source={
             jsonContent.img?.[0]?.url
@@ -267,13 +279,13 @@ const Blog: React.FC<BlogProps> = ({
         <View style={[styles.textBlogContainer]}>
           <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
         </View>
-      ) : blogItem?.msg_content_type == VIDEO_TYPE ? (
+      ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent.img[0].url ? (
         <Video
           paused={playingIndex !== blogIndex}
           source={{
-            uri: jsonContent.vid[0].url,
+            // uri: jsonContent.img[0].url,
             // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
-            // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
+            uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
           }}
           muted={unMutedIndex != blogIndex}
           resizeMode="cover"

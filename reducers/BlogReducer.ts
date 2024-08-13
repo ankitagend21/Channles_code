@@ -13,6 +13,7 @@ export interface BlogState {
   bloggerSearchResult?: any;
   profileData?: any;
   accounts?: any;
+  updatedBlog?: any;
   // other state properties
 }
 
@@ -28,12 +29,15 @@ export const initialState: BlogState = {
   celebBlogs: [],
   blogComments: [],
   blogLikes: [],
+  updatedBlog: null,
 };
 
 export const appReducer = (state: BlogState, action: BlogAction): BlogState => {
   switch (action.type) {
     case `${types.FETCH_BLOGS}_${types.SUCCESS}`:
       return {...state, blogs: action.value?.blogs};
+    case `${types.UPDATE_BLOG}_${types.SUCCESS}`:
+      return {...state, updatedBlog: action.value?.blog};
     case `${types.FETCH_BLOGS_ACTIVITY_COMMENTS}_${types.SUCCESS}`:
       return {...state, blogComments: action.value?.comments};
     case `${types.FETCH_BLOGS}_${types.SUCCESS}`:

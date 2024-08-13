@@ -57,10 +57,12 @@ import {
   PENDING,
   ASCENDING,
 } from '../../../utils/constants.json';
-
+import {setUpdatedBlogItem} from '../../../utils';
+import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 function Profile({route}): React.JSX.Element {
   const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
-  const {resetBlogs, fetchBlogs} = useContext(BlogContext);
+  const {resetBlogs, fetchBlogs, updatedBlog, updateBlog} =
+    useContext(BlogContext);
   const {iv_user_id, signOutUser, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -100,12 +102,13 @@ function Profile({route}): React.JSX.Element {
     //   order_type: '',
     // },
   ]);
+  const [beforeBlogId, setBeforeBlogId] = useState('');
   const [blogs, setBlogs] = useState([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [profileLoader, setProfileLoader] = useState(false);
   const [blogLoader, setBlogLoader] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [pageNo, setPageNo] = useState(1);
+  const [pageNo, setPageNo] = useState(0);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
@@ -121,6 +124,20 @@ function Profile({route}): React.JSX.Element {
 
     return refresh;
   }, [navigation]);
+  useEffect(() => {
+    if (updatedBlog) {
+      resetBlogArray(updatedBlog);
+    }
+  }, [updatedBlog]);
+  const resetBlogArray = async (updatedBlog: any) => {
+    const updatedBlogs = await setUpdatedBlogItem(
+      [...blogs],
+      updatedBlog,
+      updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
+    );
+    // alert(JSON.stringify(updatedBlogs[0].like_cnt));
+    setBlogs(updatedBlogs);
+  };
   const getProfile = async () => {
     setProfileLoader(true);
     getProfileInfo?.({
@@ -137,15 +154,21 @@ function Profile({route}): React.JSX.Element {
     setIsNoMoreRecord(true);
   };
 
-  const successCallback = (no_more_record: boolean, res: any) => {
+  const successCallback = (
+    no_more_record: boolean,
+    before_blog_id: number,
+    res: any,
+  ) => {
+    setBeforeBlogId(before_blog_id);
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
     setIsNoMoreRecord(no_more_record);
   };
   const getBlogs = async (page: number = pageNo, type?: string) => {
     setBlogLoader(true);
-
     fetchBlogs?.({
+      before_blog_id:
+        page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
       blogger_id: bloggerId == iv_user_id ? undefined : bloggerId,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
       dt_sort_order: !!type ? type : undefined,
@@ -173,24 +196,22 @@ function Profile({route}): React.JSX.Element {
   const goBack = () => {
     navigation.goBack();
   };
-
   const profileSuccessCallback = res => {
     console.log('usesffect_profileData' + res.user_id);
     setBlogLoader(true);
     setProfileInfo(res);
     setProfileLoader(false);
-    getBlogs?.(1);
+    setPageNo(1);
   };
 
   const goToAddNewPost = () => {
     navigation.navigate('AddPost');
   };
-
   const handleRefresh = () => {
+    setBeforeBlogId('');
     getProfile();
     setRefreshing(true);
     setPageNo(1);
-    getBlogs(1);
     setRefreshing(false);
   };
   const onViewableItemsChanged = useRef(({viewableItems}) => {
@@ -209,7 +230,6 @@ function Profile({route}): React.JSX.Element {
 
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
-    getBlogs(pageNo + 1);
   };
   const EmptyView = () => {
     return (
@@ -230,15 +250,23 @@ function Profile({route}): React.JSX.Element {
     );
   };
   const setTabSelected = (index: string) => {
+    setBlogLoader(true);
     let tabs = [...tabItems];
     tabs.map(item => {
       item.isSelected = false;
     });
     tabs[index].isSelected = true;
-    setBlogs([]);
-    getBlogs?.(1, tabs[index].order_type);
     setTabItems(tabs);
   };
+  useEffect(() => {
+    getBlogs?.(pageNo);
+  }, [pageNo]);
+  useEffect(() => {
+    setBlogLoader(true);
+    let tabs = [...tabItems];
+    let item = tabs.filter((item, index) => item.isSelected)[0];
+    getBlogs?.(1, item.order_type);
+  }, [tabItems]);
   const renderTabItems = ({item, index}) => {
     return item.isSelected ? (
       <SecondaryOutlinedButton
@@ -293,12 +321,25 @@ function Profile({route}): React.JSX.Element {
       />
     );
   };
+  const getListingHeader = () => {
+    return (
+      <View style={styles.subContainer2}>
+        <View style={styles.subContainer1} />
+
+        {profileInfo?.user_id == iv_user_id ? (
+          <UserProfileDetailsView />
+        ) : (
+          <CelebrityProfileDetailsView />
+        )}
+        <TabView />
+      </View>
+    );
+  };
   const BlogListView = () => {
     let data = blogs;
     return (
       <>
         <FlatList
-          data={data}
           style={{
             ...styles.blogListViewContainer,
             backgroundColor: isCelebrity
@@ -307,38 +348,23 @@ function Profile({route}): React.JSX.Element {
               ? COLORS.White
               : COLORS[100],
           }}
+          ListEmptyComponent={!blogLoader && <EmptyView />}
+          ListHeaderComponent={getListingHeader()}
+          ListFooterComponent={!!blogLoader && <LoaderView style={{}} />}
+          data={blogs}
+          overScrollMode="never"
+          onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+          onEndReachedThreshold={0.001}
+          refreshing={refreshing}
+          onRefresh={handleRefresh}
+          renderItem={renderBlogs}
+          ItemSeparatorComponent={<View style={styles.divider} />}
+          keyExtractor={(item, index) => index.toString()}
           onViewableItemsChanged={onViewableItemsChanged.current}
           viewabilityConfig={{
             itemVisiblePercentThreshold: 50, // Trigger when 50% of the item is visible
           }}
-          ItemSeparatorComponent={<View style={styles.divider} />}
-          ListEmptyComponent={
-            !blogLoader && (
-              // &&
-              // iv_user_id == profileInfo?.user_id
-              <EmptyView />
-            )
-          }
-          ListFooterComponent={!!blogLoader && <LoaderView style={{}} />}
-          renderItem={renderBlogs}
         />
-      </>
-    );
-  };
-  const CelebrityProfileView = () => {
-    return (
-      <>
-        <Header
-          title="Celebrity Profile"
-          isTitleCenterAligned={false}
-          isLeftIconEnabled
-          LeftIcon={ArrowBack}
-        />
-        <View style={styles.subContainer3}>
-          <CelebrityProfileDetailsView />
-          <TabView />
-          <BlogListView />
-        </View>
       </>
     );
   };
@@ -361,37 +387,7 @@ function Profile({route}): React.JSX.Element {
       callback: signoutCallback,
     });
   };
-  const UserProfileView = () => {
-    return (
-      <>
-        <Header
-          title="Profile"
-          isTitleCenterAligned={true}
-          isLeftIconEnabled={true}
-          isRightIconEnabled={true}
-          LeftIcon={
-            isCelebrity && profileInfo?.user_id == iv_user_id ? ArrowBack : Menu
-          }
-          containerStyle={styles.headerContainerStyle}
-          PrimaryButtonIcon={Pencil}
-          leftButtonPress={() => {
-            isCelebrity && profileInfo?.user_id == iv_user_id
-              ? goBack?.()
-              : toggleDrawer?.();
-          }}
-          primaryButtonPress={goToEditProfile}
-        />
-        <View style={styles.subContainer2}>
-          <View style={styles.subContainer1} />
-
-          <UserProfileDetailsView />
-          <TabView />
-          <BlogListView />
-        </View>
-      </>
-    );
-  };
-  const navigateToAccounts = (title: string) => {
+  navigateToAccounts = (title: string) => {
     navigation.navigate('AccountsListing', {
       title: title,
       bloggerId: bloggerId,
@@ -503,6 +499,21 @@ function Profile({route}): React.JSX.Element {
   const LoaderView = ({style}) => {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
+  const handleScroll = ({nativeEvent}) => {
+    if (isCloseToBottom(nativeEvent)) {
+      setBlogLoader(true);
+      if (!blogLoader && !isNoMoreRecord) {
+        handleLoadMore();
+      }
+    }
+  };
+  const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+    const paddingToBottom = 20;
+    return (
+      layoutMeasurement.height + contentOffset.y >=
+      contentSize.height - paddingToBottom
+    );
+  };
   return (
     <SafeAreaView
       style={[
@@ -513,20 +524,30 @@ function Profile({route}): React.JSX.Element {
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={COLORS.KPrimary}
       />
-      {!profileLoader ? (
-        <ScrollView
-          overScrollMode="never"
-          onMomentumScrollEnd={!isNoMoreRecord ? handleLoadMore : null}
-          onEndReachedThreshold={0.001}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
-          }>
-          {profileInfo?.user_id == iv_user_id ? (
-            <UserProfileView />
-          ) : (
-            <CelebrityProfileView />
-          )}
-        </ScrollView>
+      {!!profileInfo && !profileLoader ? (
+        <>
+          <Header
+            title="Profile"
+            isTitleCenterAligned={true}
+            isLeftIconEnabled={true}
+            isRightIconEnabled={true}
+            LeftIcon={
+              isCelebrity && profileInfo?.user_id == iv_user_id
+                ? ArrowBack
+                : Menu
+            }
+            containerStyle={styles.headerContainerStyle}
+            PrimaryButtonIcon={Pencil}
+            leftButtonPress={() => {
+              isCelebrity && profileInfo?.user_id == iv_user_id
+                ? goBack?.()
+                : toggleDrawer?.();
+            }}
+            primaryButtonPress={goToEditProfile}
+          />
+
+          {BlogListView()}
+        </>
       ) : (
         <LoaderView style={{flex: 1}} />
       )}

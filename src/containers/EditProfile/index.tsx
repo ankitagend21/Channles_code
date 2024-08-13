@@ -13,9 +13,9 @@ import {
   Platform,
 } from 'react-native';
 import React, {useState, useContext, useEffect} from 'react';
-import ImagePicker from 'react-native-image-crop-picker';
+import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
-import {Blog, AppLoader, Header} from '../../components';
+import {Blog, AppLoader, Header, MediaPickerModal} from '../../components';
 import {
   ArrowBack,
   Microphone,
@@ -23,13 +23,16 @@ import {
   Send,
   Camera,
   ProfileGallery,
+  Pencil,
 } from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-import {UserContext} from '../../../contexts';
+import {LoginContext, UserContext} from '../../../contexts';
+import {getImageFileName} from '../../../utils';
 
 const EditProfile = ({route}) => {
   const {updateProfileInfo, uploadProfilePic, state} = useContext(UserContext);
+  const {iv_user_id} = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
@@ -37,6 +40,7 @@ const EditProfile = ({route}) => {
   const [about, setAbout] = useState('');
   const [profileImgUrl, setProfileImgUrl] = useState('');
   const [profileImageData, setProfileImageData] = useState({});
+  const [isMediaPickerVisible, setMediaPicker] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
@@ -67,37 +71,26 @@ const EditProfile = ({route}) => {
   };
 
   const onClickGallery = () => {
-    ImagePicker.openPicker({
+    launchImageLibrary({
       mediaType: 'photo',
-      compressImageQuality: 0.9,
-      // width: 500,
-      // height: 500,
-      sortOrder: 'none',
-      // includeExif: true,
-      cropperStatusBarColor: 'white',
-      cropperToolbarColor: 'white',
-      cropperActiveWidgetColor: 'white',
-      cropperToolbarWidgetColor: COLORS.KPrimary,
-      cropping: true,
+      quality: 0.9,
     }).then(result => {
-      console.log('selected image-->', result);
-      processImage(result);
+      const fileSize = result?.assets[0].fileSize;
+      if (fileSize >= 20000000) {
+        alert(`Please select a media of size less than 20 MB `);
+      } else processImage(result);
     });
   };
 
   const onClickCamera = () => {
-    ImagePicker.openCamera({
+    launchCamera({
       mediaType: 'photo',
-      compressImageQuality: 0.9,
-      sortOrder: 'none',
-      cropperStatusBarColor: 'white',
-      cropperToolbarColor: 'white',
-      cropperActiveWidgetColor: 'white',
-      cropperToolbarWidgetColor: COLORS.KPrimary,
-      cropping: true,
+      quality: 0.9,
     }).then(result => {
-      console.log('selected image-->', result);
-      processImage(result);
+      const fileSize = result?.assets[0].fileSize;
+      if (fileSize >= 20000000) {
+        alert(`Please select a media of size less than 20 MB `);
+      } else processImage(result);
     });
   };
 
@@ -105,17 +98,16 @@ const EditProfile = ({route}) => {
     if (response?.error) {
       console.log('ImagePicker Error: ', response?.error);
     } else {
-      let fileUri = response?.path;
-      let fileName =
-        Platform.OS === 'ios'
-          ? response.filename
-          : response?.path.split('/')[response.path.split('/').length - 1];
+      let fileUri = item?.uri;
+      let type = item?.type;
+      let fileName = getImageFileName(iv_user_id);
       let data = {
         uri: fileUri,
-        type: response?.mime,
+        type: type,
         fileName: fileName,
         callback: getProfileImgCallback,
       };
+
       console.log('data-->', data);
       setProfileImgUrl(fileUri);
       setProfileImageData(data);
@@ -130,25 +122,39 @@ const EditProfile = ({route}) => {
     }
   };
 
+  const onCloseModal = () => {
+    setMediaPicker(false);
+  };
+  const openMediaPicker = () => {
+    setMediaPicker(true);
+  };
   const UserProfileDetailsView = () => {
     var n = '';
     var abt = '';
     return (
       <View style={styles.profileCotaniner1}>
-        {!!profileImgUrl && profileImgUrl !== '' ? (
-          <Image
-            source={{uri: profileImgUrl}}
-            style={styles.profileImage1}
-            resizeMode="cover"
-          />
-        ) : (
-          <Image
-            source={PNG.BlogPlaceHolder}
-            style={styles.profileImage1}
-            resizeMode="cover"
-          />
-        )}
-        <View style={{marginTop: pixelRatioLayoutSize(10)}}>
+        <View>
+          {!!profileImgUrl && profileImgUrl !== '' ? (
+            <Image
+              source={{uri: profileImgUrl}}
+              style={styles.profileImage1}
+              resizeMode="cover"
+            />
+          ) : (
+            <Image
+              source={PNG.BlogPlaceHolder}
+              style={styles.profileImage1}
+              resizeMode="cover"
+            />
+          )}
+          <TouchableOpacity
+            onPress={openMediaPicker}
+            style={styles.editContainer}>
+            <Pencil />
+          </TouchableOpacity>
+        </View>
+
+        {/* <View style={{marginTop: pixelRatioLayoutSize(10)}}>
           <View style={{flexDirection: 'row'}}>
             <TouchableOpacity
               onPress={onClickCamera}
@@ -161,7 +167,7 @@ const EditProfile = ({route}) => {
               <ProfileGallery height={24} width={24} />
             </TouchableOpacity>
           </View>
-        </View>
+        </View> */}
 
         <View style={styles.contentContainer}>
           <Text style={styles.titleText}>Name</Text>
@@ -225,6 +231,12 @@ const EditProfile = ({route}) => {
       ) : (
         <LoaderView style={{flex: 1}} />
       )}
+      <MediaPickerModal
+        openCamera={onClickCamera}
+        openGallery={onClickGallery}
+        isVisible={isMediaPickerVisible}
+        onCloseModal={onCloseModal}
+      />
     </View>
   );
 };

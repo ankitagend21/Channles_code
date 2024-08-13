@@ -17,7 +17,10 @@ import {
   FOLLOW_REQUEST_BLOG,
   UPLOAD_PIC,
 } from '../utils/commands.json';
-import {PAGINATION_CATEGORY_BLOG_PAGE_SIZE} from '../utils/constants.json';
+import {
+  PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
+  IMAGE_TYPE,
+} from '../utils/constants.json';
 import {appReducer, initialState} from '../reducers/UserReducer';
 import types from '../actions/ActionTypes';
 import {Api, logError} from '../utils';
@@ -140,12 +143,11 @@ export const UserProvider = ({children}: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          const formData = new FormData();
-          formData.append('file', {
+          let file = {
             uri: data.uri,
             name: data.fileName,
             type: data.type,
-          });
+          };
 
           const res = await Api(
             {
@@ -160,7 +162,8 @@ export const UserProvider = ({children}: any) => {
               'Content-Type': 'multipart/form-data',
             },
             true,
-            formData,
+            file,
+            IMAGE_TYPE,
           );
 
           if (!!res && callback !== null) {
@@ -254,7 +257,7 @@ export const UserProvider = ({children}: any) => {
   }, [state]);
 
   return (
-    <UserContext.Provider value={{...myContext, state}}>
+    <UserContext.Provider value={{...myContext, ...state}}>
       {children}
     </UserContext.Provider>
   );

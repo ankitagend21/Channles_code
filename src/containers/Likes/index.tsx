@@ -20,96 +20,18 @@ import {
 import {ArrowBack, PNG, ProfilePlaceholder} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-import {BlogContext} from '../../../contexts';
+import {BlogContext, LoginContext} from '../../../contexts';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
 
 const Likes = ({route}) => {
-  const {fetchBlogActivities, state, followOrUnFollowBlogger} =
+  const {fetchBlogActivities, updatedBlog, followOrUnFollowBlogger} =
     useContext(BlogContext);
+  const {iv_user_id} = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [likesLoader, setLikesLoader] = useState(false);
-  const [likes, setLikes] = useState(
-    [],
-    //   [
-    //   {
-    //     blogger_activity_id: 96046988,
-    //     blogger_id: 65146964,
-    //     blog_id: 24828083,
-    //     activity_type: 'l',
-    //     blogger_display_name: 'Isra',
-    //     profile_folder_name: '2355/',
-    //     creation_date: '2024-07-15 11:27:53.0',
-    //     activity_age: ' Few Seconds ago',
-    //     comments_duration: 0,
-    //     like_cnt: 0,
-    //     follower_cnt: 0,
-    //     following_cnt: 1,
-    //     web_read_cnt: 0,
-    //     dislike_cnt: 0,
-    //     comment_liked: false,
-    //     comment_disliked: false,
-    //     is_follower: false,
-    //     share_comment: '',
-    //     blog_folder_name: '2355/',
-    //     follow_status: 'G',
-    //     public_profile: true,
-    //     category_id: 0,
-    //     activity_date_long: 1721042873000,
-    //   },
-    //   {
-    //     blogger_activity_id: 96046988,
-    //     blogger_id: 65146964,
-    //     blog_id: 24828083,
-    //     activity_type: 'l',
-    //     blogger_display_name: 'Isra',
-    //     profile_folder_name: '2355/',
-    //     creation_date: '2024-07-15 11:27:53.0',
-    //     activity_age: ' Few Seconds ago',
-    //     comments_duration: 0,
-    //     like_cnt: 0,
-    //     follower_cnt: 0,
-    //     following_cnt: 1,
-    //     web_read_cnt: 0,
-    //     dislike_cnt: 0,
-    //     comment_liked: false,
-    //     comment_disliked: false,
-    //     is_follower: false,
-    //     share_comment: '',
-    //     blog_folder_name: '2355/',
-    //     follow_status: 'F',
-    //     public_profile: true,
-    //     category_id: 0,
-    //     activity_date_long: 1721042873000,
-    //   },
-    //   {
-    //     blogger_activity_id: 96046988,
-    //     blogger_id: 65146964,
-    //     blog_id: 24828083,
-    //     activity_type: 'l',
-    //     blogger_display_name: 'Isra',
-    //     profile_folder_name: '2355/',
-    //     creation_date: '2024-07-15 11:27:53.0',
-    //     activity_age: ' Few Seconds ago',
-    //     comments_duration: 0,
-    //     like_cnt: 0,
-    //     follower_cnt: 0,
-    //     following_cnt: 1,
-    //     web_read_cnt: 0,
-    //     dislike_cnt: 0,
-    //     comment_liked: false,
-    //     comment_disliked: false,
-    //     is_follower: false,
-    //     share_comment: '',
-    //     blog_folder_name: '2355/',
-    //     follow_status: 'P',
-    //     public_profile: true,
-    //     category_id: 0,
-    //     activity_date_long: 1721042873000,
-    //   },
-    // ]
-  );
-  const blogItem = route.params.blogItem;
+  const [likes, setLikes] = useState([]);
+  const [blogItem, setBlogItem] = useState(route.params.blogItem);
   const blogIndex = route.params.blogIndex;
   useEffect(() => {
     fetchLikes(1);
@@ -122,7 +44,12 @@ const Likes = ({route}) => {
       callback: successCallback,
     });
   };
-
+  useEffect(() => {
+    if (updatedBlog) {
+      setBlogItem(updatedBlog);
+      fetchLikes(1);
+    }
+  }, [updatedBlog]);
   const successCallback = (res: any) => {
     setLikes(res);
     setLikesLoader(false);
@@ -161,29 +88,30 @@ const Likes = ({route}) => {
             <Text style={[styles.name]}>{item.blogger_display_name}</Text>
           </View>
         </View>
-        {item.follow_state == FOLLOW ? (
-          <SecondaryFilledButton
-            onPress={() => {
-              // followBlogger(
-              //    FOLLOW ,
-              //   item.blogger_id,
-              // )
-            }}
-            buttonContainerStyle={styles.followButtonTitleStyle}
-            title={'Subscribe'}
-          />
-        ) : (
-          <SecondaryOutlinedButton
-            onPress={() => {
-              // followBlogger(
-              //     UNFOLLOW,
-              //   item.blogger_id,
-              // )
-            }}
-            buttonContainerStyle={styles.followButtonStyle}
-            title={'Unsubscribe'}
-          />
-        )}
+        {item.blogger_id != iv_user_id &&
+          (item.follow_state == FOLLOW ? (
+            <SecondaryFilledButton
+              onPress={() => {
+                // followBlogger(
+                //    FOLLOW ,
+                //   item.blogger_id,
+                // )
+              }}
+              buttonContainerStyle={styles.followButtonTitleStyle}
+              title={'Subscribe'}
+            />
+          ) : (
+            <SecondaryOutlinedButton
+              onPress={() => {
+                // followBlogger(
+                //     UNFOLLOW,
+                //   item.blogger_id,
+                // )
+              }}
+              buttonContainerStyle={styles.followButtonStyle}
+              title={'Unsubscribe'}
+            />
+          ))}
       </View>
     );
   };

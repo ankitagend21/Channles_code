@@ -25,11 +25,76 @@ import {
   IMAGE_TYPE,
   AUDIO_TYPE,
 } from '../utils/constants.json';
+import {
+  UPDATE_COMMENT_COUNT,
+  UPDATE_LIKE_COUNT,
+  UPDATE_REPOST_COUNT,
+  UPDATE_COUNT,
+  REMOVE,
+  REPORT,
+  HIDE,
+} from '../utils/blogActionContants.json';
 import DeviceInfo from 'react-native-device-info';
 export const logError = (err: any): void => {
   console.log(err);
 };
+export const setUpdatedBlogItem = async (
+  array: any,
+  blog: object,
+  action?: string,
+) => {
+  /**
+   * Update the blog changes throughout the app
+   */
+  const updatedBlogs = [...array];
+  let blogIndex = updatedBlogs.findIndex(item => item.blog_id == blog.blog_id);
+  switch (action) {
+    case REMOVE:
+    case HIDE:
+    case REPORT:
+      updatedBlogs.splice(blogIndex, 1);
+      return updatedBlogs;
+    case UPDATE_COUNT:
+      updatedBlogs.splice(blogIndex, 1, blog);
+      return updatedBlogs;
+    case UPDATE_COMMENT_COUNT:
+      updatedBlogs[blogIndex].comment_cnt++;
+      return updatedBlogs;
+    case UPDATE_REPOST_COUNT:
+      updatedBlogs[blogIndex].repost_cnt++;
+      return updatedBlogs;
+    case UPDATE_LIKE_COUNT:
+      isLiked
+        ? updatedBlogs[blogIndex].like_cnt++
+        : updatedBlogs[blogIndex].like_cnt--;
+      return updatedBlogs;
 
+    default:
+      break;
+  }
+  if (remove) {
+    updatedBlogs.splice(j, 1);
+  } else updatedBlogs.splice(j, 1, value);
+  setBlogs(updatedBlogs);
+};
+export const getImageFileName = iv_user_id => {
+  /**
+   * img_ivuserid_timestamp
+   */
+  return `img_${iv_user_id}_${Math.floor(Date.now() / 1000)}.png`;
+};
+export const getVideoFileName = iv_user_id => {
+  /**
+   * vid_ivuserid_timestamp
+   */
+  return `vid_${iv_user_id}_${Math.floor(Date.now() / 1000)}.mp4`;
+};
+export const getAudioFileName = iv_user_id => {
+  /**
+   * aud_ivuserid_timestamp
+   */
+  return `aud_${iv_user_id}_${Math.floor(Date.now() / 1000)}.iv`;
+};
 export const Api = (
   // url: string,
   // method: string,
