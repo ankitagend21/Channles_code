@@ -73,10 +73,11 @@ const Home = () => {
   const reloadBlogs = (page = pageNo) => {
     console.log('reloadBlogs');
     setBlogLoader(true);
-    fetchBlogs?.({
+     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
-      before_blog_id: beforeBlogId ? beforeBlogId : undefined,
+      before_blog_id:
+        page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
       errorCallback: blogFetchErrorCallback,
       callback: successCallback,
     });
@@ -107,6 +108,7 @@ const Home = () => {
     });
   };
   const handleRefresh = () => {
+    setBeforeBlogId('');
     setRefreshing(true);
     setPageNo(1);
     reloadBlogs(1, true);

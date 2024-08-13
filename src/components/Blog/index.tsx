@@ -229,6 +229,15 @@ const Blog: React.FC<BlogProps> = ({
       .toString()
       .padStart(2, '0')}`;
   };
+
+  const getLikesCount = () => {
+    let c = blogItem.like_cnt - blogItem?.recent_likers?.length;
+    if (c > 0) return `& {}  others`;
+    return ``;
+  };
+  const getUserName = () => {
+    return blogItem?.recent_likers?.[0]?.display_name;
+  };
   let jsonContent =
     blogItem?.msg_content_type != TEXT_TYPE &&
     blogItem?.msg_content_type != AUDIO_TYPE
@@ -420,24 +429,26 @@ const Blog: React.FC<BlogProps> = ({
         <Text style={[styles.time]}>{timeSince(blogItem?.msg_dt)}</Text>
       </View>
       <View style={styles.detailsContainer}>
-        {blogItem.like_cnt > 0 && (
+        {blogItem?.recent_likers?.length > 0 && (
           <TouchableOpacity
             onPress={navigateToLikes}
             style={styles.likesGroupContainer}>
-            {blogItem?.likes_group?.map((item, index) => {
-              return (
+            {blogItem?.recent_likers?.map((item, index) => {
+              return item?.profile_uri ? (
                 <Image
-                  source={
-                    blogItem?.profile_picture_thumbnail_URI
-                      ? {uri: blogItem?.profile_picture_thumbnail_URI}
-                      : PNG.BlogPlaceHolder
-                  }
+                  source={{uri: item?.profile_uri}}
                   style={styles.likesGroupImageStyle}
+                />
+              ) : (
+                <ProfilePlaceholder
+                  height={pixelRatioLayoutSize(22)}
+                  width={pixelRatioLayoutSize(22)}
+                  style={{marginRight: -5}}
                 />
               );
             })}
             <Text style={[styles.likes, styles.likedGroupCount]}>
-              {'Liked by Hima.chan & 399 others'}
+              {`Liked by ${getUserName()} ${getLikesCount()}`}
             </Text>
           </TouchableOpacity>
         )}

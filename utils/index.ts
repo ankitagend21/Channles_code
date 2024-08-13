@@ -86,7 +86,14 @@ export const Api = (
       options = {...options, body: formData};
     }
     const url = `${STAGING_URL}`;
-    console.log('url---> ', url, ' body--> ', JSON.stringify(apiBody));
+    console.log(
+      'url---> ',
+      url,
+      ' body--> ',
+      JSON.stringify(apiBody),
+      ' formadtaa--> ',
+      JSON.stringify(formData),
+    );
     try {
       const response = await fetch(url, options);
       const json = await response.json();
