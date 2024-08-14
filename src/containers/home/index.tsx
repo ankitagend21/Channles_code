@@ -98,7 +98,6 @@ const Home = () => {
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-    // alert(JSON.stringify(updatedBlogs[0].like_cnt));
     setBlogs(updatedBlogs);
   };
   const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
@@ -120,7 +119,6 @@ const Home = () => {
     setIsNoMoreRecord(true);
   };
   const reloadBlogs = (page = pageNo) => {
-    
     setBlogLoader(true);
     fetchBlogs?.({
       // page_no: page,

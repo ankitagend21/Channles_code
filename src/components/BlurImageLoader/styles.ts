@@ -7,7 +7,7 @@ export default StyleSheet.create({
     right: 0,
     bottom: 0,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    opacity:0.4,
+    opacity:0.8,
     justifyContent: 'center',
     alignItems: 'center',
   },

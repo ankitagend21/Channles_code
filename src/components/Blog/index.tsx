@@ -117,7 +117,8 @@ const Blog: React.FC<BlogProps> = ({
   };
 
   const successCallback = () => {
-    blogItem?.is_self_liked ? resetLike() : animateLike();
+    // resetLike()
+    animateLike();
   };
   const shareBlog = () => {
     createBlogActivities({
@@ -238,12 +239,11 @@ const Blog: React.FC<BlogProps> = ({
       .padStart(2, '0')}`;
   };
   const scaleValue = new Animated.Value(1);
-
   const animateLike = () => {
     Animated.sequence([
       Animated.timing(scaleValue, {
-        toValue: 2,
-        duration: 30,
+        toValue: 1.5,
+        duration: 10,
         useNativeDriver: true,
       }),
       Animated.spring(scaleValue, {
@@ -261,9 +261,7 @@ const Blog: React.FC<BlogProps> = ({
     newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
     updateBlog(newBlogItem);
   };
-  const heartStyle = {
-    transform: [{scale: scaleValue}],
-  };
+
   const getLikesCount = () => {
     let c = blogItem.like_cnt - blogItem?.recent_likers?.length;
     if (c > 0) return `& {}  others`;
@@ -274,15 +272,20 @@ const Blog: React.FC<BlogProps> = ({
     let id = blogItem?.recent_likers?.[0]?.blogger_id;
     return id == iv_user_id ? 'You' : name;
   };
+
+  const heartStyle = {
+    transform: [{scale: scaleValue}],
+  };
   let jsonContent =
-    blogItem?.msg_content_type != TEXT_TYPE &&
-    blogItem?.msg_content_type != AUDIO_TYPE
+    blogItem?.msg_content_type == VIDEO_TYPE ||
+    blogItem?.msg_content_type == IMAGE_TYPE
       ? JSON.parse(blogItem?.msg_content)
       : null;
 
   return (
     <View style={[styles.container, containerStyle]}>
-      {blogItem?.msg_content_type == IMAGE_TYPE && jsonContent.img[0].url ? (
+      {blogItem?.msg_content_type == IMAGE_TYPE &&
+      jsonContent?.img?.[0]?.url ? (
         <BlurImageLoader
           source={
             jsonContent.img?.[0]?.url
@@ -291,20 +294,11 @@ const Blog: React.FC<BlogProps> = ({
           }
           style={styles.imageStyle}
         />
-      ) : // <Image
-      //   source={
-      //     jsonContent.img?.[0]?.url
-      //       ? {uri: jsonContent.img?.[0]?.url}
-      //       : PNG.BlogPlaceHolder
-      //   }
-      //   style={styles.imageStyle}
-      //   resizeMode="cover"
-      // />
-      blogItem?.msg_content_type == TEXT_TYPE ? (
+      ) : blogItem?.msg_content_type == TEXT_TYPE ? (
         <View style={[styles.textBlogContainer]}>
           <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
         </View>
-      ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent.vid_p ? (
+      ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
         <Video
           paused={playingIndex !== blogIndex}
           source={{

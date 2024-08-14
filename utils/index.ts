@@ -47,7 +47,7 @@ export const setUpdatedBlogItem = async (
    * Update the blog changes throughout the app
    */
   const updatedBlogs = [...array];
-  let blogIndex = updatedBlogs.findIndex(item => item.blog_id == blog.blog_id);
+  let blogIndex = updatedBlogs.findIndex(item => item.msg_id == blog.msg_id);
   switch (action) {
     case REMOVE:
     case HIDE:
