@@ -316,6 +316,7 @@ const Blog: React.FC<BlogProps> = ({
           <BlogPlayer
             key={blogIndex}
             item={blogItem}
+            
             // containerStyle={{
             //   width: '100%',
             // }}

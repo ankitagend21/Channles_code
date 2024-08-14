@@ -12,6 +12,7 @@ import AccountSettings from './AccountSettings';
 import AccountsListing from './AccountsListing';
 import SocialSharing from './SocialSharing';
 import PushNotifications from './PushNotifications';
+import Intro from './Intro';
 
 export {
   SplashScreen,
@@ -28,4 +29,5 @@ export {
   AccountsListing,
   SocialSharing,
   PushNotifications,
+  Intro,
 };

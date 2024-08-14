@@ -57,6 +57,7 @@ export {default as TwitterLogo} from '../assets/icons/drawer/ss_twitter.svg';
 export {default as PlayerPause} from '../assets/icons/comments/pause.svg';
 export {default as Alert} from '../assets/icons/alert.svg';
 export {default as AddPlaceholder} from '../assets/img/add_placeholder.svg';
+export {default as IntroBg} from '../assets/img/intro_bg.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

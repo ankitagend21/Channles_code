@@ -5,6 +5,7 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {
   LoginScreen,
   SplashScreen,
+  Intro,
   AddPostScreen,
   ForgotPasswordScreen,
   HomeScreen,
@@ -32,6 +33,11 @@ const Navigation = () => {
         options={{headerShown: false}}
         name="Splash"
         component={SplashScreen}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="Intro"
+        component={Intro}
       />
       <Stack.Screen
         options={{headerShown: false}}
