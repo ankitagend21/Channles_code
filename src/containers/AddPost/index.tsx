@@ -60,7 +60,7 @@ import {
   getImageFileName,
   getVideoFileName,
 } from '../../../utils';
-import CommentPlayer from '../../components/AudioPlayer';
+import AudioPlayer from '../../components';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -360,10 +360,10 @@ function AddPost({route}): React.JSX.Element {
           </ScrollView>
           {isAudioAdded && !!postAudioData && (
             <View style={styles.playerContainer}>
-              <CommentPlayer
+              <AudioPlayer
                 fromCreate={true}
                 item={postAudioData}
-                key={postAudioData.name}
+                key={postAudioData.fileName}
               />
             </View>
           )}

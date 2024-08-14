@@ -17,6 +17,7 @@ import {
 import {
   COMMENT_TYPE,
   LIKE_TYPE,
+  AUDIO_TYPE,
   PAGINATION_BLOG_PAGE_SIZE,
 } from '../utils/constants.json';
 import {appReducer, initialState} from '../reducers/BlogReducer';
@@ -144,21 +145,22 @@ export const BlogProvider = ({children}: any) => {
         // dispatch({type: `${types.FETCH_BLOGS}_${types.SUCCESS}`, value: data});
       },
       createBlogActivities: async (data: any) => {
-        delete data.loginState;
-
         let callback = data?.callback;
         delete data.callback;
 
-        let formData = new FormData();
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
+
+        let file = null;
         if (data.file) {
-          formData.append('file', {
+          file = {
             uri: data.file?.uri,
             name: data.file?.fileName,
             type: data.file?.type,
-          });
+          };
         }
         try {
-          const res = data.file
+          const res = file
             ? await Api(
                 {
                   cmd: BLOG_ACTIVITY,
@@ -173,8 +175,9 @@ export const BlogProvider = ({children}: any) => {
                   'Content-Type': 'multipart/form-data',
                   emoji: true,
                 },
-                // true,
-                // formData,
+                true,
+                file,
+                AUDIO_TYPE,
               )
             : await Api(
                 {
@@ -197,6 +200,7 @@ export const BlogProvider = ({children}: any) => {
             }
           }
         } catch (error) {
+          errorCallback?.();
           // logError(error);
           console.log('Signing in with datkkka:', error);
         }

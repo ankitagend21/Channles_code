@@ -7,6 +7,11 @@ import {
 } from '../../../utils/theme';
 
 export const styles = StyleSheet.create({
+  playerContainer: {
+    ...STYLES.flexRow,
+    marginTop: -pixelRatioLayoutSize(14),
+    marginRight: pixelRatioLayoutSize(8),
+  },
   modalContainer: {
     backgroundColor: COLORS.White,
     borderTopLeftRadius: 4,

@@ -22,6 +22,7 @@ import React, {
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {
   AppLoader,
+  AudioPlayer,
   AudioRecordModal,
   Blog,
   CommentsComponent,
@@ -66,6 +67,7 @@ import AudioRecorderPlayer, {
 } from 'react-native-audio-recorder-player';
 import RNFetchBlob from 'rn-fetch-blob';
 import {BlogContext} from '../../../contexts';
+import CommentPlayer from '../../components/AudioPlayer';
 
 const Comments = ({route}) => {
   const {profileData, getProfileInfo} = useContext(UserContext);
@@ -133,7 +135,7 @@ const Comments = ({route}) => {
   useEffect(() => {
     setProfileInfo(profileData);
   }, [profileData]);
-  const createComment = file => {
+  const createComment = () => {
     setIsCreatingComment(true);
     let data = {
       type: COMMENT_TYPE,
@@ -141,14 +143,15 @@ const Comments = ({route}) => {
       blog_id: blogItem?.msg_id,
       comment_type: TEXT_TYPE,
       callback: successCallback,
+      errorCallback: errorCallback,
     };
-    if (file) {
+    if (audioFile) {
       data = {
         ...data,
         comment_type: AUDIO_TYPE,
-        file: file,
+        file: audioFile,
         comment_type: AUDIO_TYPE,
-        duration: 3,
+        // duration: 3,
         msg_format: 'opus',
       };
     }
@@ -162,6 +165,9 @@ const Comments = ({route}) => {
     blogItem.comment_cnt++;
     setBlogItem(blogItem);
     updateBlog(blogItem);
+  };
+  const errorCallback = (error) => {
+    setIsCreatingComment(false);
   };
   const renderReplyItem = ({item}) => {
     return (
@@ -177,9 +183,6 @@ const Comments = ({route}) => {
   const keyExtractor = (item: CommentInterface) => item.id;
 
   const onCloseModal = () => {
-    setRecordTime('00:00');
-    setRecording(false);
-    setRecordingPaused(false);
     setRecordModalVisible(false);
   };
   const EmptyView = () => {
@@ -320,6 +323,7 @@ const Comments = ({route}) => {
   }) => {
     return <CommentsComponent comment={item} blogItem={blogItem} />;
   };
+
   return (
     <View style={styles.container}>
       <StatusBar
@@ -388,14 +392,23 @@ const Comments = ({route}) => {
           />
         </View>
       </ScrollView>
-      <View style={styles.bottomContainer}>
-        <FlatList
-          horizontal
-          data={replies}
-          renderItem={renderReplyItem}
-          style={styles.repliesListContainer}
-          ListFooterComponent={<View style={styles.repliesFooter} />}
-        />
+      <View
+        style={[
+          styles.bottomContainer,
+          {
+            height: !!audioFile ? undefined : pixelRatioLayoutSize(123),
+            backgroundColor: !!audioFile ? COLORS.White : COLORS.WhiteSmoke1,
+          },
+        ]}>
+        {!audioFile && (
+          <FlatList
+            horizontal
+            data={replies}
+            renderItem={renderReplyItem}
+            style={styles.repliesListContainer}
+            ListFooterComponent={<View style={styles.repliesFooter} />}
+          />
+        )}
         <View style={styles.profileDetailsContainer1}>
           {profileInfo?.profile_pic_uri ? (
             <Image
@@ -415,27 +428,44 @@ const Comments = ({route}) => {
               />
             </View>
           )}
-          <View style={styles.inputContainer}>
-            <TextInput
-              editable={!isCreatingComment}
-              value={reply}
-              placeholder="Add a comment"
-              placeholderTextColor={COLORS[700]}
-              onChangeText={value => {
-                setReply(value);
-              }}
-              style={styles.inputStyle}
-            />
-            <TouchableOpacity
-              onPress={() => {
-                setRecordModalVisible(true);
-              }}>
-              <Microphone color={COLORS.Black} />
-            </TouchableOpacity>
-          </View>
+          {!audioFile && (
+            <View style={styles.inputContainer}>
+              <TextInput
+                editable={!isCreatingComment}
+                value={reply}
+                placeholder="Add a comment"
+                placeholderTextColor={COLORS[700]}
+                onChangeText={value => {
+                  setReply(value);
+                }}
+                style={styles.inputStyle}
+              />
+              <TouchableOpacity
+                onPress={() => {
+                  setRecordModalVisible(true);
+                }}>
+                <Microphone color={COLORS.Black} />
+              </TouchableOpacity>
+            </View>
+          )}
+          {!!audioFile && (
+            <View style={styles.playerContainer}>
+              <AudioPlayer
+                fromCreate={true}
+                item={audioFile}
+                key={audioFile.fileName}
+              />
+              {/* <TouchableOpacity
+                onPress={() => {
+                  setRecordModalVisible(true);
+                }}>
+                <Microphone color={COLORS.Black} />
+              </TouchableOpacity> */}
+            </View>
+          )}
           <TouchableOpacity
             disabled={isCreatingComment}
-            onPress={() => createComment(null)}
+            onPress={() => createComment()}
             style={[
               styles.sendButtonCotnainer,
               {opacity: isCreatingComment ? 0.4 : 1},
@@ -448,7 +478,9 @@ const Comments = ({route}) => {
       <AudioRecordModal
         recordModalVisible={recordModalVisible}
         onCloseModal={onCloseModal}
-        setAudioFile={setAudioFile}
+        setAudioFile={file => {
+          setAudioFile(file);
+        }}
       />
       {/* <Modal
         animationIn="slideInUp"

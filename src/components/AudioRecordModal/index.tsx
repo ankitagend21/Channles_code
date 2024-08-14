@@ -151,7 +151,7 @@ const Index = ({
     setAudioFile(file);
     onCloseModal();
     // createComment(file);
-    const msg = await audioRecorderPlayer.startPlayer(file.uri);
+    // const msg = await audioRecorderPlayer.startPlayer(file.uri);
   }, []);
   return (
     <Modal
