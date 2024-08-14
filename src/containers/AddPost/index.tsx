@@ -60,10 +60,11 @@ import {
   getImageFileName,
   getVideoFileName,
 } from '../../../utils';
+import CommentPlayer from '../../components/AudioPlayer';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const {postTextBlog, postImageBlog, postVideoBlog} =
+  const {postTextBlog, postImageBlog, postVideoBlog, postAudioBlog} =
     useContext(CreateBlogContext);
   const {iv_user_id} = useContext(LoginContext);
   const navigation = useNavigation();
@@ -75,8 +76,10 @@ function AddPost({route}): React.JSX.Element {
   const [postVideoUrl, setPostVideoUrl] = useState('');
   const [isImageAdded, setIsImageAdded] = useState(false);
   const [isVideoAdded, setIsVideoAdded] = useState(false);
+  const [isAudioAdded, setIsAudioAdded] = useState(false);
   const [postImageData, setPostImageData] = useState({});
   const [postVideoData, setPostVideoData] = useState({});
+  const [postAudioData, setPostAudioData] = useState({});
   const [thumbnailData, setThumbnailData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
@@ -87,6 +90,8 @@ function AddPost({route}): React.JSX.Element {
       postImage();
     } else if (isVideoAdded) {
       postVideo();
+    } else if (isAudioAdded) {
+      postAudio();
     } else if (postMesage !== '') {
       postText();
     }
@@ -128,6 +133,18 @@ function AddPost({route}): React.JSX.Element {
 
     console.log('postVideo data-->', data);
     postVideoBlog(data);
+  };
+  const postAudio = () => {
+    setIsLoading(true);
+    let data = {
+      annotation: postMesage,
+      ...postAudioData,
+      callback: getPostCallback,
+      errorCallback: getPostErrorCallback,
+    };
+
+    console.log('postVideo data-->', data);
+    postAudioBlog(data);
   };
 
   const getPostErrorCallback = async (imgRes: any) => {
@@ -188,9 +205,13 @@ function AddPost({route}): React.JSX.Element {
   };
 
   const processImage = async (response: any) => {
+    setIsAudioAdded(false);
+    setPostAudioData('');
+
     setPostImageUrl('');
     setPostImageData('');
     setIsImageAdded(false);
+
     setIsVideoAdded(false);
     setPostVideoUrl('');
     setPostVideoData('');
@@ -202,9 +223,7 @@ function AddPost({route}): React.JSX.Element {
     } else {
       let fileUri = item?.uri;
       let type = item?.type;
-      let fileName = type?.includes('audio')
-        ? getAudioFileName(iv_user_id)
-        : type?.includes('video')
+      let fileName = type?.includes('video')
         ? getVideoFileName(iv_user_id)
         : getImageFileName(iv_user_id);
       let data = {
@@ -271,13 +290,13 @@ function AddPost({route}): React.JSX.Element {
   };
 
   const onCloseModal = () => {
-    setRecordModalVisible(!recordModalVisible);
+    setRecordModalVisible(false);
   };
 
   const onClosePickerModal = () => {
     setPickerModal(!pickerModalVisible);
   };
-
+  console.log(JSON.stringify(postAudioData), isAudioAdded + ' ');
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -308,28 +327,30 @@ function AddPost({route}): React.JSX.Element {
                   {postMesage !== '' ? postMesage : 'Type here....'}
                 </Text>
               </View>
-              <View style={styles.mediaContainer}>
-                {isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
-                  <Image
-                    source={{uri: postImageUrl}}
-                    style={styles.imageContainer}
-                    resizeMode="cover"
-                  />
-                ) : isVideoAdded && !!postVideoUrl && postVideoUrl !== '' ? (
-                  <Video
-                    paused={true}
-                    source={{
-                      uri: postVideoUrl,
-                    }}
-                    // muted={isMuted}
-                    resizeMode="cover"
-                    style={styles.imageContainer}
-                    controls={true}
-                  />
-                ) : (
-                  <AddPlaceholder style={styles.addPlaceholder} />
-                )}
-              </View>
+              {!(isAudioAdded && !!postAudioData) && (
+                <View style={styles.mediaContainer}>
+                  {isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
+                    <Image
+                      source={{uri: postImageUrl}}
+                      style={styles.imageContainer}
+                      resizeMode="cover"
+                    />
+                  ) : isVideoAdded && !!postVideoUrl && postVideoUrl !== '' ? (
+                    <Video
+                      paused={true}
+                      source={{
+                        uri: postVideoUrl,
+                      }}
+                      // muted={isMuted}
+                      resizeMode="cover"
+                      style={styles.imageContainer}
+                      controls={true}
+                    />
+                  ) : (
+                    <AddPlaceholder style={styles.addPlaceholder} />
+                  )}
+                </View>
+              )}
               {/* <View style={styles.mediaListContainer}>
               <TouchableOpacity onPress={onClickCamera} style={styles.cameraButton}>
                 <Camera height={24} width={25} />
@@ -337,7 +358,15 @@ function AddPost({route}): React.JSX.Element {
             </View> */}
             </View>
           </ScrollView>
-
+          {isAudioAdded && !!postAudioData && (
+            <View style={styles.playerContainer}>
+              <CommentPlayer
+                fromCreate={true}
+                item={postAudioData}
+                key={postAudioData.name}
+              />
+            </View>
+          )}
           <View style={styles.textInputContainer}>
             <TouchableOpacity
               style={styles.menuAnchorContainer}
@@ -382,6 +411,18 @@ function AddPost({route}): React.JSX.Element {
       <AudioRecordModal
         recordModalVisible={recordModalVisible}
         onCloseModal={onCloseModal}
+        setAudioFile={file => {
+          setPostImageUrl('');
+          setPostImageData('');
+          setIsImageAdded(false);
+
+          setIsVideoAdded(false);
+          setPostVideoUrl('');
+          setPostVideoData('');
+
+          setPostAudioData(file);
+          setIsAudioAdded(!!file ? true : false);
+        }}
       />
       <MediaPickerModal
         openCamera={onClickCamera}

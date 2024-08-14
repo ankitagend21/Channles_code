@@ -17,7 +17,7 @@ const url = 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3';
 const url2 = 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3';
 const url3 = 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3';
 
-const CommentPlayer = ({item, key}) => {
+const CommentPlayer = ({item, key, fromCreate}) => {
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
   let meteringEnabled = true;
@@ -87,16 +87,22 @@ const CommentPlayer = ({item, key}) => {
     }
     try {
       setPlaying(true);
-
       let duraiton = await TrackPlayer.getDuration();
       // Add a track to the queue
-      await TrackPlayer.add({
-        id: item.blogger_activity_id,
-        url: item.blog_comment_vbc_uri,
-        title: item.blog_comment_vbc_uri,
-        // artist: 'Track Artist',
-        // artwork: require('track.png'),
-      });
+      if (fromCreate) {
+        await TrackPlayer.add({
+          id: item.name,
+          url: item.uri,
+          title: item.name,
+        });
+      } else
+        await TrackPlayer.add({
+          id: item.blogger_activity_id,
+          url: item.blog_comment_vbc_uri,
+          title: item.blog_comment_vbc_uri,
+          // artist: 'Track Artist',
+          // artwork: require('track.png'),
+        });
 
       // Start playing it
       await TrackPlayer.play();
@@ -130,8 +136,8 @@ const CommentPlayer = ({item, key}) => {
         )}
       </TouchableOpacity>
       <View style={styles.playbackContainer}>
-        {/* <View style={styles.playbackBackground} /> */}
-        <View style={styles.wave}>
+        <View style={styles.playbackBackground} />
+        {/* <View style={styles.wave}>
           {metering.map((db, index) => (
             <View
               style={[
@@ -146,15 +152,15 @@ const CommentPlayer = ({item, key}) => {
               ]}
             />
           ))}
-        </View>
-        {/* <View
+        </View> */}
+        <View
           style={[
             styles.playbackIndicator,
             {
               left: `${progress * 100}%`,
             },
           ]}
-        /> */}
+        />
       </View>
       <TouchableOpacity
         onPress={async () => {

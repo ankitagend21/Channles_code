@@ -195,7 +195,8 @@ export const CreateBlogProvider = ({children}: any) => {
               cmd: SEND_VOICE_BLOG,
               iv_user_id: iv_user_id,
               user_secure_key: user_secure_key,
-
+              
+              msg_format: 'opus',
               msg_type: 'a',
               type: 'vb',
               contact_ids: [
@@ -214,7 +215,7 @@ export const CreateBlogProvider = ({children}: any) => {
             },
             true,
             file,
-            VIDEO_TYPE,
+            AUDIO_TYPE,
           );
 
           if (!!res && callback !== null) {

@@ -31,7 +31,9 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     borderWidth: 1,
     borderColor: COLORS[200],
-    padding: pixelRatioLayoutSize(12),
+    // padding: pixelRatioLayoutSize(12),
+    height: pixelRatioLayoutSize(40),
+    width: pixelRatioLayoutSize(40),
   },
   speedContollerContainer1: {
     ...STYLES.alignCenterBoth,

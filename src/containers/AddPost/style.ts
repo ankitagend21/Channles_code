@@ -7,6 +7,11 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  playerContainer: {
+    alignSelf: 'center',
+    position: 'absolute',
+    bottom: pixelRatioLayoutSize(89),
+  },
   container: {flex: 1, backgroundColor: COLORS.White},
   menuAnchorContainer: {
     alignSelf: 'center',
