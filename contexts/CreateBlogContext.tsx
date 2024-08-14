@@ -139,6 +139,11 @@ export const CreateBlogProvider = ({children}: any) => {
           delete data.callback;
 
           let file = {uri: data.uri, name: data.fileName, type: data.type};
+          let thumbnail = {
+            uri: data.thumbnail.uri,
+            name: data.thumbnail.fileName,
+            type: data.thumbnail.type,
+          };
 
           const res = await Api(
             {
@@ -165,6 +170,7 @@ export const CreateBlogProvider = ({children}: any) => {
             true,
             file,
             VIDEO_TYPE,
+            thumbnail,
           );
 
           if (!!res && callback !== null) {

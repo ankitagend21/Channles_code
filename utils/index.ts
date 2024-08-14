@@ -104,6 +104,7 @@ export const Api = (
   isFormdata?: boolean,
   file?: object,
   file_type?: string,
+  thumbnail?: object,
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
     let options: RequestInit = {
@@ -141,11 +142,14 @@ export const Api = (
       formData.append('data', JSON.stringify(apiBody));
 
       if (isFormdata && file) {
-        file_type == IMAGE_TYPE
-          ? formData.append('image_file', file)
-          : file_type == VIDEO_TYPE
-          ? formData.append('video_file', file)
-          : file_type == AUDIO_TYPE && formData.append('audio_file', file);
+        if (file_type == IMAGE_TYPE) {
+          formData.append('image_file', file);
+        } else if (file_type == VIDEO_TYPE) {
+          formData.append('video_file', file);
+          formData.append('image_file', thumbnail);
+        } else if (file_type == AUDIO_TYPE) {
+          formData.append('audio_file', file);
+        }
       }
 
       options = {...options, body: formData};

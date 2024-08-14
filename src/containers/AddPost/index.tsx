@@ -26,6 +26,7 @@ import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import {useNavigation} from '@react-navigation/native';
 import Video from 'react-native-video';
 import Modal from 'react-native-modal';
+import {createThumbnail} from 'react-native-create-thumbnail';
 import {
   COLORS,
   FONTS,
@@ -76,6 +77,7 @@ function AddPost({route}): React.JSX.Element {
   const [isVideoAdded, setIsVideoAdded] = useState(false);
   const [postImageData, setPostImageData] = useState({});
   const [postVideoData, setPostVideoData] = useState({});
+  const [thumbnailData, setThumbnailData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [pickerModalVisible, setPickerModal] = useState(false);
@@ -118,6 +120,7 @@ function AddPost({route}): React.JSX.Element {
     setIsLoading(true);
     let data = {
       annotation: postMesage,
+      thumbnail: thumbnailData,
       ...postVideoData,
       callback: getPostCallback,
       errorCallback: getPostErrorCallback,
@@ -211,6 +214,21 @@ function AddPost({route}): React.JSX.Element {
       };
       console.log('data-->', data);
       if (data.type?.includes('video')) {
+        await createThumbnail({
+          url: fileUri,
+          timeStamp: 10000,
+        })
+          .then(response => {
+            let thumbnail = {
+              uri: response.path,
+              type: 'image/png',
+              fileName: getImageFileName(iv_user_id),
+            };
+            setThumbnailData(thumbnail);
+            console.log(thumbnail);
+          })
+          .catch(err => console.log({err}));
+
         setIsVideoAdded(true);
         setPostVideoUrl(fileUri);
         setPostVideoData(data);

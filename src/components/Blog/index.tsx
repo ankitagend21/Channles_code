@@ -279,7 +279,7 @@ const Blog: React.FC<BlogProps> = ({
     blogItem?.msg_content_type != AUDIO_TYPE
       ? JSON.parse(blogItem?.msg_content)
       : null;
-  console.log(unMutedIndex + ' ' + playingIndex);
+
   return (
     <View style={[styles.container, containerStyle]}>
       {blogItem?.msg_content_type == IMAGE_TYPE && jsonContent.img[0].url ? (
@@ -304,11 +304,11 @@ const Blog: React.FC<BlogProps> = ({
         <View style={[styles.textBlogContainer]}>
           <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
         </View>
-      ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent.img[0].url ? (
+      ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent.vid_p ? (
         <Video
           paused={playingIndex !== blogIndex}
           source={{
-            uri: jsonContent.img[0].url,
+            uri: jsonContent.vid_p,
             // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
             // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
           }}

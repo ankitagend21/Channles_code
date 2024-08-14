@@ -120,7 +120,7 @@ const Home = () => {
     setIsNoMoreRecord(true);
   };
   const reloadBlogs = (page = pageNo) => {
-    console.log('reloadBlogs');
+    
     setBlogLoader(true);
     fetchBlogs?.({
       // page_no: page,
@@ -172,27 +172,27 @@ const Home = () => {
         onGestureEvent={onGestureEvent}
         onHandlerStateChange={onHandlerStateChange}>
         <Animated.FlatList style={[styles.container, {transform: [{translateX}]}]}> */}
-          <FlatList
-            nestedScrollEnabled
-            data={blogs}
-            overScrollMode="never"
-            onEndReached={!isNoMoreRecord ? handleLoadMore : null}
-            onEndReachedThreshold={0.001}
-            refreshing={refreshing}
-            onRefresh={handleRefresh}
-            renderItem={renderBlogs}
-            ItemSeparatorComponent={<View style={styles.divider} />}
-            style={[styles.listContainerStyle]}
-            keyExtractor={(item, index) => index.toString()}
-            onViewableItemsChanged={onViewableItemsChanged.current}
-            viewabilityConfig={{
-              itemVisiblePercentThreshold: 50, // Trigger when 50% of the item is visible
-            }}
-            ListFooterComponent={
-              blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
-            }
-          />
-        {/* </Animated.FlatList>
+      <FlatList
+        nestedScrollEnabled
+        data={blogs}
+        overScrollMode="never"
+        onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+        onEndReachedThreshold={0.001}
+        refreshing={refreshing}
+        onRefresh={handleRefresh}
+        renderItem={renderBlogs}
+        ItemSeparatorComponent={<View style={styles.divider} />}
+        style={[styles.listContainerStyle]}
+        keyExtractor={(item, index) => index.toString()}
+        onViewableItemsChanged={onViewableItemsChanged.current}
+        viewabilityConfig={{
+          itemVisiblePercentThreshold: 50, // Trigger when 50% of the item is visible
+        }}
+        ListFooterComponent={
+          blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
+        }
+      />
+      {/* </Animated.FlatList>
       </PanGestureHandler> */}
       <TouchableOpacity
         onPress={goToAddNewPost}
