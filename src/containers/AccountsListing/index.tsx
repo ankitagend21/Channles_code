@@ -55,8 +55,8 @@ const Accounts = ({route}) => {
     setIsNoMoreRecord(true);
   };
   const handleLoadMore = () => {
-    // setPageNo(pageNo + 1);
-    // fetchAccounts(pageNo + 1);
+    setPageNo(pageNo + 1);
+    fetchAccounts(pageNo + 1);
   };
 
   const handleRefresh = () => {
