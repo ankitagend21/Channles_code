@@ -9,7 +9,6 @@ import {
   ViewStyle,
   Platform,
   Appearance,
-  Animated,
 } from 'react-native';
 import styles from './styles';
 import {
@@ -43,6 +42,12 @@ import {
 import {AppConfirmationModal, AppMessageModal} from '..';
 import Video from 'react-native-video';
 import {BlogContext, LoginContext} from '../../../contexts';
+import Animated, {
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -65,6 +70,8 @@ const Blog: React.FC<BlogProps> = ({
   playingIndex,
   setUnMutedIndex,
 }) => {
+  const navigation = useNavigation();
+  const scale = useSharedValue(1);
   const {createBlogActivities, updateBlog, followOrUnFollowBlogger} =
     useContext(BlogContext);
   const {iv_user_id} = useContext(LoginContext);
@@ -74,25 +81,22 @@ const Blog: React.FC<BlogProps> = ({
     message: '',
     callback: () => {},
   });
-  const [visible, setVisible] = useState(false);
 
+  const [visible, setVisible] = useState(false);
   const [appModalMessage, setAppModalMessage] = useState('');
   const [isMuted, setIsMuted] = useState(true);
   const [messageModalVisibility, setAppMessageModalVisibility] =
     useState(false);
-  const navigation = useNavigation();
 
   const setCaptionVisibility = () => {
     let item = {...blogItem};
     item.isCaptionExpanded = !item.isCaptionExpanded;
     updateBlog(item);
-    // setBlogItem(item, blogIndex);
   };
 
   const removeBlogFromList = () => {
     blogItem.is_remove = true;
     updateBlog(blogItem);
-    // setBlogItem(blogItem, blogIndex, true);
   };
   const navigateToComments = () => {
     navigation.navigate('Comments', {
@@ -108,6 +112,32 @@ const Blog: React.FC<BlogProps> = ({
       setBlogItem,
     });
   };
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{scale: scale?.value}],
+    };
+  });
+  const handlePress = () => {
+    let newBlogItem = {...blogItem};
+    newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
+    newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
+    updateBlog(newBlogItem);
+    scale.value = withSpring(
+      1.5,
+      {
+        damping: 2,
+        stiffness: 30,
+      },
+      () => {
+        scale.value = withSpring(1);
+      },
+    );
+    newBlogItem.is_self_liked.value = !newBlogItem.is_self_liked.value;
+    if (toggleLike) {
+      runOnJS(toggleLike)();
+    }
+  };
+
   const toggleLike = () => {
     createBlogActivities({
       type: LIKE_TYPE,
@@ -116,10 +146,7 @@ const Blog: React.FC<BlogProps> = ({
     });
   };
 
-  const successCallback = () => {
-    // resetLike()
-    animateLike();
-  };
+  const successCallback = () => {};
   const shareBlog = () => {
     createBlogActivities({
       type: REPOST_TYPE,
@@ -156,6 +183,7 @@ const Blog: React.FC<BlogProps> = ({
       },
     });
   };
+
   const hideBlog = () => {
     setConfirmationModal({
       message: 'Are you sure to hide this content?',
@@ -238,23 +266,7 @@ const Blog: React.FC<BlogProps> = ({
       .toString()
       .padStart(2, '0')}`;
   };
-  const scaleValue = new Animated.Value(1);
-  const animateLike = () => {
-    Animated.sequence([
-      Animated.timing(scaleValue, {
-        toValue: 1.5,
-        duration: 10,
-        useNativeDriver: true,
-      }),
-      Animated.spring(scaleValue, {
-        toValue: 1,
-        friction: 3,
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
-      resetLike();
-    });
-  };
+
   const resetLike = async () => {
     let newBlogItem = {...blogItem};
     newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
@@ -273,9 +285,6 @@ const Blog: React.FC<BlogProps> = ({
     return id == iv_user_id ? 'You' : name;
   };
 
-  const heartStyle = {
-    transform: [{scale: scaleValue}],
-  };
   let jsonContent =
     blogItem?.msg_content_type == VIDEO_TYPE ||
     blogItem?.msg_content_type == IMAGE_TYPE
@@ -316,7 +325,7 @@ const Blog: React.FC<BlogProps> = ({
           <BlogPlayer
             key={blogIndex}
             item={blogItem}
-            
+
             // containerStyle={{
             //   width: '100%',
             // }}
@@ -421,10 +430,10 @@ const Blog: React.FC<BlogProps> = ({
         <View style={[STYLES.flexRow, {flex: 1}]}>
           <TouchableOpacity
             onPress={() => {
-              toggleLike();
+              handlePress();
             }}
             style={styles.likesCountContainer}>
-            <Animated.View style={[styles.heartContainer, heartStyle]}>
+            <Animated.View style={[styles.heartContainer, animatedStyle]}>
               {!!blogItem?.is_self_liked ? (
                 <Liked
                   height={pixelRatioLayoutSize(20)}
@@ -433,8 +442,8 @@ const Blog: React.FC<BlogProps> = ({
                 />
               ) : (
                 <Likes
-                  height={pixelRatioLayoutSize(20)}
-                  width={pixelRatioLayoutSize(20)}
+                  height={pixelRatioLayoutSize(18)}
+                  width={pixelRatioLayoutSize(21)}
                 />
               )}
             </Animated.View>
