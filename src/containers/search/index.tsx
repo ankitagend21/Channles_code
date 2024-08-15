@@ -7,6 +7,7 @@
 
 import React, {useContext, useEffect, useState} from 'react';
 import {
+  BackHandler,
   FlatList,
   Image,
   SafeAreaView,
@@ -56,7 +57,19 @@ function SearchScreen(): React.JSX.Element {
   const [refreshing, setRefreshing] = useState(false);
   const [selectedUser, setSelecteUSer] = useState(-1);
   const keyExtractor = (item: LikeInterface) => item.id;
+  useEffect(() => {
+    const backAction = () => {
+      BackHandler.exitApp();
+      return true;
+    };
 
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
+  }, []);
   const successCallback = no_more_record => {
     setIsNoMoreRecord(no_more_record);
   };

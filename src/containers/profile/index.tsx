@@ -21,6 +21,7 @@ import {
   useColorScheme,
   View,
   ViewStyle,
+  BackHandler,
 } from 'react-native';
 
 import {
@@ -112,7 +113,19 @@ function Profile({route}): React.JSX.Element {
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
+  useEffect(() => {
+    const backAction = () => {
+      BackHandler.exitApp();
+      return true;
+    };
 
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
+  }, []);
   useEffect(() => {
     const refresh = navigation.addListener('focus', () => {
       setBlogLoader(true);
@@ -205,7 +218,10 @@ function Profile({route}): React.JSX.Element {
   };
 
   const goToAddNewPost = () => {
-    navigation.navigate('AddPost');
+    navigation.navigate('AddPostScreen', {
+      fromProfile: true,
+      handleRefresh: handleRefresh,
+    });
   };
   const handleRefresh = () => {
     setBeforeBlogId('');

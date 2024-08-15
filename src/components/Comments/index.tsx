@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useContext, useRef, useState} from 'react';
 import {
   Image,
   StyleSheet,
@@ -34,6 +34,7 @@ import {
 } from '@simform_solutions/react-native-audio-waveform';
 import {Play} from '../../assets';
 import {AudioPlayer} from '..';
+import {BlogContext} from '../../../contexts';
 type indexProps = {
   comment?: object;
   blogItem?: object;
@@ -41,6 +42,7 @@ type indexProps = {
 
 const index: React.FC<indexProps> = ({comment, blogItem}) => {
   const audioRef = useRef<IWaveformRef>(null);
+  const {playingTrackId} = useContext(BlogContext);
   return (
     <>
       <View style={styles.profileDetailsContainer}>
@@ -74,7 +76,11 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
             <Text style={[styles.comment]}>{comment.comments}</Text>
           ) : (
             comment.comments_type == AUDIO_TYPE && (
-              <AudioPlayer item={comment} />
+              <AudioPlayer
+                fromCreate={false}
+                item={comment}
+                isPlaying={playingTrackId === comment.blogger_activity_id}
+              />
             )
           )}
         </View>

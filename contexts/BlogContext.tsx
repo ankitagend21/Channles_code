@@ -32,16 +32,16 @@ import {LoginContext} from './LoginContext';
  */
 export interface BlogContextValue {
   state: any;
+  refreshBlogsInHome: boolean;
   updatedBlog: any;
   resetBlogs: () => Promise<void>;
   fetchBlogs: (data?: any) => Promise<void>;
   createBlogActivities: (data?: any) => Promise<void>;
   fetchBlogActivities: (data?: any) => Promise<void>;
   updateBlog: (data?: any) => Promise<void>;
+  updateActivePlayerTrack: (data?: any) => Promise<void>;
+  resetRefresh: (data?: any) => Promise<void>;
 }
-export type ActivityType = {
-  activity_type: string;
-};
 
 export const BlogContext = createContext<BlogContextValue | null>(null);
 
@@ -55,6 +55,30 @@ export const BlogProvider = ({children}: any) => {
     useContext(LoginContext);
   const myContext = useMemo(() => {
     return {
+      resetRefresh: async (data: any) => {
+        dispatch({
+          type: `${types.RESET_REFRESH_HOME}_${types.SUCCESS}`,
+          value: {refresh: data},
+        });
+        dispatch({
+          type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
+          value: {
+            blogs: [],
+          },
+        });
+      },
+      updateActivePlayerTrack: async (data: any) => {
+        dispatch({
+          type: `${types.UPDATE_CURRENT_PLAYER_TRACK}_${types.SUCCESS}`,
+          value: {track: data},
+        });
+        dispatch({
+          type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
+          value: {
+            blogs: [],
+          },
+        });
+      },
       updateBlog: async (data: any) => {
         dispatch({
           type: `${types.UPDATE_BLOG}_${types.SUCCESS}`,

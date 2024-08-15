@@ -2,6 +2,7 @@ import * as React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {
   LoginScreen,
   SplashScreen,
@@ -25,6 +26,7 @@ import {styles} from './styles';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
+const TopTab = createMaterialTopTabNavigator()
 
 const Navigation = () => {
   return (
@@ -51,7 +53,7 @@ const Navigation = () => {
       />
       <Stack.Screen
         name="Main"
-        component={MainTabs}
+        component={TopTabs}
         options={{headerShown: false}}
       />
       <Stack.Screen
@@ -76,7 +78,7 @@ const Navigation = () => {
       />
       <Stack.Screen
         options={{headerShown: false}}
-        name="AddPost"
+        name="AddPostScreen"
         component={AddPostScreen}
       />
       <Stack.Screen
@@ -114,7 +116,7 @@ const HomeScreenStack = () => {
   );
 };
 
-const MainTabs = () => {
+const BottomTabs = () => {
   return (
     <Tab.Navigator
       screenOptions={{
@@ -160,6 +162,27 @@ const MainTabs = () => {
         }}
       />
     </Tab.Navigator>
+  );
+};
+const TopTabs = () => {
+  return (
+    <TopTab.Navigator
+      screenOptions={{
+        swipeEnabled: true,
+      }}
+      initialRouteName="BottomTabs"
+      tabBar={() => null}>
+      <TopTab.Screen
+        name="AddPost"
+        component={AddPostScreen}
+        
+      />
+      <TopTab.Screen
+        name="BottomTabs"
+        component={BottomTabs}
+        
+      />
+    </TopTab.Navigator>
   );
 };
 

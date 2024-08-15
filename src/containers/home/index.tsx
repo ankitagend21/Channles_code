@@ -15,6 +15,7 @@ import {
   TouchableOpacity,
   Image,
   Animated,
+  BackHandler,
 } from 'react-native';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import {
@@ -31,15 +32,14 @@ import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 import styles from './style';
 import {Menu, Blog, Header, AppLoader} from '../../components';
 import {PNG} from '../../assets';
-import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
 import {BlogContext, LoginContext} from '../../../contexts';
 import {setUpdatedBlogItem} from '../../../utils';
 
 const Home = () => {
-  const {fetchBlogs, updatedBlog} = useContext(BlogContext);
+  const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
+    useContext(BlogContext);
   const {state} = useContext(LoginContext);
-  const navigation = useNavigation();
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
@@ -47,32 +47,31 @@ const Home = () => {
   const [nextBlogId, setNextBlogId] = useState('');
   const [beforeBlogId, setBeforeBlogId] = useState('');
 
+  const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [blogs, setBlogs] = useState([]);
   const [blogLoader, setBlogLoader] = useState(false);
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
-  const translateX = new Animated.Value(0);
 
-  const onGestureEvent = Animated.event(
-    [{nativeEvent: {translationX: translateX}}],
-    {useNativeDriver: true},
-  );
-
-  const onHandlerStateChange = ({nativeEvent}) => {
-    if (nativeEvent.state === State.END) {
-      if (nativeEvent.translationX > 50) {
-        navigation.navigate('AddPost');
-      }
-      Animated.spring(translateX, {
-        toValue: 0,
-        useNativeDriver: true,
-      }).start();
-    }
-  };
   useEffect(() => {
     reloadBlogs(1);
+    const backAction = () => {
+      console.log('back pressed');
+      BackHandler.exitApp();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+    return () => backHandler.remove();
   }, []);
+
+  useEffect(() => {
+    if (refreshBlogsInHome) reloadBlogs(1);
+  }, [refreshBlogsInHome]);
 
   const onViewableItemsChanged = useRef(({viewableItems}) => {
     if (viewableItems.length > 0) {
@@ -108,6 +107,7 @@ const Home = () => {
     setBlogs(updatedBlogs);
   };
   const successCallback = (no_more_record, before_blog_id, res) => {
+    resetRefresh(false);
     setIsNoMoreRecord(no_more_record);
     // setNextBlogId(res.next_blog_id);
     setBeforeBlogId(before_blog_id);
@@ -166,10 +166,6 @@ const Home = () => {
       />
       <Header isAppHeader={true} />
 
-      {/* <PanGestureHandler
-        onGestureEvent={onGestureEvent}
-        onHandlerStateChange={onHandlerStateChange}>
-        <Animated.FlatList style={[styles.container, {transform: [{translateX}]}]}> */}
       <FlatList
         nestedScrollEnabled
         data={blogs}
@@ -190,8 +186,7 @@ const Home = () => {
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }
       />
-      {/* </Animated.FlatList>
-      </PanGestureHandler> */}
+
       <TouchableOpacity
         onPress={goToAddNewPost}
         style={[styles.buttonContainer]}>

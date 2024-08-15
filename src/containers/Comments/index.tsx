@@ -43,8 +43,7 @@ import {
 } from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-import {KirusaContext, UserContext} from '../../../contexts/UserContext';
-import DeviceInfo from 'react-native-device-info';
+import {UserContext} from '../../../contexts/UserContext';
 import {
   COMMENT_TYPE,
   TEXT_TYPE,
@@ -71,8 +70,14 @@ import CommentPlayer from '../../components/AudioPlayer';
 
 const Comments = ({route}) => {
   const {profileData, getProfileInfo} = useContext(UserContext);
-  const {fetchBlogActivities, createBlogActivities, updateBlog, updatedBlog} =
-    useContext(BlogContext);
+  const {
+    playingTrackId,
+    fetchBlogActivities,
+    createBlogActivities,
+    updateBlog,
+    updatedBlog,
+  } = useContext(BlogContext);
+
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
@@ -166,7 +171,7 @@ const Comments = ({route}) => {
     setBlogItem(blogItem);
     updateBlog(blogItem);
   };
-  const errorCallback = (error) => {
+  const errorCallback = error => {
     setIsCreatingComment(false);
   };
   const renderReplyItem = ({item}) => {
@@ -454,6 +459,7 @@ const Comments = ({route}) => {
                 fromCreate={true}
                 item={audioFile}
                 key={audioFile.fileName}
+                isPlaying={playingTrackId == audioFile.fileName}
               />
               {/* <TouchableOpacity
                 onPress={() => {

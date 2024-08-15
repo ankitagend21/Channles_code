@@ -21,6 +21,7 @@ import {
   TouchableOpacity,
   TextInput,
   Platform,
+  BackHandler,
 } from 'react-native';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import {useNavigation} from '@react-navigation/native';
@@ -60,12 +61,13 @@ import {
   getImageFileName,
   getVideoFileName,
 } from '../../../utils';
-import AudioPlayer from '../../components';
+import {AudioPlayer} from '../../components';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const {postTextBlog, postImageBlog, postVideoBlog, postAudioBlog} =
     useContext(CreateBlogContext);
+  const {playingTrackId, resetRefresh} = useContext(BlogContext);
   const {iv_user_id} = useContext(LoginContext);
   const navigation = useNavigation();
   const scrollRef = useRef(null);
@@ -85,6 +87,21 @@ function AddPost({route}): React.JSX.Element {
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [pickerModalVisible, setPickerModal] = useState(false);
 
+  useEffect(() => {
+    const backAction = () => {
+      route.fromProfile
+        ? navigation.navigate('Profile')
+        : navigation.navigate('BottomTabs');
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
+  }, []);
   const onPost = () => {
     if (isImageAdded) {
       postImage();
@@ -96,7 +113,6 @@ function AddPost({route}): React.JSX.Element {
       postText();
     }
   };
-
   const postText = () => {
     setIsLoading(true);
     let data = {
@@ -155,7 +171,11 @@ function AddPost({route}): React.JSX.Element {
     setIsLoading(false);
     if (!!imgRes && imgRes !== undefined) {
       await route?.params?.handleRefresh?.();
-      navigation.goBack();
+      if (route.fromProfile) navigation.goBack();
+      else {
+        resetRefresh(true);
+        navigation.navigate('BottomTabs');
+      }
     }
   };
 
@@ -309,6 +329,8 @@ function AddPost({route}): React.JSX.Element {
         primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
         primaryButtonPress={() => {
           !isLoading ? onPost() : null;
+          // resetRefresh(true);
+          // navigation.navigate('BottomTabs');
         }}
         isLeftIconEnabled={true}
         isRightIconEnabled={true}
@@ -364,6 +386,7 @@ function AddPost({route}): React.JSX.Element {
                 fromCreate={true}
                 item={postAudioData}
                 key={postAudioData.fileName}
+                isPlaying={playingTrackId == postAudioData.fileName}
               />
             </View>
           )}

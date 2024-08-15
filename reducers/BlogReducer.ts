@@ -14,6 +14,8 @@ export interface BlogState {
   profileData?: any;
   accounts?: any;
   updatedBlog?: any;
+  currentActiveTrack?: any;
+  refreshBlogsInHome?: boolean;
   // other state properties
 }
 
@@ -30,6 +32,8 @@ export const initialState: BlogState = {
   blogComments: [],
   blogLikes: [],
   updatedBlog: null,
+  currentActiveTrack: null,
+  refreshBlogsInHome: false,
 };
 
 export const appReducer = (state: BlogState, action: BlogAction): BlogState => {
@@ -46,6 +50,10 @@ export const appReducer = (state: BlogState, action: BlogAction): BlogState => {
       return {...state, userBlogs: action.value?.blogs};
     case `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`:
       return {...state, celebBlogs: action.value?.blogs};
+    case `${types.UPDATE_CURRENT_PLAYER_TRACK}_${types.SUCCESS}`:
+      return {...state, currentActiveTrack: action.value?.track};
+    case `${types.RESET_REFRESH_HOME}_${types.SUCCESS}`:
+      return {...state, refreshBlogsInHome: action.value?.refresh};
 
     default:
       return state;

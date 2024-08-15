@@ -17,6 +17,7 @@ type indexProps = {
   primaryButtonTitle?: string;
   PrimaryButtonIcon?: any;
   containerStyle?: ViewStyle;
+  fromProfile?: boolean;
 };
 const index = ({
   title,
@@ -26,6 +27,7 @@ const index = ({
   isLeftIconEnabled = false,
   isAppHeader = false,
   containerStyle,
+  fromProfile,
   isTitleCenterAligned = false,
   LeftIcon,
   PrimaryButtonIcon,
@@ -46,7 +48,12 @@ const index = ({
       {isLeftIconEnabled ? (
         <TouchableOpacity
           onPress={() => {
-            leftButtonPress ? leftButtonPress() : navigation.goBack();
+
+            leftButtonPress
+              ? leftButtonPress()
+              : !fromProfile
+              ? navigation.navigate('BottomTabs')
+              : navigation.goBack();
           }}>
           {LeftIcon ? <LeftIcon /> : <Close />}
         </TouchableOpacity>
@@ -59,12 +66,17 @@ const index = ({
       </Text>
       {isRightIconEnabled &&
         (!!primaryButtonTitle ? (
-          <Text onPress={primaryButtonPress} style={styles.postButtonTitle}>{primaryButtonTitle}</Text>
+          <Text onPress={primaryButtonPress} style={styles.postButtonTitle}>
+            {primaryButtonTitle}
+          </Text>
         ) : (
-          !!PrimaryButtonIcon && 
-          <TouchableOpacity onPress={primaryButtonPress} style={{paddingLeft: 15, paddingVertical: 5}}>
-            <PrimaryButtonIcon />
-          </TouchableOpacity>
+          !!PrimaryButtonIcon && (
+            <TouchableOpacity
+              onPress={primaryButtonPress}
+              style={{paddingLeft: 15, paddingVertical: 5}}>
+              <PrimaryButtonIcon />
+            </TouchableOpacity>
+          )
         ))}
     </View>
   );
