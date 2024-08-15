@@ -552,7 +552,7 @@ const Blog: React.FC<BlogProps> = ({
             )}
             <View style={styles.profileNameContainer}>
               <Text style={[styles.commentName]}>
-                {blogItem?.recent_commenter}k
+                {blogItem?.recent_commenter}
               </Text>
               <Text style={[styles.commentValue]}>
                 {blogItem?.recent_comment}

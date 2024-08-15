@@ -169,6 +169,7 @@ const TopTabs = () => {
     <TopTab.Navigator
       screenOptions={{
         swipeEnabled: true,
+        
       }}
       initialRouteName="BottomTabs"
       tabBar={() => null}>
