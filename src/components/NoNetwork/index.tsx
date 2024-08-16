@@ -1,10 +1,13 @@
 import {View, Text, Image} from 'react-native';
-import React from 'react';
+import React, {useContext} from 'react';
 import styles from './styles';
 import {PNG} from '../../assets';
 import {PrimaryButton} from '..';
+import {NetworkContext} from '../../../contexts';
 
 const NoNetwork = () => {
+  const {triggerRefresh} = useContext(NetworkContext);
+
   return (
     <View style={styles.container}>
       <View style={styles.subContainer}>
@@ -18,7 +21,9 @@ const NoNetwork = () => {
           No internet connection. Check your internet connection or try again
         </Text>
         <PrimaryButton
-          onPress={() => {}}
+          onPress={() => {
+            triggerRefresh?.();
+          }}
           title="Try Again"
           buttonTextStyle={styles.buttonText}
           buttonContainerStyle={styles.buttonContainer}

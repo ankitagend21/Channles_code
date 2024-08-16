@@ -1,4 +1,5 @@
-import * as React from 'react';
+import {useContext, useEffect, useState} from 'react';
+import {View} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
@@ -23,12 +24,40 @@ import {
 import {COLORS, pixelRatioLayoutSize} from '../utils/theme';
 import {ProfileTabIcon, SearchTabIcon, HomeTabIcon} from '../src/assets';
 import {styles} from './styles';
+import NetInfo from '@react-native-community/netinfo';
+import {NoNetwork} from '../src/components';
+import {NetworkContext} from '../contexts';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
-const TopTab = createMaterialTopTabNavigator()
+const TopTab = createMaterialTopTabNavigator();
 
 const Navigation = () => {
+  const {isConnected} = useContext(NetworkContext);
+  // useEffect(() => {
+  //   const unsubscribe = NetInfo.addEventListener(state => {
+  //     if (state.isConnected && !isConnected) {
+  //       setIsConnected(true);
+  //     } else if (
+  //       !state.isConnected ||
+  //       !state.isInternetReachable ||
+  //       !state.isWifiEnabled
+  //     ) {
+  //       setIsConnected(false);
+  //     }
+  //   });
+
+  //   return () => {
+  //     unsubscribe();
+  //   };
+  // }, [isConnected]);
+  if (!isConnected) {
+    return (
+      <View style={{flex: 1, backgroundColor: COLORS[25]}}>
+        <NoNetwork />
+      </View>
+    );
+  }
   return (
     <Stack.Navigator initialRouteName="Splash">
       <Stack.Screen
@@ -169,20 +198,11 @@ const TopTabs = () => {
     <TopTab.Navigator
       screenOptions={{
         swipeEnabled: true,
-        
       }}
       initialRouteName="BottomTabs"
       tabBar={() => null}>
-      <TopTab.Screen
-        name="AddPost"
-        component={AddPostScreen}
-        
-      />
-      <TopTab.Screen
-        name="BottomTabs"
-        component={BottomTabs}
-        
-      />
+      <TopTab.Screen name="AddPost" component={AddPostScreen} />
+      <TopTab.Screen name="BottomTabs" component={BottomTabs} />
     </TopTab.Navigator>
   );
 };

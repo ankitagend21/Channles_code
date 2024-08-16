@@ -33,6 +33,10 @@ const Likes = ({route}) => {
   const [likes, setLikes] = useState([]);
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
   const blogIndex = route.params.blogIndex;
+  const [refreshing, setRefreshing] = useState(false);
+  const [pageNo, setPageNo] = useState(0);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+
   useEffect(() => {
     fetchLikes(1);
   }, []);
@@ -42,6 +46,7 @@ const Likes = ({route}) => {
       type: LIKE_TYPE,
       blog_id: blogItem.msg_id,
       callback: successCallback,
+      errorCallback: errorCallback,
     });
   };
   useEffect(() => {
@@ -50,8 +55,13 @@ const Likes = ({route}) => {
       fetchLikes(1);
     }
   }, [updatedBlog]);
-  const successCallback = (res: any) => {
-    setLikes(res);
+  const successCallback = (no_more_record: boolean, res: any) => {
+    setLikes(pageNo === 1 ? res : [...likes, ...res]);
+    setLikesLoader(false);
+    setIsNoMoreRecord(no_more_record);
+  };
+  const errorCallback = (res: any) => {
+    setIsNoMoreRecord(true);
     setLikesLoader(false);
   };
   const keyExtractor = (item: LikeInterface) => item?.id;
@@ -115,6 +125,14 @@ const Likes = ({route}) => {
       </View>
     );
   };
+  const handleLoadMore = () => {
+    setPageNo(pageNo + 1);
+  };
+  const handleRefresh = () => {
+    setRefreshing(true);
+    setPageNo(1);
+    setRefreshing(false);
+  };
   return (
     <View style={styles.container}>
       <StatusBar
@@ -127,24 +145,32 @@ const Likes = ({route}) => {
         isLeftIconEnabled
         LeftIcon={ArrowBack}
       />
-      <ScrollView>
-        <Blog
-          blogItem={blogItem}
-          blogIndex={blogIndex}
-          setBlogItem={() => {}}
-        />
-        <View style={styles.divider} />
-        <View style={styles.likesSectionContainer}>
-          <Text style={[styles.likesSectionTitle]}>{'Likes'}</Text>
-          <FlatList
-            data={likes}
-            keyExtractor={keyExtractor}
-            renderItem={renderLikes}
-            style={styles.likesListContainer}
-            ListFooterComponent={!!likesLoader && <AppLoader />}
-          />
-        </View>
-      </ScrollView>
+
+      <FlatList
+        data={likes}
+        keyExtractor={keyExtractor}
+        renderItem={renderLikes}
+        ListHeaderComponent={
+          <>
+            <Blog
+              blogItem={blogItem}
+              blogIndex={blogIndex}
+              setBlogItem={() => {}}
+            />
+            <View style={styles.divider} />
+            <View style={styles.likesSectionContainer}>
+              <Text style={[styles.likesSectionTitle]}>{'Likes'}</Text>
+            </View>
+          </>
+        }
+        style={styles.likesListContainer}
+        ListFooterComponent={!!likesLoader && <AppLoader />}
+        overScrollMode="never"
+        onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+        onEndReachedThreshold={0.001}
+        refreshing={refreshing}
+        onRefresh={handleRefresh}
+      />
     </View>
   );
 };

@@ -8,26 +8,29 @@ import {SearchProvider} from './contexts/SearchContext';
 import {BlogProvider} from './contexts/BlogContext';
 import {CreateBlogProvider} from './contexts/CreateBlogContext';
 import {PaperProvider} from 'react-native-paper';
+import { NetworkProvider } from './contexts/NetworkContext';
 
 const App: React.FC = () => {
   return (
-    <LoginProvider>
-      <UserProvider>
-        <SearchProvider>
-          <BlogProvider>
-            <CreateBlogProvider>
-              <PaperProvider>
-                <SafeAreaView style={{flex: 1}}>
-                  <NavigationContainer>
-                    <Navigation />
-                  </NavigationContainer>
-                </SafeAreaView>
-              </PaperProvider>
-            </CreateBlogProvider>
-          </BlogProvider>
-        </SearchProvider>
-      </UserProvider>
-    </LoginProvider>
+    <NetworkProvider>
+      <LoginProvider>
+        <UserProvider>
+          <SearchProvider>
+            <BlogProvider>
+              <CreateBlogProvider>
+                <PaperProvider>
+                  <SafeAreaView style={{flex: 1}}>
+                    <NavigationContainer>
+                      <Navigation />
+                    </NavigationContainer>
+                  </SafeAreaView>
+                </PaperProvider>
+              </CreateBlogProvider>
+            </BlogProvider>
+          </SearchProvider>
+        </UserProvider>
+      </LoginProvider>
+    </NetworkProvider>
   );
 };
 

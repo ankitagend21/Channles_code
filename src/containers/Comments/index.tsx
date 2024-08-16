@@ -107,6 +107,9 @@ const Comments = ({route}) => {
   // const [recordingPaused, setRecordingPaused] = useState(false);
   const [reply, setReply] = useState('');
   const [comments, setCommets] = useState([]);
+  const [refreshing, setRefreshing] = useState(false);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+
   useEffect(() => {
     setCommentsLoader(true);
     setCommets([]);
@@ -121,21 +124,19 @@ const Comments = ({route}) => {
       blog_id: blogItem.msg_id,
       dt_sort_order: selectedFilter == 1 ? '' : ASCENDING,
       callback: commentsSuccessCallback,
+      errorCallback: commentsErrorCallback,
     });
   };
-  const commentsSuccessCallback = (res: any) => {
-    // res.map((item, index) => {
-    // item.id = index + 1;
-    // item.url =
-    //   index == 0
-    //     ? 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3'
-    //     : index == 1
-    //     ? 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'
-    //     : 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3';
-    // });
+  const commentsSuccessCallback = (no_more_record: boolean, res: any) => {
+    setCommets(pageNo == 1 ? res : [...comments, ...res]);
+    setCommentsLoader(false);
+    setIsNoMoreRecord(no_more_record);
+  };
+  const commentsErrorCallback = (res: any) => {
     setCommets(res);
     console.log('COMMMM', JSON.stringify(res));
     setCommentsLoader(false);
+    setIsNoMoreRecord(false);
   };
   useEffect(() => {
     setProfileInfo(profileData);

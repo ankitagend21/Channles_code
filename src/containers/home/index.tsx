@@ -33,12 +33,13 @@ import styles from './style';
 import {Menu, Blog, Header, AppLoader} from '../../components';
 import {PNG} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
-import {BlogContext, LoginContext} from '../../../contexts';
+import {BlogContext, LoginContext, NetworkContext} from '../../../contexts';
 import {setUpdatedBlogItem} from '../../../utils';
 
 const Home = () => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
+  const {refreshKey} = useContext(NetworkContext);
   const {state} = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(1);
@@ -68,7 +69,12 @@ const Home = () => {
     );
     return () => backHandler.remove();
   }, []);
-
+  useEffect(() => {
+    if (refreshKey) {
+    //   reloadBlogs(1);
+      alert('ll');
+    }
+  }, [refreshKey]);
   useEffect(() => {
     if (refreshBlogsInHome) reloadBlogs(1);
   }, [refreshBlogsInHome]);

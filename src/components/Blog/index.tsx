@@ -118,9 +118,11 @@ const Blog: React.FC<BlogProps> = ({
     };
   });
   const handlePress = () => {
+    console.log(blogItem?.recent_likers);
     let newBlogItem = {...blogItem};
     newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
     newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
+
     updateBlog(newBlogItem);
     scale.value = withSpring(
       1.5,
@@ -238,7 +240,6 @@ const Blog: React.FC<BlogProps> = ({
   const timeSince = (timestamp: number) => {
     const now = Date.now();
     const secondsPast = (now - timestamp) / 1000;
-
     if (secondsPast < 60) {
       return `${Math.round(secondsPast)}s ago`;
     }

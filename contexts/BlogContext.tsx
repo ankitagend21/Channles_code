@@ -234,8 +234,8 @@ export const BlogProvider = ({children}: any) => {
       fetchBlogActivities: async (data: any) => {
         let callback = data?.callback;
         delete data.callback;
-        let loginState = data.loginState;
-        delete data.loginState;
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
 
         try {
           const res = await Api({
@@ -257,7 +257,7 @@ export const BlogProvider = ({children}: any) => {
           if (res?.activity_data?.activity_data) {
             let result = res?.activity_data?.activity_data;
             console.log(JSON.stringify(result));
-            callback?.(result);
+            callback?.(res.no_more_record, result);
             if (data.type == COMMENT_TYPE) {
               /**
                * filter and set comments array
@@ -282,6 +282,7 @@ export const BlogProvider = ({children}: any) => {
             }
           }
         } catch (error) {
+          errorCallback?.();
           // logError(error);
         }
       },
