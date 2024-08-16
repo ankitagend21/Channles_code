@@ -25,7 +25,7 @@ import {
 } from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
-import {BlogPlayer, BlurImageLoader, LikeButton, Menu} from '..';
+import {AudioPlayer, BlurImageLoader, Menu} from '..';
 import {
   IMAGE_TYPE,
   FOLLOW,
@@ -48,6 +48,7 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
+import TrackPlayer from 'react-native-track-player';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -58,6 +59,7 @@ type BlogProps = {
   unMutedIndex: any;
   playingIndex: any;
   setUnMutedIndex: Function;
+  resetComments?: Function;
 };
 
 const Blog: React.FC<BlogProps> = ({
@@ -69,6 +71,7 @@ const Blog: React.FC<BlogProps> = ({
   unMutedIndex,
   playingIndex,
   setUnMutedIndex,
+  resetComments,
 }) => {
   const navigation = useNavigation();
   const scale = useSharedValue(1);
@@ -118,7 +121,6 @@ const Blog: React.FC<BlogProps> = ({
     };
   });
   const handlePress = () => {
-    console.log(blogItem?.recent_likers);
     let newBlogItem = {...blogItem};
     newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
     newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
@@ -261,6 +263,9 @@ const Blog: React.FC<BlogProps> = ({
     return `${Math.round(secondsPast / 31536000)}y ago`;
   };
   const convertSecondsToMinutes = (seconds: number) => {
+    if (seconds < 0) {
+      throw new Error('Seconds cannot be negative');
+    }
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds
@@ -285,7 +290,35 @@ const Blog: React.FC<BlogProps> = ({
     let id = blogItem?.recent_likers?.[0]?.blogger_id;
     return id == iv_user_id ? 'You' : name;
   };
+  const setPlayingBlog = async () => {
+    let bItem = {...blogItem};
+    bItem.isPlaying = true;
+    updateBlog(bItem);
+    resetComments?.(null);
+  };
+  const startTrack = async () => {
+    // if (playbackState != State.Paused) {
+    // await TrackPlayer.reset();
+    // }
+    await setPlayingBlog?.();
+    await TrackPlayer.reset();
+    try {
+      let duraiton = await TrackPlayer.getDuration();
+      let track = {
+        id: blogItem?.msg_id,
+        url: blogItem?.msg_content,
+        title: blogItem?.msg_id,
+      };
+      await TrackPlayer.add(track);
 
+      await TrackPlayer.play();
+    } catch (error) {
+      console.log(JSON.stringify(error));
+    }
+  };
+  const pauseTrack = async () => {
+    await TrackPlayer.pause();
+  };
   let jsonContent =
     blogItem?.msg_content_type == VIDEO_TYPE ||
     blogItem?.msg_content_type == IMAGE_TYPE
@@ -323,13 +356,12 @@ const Blog: React.FC<BlogProps> = ({
         />
       ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
         <View style={styles.audioContainer}>
-          <BlogPlayer
+          <AudioPlayer
             key={blogIndex}
             item={blogItem}
-
-            // containerStyle={{
-            //   width: '100%',
-            // }}
+            type="blog"
+            onStartTrack={startTrack}
+            onPauseTrack={pauseTrack}
           />
         </View>
       ) : null}

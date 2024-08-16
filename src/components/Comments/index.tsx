@@ -35,14 +35,37 @@ import {
 import {Play} from '../../assets';
 import {AudioPlayer} from '..';
 import {BlogContext} from '../../../contexts';
+import TrackPlayer, {State, usePlaybackState} from 'react-native-track-player';
 type indexProps = {
   comment?: object;
+  index?: number;
+  setPlaying?: Function;
   blogItem?: object;
 };
 
-const index: React.FC<indexProps> = ({comment, blogItem}) => {
+const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
   const audioRef = useRef<IWaveformRef>(null);
-  const {playingTrackId} = useContext(BlogContext);
+  const startTrack = async () => {
+    setPlaying?.(index);
+    
+    await TrackPlayer.reset();
+    try {
+      let duraiton = await TrackPlayer.getDuration();
+      let track = {
+        id: comment.blogger_activity_id,
+        url: comment.blog_comment_vbc_uri,
+        title: comment.blog_comment_vbc_uri,
+      };
+      await TrackPlayer.add(track);
+
+      await TrackPlayer.play();
+    } catch (error) {
+      console.log(JSON.stringify(error));
+    }
+  };
+  const pauseTrack = async () => {
+    await TrackPlayer.pause();
+  };
   return (
     <>
       <View style={styles.profileDetailsContainer}>
@@ -77,9 +100,11 @@ const index: React.FC<indexProps> = ({comment, blogItem}) => {
           ) : (
             comment.comments_type == AUDIO_TYPE && (
               <AudioPlayer
-                fromCreate={false}
+                type="comment"
+                key={comment?.blogger_activity_id}
                 item={comment}
-                isPlaying={playingTrackId === comment.blogger_activity_id}
+                onStartTrack={startTrack}
+                onPauseTrack={pauseTrack}
               />
             )
           )}

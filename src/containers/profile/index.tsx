@@ -61,10 +61,11 @@ import {
 import {setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 function Profile({route}): React.JSX.Element {
-  const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
+  const {getProfileInfo, followOrUnFollowBlogger, signOutUser} =
+    useContext(UserContext);
   const {resetBlogs, fetchBlogs, updatedBlog, updateBlog} =
     useContext(BlogContext);
-  const {iv_user_id, signOutUser, removeStoreData} = useContext(LoginContext);
+  const {iv_user_id, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
@@ -115,7 +116,7 @@ function Profile({route}): React.JSX.Element {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   useEffect(() => {
     const backAction = () => {
-      BackHandler.exitApp();
+      isCelebrity ? goBack() : BackHandler.exitApp();
       return true;
     };
 

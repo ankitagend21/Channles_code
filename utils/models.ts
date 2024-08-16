@@ -4,6 +4,7 @@ interface CommentInterface {
   name: string;
   comment: string;
   time: string;
+  isPlaying: boolean;
 }
 interface LikeInterface {
   // id: number;

@@ -30,6 +30,7 @@ import {
   UPDATE_LIKE_COUNT,
   UPDATE_REPOST_COUNT,
   UPDATE_COUNT,
+  UPDATE_PLAYING_STATUS,
   REMOVE,
   REPORT,
   HIDE,
@@ -56,6 +57,10 @@ export const setUpdatedBlogItem = async (
       return updatedBlogs;
     case UPDATE_COUNT:
       updatedBlogs.splice(blogIndex, 1, blog);
+    case UPDATE_PLAYING_STATUS:
+      updatedBlogs.map((item, index) => {
+        item = {...item, isPlaying: index == blogIndex};
+      });
       return updatedBlogs;
     case UPDATE_COMMENT_COUNT:
       updatedBlogs[blogIndex].comment_cnt++;

@@ -26,6 +26,7 @@ import {
   REPORT,
   HIDE,
   UPDATE_COUNT,
+  UPDATE_PLAYING_STATUS,
 } from '../../../utils/blogActionContants.json';
 import {useColorScheme} from 'react-native';
 import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
@@ -71,8 +72,7 @@ const Home = () => {
   }, []);
   useEffect(() => {
     if (refreshKey) {
-    //   reloadBlogs(1);
-      alert('ll');
+      //   reloadBlogs(1);
     }
   }, [refreshKey]);
   useEffect(() => {
@@ -103,7 +103,17 @@ const Home = () => {
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-    setBlogs(updatedBlogs);
+    if (updatedBlog.isPlaying) {
+      const newArray = updatedBlogs.map(item => {
+        return {
+          ...item,
+          isPlaying: item.msg_id === updatedBlog.msg_id,
+        };
+      });
+      setBlogs(newArray);
+    } else {
+      setBlogs(updatedBlogs);
+    }
   };
   const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
     const updatedBlogs = [...blogs];

@@ -5,7 +5,7 @@ import {
   Platform,
   PermissionsAndroid,
 } from 'react-native';
-import React, {useCallback, useContext, useState} from 'react';
+import React, {useCallback, useContext, useEffect, useState} from 'react';
 import Modal from 'react-native-modal';
 import styles from './styles';
 import {Pause, Play, Recording, Trash, Wave} from '../../assets';
@@ -25,11 +25,13 @@ type RecorderProps = {
   recordModalVisible: boolean;
   onCloseModal: Function;
   setAudioFile: Function;
+  setTime?: Function;
 };
 const Index = ({
   recordModalVisible,
   onCloseModal,
   setAudioFile,
+  setTime,
 }: RecorderProps) => {
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
@@ -53,7 +55,7 @@ const Index = ({
     setRecording(true);
     setRecordingPaused(false);
     const uri = await audioRecorderPlayer.resumeRecorder();
-    setRecordTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
+    // setRecordTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
     // console.log(uri);
   };
   const startRecord = async () => {
@@ -77,11 +79,20 @@ const Index = ({
       setRecordTime(
         audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)).slice(0, 5),
       );
+      let seconds = convertTimeToSeconds(
+        audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)).slice(0, 5),
+      );
+      setTime?.(seconds);
     });
   };
+  function convertTimeToSeconds(timeString) {
+    const [minutes, seconds] = timeString.split(':').map(Number);
+    return minutes * 60 + seconds;
+  }
 
   const onStartRecord = React.useCallback(async () => {
     setAudioFile?.(null);
+    setTime?.(0);
     // KeepAwake.activate();
     if (Platform.OS === 'android' && Platform?.constants?.Release >= 13) {
       try {
@@ -138,21 +149,21 @@ const Index = ({
     setRecording(false);
     const result = await audioRecorderPlayer.stopRecorder();
     audioRecorderPlayer.removeRecordBackListener();
-    setRecordTime('00:00');
 
     var filename = getAudioFileName(iv_user_id);
     // result.substring(result.lastIndexOf('/') + 1, result.length);
-
     const file = {
       uri: result,
       fileName: filename,
       type: 'audio/iv',
     };
-    setAudioFile(file);
+    await setAudioFile(file, recordTime);
     onCloseModal();
-    // createComment(file);
+    setRecordTime('00:00');
+
     // const msg = await audioRecorderPlayer.startPlayer(file.uri);
   }, []);
+
   return (
     <Modal
       animationIn="slideInUp"
@@ -172,7 +183,7 @@ const Index = ({
           <TouchableOpacity
             onPress={() => {
               setAudioFile?.('');
-              onCloseModal();
+              setTime?.(0), onCloseModal();
             }}
             style={{padding: 5}}>
             <Trash />
@@ -192,16 +203,16 @@ const Index = ({
           {/* <LottieView source={Animation.AudioWave} autoPlay loop /> */}
 
           {
-            <TouchableOpacity
-              onPress={() => {
-                !recordingPaused ? onPauseRecorder() : onResumeRecorder();
-              }}
-              style={{
-                paddingHorizontal: pixelRatioLayoutSize(8),
-                marginVertical: pixelRatioLayoutSize(5),
-              }}>
-              {!recordingPaused ? <Pause /> : <Play />}
-            </TouchableOpacity>
+            // <TouchableOpacity
+            //   onPress={() => {
+            //     !recordingPaused ? onPauseRecorder() : onResumeRecorder();
+            //   }}
+            //   style={{
+            //     paddingHorizontal: pixelRatioLayoutSize(8),
+            //     marginVertical: pixelRatioLayoutSize(5),
+            //   }}>
+            //   {!recordingPaused ? <Pause /> : <Play />}
+            // </TouchableOpacity>
           }
           <TouchableOpacity
             onPress={() => {

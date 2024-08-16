@@ -16,6 +16,7 @@ import {
   GET_PROFILE_INFO,
   FOLLOW_REQUEST_BLOG,
   UPLOAD_PIC,
+  SIGN_OUT,
 } from '../utils/commands.json';
 import {
   PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
@@ -108,6 +109,29 @@ export const UserProvider = ({children}: any) => {
           }
         } catch (error) {
           logError('updateProfileInfo error' + error);
+        }
+      },
+      signOutUser: async (data: any) => {
+        let callback = data.callback;
+        delete data.callback;
+        try {
+          const res = await Api({
+            device_id: iv_user_device_id
+              ? iv_user_device_id
+              : Platform.OS == 'ios'
+              ? DeviceInfo.getDeviceId()
+              : `vb${DeviceInfo.getDeviceId()}`,
+            cmd: SIGN_OUT,
+            user_secure_key: user_secure_key,
+            iv_user_id: iv_user_id,
+          });
+          if (!!res) {
+            console.log('signOut res form prof:- ', JSON.stringify(res));
+
+            callback?.();
+          }
+        } catch (error) {
+          logError('signOut err form prof:-' + error);
         }
       },
       resetAccountsList: async () => {

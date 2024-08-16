@@ -67,6 +67,7 @@ import AudioRecorderPlayer, {
 import RNFetchBlob from 'rn-fetch-blob';
 import {BlogContext} from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
+import TrackPlayer, {isPlaying} from 'react-native-track-player';
 
 const Comments = ({route}) => {
   const {profileData, getProfileInfo} = useContext(UserContext);
@@ -128,6 +129,9 @@ const Comments = ({route}) => {
     });
   };
   const commentsSuccessCallback = (no_more_record: boolean, res: any) => {
+    res = res.map((item, index) => {
+      return {...item, isPlaying: index === 1};
+    });
     setCommets(pageNo == 1 ? res : [...comments, ...res]);
     setCommentsLoader(false);
     setIsNoMoreRecord(no_more_record);
@@ -320,6 +324,21 @@ const Comments = ({route}) => {
       setBlogItem(updatedBlog);
     }
   }, [updatedBlog]);
+  const setPlaying = (playingIndex: number) => {
+    let updatedComments = [...comments];
+    updatedComments.map((item, index) => {
+      if (!playingIndex) {
+        item.isPlaying = false;
+      } else item.isPlaying = index == playingIndex;
+      console.log(item.isPlaying);
+    });
+    if (!!playingIndex) {
+      let bItem = {...blogItem, isPlaying: false};
+      updateBlog(bItem);
+    }
+    setCommets(updatedComments);
+    setAudioFile({...audioFile, isPlaying: false});
+  };
   const renderComments = ({
     item,
     index,
@@ -327,9 +346,39 @@ const Comments = ({route}) => {
     item: CommentInterface;
     index: number;
   }) => {
-    return <CommentsComponent comment={item} blogItem={blogItem} />;
+    return (
+      <CommentsComponent
+        setPlaying={setPlaying}
+        comment={item}
+        index={index}
+        blogItem={blogItem}
+      />
+    );
   };
+  const startTrack = async () => {
+    let c = [...comments];
+    c.map((item, index) => (item.isPlaying = false));
+    setCommets(c);
+    setAudioFile({...audioFile, isPlaying: true});
 
+    await TrackPlayer.reset();
+    try {
+      let duraiton = await TrackPlayer.getDuration();
+      let track = {
+        id: audioFile.fileName,
+        url: audioFile.uri,
+        title: audioFile.fileName,
+      };
+      await TrackPlayer.add(track);
+
+      await TrackPlayer.play();
+    } catch (error) {
+      console.log(JSON.stringify(error));
+    }
+  };
+  const pauseTrack = async () => {
+    await TrackPlayer.pause();
+  };
   return (
     <View style={styles.container}>
       <StatusBar
@@ -349,6 +398,7 @@ const Comments = ({route}) => {
           setBlogItem={() => {
             // setBlogItem(blogItem, blogIndex);
           }}
+          resetComments={setPlaying}
           disableComment={true}
         />
         <View style={styles.divider} />
@@ -457,10 +507,11 @@ const Comments = ({route}) => {
           {!!audioFile && (
             <View style={styles.playerContainer}>
               <AudioPlayer
-                fromCreate={true}
+                type="comment"
+                key={'audio_file'}
                 item={audioFile}
-                key={audioFile.fileName}
-                isPlaying={playingTrackId == audioFile.fileName}
+                onStartTrack={startTrack}
+                onPauseTrack={pauseTrack}
               />
               {/* <TouchableOpacity
                 onPress={() => {

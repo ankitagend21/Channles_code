@@ -62,6 +62,7 @@ import {
   getVideoFileName,
 } from '../../../utils';
 import {AudioPlayer} from '../../components';
+import TrackPlayer from 'react-native-track-player';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -73,6 +74,7 @@ function AddPost({route}): React.JSX.Element {
   const scrollRef = useRef(null);
   const inputRef = useRef<TextInput>(null);
 
+  const [recordTime, setRecordTime] = useState(0);
   const [postMesage, setPostMesage] = useState('');
   const [postImageUrl, setPostImageUrl] = useState('');
   const [postVideoUrl, setPostVideoUrl] = useState('');
@@ -89,6 +91,7 @@ function AddPost({route}): React.JSX.Element {
 
   useEffect(() => {
     const backAction = () => {
+      resetState();
       route.fromProfile
         ? navigation.navigate('Profile')
         : navigation.navigate('BottomTabs');
@@ -102,6 +105,22 @@ function AddPost({route}): React.JSX.Element {
 
     return () => backHandler.remove();
   }, []);
+  const resetState = () => {
+    setRecordTime(0);
+    setPostMesage('');
+    setPostImageUrl('');
+    setPostVideoUrl('');
+    setIsImageAdded(false);
+    setIsVideoAdded(false);
+    setIsAudioAdded(false);
+    setPostImageData({});
+    setPostVideoData({});
+    setPostAudioData({});
+    setThumbnailData(null);
+    setIsLoading(false);
+    setRecordModalVisible(false);
+    setPickerModal(false);
+  };
   const onPost = () => {
     if (isImageAdded) {
       postImage();
@@ -155,6 +174,7 @@ function AddPost({route}): React.JSX.Element {
     let data = {
       annotation: postMesage,
       ...postAudioData,
+      duration: recordTime,
       callback: getPostCallback,
       errorCallback: getPostErrorCallback,
     };
@@ -173,6 +193,7 @@ function AddPost({route}): React.JSX.Element {
       await route?.params?.handleRefresh?.();
       if (route.fromProfile) navigation.goBack();
       else {
+        resetState();
         resetRefresh(true);
         navigation.navigate('BottomTabs');
       }
@@ -316,7 +337,26 @@ function AddPost({route}): React.JSX.Element {
   const onClosePickerModal = () => {
     setPickerModal(!pickerModalVisible);
   };
-  console.log(JSON.stringify(postAudioData), isAudioAdded + ' ');
+  const startTrack = async () => {
+    await TrackPlayer.reset();
+    try {
+      let duraiton = await TrackPlayer.getDuration();
+      let track = {
+        id: postAudioData.fileName,
+        url: postAudioData.uri,
+        title: postAudioData.fileName,
+      };
+      await TrackPlayer.add(track);
+
+      await TrackPlayer.play();
+    } catch (error) {
+      console.log(JSON.stringify(error));
+    }
+  };
+  const pauseTrack = async () => {
+    await TrackPlayer.pause();
+  };
+  console.log(JSON.stringify(postAudioData), isAudioAdded + ' ' + recordTime);
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar
@@ -383,10 +423,11 @@ function AddPost({route}): React.JSX.Element {
           {isAudioAdded && !!postAudioData && (
             <View style={styles.playerContainer}>
               <AudioPlayer
-                fromCreate={true}
+                type={'comment'}
                 item={postAudioData}
                 key={postAudioData.fileName}
-                isPlaying={playingTrackId == postAudioData.fileName}
+                onStartTrack={startTrack}
+                onPauseTrack={pauseTrack}
               />
             </View>
           )}
@@ -434,7 +475,11 @@ function AddPost({route}): React.JSX.Element {
       <AudioRecordModal
         recordModalVisible={recordModalVisible}
         onCloseModal={onCloseModal}
+        setTime={time => setRecordTime(time)}
         setAudioFile={file => {
+          if (file) {
+            file.isPlaying = true;
+          }
           setPostImageUrl('');
           setPostImageData('');
           setIsImageAdded(false);
