@@ -11,6 +11,7 @@ import {
   StyleSheet,
   FlatList,
   Platform,
+  Alert,
 } from 'react-native';
 import React, {useState, useContext, useEffect} from 'react';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
@@ -29,6 +30,7 @@ import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {LoginContext, UserContext} from '../../../contexts';
 import {getImageFileName} from '../../../utils';
+import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
 
 const EditProfile = ({route}) => {
   const {updateProfileInfo, uploadProfilePic, profileData} =
@@ -95,7 +97,7 @@ const EditProfile = ({route}) => {
   };
 
   const processImage = (response: any) => {
-     try {
+    try {
       if (response?.error) {
         console.log('ImagePicker Error: ', response?.error);
       } else {
@@ -132,8 +134,6 @@ const EditProfile = ({route}) => {
     setMediaPicker(true);
   };
   const UserProfileDetailsView = () => {
-    var n = '';
-    var abt = '';
     return (
       <View style={styles.profileCotaniner1}>
         <View>
@@ -208,7 +208,60 @@ const EditProfile = ({route}) => {
   const LoaderView = ({style}: any) => {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
+  const checkCameraPermission = async () => {
+    try {
+      const result = await check(PERMISSIONS.ANDROID.CAMERA);
+      if (result === RESULTS.DENIED) {
+        const requestResult = await request(PERMISSIONS.ANDROID.CAMERA);
+        if (requestResult === RESULTS.GRANTED) {
+          console.log('Camera permission granted');
+          onClickCamera();
+        } else {
+          Alert.alert(
+            'Camera Access Denied',
+            'It looks like you have denied access to the camera. To use the camera functionality, please enable camera permissions in your device settings.',
+            [{text: 'OK'}],
+            {cancelable: false},
+          );
 
+          console.log('Camera permission denied');
+        }
+      } else if (result === RESULTS.GRANTED) {
+        console.log('Camera permission granted');
+        onClickCamera();
+      }
+    } catch (error) {
+      console.error('Error checking or requesting camera permission:', error);
+    }
+  };
+
+  const checkGalleryPermission = async () => {
+    try {
+      const result = await check(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE);
+      if (result === RESULTS.DENIED) {
+        const requestResult = await request(
+          PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
+        );
+        if (requestResult === RESULTS.GRANTED) {
+          console.log('Gallery permission granted');
+          onClickGallery();
+        } else {
+          console.log('Gallery permission denied');
+          Alert.alert(
+            'Gallery Access Denied',
+            'It looks like you have denied access to your gallery. To select photos or videos, please enable gallery permissions in your device settings.',
+            [{text: 'OK'}],
+            {cancelable: false},
+          );
+        }
+      } else if (result === RESULTS.GRANTED) {
+        console.log('Camera permission granted');
+        onClickGallery();
+      }
+    } catch (error) {
+      console.error('Error checking or requesting gallery permission:', error);
+    }
+  };
   return (
     <View style={styles.container}>
       <StatusBar
@@ -235,8 +288,8 @@ const EditProfile = ({route}) => {
         <LoaderView style={{flex: 1}} />
       )}
       <MediaPickerModal
-        openCamera={onClickCamera}
-        openGallery={onClickGallery}
+        openCamera={checkCameraPermission}
+        openGallery={checkGalleryPermission}
         isVisible={isMediaPickerVisible}
         onCloseModal={onCloseModal}
       />
