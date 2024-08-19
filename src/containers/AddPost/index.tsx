@@ -22,6 +22,7 @@ import {
   TextInput,
   Platform,
   BackHandler,
+  Alert,
 } from 'react-native';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import {useNavigation} from '@react-navigation/native';
@@ -363,8 +364,11 @@ function AddPost({route}): React.JSX.Element {
           console.log('Camera permission granted');
           onClickCamera();
         } else {
-          alert(
+          Alert.alert(
+            'Camera Access Denied',
             'It looks like you have denied access to the camera. To use the camera functionality, please enable camera permissions in your device settings.',
+            [{text: 'OK'}],
+            {cancelable: false},
           );
 
           console.log('Camera permission denied');
@@ -390,8 +394,11 @@ function AddPost({route}): React.JSX.Element {
           onClickGallery();
         } else {
           console.log('Gallery permission denied');
-          alert(
+          Alert.alert(
+            'Gallery Access Denied',
             'It looks like you have denied access to your gallery. To select photos or videos, please enable gallery permissions in your device settings.',
+            [{text: 'OK'}],
+            {cancelable: false},
           );
         }
       } else if (result === RESULTS.GRANTED) {

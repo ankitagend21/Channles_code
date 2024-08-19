@@ -4,6 +4,7 @@ import {
   TouchableOpacity,
   Platform,
   PermissionsAndroid,
+  Alert,
 } from 'react-native';
 import React, {
   useCallback,
@@ -26,6 +27,7 @@ import AudioRecorderPlayer, {
 import RNFetchBlob from 'rn-fetch-blob';
 import {getAudioFileName} from '../../../utils';
 import {LoginContext} from '../../../contexts';
+import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
 
 type RecorderProps = {
   recordModalVisible: boolean;
@@ -95,59 +97,37 @@ const Index = ({
     const [minutes, seconds] = timeString.split(':').map(Number);
     return minutes * 60 + seconds;
   }
-
+  const showPermissionDeniedAlert = () => {
+    Alert.alert(
+      'Audio Recording Access Denied',
+      'It looks like you have denied access to record audio. To use the audio recording feature, please enable microphone permissions in your device settings.',
+      [{text: 'OK'}],
+      {cancelable: false},
+    );
+  };
   const onStartRecord = React.useCallback(async () => {
     setAudioFile?.(null);
     setTime?.(0);
-    // KeepAwake.activate();
-    if (Platform.OS === 'android' && Platform?.constants?.Release >= 13) {
-      try {
-        const grants = await PermissionsAndroid.requestMultiple([
-          PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-        ]);
-        console.log('new external stroage', grants);
-        if (
-          grants['android.permission.RECORD_AUDIO'] ===
-          PermissionsAndroid.RESULTS.GRANTED
-        ) {
-          console.log('permissions granted');
+    try {
+      const result = await check(PERMISSIONS.ANDROID.RECORD_AUDIO);
+      if (result === RESULTS.DENIED) {
+        const requestResult = await request(PERMISSIONS.ANDROID.RECORD_AUDIO);
+        if (requestResult === RESULTS.GRANTED) {
+          console.log('Microphone permission granted');
           startRecord();
         } else {
-          console.log('All required permissions not granted');
-          return;
+          showPermissionDeniedAlert();
         }
-      } catch (err) {
-        console.warn(err, 'error');
-        return;
+      } else if (result === RESULTS.BLOCKED) {
+        showPermissionDeniedAlert();
+      } else if (result === RESULTS.GRANTED) {
+        startRecord();
       }
-    } else if (Platform.OS === 'android' && Platform?.constants?.Release < 13) {
-      try {
-        const grants = await PermissionsAndroid.requestMultiple([
-          PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-          PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
-          PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-        ]);
-        console.log('old external stroage', grants);
-        if (
-          grants['android.permission.WRITE_EXTERNAL_STORAGE'] ===
-            PermissionsAndroid.RESULTS.GRANTED &&
-          grants['android.permission.READ_EXTERNAL_STORAGE'] ===
-            PermissionsAndroid.RESULTS.GRANTED &&
-          grants['android.permission.RECORD_AUDIO'] ===
-            PermissionsAndroid.RESULTS.GRANTED
-        ) {
-          console.log('permissions granted');
-          startRecord();
-        } else {
-          console.log('All required permissions not granted');
-          return;
-        }
-      } catch (err) {
-        console.warn(err, 'error');
-        return;
-      }
-    } else {
-      startRecord();
+    } catch (error) {
+      console.error(
+        'Error checking or requesting microphone permission:',
+        error,
+      );
     }
   }, []);
 
