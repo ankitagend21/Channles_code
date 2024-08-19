@@ -342,18 +342,30 @@ const Blog: React.FC<BlogProps> = ({
           <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
         </View>
       ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
-        <Video
-          paused={playingIndex !== blogIndex}
-          source={{
-            uri: jsonContent.vid_p,
-            // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
-            // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
-          }}
-          muted={unMutedIndex != blogIndex}
-          resizeMode="cover"
-          style={styles.imageStyle}
-          // controls={true}
-        />
+        playingIndex == blogIndex ? (
+          <Video
+            paused={playingIndex !== blogIndex}
+            source={{
+              uri: jsonContent.vid_p,
+              // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
+              // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
+            }}
+            muted={unMutedIndex != blogIndex}
+            resizeMode="cover"
+            style={styles.imageStyle}
+            // controls={true}
+          />
+        ) : (
+          <BlurImageLoader
+            defaultSource={jsonContent.img?.[0]?.thumb_url}
+            source={
+              jsonContent.img?.[0]?.url
+                ? {uri: jsonContent.img?.[0]?.url}
+                : PNG.BlogPlaceHolder
+            }
+            style={styles.imageStyle}
+          />
+        )
       ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
         <View style={styles.audioContainer}>
           <AudioPlayer
