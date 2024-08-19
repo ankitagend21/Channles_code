@@ -5,7 +5,13 @@ import {
   Platform,
   PermissionsAndroid,
 } from 'react-native';
-import React, {useCallback, useContext, useEffect, useState} from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import Modal from 'react-native-modal';
 import styles from './styles';
 import {Pause, Play, Recording, Trash, Wave} from '../../assets';
@@ -33,7 +39,7 @@ const Index = ({
   setAudioFile,
   setTime,
 }: RecorderProps) => {
-  const audioRecorderPlayer = new AudioRecorderPlayer();
+  const audioRecorderPlayer = useRef(new AudioRecorderPlayer()).current; //new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
   const {iv_user_id} = useContext(LoginContext);

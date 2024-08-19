@@ -187,7 +187,7 @@ const Home = () => {
         data={blogs}
         overScrollMode="never"
         onEndReached={!isNoMoreRecord ? handleLoadMore : null}
-        onEndReachedThreshold={0.001}
+        onEndReachedThreshold={2.5}
         refreshing={refreshing}
         onRefresh={handleRefresh}
         renderItem={renderBlogs}

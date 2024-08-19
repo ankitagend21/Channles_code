@@ -57,7 +57,7 @@ type indexProps = {
   onChangeCountryCode?: Function;
   value: string;
   countryCode?: string;
-  onSubmitEditing?: Function;
+  onSubmitEditing?: any;
 };
 
 const index: React.FC<indexProps> = ({
@@ -105,6 +105,7 @@ const index: React.FC<indexProps> = ({
               onChangeText={onChangeText}
               style={styles.input}
               returnKeyType="go"
+              onSubmitEditing={onSubmitEditing}
               {...props}
             />
           </View>

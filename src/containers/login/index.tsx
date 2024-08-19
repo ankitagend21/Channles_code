@@ -300,7 +300,7 @@ function Login(): React.JSX.Element {
             width: pixelRatioLayoutSize(256),
             height: pixelRatioLayoutSize(42),
           }}
-          buttonTextStyle={{color:  COLORS[200]}}
+          buttonTextStyle={{color: COLORS[200]}}
         />
       )}
       <AppErrorMessage
