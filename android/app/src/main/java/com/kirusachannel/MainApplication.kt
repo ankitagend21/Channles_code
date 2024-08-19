@@ -1,4 +1,4 @@
-package com.kirusachannel
+package com.kirusa.ivchannels
 
 import android.app.Application
 import com.facebook.react.PackageList

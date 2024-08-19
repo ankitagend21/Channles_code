@@ -19,7 +19,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-
+import messaging from '@react-native-firebase/messaging';
 import {
   COLORS,
   FONTS,
@@ -143,20 +143,46 @@ function Login(): React.JSX.Element {
     setIsloading(true);
     signIn(data);
   };
+  async function requestUserPermission() {
+    const authStatus = await messaging().requestPermission();
+    const enabled =
+      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+    if (enabled) {
+      console.log('Authorization status:', authStatus);
+    }
+  }
+  const getToken = async () => {
+    try {
+      await messaging().registerDeviceForRemoteMessages();
+      const token = await messaging().getToken();
+      console.log(token);
+      return token;
+    } catch (error) {
+      console.log(error);
+    }
+  };
   const otpSuccessCallback = async res => {
+    await requestUserPermission();
+    const token = await getToken();
     await setUserData({
       user_secure_key: res.user_secure_key,
       iv_user_id: res.iv_user_id,
       iv_user_device_id: res.iv_user_device_id,
+      token: token,
     });
     await storeData({
       isLoggedIn: '1',
       user_secure_key: res.user_secure_key,
       iv_user_id: res.iv_user_id,
       iv_user_device_id: res.iv_user_device_id,
+      token: token,
     });
     setIsloading(false);
-    setDeviceInfo?.();
+    setDeviceInfo?.({
+      fcmToken: token,
+    });
     navigation.navigate('Main');
   };
   const onCloseModal = () => {
@@ -167,6 +193,7 @@ function Login(): React.JSX.Element {
   };
   const otpErrorCallback = error => {
     setIsloading(false);
+    setIsOTPError(true)
     setModalData({
       isVisible: true,
       message: error,
@@ -218,7 +245,7 @@ function Login(): React.JSX.Element {
     <View style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.KPrimary}
+        backgroundColor={COLORS.White}
       />
 
       <KeyboardAvoidingView style={styles.subContainer1}>

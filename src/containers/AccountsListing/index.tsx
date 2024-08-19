@@ -157,7 +157,7 @@ const Accounts = ({route}) => {
     <View style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.KPrimary}
+        backgroundColor={COLORS.White}
       />
       <Header
         title={title ?? 'Follower'}

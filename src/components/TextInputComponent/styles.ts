@@ -7,16 +7,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(17),
   },
   otpContainerStyle: {
-    width: '58%',
+    width: '100%',
     marginTop: pixelRatioLayoutSize(29),
+    marginLeft: -4,
   },
   otpTextStyle: {
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderBottomWidth: 1,
     borderRadius: 8,
     height: pixelRatioLayoutSize(50),
     width: SIZES.width * 0.21,
-    marginRight: pixelRatioLayoutSize(2),
+    marginRight: pixelRatioLayoutSize(2.8),
     ...FONTS.Poppins_600_16,
     color: COLORS[900],
   },
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
   },
   inputContainer1: {
     flex: 1,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: COLORS[200],
     backgroundColor: COLORS.White,
     borderRadius: 8,
@@ -40,7 +41,7 @@ const styles = StyleSheet.create({
   },
   countryCodeContainer: {
     marginRight: pixelRatioLayoutSize(7),
-    borderWidth: 1,
+    borderWidth: 1.5,
     paddingHorizontal: pixelRatioLayoutSize(6),
     borderColor: COLORS[200],
     borderRadius: 8,

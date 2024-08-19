@@ -59,6 +59,7 @@ export const LoginProvider = ({children}: any) => {
             ['@user_secure_key', data.user_secure_key?.toString()],
             ['@iv_user_device_id', data.iv_user_device_id?.toString()],
             ['@isLoggedIn', data.isLoggedIn],
+            ['@fcmToken', data.token],
           ]).then(() => {});
         } catch (e) {
           console.error('Error saving data to AsyncStorage', e);
@@ -78,6 +79,7 @@ export const LoginProvider = ({children}: any) => {
             '@user_secure_key',
             '@iv_user_device_id',
             '@isLoggedIn',
+            '@fcmToken',
           ]);
 
           return storeData;
@@ -90,6 +92,7 @@ export const LoginProvider = ({children}: any) => {
           dispatch({
             type: `${types.SET_USER_DATA}_${types.SUCCESS}`,
             value: {
+              token: data.token,
               isLoggedIn: data.isLoggedIn ? data.isLoggedIn : '',
               iv_user_id: data.iv_user_id ? data.iv_user_id : '',
               user_secure_key: data.user_secure_key ? data.user_secure_key : '',
@@ -198,6 +201,7 @@ export const LoginProvider = ({children}: any) => {
               : Platform.OS == 'ios'
               ? DeviceInfo.getDeviceId()
               : `vb${DeviceInfo.getDeviceId()}`,
+            cloud_secure_key: data.fcmToken,
             cmd: SET_DEVICE_INFO,
           });
           if (res) {

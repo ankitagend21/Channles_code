@@ -542,7 +542,7 @@ function Profile({route}): React.JSX.Element {
       ]}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.KPrimary}
+        backgroundColor={COLORS.White}
       />
       {!!profileInfo && !profileLoader ? (
         <>

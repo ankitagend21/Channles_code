@@ -66,17 +66,21 @@ function Splash(props: any) {
     let user_secure_key = storeData[1][1];
     let iv_user_device_id = storeData[2][1];
     let isLoggedIn = storeData[3][1];
+    let fcmToken = storeData[4][1];
 
     if (
       isLoggedIn == 1 &&
       !!iv_user_id &&
       !!user_secure_key &&
-      !!iv_user_device_id
+      !!iv_user_device_id &&
+      !!fcmToken
     ) {
+      console.log('fcmToken', fcmToken);
       await setUserData({
         iv_user_id,
         user_secure_key,
         iv_user_device_id,
+        fcmToken,
       });
     } else {
       setTimeout(async () => {

@@ -15,10 +15,11 @@ const App: React.FC = () => {
   React.useEffect(() => {
     setupAudioPlayer();
   }, []);
+
   const setupAudioPlayer = async () => {
     await TrackPlayer.setupPlayer();
     await TrackPlayer.reset();
-   };
+  };
   return (
     <NetworkProvider>
       <LoginProvider>

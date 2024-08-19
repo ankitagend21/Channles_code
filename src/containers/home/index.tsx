@@ -40,6 +40,7 @@ import {setUpdatedBlogItem} from '../../../utils';
 const Home = () => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
+
   const {refreshKey} = useContext(NetworkContext);
   const {state} = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
@@ -68,6 +69,9 @@ const Home = () => {
       'hardwareBackPress',
       backAction,
     );
+    setTimeout(() => {
+      // audioref.current?.startPlayer(0);
+    }, 2000);
     return () => backHandler.remove();
   }, []);
   useEffect(() => {
@@ -178,10 +182,26 @@ const Home = () => {
     <SafeAreaView style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.KPrimary}
+        backgroundColor={COLORS.White}
       />
       <Header isAppHeader={true} />
-
+      {/* <View
+        style={{
+          width: SIZES.width * 0.8,
+           borderWidth: 2,
+          alignSelf: 'center',
+        }}>
+        <Waveform
+          mode="static"
+          ref={audioref}
+          path={'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'}
+          candleSpace={1}
+          candleWidth={2}
+          scrubColor={COLORS.KPrimary}
+          onPlayerStateChange={playerState => console.log(playerState)}
+          onPanStateChange={isMoving => console.log(isMoving)}
+        />
+      </View> */}
       <FlatList
         nestedScrollEnabled
         data={blogs}

@@ -280,7 +280,7 @@ function SearchScreen(): React.JSX.Element {
     <SafeAreaView style={styles.container}>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.KPrimary}
+        backgroundColor={COLORS.White}
       />
       <Header
         title={'Search'}
