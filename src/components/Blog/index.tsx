@@ -324,12 +324,12 @@ const Blog: React.FC<BlogProps> = ({
     blogItem?.msg_content_type == IMAGE_TYPE
       ? JSON.parse(blogItem?.msg_content)
       : null;
-
   return (
     <View style={[styles.container, containerStyle]}>
       {blogItem?.msg_content_type == IMAGE_TYPE &&
       jsonContent?.img?.[0]?.url ? (
         <BlurImageLoader
+          defaultSource={jsonContent.img?.[0]?.thumb_url}
           source={
             jsonContent.img?.[0]?.url
               ? {uri: jsonContent.img?.[0]?.url}
