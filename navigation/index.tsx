@@ -193,11 +193,13 @@ const BottomTabs = () => {
     </Tab.Navigator>
   );
 };
-const TopTabs = () => {
+const TopTabs = (props) => {
+  const [isSwipeEnabled, setIsSwipeEnabled] = useState(true);
+// alert(JSON.stringify(props))
   return (
     <TopTab.Navigator
       screenOptions={{
-        swipeEnabled: true,
+        swipeEnabled: isSwipeEnabled,
       }}
       initialRouteName="BottomTabs"
       tabBar={() => null}>

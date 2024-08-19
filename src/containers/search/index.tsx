@@ -112,9 +112,10 @@ function SearchScreen(): React.JSX.Element {
     }
   }, [searchKey]);
   const fetchExploreListSuccess = (no_more_record, array) => {
-    setMoreCatList(array);
+    setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsNoMoreRecord(no_more_record);
   };
+  console.log(moreCatList.length);
   const fetchExploreListError = res => {};
   const handleRefresh = () => {
     setRefreshing(true);
@@ -182,6 +183,8 @@ function SearchScreen(): React.JSX.Element {
           <Image
             source={{uri: item?.profile_picture_thumbnail_URI}}
             resizeMode="cover"
+            defaultSource={PNG.ProfilePlaceholder}
+            fadeDuration={300}
             style={styles.ProfileImageStyle}
           />
         ) : (
@@ -240,6 +243,8 @@ function SearchScreen(): React.JSX.Element {
               ? {uri: item.profile_picture_thumbnail_URI}
               : PNG.BlogPlaceHolder
           }
+          defaultSource={PNG.ProfilePlaceholder}
+          fadeDuration={300}
           resizeMode="cover"
           style={styles.profileImageStyle}
         />
@@ -247,7 +252,7 @@ function SearchScreen(): React.JSX.Element {
       </TouchableOpacity>
     );
   };
-  const followList = () => {
+  const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
         <Text style={styles.followLabel}>Subscribe</Text>
@@ -263,7 +268,7 @@ function SearchScreen(): React.JSX.Element {
           onEndReached={() => {
             !isNoMoreRecord ? handleLoadMore() : null;
           }}
-          onEndReachedThreshold={0.5}
+          onEndReachedThreshold={0.8}
           refreshing={refreshing}
           onRefresh={handleRefresh}
           style={styles.followListSubContainer}
@@ -325,14 +330,14 @@ function SearchScreen(): React.JSX.Element {
             }
             renderItem={renderSearchResultItems}
             onEndReached={!isNoMoreRecord ? handleLoadMore : null}
-            onEndReachedThreshold={0.5}
+            onEndReachedThreshold={0.8}
             refreshing={refreshing}
             onRefresh={handleRefresh}
           />
           {isLoading && <AppLoader />}
         </View>
       ) : (
-        searchKey?.length == 0 && moreCatList?.length > 0 && followList()
+        searchKey?.length == 0 && moreCatList?.length > 0 && FollowList()
       )}
     </SafeAreaView>
   );

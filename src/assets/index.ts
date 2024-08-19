@@ -69,6 +69,7 @@ export const PNG = {
   AudioWave: require('../assets/animation/audio_wave.json'),
   Unmute: require('../assets/icons/blog/unmute.png'),
   AddBG: require('../assets/img/add_bg.png'),
+  ProfilePlaceholder: require('../assets/img/profile_placeholder.png'),
 };
 
 export const Animation = {

@@ -63,6 +63,7 @@ import {
 } from '../../../utils';
 import {AudioPlayer} from '../../components';
 import TrackPlayer from 'react-native-track-player';
+import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -353,6 +354,55 @@ function AddPost({route}): React.JSX.Element {
       console.log(JSON.stringify(error));
     }
   };
+  const checkCameraPermission = async () => {
+    try {
+      const result = await check(PERMISSIONS.ANDROID.CAMERA);
+      if (result === RESULTS.DENIED) {
+        const requestResult = await request(PERMISSIONS.ANDROID.CAMERA);
+        if (requestResult === RESULTS.GRANTED) {
+          console.log('Camera permission granted');
+          onClickCamera();
+        } else {
+          alert(
+            'It looks like you have denied access to the camera. To use the camera functionality, please enable camera permissions in your device settings.',
+          );
+
+          console.log('Camera permission denied');
+        }
+      } else if (result === RESULTS.GRANTED) {
+        console.log('Camera permission granted');
+        onClickCamera();
+      }
+    } catch (error) {
+      console.error('Error checking or requesting camera permission:', error);
+    }
+  };
+
+  const checkGalleryPermission = async () => {
+    try {
+      const result = await check(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE);
+      if (result === RESULTS.DENIED) {
+        const requestResult = await request(
+          PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
+        );
+        if (requestResult === RESULTS.GRANTED) {
+          console.log('Gallery permission granted');
+          onClickGallery();
+        } else {
+          console.log('Gallery permission denied');
+          alert(
+            'It looks like you have denied access to your gallery. To select photos or videos, please enable gallery permissions in your device settings.',
+          );
+        }
+      } else if (result === RESULTS.GRANTED) {
+        console.log('Camera permission granted');
+        onClickGallery();
+      }
+    } catch (error) {
+      console.error('Error checking or requesting gallery permission:', error);
+    }
+  };
+
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
@@ -493,8 +543,8 @@ function AddPost({route}): React.JSX.Element {
         }}
       />
       <MediaPickerModal
-        openCamera={onClickCamera}
-        openGallery={onClickGallery}
+        openCamera={checkCameraPermission}
+        openGallery={checkGalleryPermission}
         isVisible={pickerModalVisible}
         onCloseModal={onClosePickerModal}
       />
