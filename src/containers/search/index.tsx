@@ -52,10 +52,10 @@ function SearchScreen(): React.JSX.Element {
   const [moreCatList, setMoreCatList] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [followLoader, setFollowLoader] = useState(false);
-  const [isNoMoreRecord, setIsNoMoreRecord] = useState(1);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
 
   const [refreshing, setRefreshing] = useState(false);
-  const [selectedUser, setSelecteUSer] = useState(-1);
+  const [selectedUser, setSelecteUSer] = useState(null);
   const keyExtractor = (item: LikeInterface) => item.id;
   useEffect(() => {
     const backAction = () => {
@@ -92,14 +92,14 @@ function SearchScreen(): React.JSX.Element {
       errorCallback: fetchExploreListError,
     });
   };
-  useEffect(() => {
-    if (selectedUser > -1) {
-      let follows = [...moreCatList];
-      follows[selectedUser].follow_status =
-        follows[selectedUser].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
-      setMoreCatList(follows);
-    }
-  }, [selectedUser]);
+  // useEffect(() => {
+  //   if (selectedUser > -1) {
+  //     let follows = [...moreCatList];
+  //     follows[selectedUser].follow_status =
+  //       follows[selectedUser].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
+  //     setMoreCatList(follows);
+  //   }
+  // }, [selectedUser]);
   useEffect(() => {
     if (searchKey?.length > 1) {
       setPageNo(1);
@@ -159,6 +159,7 @@ function SearchScreen(): React.JSX.Element {
     setFollowLoader(false);
   };
   const followBlogger = (status, blogger_id) => {
+    setFollowLoader(true);
     followOrUnFollowBlogger({
       type: status,
       blogger_id: blogger_id,
@@ -169,7 +170,7 @@ function SearchScreen(): React.JSX.Element {
   const toggleBlogger = (index: number) => {
     let list = [...moreCatList];
     list[index].follow_status =
-      list[index].follow_status == FOLLOW ? FOLLOW : UNFOLLOW;
+      list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
     setMoreCatList(list);
   };
   const renderSearchFollowItems = ({
@@ -202,13 +203,13 @@ function SearchScreen(): React.JSX.Element {
             />
           </View>
         )}
-
         <Text style={[styles.name]}>{item?.display_name}</Text>
         {item.follow_status == FOLLOW ? (
           <SecondaryFilledButton
+            isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
+              setSelecteUSer(item.blogger_id);
               toggleBlogger(index);
-              setSelecteUSer(index);
               followBlogger(FOLLOW, item.blogger_id);
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
@@ -217,9 +218,10 @@ function SearchScreen(): React.JSX.Element {
           />
         ) : (
           <SecondaryOutlinedButton
+            isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
+              setSelecteUSer(item.blogger_id);
               toggleBlogger(index);
-              setSelecteUSer(index);
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
             buttonContainerStyle={styles.followingButtonStyle}
@@ -271,7 +273,8 @@ function SearchScreen(): React.JSX.Element {
           }
           renderItem={renderSearchFollowItems}
           onEndReached={() => {
-            !isNoMoreRecord ? handleLoadMore() : null;
+            isNoMoreRecord != null &&
+              (!isNoMoreRecord ? handleLoadMore() : null);
           }}
           onEndReachedThreshold={0.8}
           refreshing={refreshing}
@@ -331,7 +334,10 @@ function SearchScreen(): React.JSX.Element {
               <View style={{height: pixelRatioLayoutSize(70), width: '100%'}} />
             }
             renderItem={renderSearchResultItems}
-            onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+            onEndReached={
+              isNoMoreRecord != null &&
+              (!isNoMoreRecord ? handleLoadMore : null)
+            }
             onEndReachedThreshold={0.8}
             refreshing={refreshing}
             onRefresh={handleRefresh}

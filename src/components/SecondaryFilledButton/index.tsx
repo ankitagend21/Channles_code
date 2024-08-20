@@ -28,7 +28,7 @@ const index: React.FC<indexProps> = ({
       onPress={() => onPress?.()}
       style={[styles.button, buttonContainerStyle]}>
       {isLoading ? (
-        <ActivityIndicator color={COLORS.KPrimary} />
+        <ActivityIndicator color={COLORS.White} />
       ) : (
         <Text style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
       )}
