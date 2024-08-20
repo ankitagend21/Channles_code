@@ -46,7 +46,7 @@ const Home = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
-  const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [nextBlogId, setNextBlogId] = useState('');
   const [beforeBlogId, setBeforeBlogId] = useState('');
 
@@ -170,6 +170,7 @@ const Home = () => {
     setBeforeBlogId('');
     setRefreshing(true);
     setPageNo(1);
+    setBlogs([]);
     reloadBlogs(1, true);
     setRefreshing(false);
   };
@@ -180,10 +181,7 @@ const Home = () => {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header isAppHeader={true} />
       {/* <View
         style={{
@@ -206,7 +204,9 @@ const Home = () => {
         nestedScrollEnabled
         data={blogs}
         overScrollMode="never"
-        onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+        onEndReached={
+          isNoMoreRecord !== null && (!isNoMoreRecord ? handleLoadMore : null)
+        }
         onEndReachedThreshold={2.5}
         refreshing={refreshing}
         onRefresh={handleRefresh}

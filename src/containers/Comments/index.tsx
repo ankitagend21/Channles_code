@@ -90,6 +90,7 @@ const Comments = ({route}) => {
   // const setBlogItem = route.params.setBlogItem;
 
   const [pageNo, setPageNo] = useState(1);
+  const [beforeActivityId, setBeforeActivityId] = useState(null);
   const [profileInfo, setProfileInfo] = useState(null);
   const [commentsLoader, setCommentsLoader] = useState(false);
   const [isCreatingComment, setIsCreatingComment] = useState(false);
@@ -105,7 +106,7 @@ const Comments = ({route}) => {
   const [reply, setReply] = useState('');
   const [comments, setCommets] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
-  const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
 
   useEffect(() => {
     setCommentsLoader(true);
@@ -118,21 +119,31 @@ const Comments = ({route}) => {
     setCommets([]);
     fetchComments(1);
   }, [selectedFilter]);
-
+  const handleLoadMore = () => {
+    setPageNo(pageNo + 1);
+    fetchComments(pageNo + 1);
+  };
   const fetchComments = (page: number = pageNo) => {
     setCommentsLoader(true);
     fetchBlogActivities?.({
       type: COMMENT_TYPE,
       blog_id: blogItem.msg_id,
+      before_activity_id:
+        page == 1 ? undefined : beforeActivityId ? beforeActivityId : undefined,
       dt_sort_order: selectedFilter == 1 ? '' : ASCENDING,
       callback: commentsSuccessCallback,
       errorCallback: commentsErrorCallback,
     });
   };
-  const commentsSuccessCallback = (no_more_record: boolean, res: any) => {
+  const commentsSuccessCallback = (
+    no_more_record: boolean,
+    before_activity_id: number,
+    res: any,
+  ) => {
     res = res.map((item, index) => {
       return {...item, isPlaying: index === 1};
     });
+    setBeforeActivityId(before_activity_id);
     setCommets(pageNo == 1 ? res : [...comments, ...res]);
     setCommentsLoader(false);
     setIsNoMoreRecord(no_more_record);
@@ -341,6 +352,10 @@ const Comments = ({route}) => {
             <AppLoader containerStyle={{marginTop: pixelRatioLayoutSize(50)}} />
           )
         }
+        onEndReached={
+          isNoMoreRecord !== null && (!isNoMoreRecord ? handleLoadMore : null)
+        }
+        onEndReachedThreshold={0.5}
       />
       <View
         style={[

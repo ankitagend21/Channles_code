@@ -111,7 +111,7 @@ function Profile({route}): React.JSX.Element {
   const [blogLoader, setBlogLoader] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
-  const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   useEffect(() => {
@@ -174,7 +174,6 @@ function Profile({route}): React.JSX.Element {
     res: any,
   ) => {
     try {
-      console.log(JSON.stringify(res));
       setBeforeBlogId(before_blog_id);
       setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
       setBlogLoader(false);
@@ -189,12 +188,16 @@ function Profile({route}): React.JSX.Element {
     fetchBlogs?.({
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
-      blogger_id: bloggerId == iv_user_id ? undefined : bloggerId,
+      blogger_id:
+        bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
+          ? undefined
+          : bloggerId,
+      fetch_self: bloggerId == iv_user_id || profileInfo.user_id == iv_user_id,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
       dt_sort_order: !!type ? type : undefined,
       page_no: page,
       fetch_profile_posted: !!bloggerId
-        ? bloggerId == iv_user_id
+        ? bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
           ? false
           : true
         : false,
@@ -233,7 +236,7 @@ function Profile({route}): React.JSX.Element {
   const handleRefresh = () => {
     setRefreshing(true);
     setBeforeBlogId('');
-    setPageNo(1);
+    // setPageNo(1);
     getProfile();
     setRefreshing(false);
   };
@@ -252,7 +255,7 @@ function Profile({route}): React.JSX.Element {
   });
 
   const handleLoadMore = () => {
-    setPageNo(pageNo + 1);
+    // setPageNo(pageNo + 1);
   };
   const EmptyView = () => {
     return (
@@ -273,6 +276,7 @@ function Profile({route}): React.JSX.Element {
     );
   };
   const setTabSelected = (index: string) => {
+    setBlogs([]);
     setBlogLoader(true);
     let tabs = [...tabItems];
     tabs.map(item => {
@@ -280,18 +284,14 @@ function Profile({route}): React.JSX.Element {
     });
     tabs[index].isSelected = true;
     setTabItems(tabs);
-    setBlogs([]);
+    setPageNo(1);
+    getBlogs(1, tabs[index].order_type);
   };
   useEffect(() => {
-    getBlogs?.(pageNo);
+    pageNo > 0 && getBlogs?.(pageNo);
+    // pageNo > 0 && alert('trigg');
   }, [pageNo]);
-  useEffect(() => {
-    setBlogs([]);
-    setBlogLoader(true);
-    let tabs = [...tabItems];
-    let item = tabs.filter((item, index) => item.isSelected)[0];
-    getBlogs?.(1, item.order_type);
-  }, [tabItems]);
+
   const renderTabItems = ({item, index}) => {
     return item.isSelected ? (
       <SecondaryOutlinedButton
@@ -353,7 +353,6 @@ function Profile({route}): React.JSX.Element {
     return (
       <View style={styles.subContainer2}>
         <View style={styles.subContainer1} />
-
         {profileInfo?.user_id == iv_user_id ? (
           <UserProfileDetailsView />
         ) : (
@@ -381,7 +380,9 @@ function Profile({route}): React.JSX.Element {
           ListFooterComponent={!!blogLoader && <LoaderView style={{}} />}
           data={blogs}
           overScrollMode="never"
-          onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+          onEndReached={
+            isNoMoreRecord != null && (!isNoMoreRecord ? handleLoadMore : null)
+          }
           onEndReachedThreshold={2.5}
           refreshing={refreshing}
           onRefresh={handleRefresh}
@@ -552,19 +553,23 @@ function Profile({route}): React.JSX.Element {
       {!!profileInfo && !profileLoader ? (
         <>
           <Header
-            title="Profile"
-            isTitleCenterAligned={true}
+            title={
+              isCelebrity && profileInfo?.user_id != iv_user_id
+                ? 'Celebrity Profile'
+                : 'Profile'
+            }
+            isTitleCenterAligned={isCelebrity ? false : true}
             isLeftIconEnabled={true}
-            isRightIconEnabled={true}
+            isRightIconEnabled={profileInfo?.user_id == iv_user_id}
             LeftIcon={
-              isCelebrity && profileInfo?.user_id == iv_user_id
+              isCelebrity && profileInfo?.user_id != iv_user_id
                 ? ArrowBack
                 : Menu
             }
             containerStyle={styles.headerContainerStyle}
             PrimaryButtonIcon={Pencil}
             leftButtonPress={() => {
-              isCelebrity && profileInfo?.user_id == iv_user_id
+              profileInfo?.user_id != iv_user_id
                 ? goBack?.()
                 : toggleDrawer?.();
             }}

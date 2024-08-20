@@ -254,10 +254,11 @@ export const BlogProvider = ({children}: any) => {
 
             ...data,
           });
+          console.log(JSON.stringify(res))
           if (res?.activity_data?.activity_data) {
             let result = res?.activity_data?.activity_data;
             console.log(JSON.stringify(result));
-            callback?.(res.no_more_record, result);
+            callback?.(res.no_more_record, res.before_activity_id, result);
             if (data.type == COMMENT_TYPE) {
               /**
                * filter and set comments array
