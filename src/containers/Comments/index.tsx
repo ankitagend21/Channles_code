@@ -78,7 +78,7 @@ const Comments = ({route}) => {
     updateBlog,
     updatedBlog,
   } = useContext(BlogContext);
-
+  const flatlistRef = useRef<FlatList>(null);
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
@@ -102,10 +102,6 @@ const Comments = ({route}) => {
     {message: 'Welcome'},
   ]);
   const [audioFile, setAudioFile] = useState('');
-  // const [recording, setRecording] = useState(false);
-  // const [playing, setPlaying] = useState(false);
-  // const [recordTime, setRecordTime] = useState('00:00');
-  // const [recordingPaused, setRecordingPaused] = useState(false);
   const [reply, setReply] = useState('');
   const [comments, setCommets] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
@@ -117,6 +113,11 @@ const Comments = ({route}) => {
     !profileData && getProfileInfo?.();
     fetchComments(1);
   }, []);
+  useEffect(() => {
+    setCommentsLoader(true);
+    setCommets([]);
+    fetchComments(1);
+  }, [selectedFilter]);
 
   const fetchComments = (page: number = pageNo) => {
     setCommentsLoader(true);
@@ -135,6 +136,7 @@ const Comments = ({route}) => {
     setCommets(pageNo == 1 ? res : [...comments, ...res]);
     setCommentsLoader(false);
     setIsNoMoreRecord(no_more_record);
+    flatlistRef.current?.scrollToEnd?.();
   };
   const commentsErrorCallback = (res: any) => {
     setCommets(res);
@@ -205,120 +207,6 @@ const Comments = ({route}) => {
       </View>
     );
   };
-  // const onPauseRecorder = async () => {
-  //   const result = await audioRecorderPlayer.pauseRecorder();
-  //   // audioRecorderPlayer.removeRecordBackListener();
-  //   // setRecordedFiles(prev => [...prev, currentFilePath]);
-  //   setRecording(false);
-  //   setRecordingPaused(true);
-  //   console.log(result);
-  // };
-
-  // const onResumeRecorder = async () => {
-  //   setRecording(true);
-  //   setRecordingPaused(false);
-  //   const uri = await audioRecorderPlayer.resumeRecorder();
-  //   setRecordTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
-  //   // console.log(uri);
-  // };
-  // const startRecord = async () => {
-  //   setRecording(true);
-
-  //   const audioSet = {
-  //     AudioEncoderAndroid: AudioEncoderAndroidType.AAC,
-  //     AudioSourceAndroid: AudioSourceAndroidType.MIC,
-  //     AVEncoderAudioQualityKeyIOS: AVEncoderAudioQualityIOSType.high,
-  //     AVNumberOfChannelsKeyIOS: 2,
-  //     AVFormatIDKeyIOS: AVEncodingOption.aac,
-  //   };
-
-  //   const path =
-  //     Platform.OS === 'android'
-  //       ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.iv`
-  //       : `/voice${Date.now()}.iv`;
-
-  //   const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
-  //   audioRecorderPlayer.addRecordBackListener(e => {
-  //     setRecordTime(
-  //       audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)).slice(0, 5),
-  //     );
-  //   });
-  // };
-
-  // const onStartRecord = React.useCallback(async () => {
-  //   // KeepAwake.activate();
-  //   if (Platform.OS === 'android' && Platform?.constants?.Release >= 13) {
-  //     try {
-  //       const grants = await PermissionsAndroid.requestMultiple([
-  //         PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-  //       ]);
-  //       console.log('new external stroage', grants);
-  //       if (
-  //         grants['android.permission.RECORD_AUDIO'] ===
-  //         PermissionsAndroid.RESULTS.GRANTED
-  //       ) {
-  //         console.log('permissions granted');
-  //         startRecord();
-  //       } else {
-  //         console.log('All required permissions not granted');
-  //         return;
-  //       }
-  //     } catch (err) {
-  //       console.warn(err, 'error');
-  //       return;
-  //     }
-  //   } else if (Platform.OS === 'android' && Platform?.constants?.Release < 13) {
-  //     try {
-  //       const grants = await PermissionsAndroid.requestMultiple([
-  //         PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-  //         PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
-  //         PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-  //       ]);
-  //       console.log('old external stroage', grants);
-  //       if (
-  //         grants['android.permission.WRITE_EXTERNAL_STORAGE'] ===
-  //           PermissionsAndroid.RESULTS.GRANTED &&
-  //         grants['android.permission.READ_EXTERNAL_STORAGE'] ===
-  //           PermissionsAndroid.RESULTS.GRANTED &&
-  //         grants['android.permission.RECORD_AUDIO'] ===
-  //           PermissionsAndroid.RESULTS.GRANTED
-  //       ) {
-  //         console.log('permissions granted');
-  //         startRecord();
-  //       } else {
-  //         console.log('All required permissions not granted');
-  //         return;
-  //       }
-  //     } catch (err) {
-  //       console.warn(err, 'error');
-  //       return;
-  //     }
-  //   } else {
-  //     startRecord();
-  //   }
-  // }, []);
-
-  // const onStopRecord = useCallback(async () => {
-  //   setRecording(false);
-  //   const result = await audioRecorderPlayer.stopRecorder();
-  //   audioRecorderPlayer.removeRecordBackListener();
-  //   setRecordTime('00:00');
-
-  //   var filename = `aud_${state.iv_user_id}_${blogItem.msg_id}_${Math.floor(
-  //     Date.now() / 1000,
-  //   )}`;
-  //   // result.substring(result.lastIndexOf('/') + 1, result.length);
-
-  //   const file = {
-  //     uri: result,
-  //     name: filename,
-  //     type: 'audio/iv',
-  //   };
-  //   setAudioFile(file);
-  //   createComment(file);
-  //   // const msg = await audioRecorderPlayer.startPlayer(file.uri);
-  //   onCloseModal();
-  // }, []);
   useEffect(() => {
     if (updatedBlog) {
       setBlogItem(updatedBlog);
@@ -382,19 +270,9 @@ const Comments = ({route}) => {
   const goback = async () => {
     navigation.goBack();
   };
-  return (
-    <View style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
-      <Header
-        title={'Comments'}
-        isTitleCenterAligned={false}
-        isLeftIconEnabled
-        LeftIcon={ArrowBack}
-      />
-      <ScrollView overScrollMode="never">
+  const headerComponent = () => {
+    return (
+      <>
         <Blog
           blogItem={blogItem}
           blogIndex={blogIndex}
@@ -437,21 +315,33 @@ const Comments = ({route}) => {
               </TouchableOpacity>
             </View>
           )}
-          <FlatList
-            data={comments}
-            keyExtractor={keyExtractor}
-            renderItem={renderComments}
-            ListEmptyComponent={!commentsLoader && <EmptyView />}
-            ListFooterComponent={
-              commentsLoader && (
-                <AppLoader
-                  containerStyle={{marginTop: pixelRatioLayoutSize(50)}}
-                />
-              )
-            }
-          />
         </View>
-      </ScrollView>
+      </>
+    );
+  };
+  return (
+    <View style={styles.container}>
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      <Header
+        title={'Comments'}
+        isTitleCenterAligned={false}
+        isLeftIconEnabled
+        LeftIcon={ArrowBack}
+      />
+
+      <FlatList
+        ref={flatlistRef}
+        data={comments}
+        keyExtractor={keyExtractor}
+        renderItem={renderComments}
+        ListEmptyComponent={!commentsLoader && <EmptyView />}
+        ListHeaderComponent={headerComponent}
+        ListFooterComponent={
+          commentsLoader && (
+            <AppLoader containerStyle={{marginTop: pixelRatioLayoutSize(50)}} />
+          )
+        }
+      />
       <View
         style={[
           styles.bottomContainer,
