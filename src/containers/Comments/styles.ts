@@ -121,7 +121,7 @@ export const styles = StyleSheet.create({
 
   bottomContainer: {
     height: pixelRatioLayoutSize(123),
-    backgroundColor: COLORS.WhiteSmoke1,
+    backgroundColor: COLORS.WhiteSmoke2,
     paddingTop: pixelRatioLayoutSize(17),
   },
   divider: {

@@ -173,10 +173,16 @@ function Profile({route}): React.JSX.Element {
     before_blog_id: number,
     res: any,
   ) => {
-    setBeforeBlogId(before_blog_id);
-    setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
-    setBlogLoader(false);
-    setIsNoMoreRecord(no_more_record);
+    try {
+      console.log(JSON.stringify(res));
+      setBeforeBlogId(before_blog_id);
+      setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
+      setBlogLoader(false);
+      setIsNoMoreRecord(no_more_record);
+    } catch (error) {
+      setBlogLoader(false);
+      console.log(JSON.stringify(error));
+    }
   };
   const getBlogs = async (page: number = pageNo, type?: string) => {
     setBlogLoader(true);
@@ -225,10 +231,10 @@ function Profile({route}): React.JSX.Element {
     });
   };
   const handleRefresh = () => {
-    setBeforeBlogId('');
-    getProfile();
     setRefreshing(true);
+    setBeforeBlogId('');
     setPageNo(1);
+    getProfile();
     setRefreshing(false);
   };
   const onViewableItemsChanged = useRef(({viewableItems}) => {
@@ -274,6 +280,7 @@ function Profile({route}): React.JSX.Element {
     });
     tabs[index].isSelected = true;
     setTabItems(tabs);
+    setBlogs([]);
   };
   useEffect(() => {
     getBlogs?.(pageNo);
@@ -328,6 +335,7 @@ function Profile({route}): React.JSX.Element {
         unMutedIndex={unMutedIndex}
         playingIndex={playingIndex}
         setUnMutedIndex={setUnMutedIndex}
+        refresh={getProfile}
       />
     );
   };
@@ -540,10 +548,7 @@ function Profile({route}): React.JSX.Element {
         styles.container,
         {backgroundColor: isCelebrity ? COLORS.White : COLORS[100]},
       ]}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       {!!profileInfo && !profileLoader ? (
         <>
           <Header

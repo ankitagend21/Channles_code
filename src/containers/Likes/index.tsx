@@ -133,10 +133,13 @@ const Likes = ({route}) => {
     setPageNo(1);
     setRefreshing(false);
   };
+  const goback = async () => {
+    navigation.goBack();
+  };
   return (
     <View style={styles.container}>
       <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        barStyle={'dark-content'}
         backgroundColor={COLORS.White}
       />
       <Header
@@ -156,6 +159,7 @@ const Likes = ({route}) => {
               blogItem={blogItem}
               blogIndex={blogIndex}
               setBlogItem={() => {}}
+              refresh={goback}
             />
             <View style={styles.divider} />
             <View style={styles.likesSectionContainer}>

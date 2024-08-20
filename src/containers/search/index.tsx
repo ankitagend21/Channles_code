@@ -166,6 +166,12 @@ function SearchScreen(): React.JSX.Element {
       errorCallback: followErrorCallback,
     });
   };
+  const toggleBlogger = (index: number) => {
+    let list = [...moreCatList];
+    list[index].follow_status =
+      list[index].follow_status == FOLLOW ? FOLLOW : UNFOLLOW;
+    setMoreCatList(list);
+  };
   const renderSearchFollowItems = ({
     item,
     index,
@@ -197,13 +203,11 @@ function SearchScreen(): React.JSX.Element {
           </View>
         )}
 
-        <Text style={[styles.name]}>
-          {item?.display_name}
-          {item.follow_status}
-        </Text>
+        <Text style={[styles.name]}>{item?.display_name}</Text>
         {item.follow_status == FOLLOW ? (
           <SecondaryFilledButton
             onPress={() => {
+              toggleBlogger(index);
               setSelecteUSer(index);
               followBlogger(FOLLOW, item.blogger_id);
             }}
@@ -214,6 +218,7 @@ function SearchScreen(): React.JSX.Element {
         ) : (
           <SecondaryOutlinedButton
             onPress={() => {
+              toggleBlogger(index);
               setSelecteUSer(index);
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
@@ -278,10 +283,7 @@ function SearchScreen(): React.JSX.Element {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={'Search'}
         isTitleCenterAligned={true}

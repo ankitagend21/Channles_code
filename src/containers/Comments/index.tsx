@@ -379,10 +379,13 @@ const Comments = ({route}) => {
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
+  const goback = async () => {
+    navigation.goBack();
+  };
   return (
     <View style={styles.container}>
       <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        barStyle={'dark-content'}
         backgroundColor={COLORS.White}
       />
       <Header
@@ -400,6 +403,7 @@ const Comments = ({route}) => {
           }}
           resetComments={setPlaying}
           disableComment={true}
+          refresh={goback}
         />
         <View style={styles.divider} />
         <View style={styles.commentsSectionContainer}>

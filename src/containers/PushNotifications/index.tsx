@@ -28,7 +28,7 @@ const PushNotifications = ({route}) => {
   return (
     <View style={styles.container}>
       <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        barStyle={'dark-content'}
         backgroundColor={COLORS.White}
       />
       <Header

@@ -24,6 +24,7 @@ export const COLORS = {
   White: '#fff',
   WhiteSmoke: '#f8f8f8',
   WhiteSmoke1: '#eeeeee',
+  WhiteSmoke2: '#efefef',
   '25': '#fcfcfd',
   '50': '#F9FAFB',
   '100': '#f2f4f7',

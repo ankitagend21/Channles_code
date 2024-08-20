@@ -244,7 +244,7 @@ function Login(): React.JSX.Element {
   return (
     <View style={styles.container}>
       <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        barStyle={'dark-content'}
         backgroundColor={COLORS.White}
       />
 

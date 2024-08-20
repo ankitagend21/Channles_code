@@ -143,6 +143,8 @@ export const UserProvider = ({children}: any) => {
       followOrUnFollowBlogger: async (data: any) => {
         let callback = data?.callback;
         delete data.callback;
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
         try {
           const res = await Api({
             device_id: iv_user_device_id
@@ -158,11 +160,12 @@ export const UserProvider = ({children}: any) => {
           });
           if (res) {
             if (callback) {
-              callback?.();
+              callback?.(res);
             }
             console.log(JSON.stringify(res));
           }
         } catch (error) {
+          errorCallback?.(error);
           logError(error);
         }
         console.log('Signing in with datkkka:', data);

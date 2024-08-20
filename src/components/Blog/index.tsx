@@ -60,6 +60,7 @@ type BlogProps = {
   playingIndex: any;
   setUnMutedIndex: Function;
   resetComments?: Function;
+  refresh?: Function;
 };
 
 const Blog: React.FC<BlogProps> = ({
@@ -72,6 +73,7 @@ const Blog: React.FC<BlogProps> = ({
   playingIndex,
   setUnMutedIndex,
   resetComments,
+  refresh,
 }) => {
   const navigation = useNavigation();
   const scale = useSharedValue(1);
@@ -100,6 +102,7 @@ const Blog: React.FC<BlogProps> = ({
   const removeBlogFromList = () => {
     blogItem.is_remove = true;
     updateBlog(blogItem);
+    refresh?.()
   };
   const navigateToComments = () => {
     navigation.navigate('Comments', {
@@ -574,7 +577,9 @@ const Blog: React.FC<BlogProps> = ({
       {!disableComment &&
         !!blogItem?.recent_comment &&
         !!blogItem?.recent_commenter && (
-          <View style={styles.commentsContainer}>
+          <TouchableOpacity
+            onPress={navigateToComments}
+            style={styles.commentsContainer}>
             {blogItem?.recent_commenter_profile_pic ? (
               <Image
                 source={{
@@ -606,7 +611,7 @@ const Blog: React.FC<BlogProps> = ({
             <Text style={[styles.commentPostedTime]}>
               {timeSince(blogItem?.recent_comment_date)}
             </Text>
-          </View>
+          </TouchableOpacity>
         )}
       {confirmationModalVisibility && (
         <AppConfirmationModal

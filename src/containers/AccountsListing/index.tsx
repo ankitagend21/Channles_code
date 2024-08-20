@@ -32,21 +32,25 @@ const Accounts = ({route}) => {
   } = useContext(UserContext);
   const {iv_user_id} = useContext(LoginContext);
   const {title, bloggerId} = route?.params;
-  const [accountsLoader, setAccountsLoader] = useState(false);
+  const [accountsLoader, setAccountsLoader] = useState(true);
+  const [followLoading, setFollowLoading] = useState(false);
+  const [selectedBlogger, setSelectedBlogger] = useState(null);
   const [pageNo, setPageNo] = useState(1);
-  const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+  const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const [accounts, setAccounts] = useState([]);
   useEffect(() => {
     setAccountsLoader(true);
     resetAccountsList();
     // setAccounts([]);
-
-    fetchAccounts(1);
+    setTimeout(() => {
+      fetchAccounts(1);
+    }, 800);
   }, []);
 
   const fetchAccountsCallback = (no_more_record: any, res: any) => {
     setIsNoMoreRecord(no_more_record);
+
     setAccountsLoader(false);
     setAccounts(pageNo === 1 ? res : [...accounts, ...res]);
   };
@@ -95,7 +99,11 @@ const Accounts = ({route}) => {
     );
   };
   const successCallback = () => {
+    setFollowLoading(false);
     fetchAccounts(1);
+  };
+  const errorCallback = () => {
+    setFollowLoading(false);
   };
   const renderAccountItem = ({item, index}) => {
     return (
@@ -125,11 +133,15 @@ const Accounts = ({route}) => {
         </View>
         {item.follow_status == FOLLOW ? (
           <SecondaryFilledButton
+            isLoading={selectedBlogger == item.blogger_id && followLoading}
             onPress={() => {
+              setSelectedBlogger(item.blogger_id);
+              setFollowLoading(true);
               followOrUnFollowBlogger({
                 type: FOLLOW,
                 blogger_id: item.blogger_id,
                 callback: successCallback,
+                errorCallback: errorCallback,
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
@@ -137,11 +149,15 @@ const Accounts = ({route}) => {
           />
         ) : (
           <SecondaryOutlinedButton
+            isLoading={selectedBlogger == item.blogger_id && followLoading}
             onPress={() => {
+              setFollowLoading(true);
+              setSelectedBlogger(item.blogger_id);
               followOrUnFollowBlogger({
                 type: UNFOLLOW,
                 blogger_id: item.blogger_id,
                 callback: successCallback,
+                errorCallback: errorCallback,
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
@@ -155,10 +171,7 @@ const Accounts = ({route}) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={title ?? 'Follower'}
         isTitleCenterAligned={true}
@@ -168,7 +181,9 @@ const Accounts = ({route}) => {
       <FlatList
         data={accounts}
         overScrollMode="never"
-        onEndReached={!isNoMoreRecord ? handleLoadMore : null}
+        onEndReached={
+          isNoMoreRecord != null && (!isNoMoreRecord ? handleLoadMore : null)
+        }
         onEndReachedThreshold={0.001}
         refreshing={refreshing}
         onRefresh={handleRefresh}
