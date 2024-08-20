@@ -340,7 +340,7 @@ const Blog: React.FC<BlogProps> = ({
                   uri: jsonContent.img?.[0]?.url,
                   headers: {Authorization: 'someAuthToken'},
                   priority: FastImage.priority.high,
-                  // cache: 'only-if-cached',
+                  cache: FastImage.cacheControl.immutable,
                 }
               : PNG.BlogPlaceHolder
           }
@@ -369,7 +369,12 @@ const Blog: React.FC<BlogProps> = ({
             defaultSource={jsonContent.img?.[0]?.thumb_url}
             source={
               jsonContent.img?.[0]?.url
-                ? {uri: jsonContent.img?.[0]?.url}
+                ? {
+                    uri: jsonContent.img?.[0]?.url,
+                    headers: {Authorization: 'someAuthToken'},
+                    priority: FastImage.priority.high,
+                    cache: FastImage.cacheControl.immutable,
+                  }
                 : PNG.BlogPlaceHolder
             }
             style={styles.imageStyle}

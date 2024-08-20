@@ -11,13 +11,20 @@ const BlurImageLoader = ({source, style, defaultSource}) => {
   return (
     <View style={style}>
       <FastImage
+        fallback={true}
         defaultSource={defaultSource}
         source={source}
-        fadeDuration={300}
+        // fadeDuration={300}
         style={style}
         resizeMode="cover"
-        onLoad={() => setLoading(false)}
-        onError={() => setLoading(false)}
+        onLoad={() => {
+          console.log(':LOaidng start');
+          setLoading(false);
+        }}
+        onError={() => {
+          console.log(':LOaidng end');
+          setLoading(false);
+        }}
       />
       {loading && (
         <View style={[style, styles.overlay]}>

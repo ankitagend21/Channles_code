@@ -91,9 +91,9 @@ const AudioPlayer = ({
         : withTiming(`${progress * 100}%`, {duration: 300}),
   }));
 
-  console.log(
-    playbackState + ' ' + item.isPlaying + ' ' + JSON.stringify(item),
-  );
+  // console.log(
+  //   playbackState + ' ' + item.isPlaying + ' ' + JSON.stringify(item),
+  // );
 
   return (
     <View
