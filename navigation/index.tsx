@@ -1,6 +1,9 @@
 import {useContext, useEffect, useState} from 'react';
 import {View} from 'react-native';
-import {NavigationContainer} from '@react-navigation/native';
+import {
+  NavigationContainer,
+  useNavigationState,
+} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
@@ -193,9 +196,9 @@ const BottomTabs = () => {
     </Tab.Navigator>
   );
 };
-const TopTabs = (props) => {
+const TopTabs = props => {
   const [isSwipeEnabled, setIsSwipeEnabled] = useState(true);
-// alert(JSON.stringify(props))
+
   return (
     <TopTab.Navigator
       screenOptions={{

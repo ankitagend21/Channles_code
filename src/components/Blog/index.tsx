@@ -49,6 +49,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import TrackPlayer from 'react-native-track-player';
+import FastImage from 'react-native-fast-image';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -102,7 +103,7 @@ const Blog: React.FC<BlogProps> = ({
   const removeBlogFromList = () => {
     blogItem.is_remove = true;
     updateBlog(blogItem);
-    refresh?.()
+    refresh?.();
   };
   const navigateToComments = () => {
     navigation.navigate('Comments', {
@@ -335,7 +336,12 @@ const Blog: React.FC<BlogProps> = ({
           defaultSource={jsonContent.img?.[0]?.thumb_url}
           source={
             jsonContent.img?.[0]?.url
-              ? {uri: jsonContent.img?.[0]?.url}
+              ? {
+                  uri: jsonContent.img?.[0]?.url,
+                  headers: {Authorization: 'someAuthToken'},
+                  priority: FastImage.priority.high,
+                  // cache: 'only-if-cached',
+                }
               : PNG.BlogPlaceHolder
           }
           style={styles.imageStyle}
@@ -388,7 +394,7 @@ const Blog: React.FC<BlogProps> = ({
           {
             // blogItem?.by_profile_picture_thumbnail_URI ||
             blogItem?.profile_picture_thumbnail_URI ? (
-              <Image
+              <FastImage
                 source={{
                   uri:
                     //  blogItem?.by_profile_picture_thumbnail_URI
@@ -527,8 +533,12 @@ const Blog: React.FC<BlogProps> = ({
             style={styles.likesGroupContainer}>
             {blogItem?.recent_likers?.map((item, index) => {
               return item?.profile_uri ? (
-                <Image
-                  source={{uri: item?.profile_uri}}
+                <FastImage
+                  source={{
+                    uri: item?.profile_uri,
+                    headers: {Authorization: 'someAuthToken'},
+                    priority: FastImage.priority.normal,
+                  }}
                   style={styles.likesGroupImageStyle}
                 />
               ) : (

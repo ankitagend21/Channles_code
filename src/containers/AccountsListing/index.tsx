@@ -6,6 +6,7 @@ import {
   useColorScheme,
   Image,
   Alert,
+  BackHandler,
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 import styles from './styles';
@@ -46,6 +47,17 @@ const Accounts = ({route}) => {
     setTimeout(() => {
       fetchAccounts(1);
     }, 800);
+    const backAction = () => {
+      navigation.goBack();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
   }, []);
 
   const fetchAccountsCallback = (no_more_record: any, res: any) => {

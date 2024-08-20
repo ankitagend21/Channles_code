@@ -7,6 +7,7 @@ import {
   FlatList,
   TouchableOpacity,
   Image,
+  BackHandler,
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
@@ -39,6 +40,17 @@ const Likes = ({route}) => {
 
   useEffect(() => {
     fetchLikes(1);
+    const backAction = () => {
+      navigation.goBack();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
   }, []);
   const fetchLikes = (page: number) => {
     setLikesLoader(true);
@@ -138,10 +150,7 @@ const Likes = ({route}) => {
   };
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={'Likes'}
         isTitleCenterAligned={false}

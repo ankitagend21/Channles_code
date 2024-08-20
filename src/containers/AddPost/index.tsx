@@ -416,10 +416,7 @@ function AddPost({route}): React.JSX.Element {
   console.log(JSON.stringify(postAudioData), isAudioAdded + ' ' + recordTime);
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={'New Post'}
         isTitleCenterAligned={false}

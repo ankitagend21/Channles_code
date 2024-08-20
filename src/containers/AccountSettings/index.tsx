@@ -28,7 +28,19 @@ const AccountSettings = ({route}) => {
   const [nickname, setNickname] = useState('');
   const [email, setEmail] = useState('');
   const [enableEdit, setEnableEdit] = useState(false);
+  useEffect(() => {
+    const backAction = () => {
+      navigation.goBack();
+      return true;
+    };
 
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
+  }, []);
   useEffect(() => {
     // console.log('usesffect_edit_profile', state.profileData);
     if (profileData && profileData !== undefined) {
@@ -102,7 +114,7 @@ const AccountSettings = ({route}) => {
           <TextInput
             placeholder="Email"
             editable={enableEdit}
-            onChangeText={(em) => setEmail(em)}
+            onChangeText={em => setEmail(em)}
             defaultValue={email}
             style={{
               ...styles.inputStyle,
@@ -124,10 +136,7 @@ const AccountSettings = ({route}) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={'Account Settings'}
         isTitleCenterAligned={true}

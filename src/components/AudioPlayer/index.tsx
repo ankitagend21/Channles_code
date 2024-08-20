@@ -1,6 +1,6 @@
 import {View, Text, TouchableOpacity, Platform} from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
-import {Pause, Play, PlayerPause} from '../../assets';
+import {Pause, Play, PlayerPause, Wave} from '../../assets';
 import styles from './styles';
 import AudioRecorderPlayer from 'react-native-audio-recorder-player';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
@@ -83,7 +83,7 @@ const AudioPlayer = ({
   };
 
   const playbackState = usePlaybackState()?.state;
-  const progress = isNaN(position / duration) ? 0 : (position / duration);
+  const progress = isNaN(position / duration) ? 0 : position / duration;
   const animatedIndicatorStyle = useAnimatedStyle(() => ({
     left:
       !item.isPlaying || !position || !duration
@@ -91,11 +91,11 @@ const AudioPlayer = ({
         : withTiming(`${progress * 100}%`, {duration: 300}),
   }));
 
-  // console.log(
-  //   playbackState + ' ' + item.isPlaying + ' ' + JSON.stringify(item),
-  // );
+  console.log(
+    playbackState + ' ' + item.isPlaying + ' ' + JSON.stringify(item),
+  );
 
-   return (
+  return (
     <View
       key={key}
       style={
@@ -117,7 +117,10 @@ const AudioPlayer = ({
         )}
       </TouchableOpacity>
       <View style={styles.playbackContainer}>
-        <View style={styles.playbackBackground} />
+        {/* <View style={styles.playbackBackground} /> */}
+        <View style={{overflow:'hidden'}}>
+          <Wave />
+        </View>
         {/* <View style={styles.wave}>
           {metering.map((db, index) => (
             <View

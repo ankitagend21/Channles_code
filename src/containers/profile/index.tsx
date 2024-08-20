@@ -255,7 +255,7 @@ function Profile({route}): React.JSX.Element {
   });
 
   const handleLoadMore = () => {
-    // setPageNo(pageNo + 1);
+    setPageNo(pageNo + 1);
   };
   const EmptyView = () => {
     return (

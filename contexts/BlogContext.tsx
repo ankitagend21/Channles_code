@@ -248,17 +248,20 @@ export const BlogProvider = ({children}: any) => {
             iv_user_id: iv_user_id,
             blog_id: data.blog_id,
             activity: data.type,
-            page_size: 5,
+            page_size: 8,
             fetch_pic_uri_type: 2,
             user_secure_key: user_secure_key,
 
             ...data,
           });
-          console.log(JSON.stringify(res))
           if (res?.activity_data?.activity_data) {
             let result = res?.activity_data?.activity_data;
-            console.log(JSON.stringify(result));
-            callback?.(res.no_more_record, res.before_activity_id, result);
+            // result.reverse();
+            callback?.(
+              res?.activity_data?.no_more_record,
+              res?.activity_data?.before_activity_id,
+              result,
+            );
             if (data.type == COMMENT_TYPE) {
               /**
                * filter and set comments array

@@ -3,13 +3,14 @@ import {View, Image, StyleSheet, ActivityIndicator} from 'react-native';
 import {AppLoader} from '..';
 import styles from './styles';
 import {PNG} from '../../assets';
+import FastImage from 'react-native-fast-image';
 
 const BlurImageLoader = ({source, style, defaultSource}) => {
   const [loading, setLoading] = useState(true);
 
   return (
     <View style={style}>
-      <Image
+      <FastImage
         defaultSource={defaultSource}
         source={source}
         fadeDuration={300}

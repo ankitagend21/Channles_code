@@ -11,6 +11,7 @@ import {
   FlatList,
   Platform,
   PermissionsAndroid,
+  BackHandler,
 } from 'react-native';
 import React, {
   useCallback,
@@ -109,19 +110,34 @@ const Comments = ({route}) => {
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
 
   useEffect(() => {
+    const backAction = () => {
+      navigation.goBack();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
     setCommentsLoader(true);
     setCommets([]);
     !profileData && getProfileInfo?.();
     fetchComments(1);
+    return () => backHandler.remove();
   }, []);
+  useEffect(() => {
+    if (pageNo > 0) {
+      fetchComments(pageNo);
+    }
+  }, [pageNo]);
   useEffect(() => {
     setCommentsLoader(true);
     setCommets([]);
-    fetchComments(1);
   }, [selectedFilter]);
   const handleLoadMore = () => {
+    // alert("ll")
     setPageNo(pageNo + 1);
-    fetchComments(pageNo + 1);
   };
   const fetchComments = (page: number = pageNo) => {
     setCommentsLoader(true);
@@ -130,7 +146,7 @@ const Comments = ({route}) => {
       blog_id: blogItem.msg_id,
       before_activity_id:
         page == 1 ? undefined : beforeActivityId ? beforeActivityId : undefined,
-      dt_sort_order: selectedFilter == 1 ? '' : ASCENDING,
+      // dt_sort_order: selectedFilter == 1 ? '' : ASCENDING,
       callback: commentsSuccessCallback,
       errorCallback: commentsErrorCallback,
     });
@@ -141,14 +157,23 @@ const Comments = ({route}) => {
     res: any,
   ) => {
     res = res.map((item, index) => {
-      return {...item, isPlaying: index === 1};
+      return {...item, isPlaying: index === 0 && pageNo === 1};
     });
+
     setBeforeActivityId(before_activity_id);
-    setCommets(pageNo == 1 ? res : [...comments, ...res]);
+
+    let updatedArray = [];
+    if (pageNo == 1) {
+      updatedArray = res;
+    } else {
+      updatedArray = [...comments, ...res];
+    }
+
+    setCommets(updatedArray);
     setCommentsLoader(false);
     setIsNoMoreRecord(no_more_record);
-    flatlistRef.current?.scrollToEnd?.();
   };
+
   const commentsErrorCallback = (res: any) => {
     setCommets(res);
     console.log('COMMMM', JSON.stringify(res));
@@ -184,10 +209,12 @@ const Comments = ({route}) => {
     setIsCreatingComment(false);
     setReply('');
     setAudioFile('');
-    fetchComments(1);
-    blogItem.comment_cnt++;
-    setBlogItem(blogItem);
-    updateBlog(blogItem);
+    setPageNo(1);
+    // fetchComments(1);
+    let item = {...blogItem};
+    item.comment_cnt = item.comment_cnt + 1;
+    // setBlogItem(blogItem);
+    updateBlog(item);
   };
   const errorCallback = error => {
     setIsCreatingComment(false);
@@ -224,19 +251,24 @@ const Comments = ({route}) => {
     }
   }, [updatedBlog]);
   const setPlaying = (playingIndex: number) => {
-    let updatedComments = [...comments];
-    updatedComments.map((item, index) => {
-      if (!playingIndex) {
-        item.isPlaying = false;
-      } else item.isPlaying = index == playingIndex;
-      console.log(item.isPlaying);
+    let updatedComments = comments.map((item, index) => {
+      if (playingIndex === 0) {
+        return {...item, isPlaying: false};
+      } else {
+        return {...item, isPlaying: index  === playingIndex};
+      }
     });
-    if (!!playingIndex) {
+
+ 
+    setCommets(updatedComments);
+
+    if (playingIndex !== 0) {
       let bItem = {...blogItem, isPlaying: false};
       updateBlog(bItem);
     }
+
     setCommets(updatedComments);
-    setAudioFile({...audioFile, isPlaying: false});
+    audioFile && setAudioFile({...audioFile, isPlaying: false});
   };
   const renderComments = ({
     item,
@@ -297,7 +329,7 @@ const Comments = ({route}) => {
         <View style={styles.divider} />
         <View style={styles.commentsSectionContainer}>
           <Text style={[styles.commentsSectionTitle]}>{'Comments'}</Text>
-          {comments?.length > 0 && (
+          {/* {comments?.length > 0 && (
             <View
               colors={[COLORS[25], COLORS[100]]}
               style={styles.buttonsContainer}>
@@ -311,7 +343,14 @@ const Comments = ({route}) => {
                     : styles.inactiveButtonContainer,
                   {marginRight: pixelRatioLayoutSize(6)},
                 ]}>
-                <Text style={styles.activeButtonTitle}>Latest</Text>
+                <Text
+                  style={
+                    selectedFilter == 1
+                      ? styles.activeButtonTitle
+                      : styles.inactiveButtonTitle
+                  }>
+                  Latest
+                </Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
@@ -322,10 +361,17 @@ const Comments = ({route}) => {
                     ? styles.inactiveButtonContainer
                     : styles.activeButtonContainer
                 }>
-                <Text style={styles.inactiveButtonTitle}>Oldest</Text>
+                <Text
+                  style={
+                    selectedFilter == 1
+                      ? styles.inactiveButtonTitle
+                      : styles.activeButtonTitle
+                  }>
+                  Oldest
+                </Text>
               </TouchableOpacity>
             </View>
-          )}
+          )} */}
         </View>
       </>
     );
@@ -339,8 +385,8 @@ const Comments = ({route}) => {
         isLeftIconEnabled
         LeftIcon={ArrowBack}
       />
-
       <FlatList
+        overScrollMode="never"
         ref={flatlistRef}
         data={comments}
         keyExtractor={keyExtractor}
@@ -355,7 +401,7 @@ const Comments = ({route}) => {
         onEndReached={
           isNoMoreRecord !== null && (!isNoMoreRecord ? handleLoadMore : null)
         }
-        onEndReachedThreshold={0.5}
+        onEndReachedThreshold={0.1}
       />
       <View
         style={[
