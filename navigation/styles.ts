@@ -10,6 +10,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: pixelRatioLayoutSize(10),
     marginBottom: pixelRatioLayoutSize(6),
   },
+  transparentBackground: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
   profileContainer: {
     height: pixelRatioLayoutSize(28),
     width: pixelRatioLayoutSize(28),

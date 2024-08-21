@@ -143,96 +143,109 @@ const HomeScreenStack = () => {
 
 const BottomTabs = () => {
   const {profileData} = useContext(UserContext);
-  useEffect(() => {
- 
-  }, [profileData]);
+  useEffect(() => {}, [profileData]);
   return (
-    <Tab.Navigator
-      screenOptions={{
-        tabBarActiveTintColor: COLORS.KPrimary,
-        tabBarInactiveTintColor: COLORS[900],
-        tabBarShowLabel: false,
-        tabBarLabelStyle: {
-          fontSize: 12,
-        },
-        tabBarStyle: styles.bottomTabBarStyle,
+    <View
+      style={{
+        backgroundColor: 'white',
+        height: 75,
+        flex: 1,
+        padding: 0,
       }}>
-      <Tab.Screen
-        name="Home"
-        component={HomeScreenStack}
-        options={{
-          headerShown: false,
-          tabBarLabel: '',
-          tabBarIcon: ({color, focused}) =>
-            focused ? (
-              <View style={STYLES.alignCenterBoth}>
-                <HomeActiveTabIcon />
-                <ActiveTabBorder style={{marginTop: pixelRatioLayoutSize(7)}} />
-              </View>
-            ) : (
-              <HomeTabIcon color={COLORS.White} />
-            ),
-        }}
-      />
-      <Tab.Screen
-        name="Search"
-        component={SearchScreen}
-        options={{
-          headerShown: false,
-          tabBarLabel: '',
-          tabBarIcon: ({color, focused}) =>
-            focused ? (
-              <View style={STYLES.alignCenterBoth}>
-                <SearchActiveTabIcon />
-                <ActiveTabBorder style={{marginTop: pixelRatioLayoutSize(7)}} />
-              </View>
-            ) : (
-              <SearchTabIcon color={COLORS.White} />
-            ),
-        }}
-      />
-      <Tab.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{
-          headerShown: false,
-          tabBarLabel: '',
-          tabBarIcon: ({color, focused}) => {
-            const ProfileIcon = () => (
-              <View style={styles.profileContainer}>
-                {profileData && profileData?.profile_pic_uri ? (
-                  <FastImage
-                    source={{uri: profileData?.profile_pic_uri}}
-                    style={styles.profilePicContainer}
-                    resizeMode="cover"
-                  />
-                ) : focused ? (
-                  <ProfileDefaultActiveTabIcon
-                    height={28}
-                    width={28}
-                    color={COLORS.White}
-                  />
-                ) : (
-                  <ProfileDefaultInactiveTabIcon
-                    height={28}
-                    width={28}
-                    color={COLORS.White}
-                  />
-                )}
-              </View>
-            );
-            return focused ? (
-              <View style={STYLES.alignCenterBoth}>
-                <ProfileIcon />
-                <ActiveTabBorder style={{marginTop: pixelRatioLayoutSize(7)}} />
-              </View>
-            ) : (
-              <ProfileIcon height={28} width={28} />
-            );
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: COLORS.KPrimary,
+          tabBarInactiveTintColor: COLORS[900],
+          tabBarShowLabel: false,
+          tabBarLabelStyle: {
+            fontSize: 12,
           },
-        }}
-      />
-    </Tab.Navigator>
+          tabBarStyle: styles.bottomTabBarStyle,
+          tabBarBackground: () => <View style={styles.transparentBackground} />,
+        }}>
+        <Tab.Screen
+          name="Home"
+          component={HomeScreenStack}
+          options={{
+            headerShown: false,
+            tabBarLabel: '',
+            tabBarIcon: ({color, focused}) =>
+              focused ? (
+                <View style={STYLES.alignCenterBoth}>
+                  <HomeActiveTabIcon />
+                  <ActiveTabBorder
+                    style={{marginTop: pixelRatioLayoutSize(7)}}
+                  />
+                </View>
+              ) : (
+                <HomeTabIcon color={COLORS.White} />
+              ),
+          }}
+        />
+        <Tab.Screen
+          name="Search"
+          component={SearchScreen}
+          options={{
+            headerShown: false,
+            tabBarLabel: '',
+            tabBarIcon: ({color, focused}) =>
+              focused ? (
+                <View style={STYLES.alignCenterBoth}>
+                  <SearchActiveTabIcon />
+                  <ActiveTabBorder
+                    style={{marginTop: pixelRatioLayoutSize(7)}}
+                  />
+                </View>
+              ) : (
+                <SearchTabIcon color={COLORS.White} />
+              ),
+          }}
+        />
+        <Tab.Screen
+          name="Profile"
+          component={ProfileScreen}
+          options={{
+            headerShown: false,
+            tabBarLabel: '',
+            tabBarIcon: ({color, focused}) => {
+              const ProfileIcon = () => (
+                <View style={styles.profileContainer}>
+                  {profileData && profileData?.profile_pic_uri ? (
+                    <FastImage
+                      source={{uri: profileData?.profile_pic_uri}}
+                      style={styles.profilePicContainer}
+                      resizeMode="cover"
+                    />
+                  ) : focused ? (
+                    <ProfileDefaultActiveTabIcon
+                      height={28}
+                      width={28}
+                      color={COLORS.White}
+                    />
+                  ) : (
+                    <ProfileDefaultInactiveTabIcon
+                      height={28}
+                      width={28}
+                      color={COLORS.White}
+                    />
+                  )}
+                </View>
+              );
+              return focused ? (
+                <View style={STYLES.alignCenterBoth}>
+                  <ProfileIcon />
+                  <ActiveTabBorder
+                    style={{marginTop: pixelRatioLayoutSize(7)}}
+                  />
+                </View>
+              ) : (
+                <ProfileIcon height={28} width={28} />
+              );
+            },
+          }}
+        />
+      </Tab.Navigator>
+    </View>
   );
 };
 const TopTabs = props => {

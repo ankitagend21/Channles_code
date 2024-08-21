@@ -411,6 +411,7 @@ const Blog: React.FC<BlogProps> = ({
       ) : null}
 
       <View style={styles.profileDetailsContainer}>
+        
         <TouchableOpacity
           onPress={navigateToCelebProfile}
           style={styles.profileDetailsSubContainer}>

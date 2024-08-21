@@ -420,7 +420,7 @@ function Profile({route}): React.JSX.Element {
           keyExtractor={(item, index) => index.toString()}
           onViewableItemsChanged={onViewableItemsChanged.current}
           viewabilityConfig={{
-            itemVisiblePercentThreshold: 50, // Trigger when 50% of the item is visible
+            itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
           }}
         />
       </>

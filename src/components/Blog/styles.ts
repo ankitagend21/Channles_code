@@ -191,6 +191,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     paddingRight: pixelRatioLayoutSize(24),
     backgroundColor: 'transparent',
+    
   },
   profileDetailsSubContainer: {
     ...STYLES.flexRow,

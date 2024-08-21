@@ -154,6 +154,7 @@ const styles = StyleSheet.create({
     paddingTop: pixelRatioLayoutSize(18),
     paddingBottom: pixelRatioLayoutSize(12),
     backgroundColor: COLORS[50],
+    borderRadius: 18,
   },
   desc2: {
     ...FONTS.Poppins_300_10,
