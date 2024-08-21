@@ -23,7 +23,9 @@ const styles = StyleSheet.create({
   },
   trashContainer: {
     marginTop: pixelRatioLayoutSize(15),
-    alignItems: 'flex-end',
+    // alignItems: 'flex-end',
+    ...STYLES.flexRow,
+    justifyContent: 'space-between',
     paddingRight: pixelRatioLayoutSize(8),
   },
   recordTimeTxt: {

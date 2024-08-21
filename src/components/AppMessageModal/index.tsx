@@ -3,6 +3,7 @@ import React, {useEffect} from 'react';
 import {styles} from './styles';
 import Modal from 'react-native-modal';
 import {Tick} from '../../assets';
+import {COLORS} from '../../../utils/theme';
 type indexProps = {
   isModalVisible: boolean;
   isIconVisible?: boolean;
@@ -31,7 +32,9 @@ const index = ({
       onBackdropPress={dismissModal}
       style={{margin: 0, justifyContent: 'flex-end'}}>
       <View style={styles.container}>
-        {isIconVisible && <Tick style={styles.iconStyle} />}
+        {isIconVisible && (
+          <Tick style={styles.iconStyle} color={COLORS.Green} />
+        )}
         <Text
           style={[
             styles.messageStyle,

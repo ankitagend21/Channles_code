@@ -21,6 +21,7 @@ export {
   moderateScale,
 };
 export const COLORS = {
+  Green: '#167B56',
   White: '#fff',
   WhiteSmoke: '#f8f8f8',
   WhiteSmoke1: '#eeeeee',

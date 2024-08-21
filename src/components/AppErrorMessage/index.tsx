@@ -2,7 +2,7 @@ import {View, Text} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {styles} from './styles';
 import Modal from 'react-native-modal';
-import {Alert, Tick} from '../../assets';
+import {Alert} from '../../assets';
 type indexProps = {
   isModalVisible: boolean;
   isIconVisible?: boolean;

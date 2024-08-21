@@ -15,8 +15,8 @@ import React, {
 } from 'react';
 import Modal from 'react-native-modal';
 import styles from './styles';
-import {Pause, Play, Recording, Trash, Wave} from '../../assets';
-import {pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import {Pause, Play, Recording, Tick, Trash, Wave} from '../../assets';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import AudioRecorderPlayer, {
   AVEncoderAudioQualityIOSType,
   AVEncodingOption,
@@ -144,9 +144,8 @@ const Index = ({
       type: 'audio/iv',
     };
     await setAudioFile(file, recordTime);
-    onCloseModal();
-    setRecordTime('00:00');
-
+    // setRecordTime('00:00');
+    //onCloseModal()
     // const msg = await audioRecorderPlayer.startPlayer(file.uri);
   }, []);
 
@@ -172,10 +171,29 @@ const Index = ({
               audioRecorderPlayer.removeRecordBackListener();
               setAudioFile?.(null);
               setTime?.(0);
+              setRecordTime('00:00');
+              setRecording(false);
+              setRecordingPaused(false);
               onCloseModal();
             }}
             style={{padding: 5}}>
-            <Trash />
+            <Trash color={COLORS[900]} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            disabled={recording || recordingPaused}
+            onPress={async () => {
+              const result = await audioRecorderPlayer.stopRecorder();
+              audioRecorderPlayer.removeRecordBackListener();
+              setTime?.(0);
+              recordTime == '00:00' && setAudioFile(null);
+              setRecordTime('00:00');
+              onCloseModal();
+            }}
+            style={{
+              padding: 5,
+              opacity: recording || recordingPaused ? 0.4 : 1,
+            }}>
+            <Tick color={COLORS[900]} />
           </TouchableOpacity>
         </View>
         <View style={{...STYLES.alignCenterBoth, marginTop: -15}}>

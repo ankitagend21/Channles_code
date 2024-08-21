@@ -531,7 +531,6 @@ function AddPost({route}): React.JSX.Element {
         onCloseModal={onCloseModal}
         setTime={time => setRecordTime(time)}
         setAudioFile={file => {
-          alert(file)
           if (file) {
             file.isPlaying = true;
           }
