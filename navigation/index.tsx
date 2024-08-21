@@ -143,6 +143,9 @@ const HomeScreenStack = () => {
 
 const BottomTabs = () => {
   const {profileData} = useContext(UserContext);
+  useEffect(() => {
+ 
+  }, [profileData]);
   return (
     <Tab.Navigator
       screenOptions={{

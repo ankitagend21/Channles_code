@@ -42,26 +42,28 @@ function Splash(props: any) {
     user_secure_key,
     setUserData,
   } = useContext(LoginContext)!;
-  const {getProfileInfo} = useContext(UserContext)!;
+  const {getProfileInfo} = useContext(UserContext);
   useEffect(() => {
     setData();
   }, []);
 
   useEffect(() => {
     if (!!iv_user_id && !!user_secure_key && !!iv_user_device_id) {
-      getProfileInfo?.();
-      setTimeout(async () => {
-        navigation.dispatch(
-          CommonActions.reset({
-            index: 1,
-            routes: [{name: 'Main'}],
-          }),
-        );
-        // navigation.navigate('Main');
-      }, 2000);
+      gotoMain();
     }
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
-
+  const gotoMain = async () => {
+    await getProfileInfo?.();
+    setTimeout(async () => {
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 1,
+          routes: [{name: 'Main'}],
+        }),
+      );
+      // navigation.navigate('Main');
+    }, 2000);
+  };
   const setData = async () => {
     let storeData = await getStoreData();
     let iv_user_id = storeData[0][1];

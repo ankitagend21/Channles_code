@@ -180,9 +180,7 @@ const Comments = ({route}) => {
     setCommentsLoader(false);
     setIsNoMoreRecord(false);
   };
-  useEffect(() => {
-    setProfileInfo(profileData);
-  }, [profileData]);
+  alert(JSON.stringify(profileData))
   const createComment = () => {
     setIsCreatingComment(true);
     let data = {
@@ -407,9 +405,10 @@ const Comments = ({route}) => {
           styles.bottomContainer,
           {
             height: !!audioFile ? undefined : pixelRatioLayoutSize(123),
-            backgroundColor: !!audioFile ? COLORS.White : COLORS.WhiteSmoke1,
+            backgroundColor: !!audioFile ? COLORS.White : COLORS.White,
           },
         ]}>
+        <View style={styles.space} />
         {!audioFile && (
           <FlatList
             horizontal
@@ -422,7 +421,7 @@ const Comments = ({route}) => {
         <View style={styles.profileDetailsContainer1}>
           {profileInfo?.profile_pic_uri ? (
             <Image
-              source={{uri: profileInfo?.profile_pic_uri}}
+              source={{uri: profileData?.profile_pic_uri}}
               resizeMode="cover"
               style={styles.replyProfileImageStyle}
             />

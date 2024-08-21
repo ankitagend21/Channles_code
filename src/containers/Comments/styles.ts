@@ -50,7 +50,32 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: pixelRatioLayoutSize(50),
   },
-  repliesListContainer: {paddingHorizontal: pixelRatioLayoutSize(15)},
+  repliesListContainer: {
+    paddingHorizontal: pixelRatioLayoutSize(15),
+    borderWidth:0.0001,
+    shadowColor: COLORS.Black,
+    elevation: 40,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.18,
+    shadowRadius: 40,
+  },
+  space: {
+    height: pixelRatioLayoutSize(2),
+    borderWidth:0.001,
+    marginBottom: pixelRatioLayoutSize(17),
+    width: '100%',
+    shadowColor: COLORS.Black,
+    elevation: 20,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.18,
+    shadowRadius: 40,
+  },
   emptyViewcontainer: {
     ...STYLES.alignCenterBoth,
     marginTop: pixelRatioLayoutSize(27),
@@ -73,7 +98,7 @@ export const styles = StyleSheet.create({
   },
   replyMessageStyleContainer: {
     marginRight: pixelRatioLayoutSize(6),
-    backgroundColor: COLORS[25],
+    backgroundColor: COLORS.White,
     ...STYLES.alignCenterBoth,
     borderRadius: 6,
     paddingHorizontal: pixelRatioLayoutSize(23),
@@ -120,8 +145,7 @@ export const styles = StyleSheet.create({
 
   bottomContainer: {
     height: pixelRatioLayoutSize(123),
-    backgroundColor: COLORS.WhiteSmoke2,
-    paddingTop: pixelRatioLayoutSize(17),
+    backgroundColor: COLORS.White,
   },
   divider: {
     height: 1,

@@ -34,6 +34,7 @@ import {LoginContext} from './LoginContext';
  */
 export interface UserContextValue {
   // myContext: () => {signin: (data: any) => Promise<void>};
+  getProfileInfo?: any;
   fetchFollowerList?: any;
   state: any;
 }
@@ -56,8 +57,8 @@ export const UserProvider = ({children}: any) => {
       getProfileInfo: async (data: any) => {
         let errorCallback = data?.errorCallback;
         let callback = data?.callback;
-        delete data.errorCallback;
-        delete data.callback;
+        delete data?.errorCallback;
+        delete data?.callback;
         try {
           const res = await Api({
             device_id: iv_user_device_id
@@ -69,17 +70,17 @@ export const UserProvider = ({children}: any) => {
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,
 
-            for_iv_user_id: !!data?.blogger_id ? data?.blogger_id : iv_user_id,
+            for_iv_user_id:
+              data && !!data?.blogger_id ? data?.blogger_id : iv_user_id,
           });
           if (!!res && res?.login_id) {
-            console.log('getProfileInfo res:- ', JSON.stringify(res));
-            callback?.(res);
             dispatch({
               type: `${types.GET_USER_PROFILE}_${types.SUCCESS}`,
               value: {
                 profileData: res,
               },
             });
+            callback?.(res);
           }
         } catch (error) {
           errorCallback?.(error);
