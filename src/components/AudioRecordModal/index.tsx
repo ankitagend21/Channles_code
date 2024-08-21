@@ -167,9 +167,12 @@ const Index = ({
       <View style={styles.modalContainer}>
         <View style={{...styles.trashContainer}}>
           <TouchableOpacity
-            onPress={() => {
-              setAudioFile?.('');
-              setTime?.(0), onCloseModal();
+            onPress={async () => {
+              const result = await audioRecorderPlayer.stopRecorder();
+              audioRecorderPlayer.removeRecordBackListener();
+              setAudioFile?.(null);
+              setTime?.(0);
+              onCloseModal();
             }}
             style={{padding: 5}}>
             <Trash />
@@ -189,16 +192,16 @@ const Index = ({
           {/* <LottieView source={Animation.AudioWave} autoPlay loop /> */}
 
           {
-            // <TouchableOpacity
-            //   onPress={() => {
-            //     !recordingPaused ? onPauseRecorder() : onResumeRecorder();
-            //   }}
-            //   style={{
-            //     paddingHorizontal: pixelRatioLayoutSize(8),
-            //     marginVertical: pixelRatioLayoutSize(5),
-            //   }}>
-            //   {!recordingPaused ? <Pause /> : <Play />}
-            // </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                !recordingPaused ? onPauseRecorder() : onResumeRecorder();
+              }}
+              style={{
+                paddingHorizontal: pixelRatioLayoutSize(8),
+                marginVertical: pixelRatioLayoutSize(5),
+              }}>
+              {!recordingPaused ? <Pause /> : <Play />}
+            </TouchableOpacity>
           }
           <TouchableOpacity
             onPress={() => {

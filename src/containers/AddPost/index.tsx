@@ -85,7 +85,7 @@ function AddPost({route}): React.JSX.Element {
   const [isAudioAdded, setIsAudioAdded] = useState(false);
   const [postImageData, setPostImageData] = useState({});
   const [postVideoData, setPostVideoData] = useState({});
-  const [postAudioData, setPostAudioData] = useState({});
+  const [postAudioData, setPostAudioData] = useState(null);
   const [thumbnailData, setThumbnailData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
@@ -117,7 +117,7 @@ function AddPost({route}): React.JSX.Element {
     setIsAudioAdded(false);
     setPostImageData({});
     setPostVideoData({});
-    setPostAudioData({});
+    setPostAudioData(null);
     setThumbnailData(null);
     setIsLoading(false);
     setRecordModalVisible(false);
@@ -531,6 +531,7 @@ function AddPost({route}): React.JSX.Element {
         onCloseModal={onCloseModal}
         setTime={time => setRecordTime(time)}
         setAudioFile={file => {
+          alert(file)
           if (file) {
             file.isPlaying = true;
           }
@@ -542,7 +543,7 @@ function AddPost({route}): React.JSX.Element {
           setPostVideoUrl('');
           setPostVideoData('');
 
-          setPostAudioData(file);
+          setPostAudioData(!!file ? file : null);
           setIsAudioAdded(!!file ? true : false);
         }}
       />

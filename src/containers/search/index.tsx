@@ -132,6 +132,8 @@ function SearchScreen(): React.JSX.Element {
   console.log(moreCatList.length);
   const fetchExploreListError = res => {};
   const handleRefresh = () => {
+    setMoreCatList([]);
+    setSearchResult([]);
     setRefreshing(true);
     setPageNo(1);
     searchKey?.length == 0 ? fetchMoreCat(1) : filterPeople(1);

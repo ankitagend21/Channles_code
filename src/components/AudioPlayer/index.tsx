@@ -161,9 +161,9 @@ const AudioPlayer = ({
             />
           ))}
         </View>
-        <Animated.View
+        {/* <Animated.View
           style={[styles.playbackIndicator, animatedIndicatorStyle]}
-        />
+        /> */}
       </View>
       <TouchableOpacity
         disabled={!item.isPlaying}
