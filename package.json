@@ -28,6 +28,7 @@
     "react-native-country-codes-picker": "^2.3.5",
     "react-native-create-thumbnail": "^2.0.0",
     "react-native-device-info": "^11.1.0",
+    "react-native-drop-shadow": "^1.0.0",
     "react-native-fast-image": "^8.6.3",
     "react-native-gesture-handler": "^2.17.1",
     "react-native-image-picker": "^7.1.2",

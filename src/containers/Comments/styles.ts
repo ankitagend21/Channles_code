@@ -85,7 +85,6 @@ export const styles = StyleSheet.create({
   },
   buttonsContainer: {
     paddingHorizontal: pixelRatioLayoutSize(15),
-    marginBottom: pixelRatioLayoutSize(19),
     ...STYLES.flexRow,
     alignSelf: 'flex-end',
   },

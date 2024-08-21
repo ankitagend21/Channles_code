@@ -255,11 +255,10 @@ const Comments = ({route}) => {
       if (playingIndex === 0) {
         return {...item, isPlaying: false};
       } else {
-        return {...item, isPlaying: index  === playingIndex};
+        return {...item, isPlaying: index === playingIndex};
       }
     });
 
- 
     setCommets(updatedComments);
 
     if (playingIndex !== 0) {

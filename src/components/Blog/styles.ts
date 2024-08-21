@@ -8,10 +8,10 @@ import {
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
   audioContainer: {
-    alignItems:'center',
-    justifyContent:'center',
-    marginTop: pixelRatioLayoutSize(50),
-    paddingBottom: pixelRatioLayoutSize(20),
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: pixelRatioLayoutSize(64),
+    paddingBottom: pixelRatioLayoutSize(21),
     marginHorizontal: pixelRatioLayoutSize(35),
   },
   profileImagePlaceholder: {
@@ -89,23 +89,34 @@ const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(34),
   },
   imageStyle: {
-    height: pixelRatioLayoutSize(374),
-    width: '100%',
+    height: SIZES.width - pixelRatioLayoutSize(12),
+    // width: '100%',
+    overflow: 'hidden',
+    borderRadius: pixelRatioLayoutSize(18),
+    marginHorizontal: pixelRatioLayoutSize(6),
   },
   textBlogContainer: {
     minHeight: pixelRatioLayoutSize(110),
     width: '100%',
   },
   detailsContainer: {
-    paddingHorizontal: pixelRatioLayoutSize(16),
+    paddingHorizontal: pixelRatioLayoutSize(14),
     marginTop: pixelRatioLayoutSize(5),
   },
-  likedGroupCount: {marginLeft: pixelRatioLayoutSize(15)},
+  likedGroupCount: {marginLeft: pixelRatioLayoutSize(17)},
   likesGroupImageStyle: {
     height: pixelRatioLayoutSize(22),
     width: pixelRatioLayoutSize(22),
     borderRadius: 20,
     marginRight: -pixelRatioLayoutSize(10),
+    shadowColor: COLORS.Black,
+    elevation: 40,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.18,
+    shadowRadius: 40,
   },
   heartContainer: {
     justifyContent: 'center',
@@ -117,18 +128,18 @@ const styles = StyleSheet.create({
   },
   likesGroupContainer: {
     ...STYLES.flexRow,
-    width: '100%',
+    flex: 1,
   },
 
   likesContainer: {
-    paddingLeft: pixelRatioLayoutSize(16),
-    paddingRight: pixelRatioLayoutSize(16),
+    paddingLeft: pixelRatioLayoutSize(14),
+    paddingRight: pixelRatioLayoutSize(14),
     paddingVertical: pixelRatioLayoutSize(9),
   },
   muteIconStyle: {
     position: 'absolute',
     bottom: pixelRatioLayoutSize(20),
-    right: pixelRatioLayoutSize(20),
+    right: pixelRatioLayoutSize(32),
   },
   optonsIconStyle: {
     marginRight: pixelRatioLayoutSize(12),
@@ -143,26 +154,42 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(39),
     borderRadius: 40,
     marginRight: pixelRatioLayoutSize(7),
+    shadowColor: COLORS.Black,
+    elevation: 40,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.18,
+    shadowRadius: 40,
   },
   commentProfileImageStyle: {
     height: pixelRatioLayoutSize(33),
     width: pixelRatioLayoutSize(33),
     borderRadius: 40,
     marginRight: pixelRatioLayoutSize(7),
+    shadowColor: COLORS.Black,
+    elevation: 40,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.18,
+    shadowRadius: 40,
   },
   container: {
     alignSelf: 'center',
     width: '100%',
     backgroundColor: COLORS.White,
-    marginTop: pixelRatioLayoutSize(14),
+    marginTop: pixelRatioLayoutSize(12),
   },
   profileDetailsContainer: {
     ...STYLES.flexRow,
     justifyContent: 'space-between',
-    padding: pixelRatioLayoutSize(12),
+    paddingLeft: pixelRatioLayoutSize(22),
     paddingTop: pixelRatioLayoutSize(9),
     position: 'absolute',
-
+    paddingRight: pixelRatioLayoutSize(24),
     backgroundColor: 'transparent',
   },
   profileDetailsSubContainer: {
@@ -173,9 +200,9 @@ const styles = StyleSheet.create({
   },
   commentsContainer: {
     marginHorizontal: pixelRatioLayoutSize(16),
-    ...STYLES.flexRow,
+    ...STYLES.flexRowStart,
     justifyContent: 'space-between',
-    marginTop: pixelRatioLayoutSize(5),
+    marginTop: pixelRatioLayoutSize(8),
   },
   name: {
     color: COLORS[50],
@@ -221,7 +248,7 @@ const styles = StyleSheet.create({
   viewComments: {
     color: COLORS[500],
     ...FONTS.Poppins_400_10,
-    marginTop: pixelRatioLayoutSize(7),
+    // marginTop: pixelRatioLayoutSize(7),
   },
   time: {
     color: COLORS[400],

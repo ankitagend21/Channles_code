@@ -549,33 +549,50 @@ const Blog: React.FC<BlogProps> = ({
         <Text style={[styles.time]}>{timeSince(blogItem?.msg_dt)}</Text>
       </View>
       <View style={styles.detailsContainer}>
-        {blogItem?.recent_likers?.length > 0 && (
-          <TouchableOpacity
-            onPress={navigateToLikes}
-            style={styles.likesGroupContainer}>
-            {blogItem?.recent_likers?.map((item, index) => {
-              return item?.profile_uri ? (
-                <FastImage
-                  source={{
-                    uri: item?.profile_uri,
-                    headers: {Authorization: 'someAuthToken'},
-                    priority: FastImage.priority.normal,
-                  }}
-                  style={styles.likesGroupImageStyle}
-                />
-              ) : (
-                <ProfilePlaceholder
-                  height={pixelRatioLayoutSize(22)}
-                  width={pixelRatioLayoutSize(22)}
-                  style={{marginRight: -5}}
-                />
-              );
-            })}
-            <Text style={[styles.likes, styles.likedGroupCount]}>
-              {`Liked by ${getUserName()} ${getLikesCount()}`}
-            </Text>
-          </TouchableOpacity>
-        )}
+        <View
+          style={{
+            ...STYLES.flexRow,
+          }}>
+          {blogItem?.recent_likers?.length > 0 && (
+            <TouchableOpacity
+              onPress={navigateToLikes}
+              style={styles.likesGroupContainer}>
+              {blogItem?.recent_likers?.map((item, index) => {
+                return item?.profile_uri ? (
+                  <FastImage
+                    source={{
+                      uri: item?.profile_uri,
+                      headers: {Authorization: 'someAuthToken'},
+                      priority: FastImage.priority.normal,
+                    }}
+                    style={styles.likesGroupImageStyle}
+                  />
+                ) : (
+                  <ProfilePlaceholder
+                    height={pixelRatioLayoutSize(22)}
+                    width={pixelRatioLayoutSize(22)}
+                    style={{marginRight: -5}}
+                  />
+                );
+              })}
+              <Text style={[styles.likes, styles.likedGroupCount]}>
+                {`Liked by ${getUserName()} ${getLikesCount()}`}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {(blogItem.msg_content_type != VIDEO_TYPE ||
+            blogItem.msg_content_type != IMAGE_TYPE) &&
+            blogItem?.comment_cnt > 0 &&
+            !disableComment && (
+              <Text
+                style={[styles.viewComments]}
+                onPress={() => {
+                  navigateToComments();
+                }}>
+                {`View ${blogItem?.comment_cnt} Comments`}
+              </Text>
+            )}
+        </View>
         {!!blogItem?.annotation && (
           <Text
             style={[
@@ -596,16 +613,26 @@ const Blog: React.FC<BlogProps> = ({
             )}
           </Text>
         )}
-        {blogItem?.comment_cnt > 0 && !disableComment && (
-          <Text
-            style={[styles.viewComments]}
-            onPress={() => {
-              navigateToComments();
-            }}>
-            {`View ${blogItem?.comment_cnt} Comments`}
-          </Text>
-        )}
+        {(blogItem.msg_content_type == VIDEO_TYPE ||
+          blogItem.msg_content_type == IMAGE_TYPE) &&
+          blogItem?.comment_cnt > 0 &&
+          !disableComment && (
+            <Text
+              style={[
+                styles.viewComments,
+                {
+                  marginTop: pixelRatioLayoutSize(7),
+                  marginLeft: pixelRatioLayoutSize(4),
+                },
+              ]}
+              onPress={() => {
+                navigateToComments();
+              }}>
+              {`View ${blogItem?.comment_cnt} Comments`}
+            </Text>
+          )}
       </View>
+
       {!disableComment &&
         !!blogItem?.recent_comment &&
         !!blogItem?.recent_commenter && (
@@ -641,13 +668,15 @@ const Blog: React.FC<BlogProps> = ({
                   {blogItem?.recent_comment}
                 </Text>
               ) : (
-                <AudioPlayer
-                  key={blogIndex}
-                  item={blogItem}
-                  type="comment"
-                  onStartTrack={startTrackRecentComment}
-                  onPauseTrack={pauseTrack}
-                />
+                <View style={{}}>
+                  <AudioPlayer
+                    key={blogIndex}
+                    item={blogItem}
+                    type="comment"
+                    onStartTrack={startTrackRecentComment}
+                    onPauseTrack={pauseTrack}
+                  />
+                </View>
               )}
             </View>
             <Text style={[styles.commentPostedTime]}>

@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS[200],
     height: pixelRatioLayoutSize(39),
     width: pixelRatioLayoutSize(40),
-     ...(Platform.OS == 'ios'
+    ...(Platform.OS == 'ios'
       ? {
           shadowColor: 'rgba(12, 12, 13, 0.05)',
           shadowOffset: {
@@ -71,6 +71,14 @@ const styles = StyleSheet.create({
     marginTop: pixelRatioLayoutSize(16),
     paddingLeft: pixelRatioLayoutSize(13),
     paddingRight: pixelRatioLayoutSize(11),
+    shadowColor: COLORS.Black,
+    elevation: 20,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 20,
   },
   audioContainer: {
     ...STYLES.flexRow,

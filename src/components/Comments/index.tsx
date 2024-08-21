@@ -47,7 +47,7 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
   const audioRef = useRef<IWaveformRef>(null);
   const startTrack = async () => {
     setPlaying?.(index);
-    
+
     await TrackPlayer.reset();
     try {
       let duraiton = await TrackPlayer.getDuration();
@@ -68,7 +68,14 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
   };
   return (
     <>
-      <View style={styles.profileDetailsContainer}>
+      <View
+        style={[
+          styles.profileDetailsContainer,
+          {
+            marginTop:
+              index == 0 ? pixelRatioLayoutSize(19) : pixelRatioLayoutSize(19),
+          },
+        ]}>
         {!comment.profile_picture_thumbnail_URI ? (
           <View
             style={[
