@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   StyleSheet,
   FlatList,
+  BackHandler,
 } from 'react-native';
 import React, {useState, useContext, useEffect} from 'react';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';

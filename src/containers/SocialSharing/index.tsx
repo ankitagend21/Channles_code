@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   ScrollView,
   KeyboardAvoidingView,
+  BackHandler,
 } from 'react-native';
 import React, {useState, useContext, useEffect} from 'react';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
@@ -20,15 +21,22 @@ const SocialSharing = ({route}) => {
   const {updateProfileInfo, state} = useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  useEffect(() => {
+    const backAction = () => {
+      navigation.goBack();
+      return true;
+    };
 
-  useEffect(() => {}, []);
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
 
+    return () => backHandler.remove();
+  }, []);
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={'Social Sharing'}
         isTitleCenterAligned={true}

@@ -1,9 +1,6 @@
 import {useContext, useEffect, useState} from 'react';
-import {View} from 'react-native';
-import {
-  NavigationContainer,
-  useNavigationState,
-} from '@react-navigation/native';
+import {BackHandler, View} from 'react-native';
+import {NavigationContainer, useNavigation} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
@@ -36,24 +33,9 @@ const Tab = createBottomTabNavigator();
 const TopTab = createMaterialTopTabNavigator();
 
 const Navigation = () => {
+  const navigation = useNavigation();
   const {isConnected} = useContext(NetworkContext);
-  // useEffect(() => {
-  //   const unsubscribe = NetInfo.addEventListener(state => {
-  //     if (state.isConnected && !isConnected) {
-  //       setIsConnected(true);
-  //     } else if (
-  //       !state.isConnected ||
-  //       !state.isInternetReachable ||
-  //       !state.isWifiEnabled
-  //     ) {
-  //       setIsConnected(false);
-  //     }
-  //   });
 
-  //   return () => {
-  //     unsubscribe();
-  //   };
-  // }, [isConnected]);
   if (!isConnected) {
     return (
       <View style={{flex: 1, backgroundColor: COLORS[25]}}>

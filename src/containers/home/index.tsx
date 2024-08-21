@@ -62,6 +62,7 @@ const Home = () => {
     const backAction = () => {
       console.log('back pressed');
       BackHandler.exitApp();
+      
       return true;
     };
 

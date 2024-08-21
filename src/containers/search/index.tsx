@@ -40,6 +40,9 @@ import {FOLLOW, UNFOLLOW} from '../../../utils/constants.json';
 import {Clear, Close, PNG, ProfilePlaceholder, Search} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {SearchContext, UserContext} from '../../../contexts';
+import {PanGestureHandler, State} from 'react-native-gesture-handler';
+import Animated from 'react-native-reanimated';
+
 function SearchScreen(): React.JSX.Element {
   const {bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList} =
     useContext(SearchContext);
@@ -70,6 +73,17 @@ function SearchScreen(): React.JSX.Element {
 
     return () => backHandler.remove();
   }, []);
+  const onGestureEvent = event => {
+    if (
+      event.nativeEvent.state === State.ACTIVE &&
+      Math.abs(event.nativeEvent.translationX) >
+        Math.abs(event.nativeEvent.translationY)
+    ) {
+      return false;
+    } else {
+      return true;
+    }
+  };
   const successCallback = no_more_record => {
     setIsNoMoreRecord(no_more_record);
   };
@@ -311,11 +325,12 @@ function SearchScreen(): React.JSX.Element {
       </View>
       {searchKey?.length > 1 ? (
         <View style={styles.searchListContainer}>
-          <FlatList
+          <Animated.FlatList
             keyboardShouldPersistTaps="always"
             data={searchResult}
             keyExtractor={keyExtractor}
             overScrollMode="never"
+            scrollEnabled={true}
             ListEmptyComponent={
               !isLoading &&
               !refreshing && (

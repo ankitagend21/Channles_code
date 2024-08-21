@@ -12,6 +12,7 @@ import {
   FlatList,
   Platform,
   Alert,
+  BackHandler,
 } from 'react-native';
 import React, {useState, useContext, useEffect} from 'react';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
@@ -53,7 +54,19 @@ const EditProfile = ({route}) => {
       setProfileImgUrl(profileData?.profile_pic_uri ?? '');
     }
   }, [profileData]);
+  useEffect(() => {
+    const backAction = () => {
+      navigation.goBack();
+      return true;
+    };
 
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
+  }, []);
   const onSave = () => {
     setIsLoading(true);
     let data = {
@@ -264,10 +277,7 @@ const EditProfile = ({route}) => {
   };
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={'Edit Profile'}
         isTitleCenterAligned={true}

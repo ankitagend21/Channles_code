@@ -182,6 +182,9 @@ function Login(): React.JSX.Element {
     setIsloading(false);
     setDeviceInfo?.({
       fcmToken: token,
+      user_secure_key: res.user_secure_key,
+      iv_user_id: res.iv_user_id,
+      iv_user_device_id: res.iv_user_device_id,
     });
     navigation.navigate('Main');
   };
@@ -193,7 +196,7 @@ function Login(): React.JSX.Element {
   };
   const otpErrorCallback = error => {
     setIsloading(false);
-    setIsOTPError(true)
+    setIsOTPError(true);
     setModalData({
       isVisible: true,
       message: error,
@@ -243,10 +246,7 @@ function Login(): React.JSX.Element {
     : !phone || phone?.length < 10;
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
 
       <KeyboardAvoidingView style={styles.subContainer1}>
         <ScrollView

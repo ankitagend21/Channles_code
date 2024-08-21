@@ -196,12 +196,14 @@ export const LoginProvider = ({children}: any) => {
         delete data.errorCallback;
         try {
           const res = await Api({
-            device_id: state.iv_user_device_id
-              ? state.iv_user_device_id
+            device_id: data.iv_user_device_id
+              ? data.iv_user_device_id
               : Platform.OS == 'ios'
               ? DeviceInfo.getDeviceId()
               : `vb${DeviceInfo.getDeviceId()}`,
             cloud_secure_key: data.fcmToken,
+            user_secure_key: data.user_secure_key,
+            iv_user_id: data.iv_user_id,
             cmd: SET_DEVICE_INFO,
           });
           if (res) {
@@ -213,7 +215,6 @@ export const LoginProvider = ({children}: any) => {
           // logError(error);
         }
         console.log('Signing in with datkkka:', data);
-        dispatch({type: types.RESEND_OTP, value: data});
       },
       signOutUser: async (data: any) => {
         let callback = data.callback;

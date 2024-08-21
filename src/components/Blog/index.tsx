@@ -338,7 +338,7 @@ const Blog: React.FC<BlogProps> = ({
             jsonContent.img?.[0]?.url
               ? {
                   uri: jsonContent.img?.[0]?.url,
-                  headers: {Authorization: 'someAuthToken'},
+                  headers: {Authorization: iv_user_id},
                   priority: FastImage.priority.high,
                   cache: FastImage.cacheControl.immutable,
                 }
