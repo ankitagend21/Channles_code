@@ -10,6 +10,7 @@ import TrackPlayer, {
   usePlaybackState,
   useTrackPlayerEvents,
   useProgress,
+  useActiveTrack,
 } from 'react-native-track-player';
 import {ActivityIndicator} from 'react-native-paper';
 import {BlogContext} from '../../../contexts';
@@ -84,16 +85,19 @@ const AudioPlayer = ({
 
   const playbackState = usePlaybackState()?.state;
   const progress = isNaN(position / duration) ? 0 : position / duration;
+  const activeTrack = useActiveTrack();
+  const isPlaying = activeTrack?.id == item.id;
+
   const animatedIndicatorStyle = useAnimatedStyle(() => ({
     left:
-      !item.isPlaying || !position || !duration
+      !isPlaying || !position || !duration
         ? 0
         : withTiming(`${progress * 100}%`, {duration: 300}),
   }));
-
   // console.log(
-  //   playbackState + ' ' + item.isPlaying + ' ' + JSON.stringify(item),
+  //   playbackState + ' ' + isPlaying + ' ' + JSON.stringify(item),
   // );
+  console.log(JSON.stringify(activeTrack), item);
 
   return (
     <View
@@ -104,13 +108,13 @@ const AudioPlayer = ({
       <TouchableOpacity
         disabled={playbackState == State.Buffering}
         onPress={() => {
-          playbackState == State.Playing && item.isPlaying
+          playbackState == State.Playing && isPlaying
             ? onPauseTrack?.()
             : onStartTrack?.();
         }}>
-        {playbackState == State.Buffering && item.isPlaying ? (
+        {playbackState == State.Buffering && isPlaying ? (
           <ActivityIndicator />
-        ) : playbackState == State.Playing && item.isPlaying ? (
+        ) : playbackState == State.Playing && isPlaying ? (
           <PlayerPause />
         ) : (
           <Play />
@@ -126,16 +130,7 @@ const AudioPlayer = ({
             styles.wave,
             type == 'blog'
               ? {
-                  // borderWidth: 0.001,
                   gap: pixelRatioLayoutSize(4.5),
-                  // shadowColor: COLORS.Black,
-                  // elevation: 20,
-                  // shadowOffset: {
-                  //   width: 0,
-                  //   height: 4,
-                  // },
-                  // shadowOpacity: 0.08,
-                  // shadowRadius: 20,
                 }
               : {gap: pixelRatioLayoutSize(3)},
           ]}>
@@ -151,7 +146,7 @@ const AudioPlayer = ({
 
                   height: db,
                   backgroundColor:
-                    progress > index / metering?.length
+                    isPlaying && progress > index / metering?.length
                       ? COLORS.KPrimary
                       : type == 'comment'
                       ? COLORS[300]
@@ -166,7 +161,7 @@ const AudioPlayer = ({
         /> */}
       </View>
       <TouchableOpacity
-        disabled={!item.isPlaying}
+        disabled={!isPlaying}
         onPress={async () => {
           toggleRate();
         }}

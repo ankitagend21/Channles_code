@@ -51,6 +51,7 @@ import {
 } from '../../../contexts';
 import {setUpdatedBlogItem} from '../../../utils';
 import Search from '../Search';
+import TrackPlayer from 'react-native-track-player';
 const Home = () => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
@@ -90,7 +91,11 @@ const Home = () => {
       backAction,
     );
 
-    return () => backHandler.remove();
+    return async () => {
+      await TrackPlayer.reset();
+
+      backHandler.remove();
+    };
   }, []);
 
   useEffect(() => {

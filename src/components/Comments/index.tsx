@@ -109,7 +109,11 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
               <AudioPlayer
                 type="comment"
                 key={comment?.blogger_activity_id}
-                item={comment}
+                item={{
+                  id: comment.blogger_activity_id,
+                  url: comment.blog_comment_vbc_uri,
+                  title: comment.blog_comment_vbc_uri,
+                }}
                 onStartTrack={startTrack}
                 onPauseTrack={pauseTrack}
               />

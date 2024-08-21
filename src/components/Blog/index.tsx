@@ -402,7 +402,11 @@ const Blog: React.FC<BlogProps> = ({
         <View style={styles.audioContainer}>
           <AudioPlayer
             key={blogIndex}
-            item={blogItem}
+            item={{
+              id: blogItem?.msg_id,
+              url: blogItem?.msg_content,
+              title: blogItem?.msg_id,
+            }}
             type="blog"
             onStartTrack={startTrack}
             onPauseTrack={pauseTrack}
@@ -411,7 +415,6 @@ const Blog: React.FC<BlogProps> = ({
       ) : null}
 
       <View style={styles.profileDetailsContainer}>
-        
         <TouchableOpacity
           onPress={navigateToCelebProfile}
           style={styles.profileDetailsSubContainer}>
@@ -673,7 +676,11 @@ const Blog: React.FC<BlogProps> = ({
                 <View style={{}}>
                   <AudioPlayer
                     key={blogIndex}
-                    item={blogItem}
+                    item={{
+                      id: blogItem?.recent_commenter_blogger_id,
+                      url: blogItem?.recent_comment_audio,
+                      title: blogItem?.recent_commenter_blogger_id,
+                    }}
                     type="comment"
                     onStartTrack={startTrackRecentComment}
                     onPauseTrack={pauseTrack}

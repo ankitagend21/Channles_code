@@ -124,7 +124,11 @@ const Comments = ({route}) => {
     setCommets([]);
     !profileData && getProfileInfo?.();
     fetchComments(1);
-    return () => backHandler.remove();
+    return async () => {
+      await TrackPlayer.reset();
+
+      backHandler.remove();
+    };
   }, []);
   useEffect(() => {
     if (pageNo > 0) {
@@ -461,7 +465,11 @@ const Comments = ({route}) => {
               <AudioPlayer
                 type="comment"
                 key={'audio_file'}
-                item={audioFile}
+                item={{
+                  id: audioFile.fileName,
+                  url: audioFile.uri,
+                  title: audioFile.fileName,
+                }}
                 onStartTrack={startTrack}
                 onPauseTrack={pauseTrack}
               />

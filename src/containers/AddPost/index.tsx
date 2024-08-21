@@ -105,7 +105,11 @@ function AddPost({route}): React.JSX.Element {
       backAction,
     );
 
-    return () => backHandler.remove();
+    return async () => {
+      await TrackPlayer.reset();
+
+      backHandler.remove();
+    };
   }, []);
   const resetState = () => {
     setRecordTime(0);
@@ -478,7 +482,11 @@ function AddPost({route}): React.JSX.Element {
             <View style={styles.playerContainer}>
               <AudioPlayer
                 type={'comment'}
-                item={postAudioData}
+                item={{
+                  id: postAudioData.fileName,
+                  url: postAudioData.uri,
+                  title: postAudioData.fileName,
+                }}
                 key={postAudioData.fileName}
                 onStartTrack={startTrack}
                 onPauseTrack={pauseTrack}
