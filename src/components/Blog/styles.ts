@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginRight: -pixelRatioLayoutSize(10),
     shadowColor: COLORS.Black,
-    elevation: 40,
+    elevation: 20,
     shadowOffset: {
       width: 0,
       height: 4,

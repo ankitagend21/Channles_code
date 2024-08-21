@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     paddingLeft: pixelRatioLayoutSize(13),
     paddingRight: pixelRatioLayoutSize(11),
     shadowColor: COLORS[600],
-    elevation: 20,
+    elevation: 2,
     shadowOffset: {
       width: 0,
       height: 4,

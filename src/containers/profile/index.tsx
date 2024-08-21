@@ -40,9 +40,11 @@ import {
   Header,
   MenuDrawer,
   PrimaryButton,
+  SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
 import {
+  ActiveTabBorder,
   ArrowBack,
   ArrowDown,
   Menu,
@@ -62,9 +64,9 @@ import {setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 function Profile({route}): React.JSX.Element {
   const {getProfileInfo, followOrUnFollowBlogger, signOutUser} =
-  useContext(UserContext);
+    useContext(UserContext);
   const {resetBlogs, fetchBlogs, updatedBlog, updateBlog} =
-  useContext(BlogContext);
+    useContext(BlogContext);
   const {iv_user_id, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -76,7 +78,7 @@ function Profile({route}): React.JSX.Element {
     isVisible: false,
     message: '',
   });
-  
+
   const [bloggerId, setBloggerId] = useState(route?.params?.blogger_id ?? '');
   const [tabItems, setTabItems] = useState([
     {
@@ -293,24 +295,44 @@ function Profile({route}): React.JSX.Element {
   }, [pageNo]);
 
   const renderTabItems = ({item, index}) => {
-    return item.isSelected ? (
-      <SecondaryOutlinedButton
-        title={item.title}
-        onPress={() => {
-          setTabSelected(index);
-        }}
-        buttonContainerStyle={styles.menuButtonStyle1}
-        buttonTextStyle={styles.secondaryButtonText}
-      />
+    return profileInfo?.user_id == iv_user_id ? (
+      item.isSelected ? (
+        <SecondaryOutlinedButton
+          title={item.title}
+          onPress={() => {
+            setTabSelected(index);
+          }}
+          buttonContainerStyle={styles.menuButtonStyle1}
+          buttonTextStyle={styles.secondaryButtonText}
+        />
+      ) : (
+        <PrimaryButton
+          onPress={() => {
+            setTabSelected(index);
+          }}
+          title={item.title}
+          buttonContainerStyle={styles.menuButtonStyle2}
+          buttonTextStyle={styles.primaryButtonText}
+        />
+      )
     ) : (
-      <PrimaryButton
+      <TouchableOpacity
         onPress={() => {
           setTabSelected(index);
         }}
-        title={item.title}
-        buttonContainerStyle={styles.menuButtonStyle2}
-        buttonTextStyle={styles.primaryButtonText}
-      />
+        style={styles.menuButton}>
+        <Text style={styles.tabTitle}>{item.title}</Text>
+        {item.isSelected && (
+          <View
+            style={[
+              styles.activeBorder,
+              {
+                width: index == 0 ? '20%' : '40%',
+              },
+            ]}
+          />
+        )}
+      </TouchableOpacity>
     );
   };
   const followSuccessCallback = () => {
@@ -351,7 +373,14 @@ function Profile({route}): React.JSX.Element {
   };
   const getListingHeader = () => {
     return (
-      <View style={styles.subContainer2}>
+      <View
+        style={[
+          styles.subContainer2,
+          {
+            backgroundColor:
+              profileInfo.user_id == iv_user_id ? COLORS[100] : COLORS.White,
+          },
+        ]}>
         <View style={styles.subContainer1} />
         {profileInfo?.user_id == iv_user_id ? (
           <UserProfileDetailsView />
@@ -466,55 +495,58 @@ function Profile({route}): React.JSX.Element {
   const CelebrityProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner2}>
-        {!!profileInfo?.profile_pic_uri ? (
-          <Image
-            source={{uri: profileInfo?.profile_pic_uri}}
-            style={styles.profileImage2}
-            resizeMode="cover"
-          />
-        ) : (
-          <ProfilePlaceholder
-            height={pixelRatioLayoutSize(98)}
-            width={pixelRatioLayoutSize(102)}
-          />
-        )}
+        <View style={styles.profileImageContainer2}>
+          {!profileInfo?.profile_pic_uri ? (
+            <Image
+              source={{uri: profileInfo?.profile_pic_uri}}
+              style={styles.profileImage2}
+              resizeMode="cover"
+            />
+          ) : (
+            <ProfilePlaceholder
+              height={pixelRatioLayoutSize(63)}
+              width={pixelRatioLayoutSize(63)}
+              color={COLORS[400]}
+            />
+          )}
+        </View>
         <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
         <Text style={styles.desc2}>
           {profileInfo?.about_me ?? 'About - Not Provided'}
         </Text>
-        <SecondaryOutlinedButton
-          buttonTextStyle={
-            profileInfo?.follow_status == FOLLOW
-              ? styles.followButtonTitleStyle
-              : undefined
-          }
-          onPress={() => {
-            followBlogger();
-          }}
-          buttonContainerStyle={
-            profileInfo?.follow_status == FOLLOW
-              ? styles.followButtonStyle
-              : undefined
-          }
-          title={
-            profileInfo?.follow_status == FOLLOW
-              ? 'Subscribe'
-              : profileInfo?.follow_status == PENDING
-              ? 'Pending'
-              : 'Unsubscribe'
-          }
-        />
+        {profileInfo.follow_status == UNFOLLOW ? (
+          <SecondaryOutlinedButton
+            title={'Subscribed'}
+            onPress={() => {
+              followBlogger();
+            }}
+            buttonContainerStyle={styles.followingButtonStyle}
+            // buttonTextStyle={styles.followButtonTitleStyle}
+          />
+        ) : (
+          <SecondaryFilledButton
+            title={'Subscribe'}
+            onPress={() => {
+              followBlogger();
+            }}
+            buttonContainerStyle={styles.followingButtonStyle}
+            buttonTextStyle={styles.followButtonTitleStyle}
+          />
+        )}
+
         <View style={styles.profileDetailsContainer2}>
           <View style={styles.itemContainer}>
             <Text style={styles.title}>{profileInfo?.blog_post_cnt ?? 0}</Text>
             <Text style={styles.value}>Post</Text>
           </View>
+          <View style={styles.verticalDivider} />
           <TouchableOpacity
             onPress={() => navigateToAccounts('Followers')}
             style={styles.itemContainer}>
             <Text style={styles.title}>{profileInfo?.follower_cnt ?? 0}</Text>
             <Text style={styles.value}>Followers</Text>
           </TouchableOpacity>
+          <View style={styles.verticalDivider} />
           <TouchableOpacity
             onPress={() => navigateToAccounts('Following')}
             style={styles.itemContainer}>
@@ -558,7 +590,7 @@ function Profile({route}): React.JSX.Element {
                 ? 'Celebrity Profile'
                 : 'Profile'
             }
-            isTitleCenterAligned={isCelebrity ? false : true}
+            isTitleCenterAligned={true}
             isLeftIconEnabled={true}
             isRightIconEnabled={profileInfo?.user_id == iv_user_id}
             LeftIcon={

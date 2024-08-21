@@ -206,8 +206,7 @@ export const UserProvider = ({children}: any) => {
       },
 
       fetchFollowerList: async (data: any) => {
-        alert('MMM');
-        let callback = data?.callback;
+         let callback = data?.callback;
         delete data.callback;
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
@@ -230,7 +229,6 @@ export const UserProvider = ({children}: any) => {
             page_no: data.page,
             ...data,
           });
-          alert('jll' + JSON.stringify(res));
 
           if (!!res?.followers_list && callback) {
             dispatch({
