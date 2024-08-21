@@ -294,9 +294,10 @@ const Blog: React.FC<BlogProps> = ({
     let id = blogItem?.recent_likers?.[0]?.blogger_id;
     return id == iv_user_id ? 'You' : name;
   };
-  const setPlayingBlog = async () => {
+  const setPlayingBlog = async (reset?: boolean) => {
     let bItem = {...blogItem};
-    bItem.isPlaying = true;
+    bItem.isPlaying = reset ? false :true;
+    bItem.isCommentPlaying = reset ? true : false;
     updateBlog(bItem);
     resetComments?.(null);
   };
@@ -312,6 +313,23 @@ const Blog: React.FC<BlogProps> = ({
         id: blogItem?.msg_id,
         url: blogItem?.msg_content,
         title: blogItem?.msg_id,
+      };
+      await TrackPlayer.add(track);
+
+      await TrackPlayer.play();
+    } catch (error) {
+      console.log(JSON.stringify(error));
+    }
+  };
+  const startTrackRecentComment = async () => {
+    await setPlayingBlog?.(true);
+    await TrackPlayer.reset();
+    try {
+      let duraiton = await TrackPlayer.getDuration();
+      let track = {
+        id: blogItem?.recent_commenter_blogger_id,
+        url: blogItem?.recent_comment_audio,
+        title: blogItem?.recent_commenter_blogger_id,
       };
       await TrackPlayer.add(track);
 
@@ -619,9 +637,19 @@ const Blog: React.FC<BlogProps> = ({
               <Text style={[styles.commentName]}>
                 {blogItem?.recent_commenter}
               </Text>
-              <Text style={[styles.commentValue]}>
-                {blogItem?.recent_comment}
-              </Text>
+              {blogItem?.recent_comment_type == TEXT_TYPE ? (
+                <Text style={[styles.commentValue]}>
+                  {blogItem?.recent_comment}
+                </Text>
+              ) : (
+                <AudioPlayer
+                  key={blogIndex}
+                  item={blogItem?.recent_comment_audio}
+                  type="comment"
+                  onStartTrack={startTrackRecentComment}
+                  onPauseTrack={pauseTrack}
+                />
+              )}
             </View>
             <Text style={[styles.commentPostedTime]}>
               {timeSince(blogItem?.recent_comment_date)}

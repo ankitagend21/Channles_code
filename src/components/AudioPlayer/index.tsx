@@ -84,9 +84,10 @@ const AudioPlayer = ({
 
   const playbackState = usePlaybackState()?.state;
   const progress = isNaN(position / duration) ? 0 : position / duration;
+  const isplaying = !item.isPlaying;
   const animatedIndicatorStyle = useAnimatedStyle(() => ({
     left:
-      !item.isPlaying || !position || !duration
+      isplaying || !position || !duration
         ? 0
         : withTiming(`${progress * 100}%`, {duration: 300}),
   }));
@@ -118,7 +119,7 @@ const AudioPlayer = ({
       </TouchableOpacity>
       <View style={styles.playbackContainer}>
         {/* <View style={styles.playbackBackground} /> */}
-        <View style={{overflow:'hidden'}}>
+        <View style={{overflow: 'hidden'}}>
           <Wave />
         </View>
         {/* <View style={styles.wave}>
