@@ -180,8 +180,7 @@ const Comments = ({route}) => {
     setCommentsLoader(false);
     setIsNoMoreRecord(false);
   };
-  alert(JSON.stringify(profileData))
-  const createComment = () => {
+   const createComment = () => {
     setIsCreatingComment(true);
     let data = {
       type: COMMENT_TYPE,
@@ -419,7 +418,7 @@ const Comments = ({route}) => {
           />
         )}
         <View style={styles.profileDetailsContainer1}>
-          {profileInfo?.profile_pic_uri ? (
+          {profileData?.profile_pic_uri ? (
             <Image
               source={{uri: profileData?.profile_pic_uri}}
               resizeMode="cover"
