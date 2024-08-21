@@ -28,19 +28,34 @@ import {
   UPDATE_COUNT,
   UPDATE_PLAYING_STATUS,
 } from '../../../utils/blogActionContants.json';
+import {FOLLOW, UNFOLLOW} from '../../../utils/constants.json';
 import {useColorScheme} from 'react-native';
 import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 import styles from './style';
-import {Menu, Blog, Header, AppLoader} from '../../components';
-import {PNG} from '../../assets';
+import {
+  Menu,
+  Blog,
+  Header,
+  AppLoader,
+  SecondaryOutlinedButton,
+  SecondaryFilledButton,
+} from '../../components';
+import {PNG, ProfilePlaceholder} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
-import {BlogContext, LoginContext, NetworkContext} from '../../../contexts';
+import {
+  BlogContext,
+  LoginContext,
+  NetworkContext,
+  SearchContext,
+  UserContext,
+} from '../../../contexts';
 import {setUpdatedBlogItem} from '../../../utils';
-
+import Search from '../Search';
 const Home = () => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
-
+  const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
+  const {fetchExploreList} = useContext(SearchContext);
   const {refreshKey} = useContext(NetworkContext);
   const {state} = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
@@ -50,6 +65,10 @@ const Home = () => {
   const [nextBlogId, setNextBlogId] = useState('');
   const [beforeBlogId, setBeforeBlogId] = useState('');
 
+  const [followLoader, setFollowLoader] = useState(false);
+  const [selectedUser, setSelecteUSer] = useState(null);
+  const [moreCatList, setMoreCatList] = useState([]);
+
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [blogs, setBlogs] = useState([]);
@@ -58,6 +77,7 @@ const Home = () => {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
 
   useEffect(() => {
+    getProfileInfo?.();
     reloadBlogs(1);
     const backAction = () => {
       console.log('back pressed');
@@ -69,16 +89,10 @@ const Home = () => {
       'hardwareBackPress',
       backAction,
     );
-    setTimeout(() => {
-      // audioref.current?.startPlayer(0);
-    }, 2000);
+
     return () => backHandler.remove();
   }, []);
-  useEffect(() => {
-    if (refreshKey) {
-      //   reloadBlogs(1);
-    }
-  }, [refreshKey]);
+
   useEffect(() => {
     if (refreshBlogsInHome) reloadBlogs(1);
   }, [refreshBlogsInHome]);
@@ -134,6 +148,11 @@ const Home = () => {
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
   };
+  useEffect(() => {
+    if (pageNo == 1 && blogs?.length == 0) {
+      fetchMoreCat(1);
+    }
+  }, [blogs]);
   const blogFetchErrorCallback = () => {
     setBlogLoader(false);
     setIsNoMoreRecord(true);
@@ -166,6 +185,139 @@ const Home = () => {
       handleRefresh: handleRefresh,
     });
   };
+  const keyExtractor = (item: LikeInterface) => item.id;
+  const navigateToCelebProfile = (blogger_id: any) => {
+    navigation.navigate('CelebProfile', {
+      isCelebrity: true,
+      blogger_id: blogger_id,
+    });
+  };
+  const toggleBlogger = (index: number) => {
+    let list = [...moreCatList];
+    list[index].follow_status =
+      list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
+    setMoreCatList(list);
+  };
+  const followSuccessCallback = async () => {
+    setPageNo(1);
+    setFollowLoader(false);
+    reloadBlogs(1);
+  };
+  const followErrorCallback = () => {
+    setFollowLoader(false);
+  };
+  const fetchMoreCat = (page = pageNo) => {
+    /**
+     * Get more category blogs to follow
+     */
+    setPageNo(page);
+    setIsLoading(true);
+
+    fetchExploreList({
+      callback: fetchExploreListSuccess,
+      errorCallback: fetchExploreListError,
+    });
+  };
+  const fetchExploreListError = res => {};
+  const fetchExploreListSuccess = (no_more_record, array) => {
+    setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
+    setIsNoMoreRecord(no_more_record);
+  };
+  const followBlogger = (status, blogger_id) => {
+    setFollowLoader(true);
+    followOrUnFollowBlogger({
+      type: status,
+      blogger_id: blogger_id,
+      callback: followSuccessCallback,
+      errorCallback: followErrorCallback,
+    });
+  };
+  const renderSearchFollowItems = ({
+    item,
+    index,
+  }: {
+    item: LikeInterface;
+    index: number;
+  }) => {
+    return (
+      <TouchableOpacity
+        disabled={followLoader}
+        onPress={() => {
+          navigateToCelebProfile(item.blogger_id);
+        }}
+        style={styles.profileDetailsContainer}>
+        {item?.profile_picture_thumbnail_URI ? (
+          <Image
+            source={{uri: item?.profile_picture_thumbnail_URI}}
+            resizeMode="cover"
+            defaultSource={PNG.ProfilePlaceholder}
+            fadeDuration={300}
+            style={styles.ProfileImageStyle}
+          />
+        ) : (
+          <View
+            style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
+            <ProfilePlaceholder
+              height={pixelRatioLayoutSize(41)}
+              width={pixelRatioLayoutSize(41)}
+            />
+          </View>
+        )}
+        <Text style={[styles.name]}>{item?.display_name}</Text>
+        {item.follow_status == FOLLOW ? (
+          <SecondaryFilledButton
+            isLoading={item.blogger_id == selectedUser && followLoader}
+            onPress={() => {
+              setSelecteUSer(item.blogger_id);
+              toggleBlogger(index);
+              followBlogger(FOLLOW, item.blogger_id);
+            }}
+            buttonTextStyle={styles.followButtonTitleStyle}
+            buttonContainerStyle={styles.followButtonStyle}
+            disabled={followLoader}
+            title={'Subscribe'}
+          />
+        ) : (
+          <SecondaryOutlinedButton
+            isLoading={item.blogger_id == selectedUser && followLoader}
+            onPress={() => {
+              setSelecteUSer(item.blogger_id);
+              toggleBlogger(index);
+              followBlogger(UNFOLLOW, item.blogger_id);
+            }}
+            buttonContainerStyle={styles.followingButtonStyle}
+            disabled={followLoader}
+            title={'Unsubscribe'}
+          />
+        )}
+      </TouchableOpacity>
+    );
+  };
+  const FollowList = () => {
+    return (
+      <View style={styles.followListContainer}>
+        <Text style={styles.followLabel}>Subscribe</Text>
+        <FlatList
+          keyboardShouldPersistTaps="always"
+          data={moreCatList}
+          keyExtractor={keyExtractor}
+          overScrollMode="never"
+          ListFooterComponent={
+            <View style={{height: pixelRatioLayoutSize(90), width: '100%'}} />
+          }
+          renderItem={renderSearchFollowItems}
+          // onEndReached={() => {
+          //   isNoMoreRecord != null &&
+          //     (!isNoMoreRecord ? handleLoadMoreCat() : null);
+          // }}
+          // onEndReachedThreshold={0.8}
+          // refreshing={refreshing}
+          // onRefresh={handleRefreshCat}
+          style={styles.followListSubContainer}
+        />
+      </View>
+    );
+  };
   const handleRefresh = () => {
     setBeforeBlogId('');
     setRefreshing(true);
@@ -174,10 +326,23 @@ const Home = () => {
     reloadBlogs(1, true);
     setRefreshing(false);
   };
-
+  const handleRefreshCat = () => {
+    setRefreshing(true);
+    setPageNo(1);
+    setMoreCatList([]);
+    fetchMoreCat(1, true);
+    setRefreshing(false);
+  };
+  const EmptyView = () => {
+    if (!blogLoader && blogs?.length == 0) return FollowList();
+  };
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
     reloadBlogs(pageNo + 1);
+  };
+  const handleLoadMoreCat = () => {
+    setPageNo(pageNo + 1);
+    fetchMoreCat(pageNo + 1);
   };
   return (
     <SafeAreaView style={styles.container}>
@@ -205,7 +370,8 @@ const Home = () => {
         data={blogs}
         overScrollMode="never"
         onEndReached={
-          isNoMoreRecord !== null && (!isNoMoreRecord ? handleLoadMore : null)
+          isNoMoreRecord !== null &&
+          (!isNoMoreRecord && blogs?.length > 0 ? handleLoadMore : null)
         }
         onEndReachedThreshold={2.5}
         refreshing={refreshing}
@@ -221,6 +387,7 @@ const Home = () => {
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }
+        ListEmptyComponent={EmptyView()}
       />
 
       <TouchableOpacity
@@ -231,7 +398,7 @@ const Home = () => {
           resizeMode="contain"
           style={{
             height: pixelRatioLayoutSize(248),
-            width: pixelRatioLayoutSize(140),
+            width: pixelRatioLayoutSize(128),
             position: 'absolute',
           }}
         />

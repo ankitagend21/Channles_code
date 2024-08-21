@@ -227,6 +227,7 @@ const Blog: React.FC<BlogProps> = ({
     navigation.navigate('CelebProfile', {
       isCelebrity: true,
       blogItem,
+      blogger_id: blogItem.blogger_id ?? blogItem.from_blogger_id,
     });
   };
   const repostBlog = () => {
@@ -286,7 +287,7 @@ const Blog: React.FC<BlogProps> = ({
 
   const getLikesCount = () => {
     let c = blogItem.like_cnt - blogItem?.recent_likers?.length;
-    if (c > 0) return `& {}  others`;
+    if (c > 0) return `& ${c} others`;
     return ``;
   };
   const getUserName = () => {

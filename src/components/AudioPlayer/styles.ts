@@ -21,14 +21,14 @@ const styles = StyleSheet.create({
   playbackIndicator: {
     width: 10,
     aspectRatio: 1,
-    borderRadius: 10,
+    borderRadius: 18,
     backgroundColor: COLORS.KPrimary,
     position: 'absolute',
   },
   speedContollerContainer: {
     ...STYLES.alignCenterBoth,
     backgroundColor: COLORS[25],
-    borderRadius: 9,
+    borderRadius: 30,
     borderWidth: 1,
     borderColor: COLORS[200],
     // padding: pixelRatioLayoutSize(12),
@@ -37,23 +37,20 @@ const styles = StyleSheet.create({
   },
   speedContollerContainer1: {
     ...STYLES.alignCenterBoth,
-    backgroundColor: COLORS[25],
-    borderRadius: 9,
+    backgroundColor: COLORS[200],
+    borderRadius: 30,
     borderWidth: 1,
     borderColor: COLORS[200],
     height: pixelRatioLayoutSize(39),
     width: pixelRatioLayoutSize(40),
-    ...(Platform.OS == 'ios'
-      ? {
-          shadowColor: 'rgba(12, 12, 13, 0.05)',
-          shadowOffset: {
-            width: 0,
-            height: 1,
-          },
-          shadowOpacity: 0.4,
-          shadowRadius: 3,
-        }
-      : {elevation: 1}),
+    shadowColor: COLORS.Black,
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.4,
+    shadowRadius: 3,
+    elevation: 18,
   },
   speedContol: {
     color: COLORS[800],
@@ -65,13 +62,13 @@ const styles = StyleSheet.create({
     width: '100%',
     height: pixelRatioLayoutSize(75),
     backgroundColor: COLORS[100],
-    borderRadius: 10,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: COLORS[100],
     marginTop: pixelRatioLayoutSize(16),
     paddingLeft: pixelRatioLayoutSize(13),
     paddingRight: pixelRatioLayoutSize(11),
-    shadowColor: COLORS.Black,
+    shadowColor: COLORS[600],
     elevation: 20,
     shadowOffset: {
       width: 0,
@@ -86,7 +83,7 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(259),
     height: pixelRatioLayoutSize(58),
     backgroundColor: COLORS[100],
-    borderRadius: 10,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: COLORS[100],
     marginTop: pixelRatioLayoutSize(16),
@@ -95,12 +92,10 @@ const styles = StyleSheet.create({
   },
   wave: {
     ...STYLES.flexRow,
-    gap: pixelRatioLayoutSize(3),
   },
   waveLine: {
     flex: 1,
     borderRadius: 6,
-    width: pixelRatioLayoutSize(3),
   },
 });
 export default styles;

@@ -53,7 +53,7 @@ function Splash(props: any) {
     }
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
   const gotoMain = async () => {
-    await getProfileInfo?.();
+    getProfileInfo?.();
     setTimeout(async () => {
       navigation.dispatch(
         CommonActions.reset({

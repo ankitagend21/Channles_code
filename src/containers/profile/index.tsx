@@ -62,9 +62,9 @@ import {setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 function Profile({route}): React.JSX.Element {
   const {getProfileInfo, followOrUnFollowBlogger, signOutUser} =
-    useContext(UserContext);
+  useContext(UserContext);
   const {resetBlogs, fetchBlogs, updatedBlog, updateBlog} =
-    useContext(BlogContext);
+  useContext(BlogContext);
   const {iv_user_id, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -76,7 +76,7 @@ function Profile({route}): React.JSX.Element {
     isVisible: false,
     message: '',
   });
-
+  
   const [bloggerId, setBloggerId] = useState(route?.params?.blogger_id ?? '');
   const [tabItems, setTabItems] = useState([
     {

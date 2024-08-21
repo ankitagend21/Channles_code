@@ -7,14 +7,58 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  followListContainer: {
+    paddingTop: pixelRatioLayoutSize(23),
+  },
+  name: {
+    color: COLORS[700],
+    flex: 1,
+    ...FONTS.Poppins_400_14,
+  },
+  followListSubContainer: {
+    marginTop: pixelRatioLayoutSize(16),
+  },
+  followButtonStyle: {
+    height: pixelRatioLayoutSize(29),
+    width: pixelRatioLayoutSize(82),
+    backgroundColor: COLORS.KPrimary,
+  },
+  followingButtonStyle: {
+    height: pixelRatioLayoutSize(29),
+    width: pixelRatioLayoutSize(82),
+    borderWidth: 1,
+    borderColor: COLORS.KPrimary,
+  },
+  ProfileImageStyle: {
+    height: pixelRatioLayoutSize(41),
+    width: pixelRatioLayoutSize(41),
+    borderRadius: 40,
+    marginRight: pixelRatioLayoutSize(13),
+  },
+  profileImagePlaceholder: {
+    backgroundColor: COLORS.White,
+    overflow: 'hidden',
+    borderRadius: 20,
+  },
+  profileDetailsContainer: {
+    ...STYLES.flexRow,
+    paddingRight: pixelRatioLayoutSize(18),
+    marginBottom: pixelRatioLayoutSize(20),
+    paddingLeft: pixelRatioLayoutSize(16),
+  },
+  followLabel: {
+    ...FONTS.Poppins_600_16,
+    color: COLORS[900],
+    marginLeft: pixelRatioLayoutSize(12),
+  },
   buttonContainer: {
     height: pixelRatioLayoutSize(80),
     width: pixelRatioLayoutSize(40),
     position: 'absolute',
-    overflow:'hidden',
+    overflow: 'hidden',
     // borderWidth:2,
     bottom: 44,
-    left: -2,
+    left: -4,
     borderTopRightRadius: 9,
     borderBottomRightRadius: 9,
     alignItems: 'center',

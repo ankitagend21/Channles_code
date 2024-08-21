@@ -180,7 +180,7 @@ const Comments = ({route}) => {
     setCommentsLoader(false);
     setIsNoMoreRecord(false);
   };
-   const createComment = () => {
+  const createComment = () => {
     setIsCreatingComment(true);
     let data = {
       type: COMMENT_TYPE,

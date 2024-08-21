@@ -118,25 +118,49 @@ const AudioPlayer = ({
       </TouchableOpacity>
       <View style={styles.playbackContainer}>
         {/* <View style={styles.playbackBackground} /> */}
-        <View style={{overflow:'hidden'}}>
+        {/* <View style={{overflow: 'hidden'}}>
           <Wave />
-        </View>
-        {/* <View style={styles.wave}>
+        </View> */}
+        <View
+          style={[
+            styles.wave,
+            type == 'blog'
+              ? {
+                  // borderWidth: 0.001,
+                  gap: pixelRatioLayoutSize(4.5),
+                  // shadowColor: COLORS.Black,
+                  // elevation: 20,
+                  // shadowOffset: {
+                  //   width: 0,
+                  //   height: 4,
+                  // },
+                  // shadowOpacity: 0.08,
+                  // shadowRadius: 20,
+                }
+              : {gap: pixelRatioLayoutSize(3)},
+          ]}>
           {metering.map((db, index) => (
             <View
               style={[
                 styles.waveLine,
                 {
+                  width:
+                    type == 'comment'
+                      ? pixelRatioLayoutSize(3)
+                      : pixelRatioLayoutSize(0),
+
                   height: db,
                   backgroundColor:
                     progress > index / metering?.length
                       ? COLORS.KPrimary
-                      : type=="comment"?COLORS[300]:COLORS[600],
+                      : type == 'comment'
+                      ? COLORS[300]
+                      : COLORS[500],
                 },
               ]}
             />
           ))}
-        </View> */}
+        </View>
         <Animated.View
           style={[styles.playbackIndicator, animatedIndicatorStyle]}
         />
