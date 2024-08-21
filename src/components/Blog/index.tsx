@@ -296,8 +296,7 @@ const Blog: React.FC<BlogProps> = ({
   };
   const setPlayingBlog = async (reset?: boolean) => {
     let bItem = {...blogItem};
-    bItem.isPlaying = reset ? false :true;
-    bItem.isCommentPlaying = reset ? true : false;
+    bItem.isPlaying = true;
     updateBlog(bItem);
     resetComments?.(null);
   };
@@ -644,7 +643,7 @@ const Blog: React.FC<BlogProps> = ({
               ) : (
                 <AudioPlayer
                   key={blogIndex}
-                  item={blogItem?.recent_comment_audio}
+                  item={blogItem}
                   type="comment"
                   onStartTrack={startTrackRecentComment}
                   onPauseTrack={pauseTrack}
