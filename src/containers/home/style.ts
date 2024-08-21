@@ -133,6 +133,8 @@ const styles = StyleSheet.create({
     color: COLORS[25],
     marginBottom: 12,
     transform: [{rotate: '270deg'}],
+    zIndex: 100,
+    opacity: 1,
   },
 });
 export default styles;

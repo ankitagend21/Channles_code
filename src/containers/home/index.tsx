@@ -393,15 +393,6 @@ const Home = () => {
       <TouchableOpacity
         onPress={goToAddNewPost}
         style={[styles.buttonContainer]}>
-        <Image
-          source={require('../../assets/img/add_bg.png')}
-          resizeMode="contain"
-          style={{
-            height: pixelRatioLayoutSize(248),
-            width: pixelRatioLayoutSize(128),
-            position: 'absolute',
-          }}
-        />
         <Text
           onPress={goToAddNewPost}
           style={{
@@ -409,6 +400,16 @@ const Home = () => {
           }}>
           Add
         </Text>
+        <Image
+          source={require('../../assets/img/add_bg.png')}
+          resizeMode="contain"
+          style={{
+            height: pixelRatioLayoutSize(248),
+            width: pixelRatioLayoutSize(128),
+            position: 'absolute',
+            opacity: 0.9,
+          }}
+        />
       </TouchableOpacity>
     </SafeAreaView>
   );
