@@ -30,7 +30,7 @@ import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
 import {PNG} from '../../assets';
 import {CommonActions, useNavigation} from '@react-navigation/native';
-import {LoginContext} from '../../../contexts';
+import {LoginContext, UserContext} from '../../../contexts';
 
 function Splash(props: any) {
   const isDarkMode = useColorScheme() === 'dark';
@@ -42,12 +42,14 @@ function Splash(props: any) {
     user_secure_key,
     setUserData,
   } = useContext(LoginContext)!;
+  const {getProfileInfo} = useContext(UserContext)!;
   useEffect(() => {
     setData();
   }, []);
 
   useEffect(() => {
     if (!!iv_user_id && !!user_secure_key && !!iv_user_device_id) {
+      getProfileInfo?.();
       setTimeout(async () => {
         navigation.dispatch(
           CommonActions.reset({
@@ -96,10 +98,7 @@ function Splash(props: any) {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.KPrimary}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.KPrimary} />
       <Image
         source={PNG.AppLogo}
         style={styles.logoStyle}

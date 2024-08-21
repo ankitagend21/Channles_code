@@ -21,12 +21,23 @@ import {
   SocialSharing,
   PushNotifications,
 } from '../src/containers';
-import {COLORS, pixelRatioLayoutSize} from '../utils/theme';
-import {ProfileTabIcon, SearchTabIcon, HomeTabIcon} from '../src/assets';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../utils/theme';
+import {
+  ProfileTabIcon,
+  SearchTabIcon,
+  HomeTabIcon,
+  HomeActiveTabIcon,
+  ActiveTabBorder,
+  SearchActiveTabIcon,
+  ProfilePlaceholder,
+  ProfileDefaultInactiveTabIcon,
+  ProfileDefaultActiveTabIcon,
+} from '../src/assets';
 import {styles} from './styles';
 import NetInfo from '@react-native-community/netinfo';
 import {NoNetwork} from '../src/components';
-import {NetworkContext} from '../contexts';
+import {NetworkContext, UserContext} from '../contexts';
+import FastImage from 'react-native-fast-image';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -131,6 +142,7 @@ const HomeScreenStack = () => {
 };
 
 const BottomTabs = () => {
+  const {profileData} = useContext(UserContext);
   return (
     <Tab.Navigator
       screenOptions={{
@@ -148,9 +160,15 @@ const BottomTabs = () => {
         options={{
           headerShown: false,
           tabBarLabel: '',
-          tabBarIcon: ({color, focused}) => (
-            <HomeTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
-          ),
+          tabBarIcon: ({color, focused}) =>
+            focused ? (
+              <View style={STYLES.alignCenterBoth}>
+                <HomeActiveTabIcon />
+                <ActiveTabBorder style={{marginTop: pixelRatioLayoutSize(7)}} />
+              </View>
+            ) : (
+              <HomeTabIcon color={COLORS.White} />
+            ),
         }}
       />
       <Tab.Screen
@@ -159,9 +177,15 @@ const BottomTabs = () => {
         options={{
           headerShown: false,
           tabBarLabel: '',
-          tabBarIcon: ({color, focused}) => (
-            <SearchTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
-          ),
+          tabBarIcon: ({color, focused}) =>
+            focused ? (
+              <View style={STYLES.alignCenterBoth}>
+                <SearchActiveTabIcon />
+                <ActiveTabBorder style={{marginTop: pixelRatioLayoutSize(7)}} />
+              </View>
+            ) : (
+              <SearchTabIcon color={COLORS.White} />
+            ),
         }}
       />
       <Tab.Screen
@@ -170,9 +194,39 @@ const BottomTabs = () => {
         options={{
           headerShown: false,
           tabBarLabel: '',
-          tabBarIcon: ({color, focused}) => (
-            <ProfileTabIcon color={focused ? COLORS.KPrimary : COLORS[900]} />
-          ),
+          tabBarIcon: ({color, focused}) => {
+            const ProfileIcon = () => (
+              <View style={styles.profileContainer}>
+                {profileData && profileData?.profile_pic_uri ? (
+                  <FastImage
+                    source={{uri: profileData?.profile_pic_uri}}
+                    style={styles.profilePicContainer}
+                    resizeMode="cover"
+                  />
+                ) : focused ? (
+                  <ProfileDefaultActiveTabIcon
+                    height={28}
+                    width={28}
+                    color={COLORS.White}
+                  />
+                ) : (
+                  <ProfileDefaultInactiveTabIcon
+                    height={28}
+                    width={28}
+                    color={COLORS.White}
+                  />
+                )}
+              </View>
+            );
+            return focused ? (
+              <View style={STYLES.alignCenterBoth}>
+                <ProfileIcon />
+                <ActiveTabBorder style={{marginTop: pixelRatioLayoutSize(7)}} />
+              </View>
+            ) : (
+              <ProfileIcon height={28} width={28} />
+            );
+          },
         }}
       />
     </Tab.Navigator>
