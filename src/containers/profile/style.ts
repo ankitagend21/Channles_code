@@ -123,6 +123,12 @@ const styles = StyleSheet.create({
     marginHorizontal: pixelRatioLayoutSize(28),
     marginBottom: pixelRatioLayoutSize(5),
   },
+  userName2: {
+    ...FONTS.Poppins_500_16,
+    color: COLORS[900],
+    marginHorizontal: pixelRatioLayoutSize(0),
+    marginBottom: pixelRatioLayoutSize(5),
+  },
   emptyViewTitle: {
     ...FONTS.Poppins_500_18,
     color: COLORS[500],

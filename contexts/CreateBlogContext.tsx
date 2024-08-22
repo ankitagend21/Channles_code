@@ -195,7 +195,7 @@ export const CreateBlogProvider = ({children}: any) => {
               cmd: SEND_VOICE_BLOG,
               iv_user_id: iv_user_id,
               user_secure_key: user_secure_key,
-              
+
               msg_format: 'opus',
               msg_type: 'a',
               type: 'vb',

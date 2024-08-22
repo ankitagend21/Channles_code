@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   },
   repliesListContainer: {
     paddingHorizontal: pixelRatioLayoutSize(15),
-    borderWidth:0.0001,
+    borderWidth: 0.0001,
     shadowColor: COLORS.Black,
     elevation: 40,
     shadowOffset: {
@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
   },
   space: {
     height: pixelRatioLayoutSize(2),
-    borderWidth:0.001,
+    borderWidth: 0.001,
     marginBottom: pixelRatioLayoutSize(17),
     width: '100%',
     shadowColor: COLORS.Black,
@@ -102,7 +102,8 @@ export const styles = StyleSheet.create({
     ...STYLES.alignCenterBoth,
     borderRadius: 6,
     paddingHorizontal: pixelRatioLayoutSize(23),
-    paddingVertical: pixelRatioLayoutSize(8),
+    paddingVertical: pixelRatioLayoutSize(4),
+    marginBottom: 1,
   },
   replyMessageStyle: {
     ...FONTS.Poppins_400_14,

@@ -7,9 +7,14 @@ import {
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
   profileImagePlaceholder: {
-    backgroundColor: COLORS.White,
+    height: pixelRatioLayoutSize(33),
+    width: pixelRatioLayoutSize(33),
+    backgroundColor: COLORS[50],
+    borderWidth: 1,
+    borderColor: COLORS[100],
+    ...STYLES.alignCenterBoth,
+    borderRadius: 50,
     overflow: 'hidden',
-    borderRadius: 20,
   },
   likesCountContainer: {
     marginRight: pixelRatioLayoutSize(18),

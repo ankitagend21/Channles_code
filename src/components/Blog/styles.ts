@@ -7,6 +7,16 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  likersPlaceHolderImage: {
+    height: pixelRatioLayoutSize(22),
+    width: pixelRatioLayoutSize(22),
+    backgroundColor: COLORS[50],
+    overflow: 'hidden',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: COLORS[100],
+    ...STYLES.alignCenterBoth,
+  },
   audioContainer: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -18,6 +28,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.White,
     overflow: 'hidden',
     borderRadius: 20,
+    ...STYLES.alignCenterBoth,
   },
   blogTextStyle: {
     marginTop: pixelRatioLayoutSize(66),
@@ -103,14 +114,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(14),
     marginTop: pixelRatioLayoutSize(5),
   },
-  likedGroupCount: {marginLeft: pixelRatioLayoutSize(17)},
+  likedGroupCount: {marginLeft: pixelRatioLayoutSize(5)},
   likesGroupImageStyle: {
     height: pixelRatioLayoutSize(22),
     width: pixelRatioLayoutSize(22),
     borderRadius: 20,
-    marginRight: -pixelRatioLayoutSize(10),
+    marginLeft: -pixelRatioLayoutSize(13),
     shadowColor: COLORS.Black,
-    elevation: 20,
+    elevation: 8,
     shadowOffset: {
       width: 0,
       height: 4,
@@ -169,7 +180,7 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     marginRight: pixelRatioLayoutSize(7),
     shadowColor: COLORS.Black,
-    elevation: 40,
+    elevation: 20,
     shadowOffset: {
       width: 0,
       height: 4,
@@ -191,7 +202,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     paddingRight: pixelRatioLayoutSize(24),
     backgroundColor: 'transparent',
-    
   },
   profileDetailsSubContainer: {
     ...STYLES.flexRow,

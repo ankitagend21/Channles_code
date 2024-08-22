@@ -506,7 +506,7 @@ function Profile({route}): React.JSX.Element {
     return (
       <View style={styles.profileCotaniner2}>
         <View style={styles.profileImageContainer2}>
-          {!profileInfo?.profile_pic_uri ? (
+          {!!profileInfo?.profile_pic_uri ? (
             <Image
               source={{uri: profileInfo?.profile_pic_uri}}
               style={styles.profileImage2}
@@ -520,10 +520,12 @@ function Profile({route}): React.JSX.Element {
             />
           )}
         </View>
-        <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
-        <Text style={styles.desc2}>
-          {profileInfo?.about_me ?? 'About - Not Provided'}
-        </Text>
+        <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+        {!!profileInfo?.about_me && (
+          <Text style={styles.desc2}>
+            {profileInfo?.about_me ?? 'About - Not Provided'}
+          </Text>
+        )}
         {profileInfo.follow_status == UNFOLLOW ? (
           <SecondaryOutlinedButton
             title={'Subscribed'}

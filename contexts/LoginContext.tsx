@@ -111,7 +111,7 @@ export const LoginProvider = ({children}: any) => {
         delete data.errorCallback;
         try {
           const res = await Api({
-            device_id: getDeviceUniqueId(),
+            device_id: await getDeviceUniqueId(),
             cmd: JOIN_USER,
             phone_num: data.login_id,
             phone_num_edited: true,
@@ -137,7 +137,7 @@ export const LoginProvider = ({children}: any) => {
         delete data.errorCallback;
         try {
           const res = await Api({
-            device_id: getDeviceUniqueId(),
+            device_id: await getDeviceUniqueId(),
             cmd: VERIFY_USER,
             pin: data.pin,
             reg_secure_key: data.reg_secure_key,
@@ -162,7 +162,7 @@ export const LoginProvider = ({children}: any) => {
           const res = await Api({
             device_id: state.iv_user_device_id
               ? state.iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: GENERATE_VERI_CODE,
             send_pin_by: 'otp',
 
@@ -188,7 +188,7 @@ export const LoginProvider = ({children}: any) => {
           const res = await Api({
             device_id: data.iv_user_device_id
               ? data.iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cloud_secure_key: data.fcmToken,
             user_secure_key: data.user_secure_key,
             iv_user_id: data.iv_user_id,
@@ -211,7 +211,7 @@ export const LoginProvider = ({children}: any) => {
           const res = await Api({
             device_id: state.iv_user_device_id
               ? state.iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: SIGN_OUT,
             user_secure_key: state.user_secure_key,
             iv_user_id: state.iv_user_id,

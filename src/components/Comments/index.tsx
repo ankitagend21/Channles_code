@@ -83,8 +83,9 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
               styles.profileImagePlaceholder,
             ]}>
             <ProfilePlaceholder
-              height={pixelRatioLayoutSize(33)}
-              width={pixelRatioLayoutSize(33)}
+              height={pixelRatioLayoutSize(22)}
+              width={pixelRatioLayoutSize(22)}
+              color={COLORS[400]}
             />
           </View>
         ) : (

@@ -17,6 +17,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -179,7 +180,7 @@ const Comments = ({route}) => {
   };
 
   const commentsErrorCallback = (res: any) => {
-    setCommets(res);
+    // setCommets(res);
     console.log('COMMMM', JSON.stringify(res));
     setCommentsLoader(false);
     setIsNoMoreRecord(false);
@@ -207,15 +208,18 @@ const Comments = ({route}) => {
     createBlogActivities(data);
   };
   const successCallback = () => {
+    setPageNo(0);
     setIsCreatingComment(false);
     setReply('');
     setAudioFile('');
-    setPageNo(1);
     // fetchComments(1);
     let item = {...blogItem};
     item.comment_cnt = item.comment_cnt + 1;
-    // setBlogItem(blogItem);
     updateBlog(item);
+    setTimeout(() => {
+      setCommets([]);
+      setPageNo(1);
+    }, 300);
   };
   const errorCallback = error => {
     setIsCreatingComment(false);
@@ -313,7 +317,7 @@ const Comments = ({route}) => {
   const goback = async () => {
     navigation.goBack();
   };
-  const headerComponent = () => {
+  const headerComponent = useMemo(() => {
     return (
       <>
         <Blog
@@ -329,53 +333,12 @@ const Comments = ({route}) => {
         <View style={styles.divider} />
         <View style={styles.commentsSectionContainer}>
           <Text style={[styles.commentsSectionTitle]}>{'Comments'}</Text>
-          {/* {comments?.length > 0 && (
-            <View
-              colors={[COLORS[25], COLORS[100]]}
-              style={styles.buttonsContainer}>
-              <TouchableOpacity
-                onPress={() => {
-                  setSelectedFilter(1);
-                }}
-                style={[
-                  selectedFilter == 1
-                    ? styles.activeButtonContainer
-                    : styles.inactiveButtonContainer,
-                  {marginRight: pixelRatioLayoutSize(6)},
-                ]}>
-                <Text
-                  style={
-                    selectedFilter == 1
-                      ? styles.activeButtonTitle
-                      : styles.inactiveButtonTitle
-                  }>
-                  Latest
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => {
-                  setSelectedFilter(2);
-                }}
-                style={
-                  selectedFilter == 1
-                    ? styles.inactiveButtonContainer
-                    : styles.activeButtonContainer
-                }>
-                <Text
-                  style={
-                    selectedFilter == 1
-                      ? styles.inactiveButtonTitle
-                      : styles.activeButtonTitle
-                  }>
-                  Oldest
-                </Text>
-              </TouchableOpacity>
-            </View>
-          )} */}
+          {/* Filter buttons and other UI elements */}
         </View>
       </>
     );
-  };
+  }, [blogItem, blogIndex, goback, setPlaying]);
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />

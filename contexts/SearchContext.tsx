@@ -56,7 +56,7 @@ export const SearchProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: FETCH_MORE_CATEGORY_BLOG,
             iv_user_id: iv_user_id,
             page_size: PAGINATION_MORE_CATEGORY_BLOG_PAGE_SIZE,
@@ -85,7 +85,7 @@ export const SearchProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: BLOGGER_SEARCH,
             iv_user_id: iv_user_id,
             search_string: data.searchKey,

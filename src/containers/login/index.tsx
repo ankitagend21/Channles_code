@@ -264,14 +264,20 @@ function Login(): React.JSX.Element {
           {isResentOTPSent ? (
             <Text style={styles.resentScreenDesc}>
               {`OTP Send to ${phone}   `}
-              <Text onPress={reset} style={styles.editNumberLabel}>
+              <Text
+                onPress={reset}
+                disabled={isLoading}
+                style={styles.editNumberLabel}>
                 Edit
               </Text>
             </Text>
           ) : isOTPSent ? (
             <Text style={styles.signInDesc}>
               {`An OTP will be sent to ${phone} for verification   `}
-              <Text onPress={reset} style={styles.editNumberLabel}>
+              <Text
+                onPress={reset}
+                disabled={isLoading}
+                style={styles.editNumberLabel}>
                 Change Number
               </Text>
             </Text>

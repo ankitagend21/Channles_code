@@ -34,6 +34,7 @@ export interface UserContextValue {
   // myContext: () => {signin: (data: any) => Promise<void>};
   getProfileInfo?: any;
   fetchFollowerList?: any;
+  followOrUnFollowBlogger?: any;
   state: any;
 }
 export type ActivityType = {
@@ -61,7 +62,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: GET_PROFILE_INFO,
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,
@@ -93,7 +94,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: UPDATE_PROFILE_INFO,
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,
@@ -116,7 +117,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: SIGN_OUT,
             user_secure_key: user_secure_key,
             iv_user_id: iv_user_id,
@@ -145,7 +146,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: FOLLOW_REQUEST_BLOG,
             blogger_id: data.blogger_id,
             action: data.type,
@@ -206,7 +207,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: FETCH_USR_FOLLOWER,
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,
@@ -241,7 +242,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: FETCH_USR_FOLLOWING,
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,

@@ -10,5 +10,5 @@ export {
   SearchContext,
   LoginContext,
   BlogContext,
-  NetworkContext
+  NetworkContext,
 };

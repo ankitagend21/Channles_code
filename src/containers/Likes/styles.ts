@@ -8,9 +8,12 @@ import {
 
 export const styles = StyleSheet.create({
   profileImagePlaceholder: {
-    backgroundColor: COLORS.White,
+    backgroundColor: COLORS[50],
     overflow: 'hidden',
     borderRadius: 20,
+    borderWidth: 1,
+    borderColor: COLORS[100],
+    ...STYLES.alignCenterBoth,
   },
   container: {
     flex: 1,

@@ -21,22 +21,25 @@ import {
 import {ArrowBack, PNG, ProfilePlaceholder} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
-import {BlogContext, LoginContext} from '../../../contexts';
+import {BlogContext, LoginContext, UserContext} from '../../../contexts';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
 
 const Likes = ({route}) => {
-  const {fetchBlogActivities, updatedBlog, followOrUnFollowBlogger} =
-    useContext(BlogContext);
+  const {fetchBlogActivities, updatedBlog} = useContext(BlogContext);
+  const {followOrUnFollowBlogger} = useContext(UserContext);
   const {iv_user_id} = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [likesLoader, setLikesLoader] = useState(false);
+  const [followLoader, setFollowLoader] = useState(false);
   const [likes, setLikes] = useState([]);
+  const [beforeActivityId, setBeforeActivityId] = useState('');
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
   const blogIndex = route.params.blogIndex;
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
+  const [selectedBlogger, setSelectedBlogger] = useState(null);
 
   useEffect(() => {
     fetchLikes(1);
@@ -57,6 +60,8 @@ const Likes = ({route}) => {
     fetchBlogActivities?.({
       type: LIKE_TYPE,
       blog_id: blogItem.msg_id,
+      before_activity_id:
+        page == 1 ? undefined : beforeActivityId ? beforeActivityId : undefined,
       callback: successCallback,
       errorCallback: errorCallback,
     });
@@ -67,7 +72,12 @@ const Likes = ({route}) => {
       fetchLikes(1);
     }
   }, [updatedBlog]);
-  const successCallback = (no_more_record: boolean, res: any) => {
+  const successCallback = (
+    no_more_record: boolean,
+    before_activity_id: number,
+    res: any,
+  ) => {
+    setBeforeActivityId(before_activity_id);
     setLikes(pageNo === 1 ? res : [...likes, ...res]);
     setLikesLoader(false);
     setIsNoMoreRecord(no_more_record);
@@ -76,11 +86,22 @@ const Likes = ({route}) => {
     setIsNoMoreRecord(true);
     setLikesLoader(false);
   };
+   
+  const followSuccessCallback = () => {
+    setFollowLoader(false);
+    fetchLikes(1);
+  };
+  const followErrorCallback = () => {
+    setFollowLoader(false);
+  };
   const keyExtractor = (item: LikeInterface) => item?.id;
   const followBlogger = (type, blogger_id) => {
+    setFollowLoader(true);
     followOrUnFollowBlogger({
       type,
       blogger_id,
+      callback: followSuccessCallback,
+      errorCallback: followErrorCallback,
     });
   };
 
@@ -100,8 +121,9 @@ const Likes = ({route}) => {
               styles.profileImagePlaceholder,
             ]}>
             <ProfilePlaceholder
-              height={pixelRatioLayoutSize(41)}
-              width={pixelRatioLayoutSize(41)}
+              height={pixelRatioLayoutSize(28)}
+              width={pixelRatioLayoutSize(28)}
+              color={COLORS[400]}
             />
           </View>
         )}
@@ -111,24 +133,22 @@ const Likes = ({route}) => {
           </View>
         </View>
         {item.blogger_id != iv_user_id &&
-          (item.follow_state == FOLLOW ? (
+          (item.follow_status == FOLLOW ? (
             <SecondaryFilledButton
+              isLoading={selectedBlogger == item.blogger_id && followLoader}
               onPress={() => {
-                // followBlogger(
-                //    FOLLOW ,
-                //   item.blogger_id,
-                // )
+                setSelectedBlogger(item.blogger_id);
+                followBlogger(FOLLOW, item.blogger_id);
               }}
               buttonContainerStyle={styles.followButtonTitleStyle}
               title={'Subscribe'}
             />
           ) : (
             <SecondaryOutlinedButton
+              isLoading={selectedBlogger == item.blogger_id && followLoader}
               onPress={() => {
-                // followBlogger(
-                //     UNFOLLOW,
-                //   item.blogger_id,
-                // )
+                setSelectedBlogger(item.blogger_id);
+                followBlogger(UNFOLLOW, item.blogger_id);
               }}
               buttonContainerStyle={styles.followButtonStyle}
               title={'Unsubscribe'}

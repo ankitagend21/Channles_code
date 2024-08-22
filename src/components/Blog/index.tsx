@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {memo, useContext, useEffect, useState} from 'react';
 import {
   Image,
   StyleSheet,
@@ -65,7 +65,7 @@ type BlogProps = {
   refresh?: Function;
 };
 
-const Blog: React.FC<BlogProps> = ({
+const Blog = ({
   containerStyle,
   blogItem,
   setBlogItem,
@@ -76,7 +76,7 @@ const Blog: React.FC<BlogProps> = ({
   setUnMutedIndex,
   resetComments,
   refresh,
-}) => {
+}: BlogProps) => {
   const navigation = useNavigation();
   const scale = useSharedValue(1);
   const {createBlogActivities, updateBlog, followOrUnFollowBlogger} =
@@ -287,7 +287,7 @@ const Blog: React.FC<BlogProps> = ({
   };
 
   const getLikesCount = () => {
-    let c = blogItem.like_cnt - blogItem?.recent_likers?.length;
+    let c = blogItem?.recent_likers?.length - 1;
     if (c > 0) return `& ${c} others`;
     return ``;
   };
@@ -580,11 +580,19 @@ const Blog: React.FC<BlogProps> = ({
                     style={styles.likesGroupImageStyle}
                   />
                 ) : (
-                  <ProfilePlaceholder
-                    height={pixelRatioLayoutSize(22)}
-                    width={pixelRatioLayoutSize(22)}
-                    style={{marginRight: -5}}
-                  />
+                  <View
+                    style={[
+                      styles.likersPlaceHolderImage,
+                      {
+                        marginLeft: index == 0 ? 0 : -13,
+                      },
+                    ]}>
+                    <ProfilePlaceholder
+                      height={pixelRatioLayoutSize(16)}
+                      width={pixelRatioLayoutSize(16)}
+                      color={COLORS[400]}
+                    />
+                  </View>
                 );
               })}
               <Text style={[styles.likes, styles.likedGroupCount]}>
@@ -651,7 +659,7 @@ const Blog: React.FC<BlogProps> = ({
           <TouchableOpacity
             onPress={navigateToComments}
             style={styles.commentsContainer}>
-            {blogItem?.recent_commenter_profile_pic ? (
+            {!!blogItem?.recent_commenter_profile_pic ? (
               <Image
                 source={{
                   uri: blogItem?.recent_commenter_profile_pic,
@@ -666,8 +674,9 @@ const Blog: React.FC<BlogProps> = ({
                   styles.profileImagePlaceholder,
                 ]}>
                 <ProfilePlaceholder
-                  height={pixelRatioLayoutSize(33)}
-                  width={pixelRatioLayoutSize(33)}
+                  height={pixelRatioLayoutSize(22)}
+                  width={pixelRatioLayoutSize(22)}
+                  color={COLORS[400]}
                 />
               </View>
             )}

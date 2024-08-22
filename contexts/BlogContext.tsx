@@ -119,7 +119,7 @@ export const BlogProvider = ({children}: any) => {
           const res = await Api({
             device_id: !!iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: FETCH_VOBOLOS,
             user_secure_key: user_secure_key,
 
@@ -242,7 +242,7 @@ export const BlogProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : getDeviceUniqueId(),
+              : await getDeviceUniqueId(),
             cmd: FETCH_BLOG_ACTIVITY,
             iv_user_id: iv_user_id,
             blog_id: data.blog_id,
