@@ -67,7 +67,6 @@ const index = ({
         ]}>
         {title}
       </Text>
-      {/* {alert(JSON.stringify(profileData) +' ' + iv_user_id)} */}
       {isRightIconEnabled &&
         (!!primaryButtonTitle ? (
           <Text onPress={primaryButtonPress} style={styles.postButtonTitle}>

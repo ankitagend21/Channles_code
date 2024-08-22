@@ -7,6 +7,10 @@ import {
 } from '../../../utils/theme';
 
 export const styles = StyleSheet.create({
+  descContainer:{
+    paddingHorizontal: pixelRatioLayoutSize(38),
+    marginTop: pixelRatioLayoutSize(36),
+  },
   inputStyle: {
     flex: 1,
     color: COLORS[800],
@@ -39,7 +43,7 @@ export const styles = StyleSheet.create({
     marginTop: pixelRatioLayoutSize(11),
     marginBottom: pixelRatioLayoutSize(7),
     backgroundColor: '#D9D9D9',
-    opacity: 0.35
+    opacity: 0.35,
   },
   profileImage2: {
     height: pixelRatioLayoutSize(98),
@@ -47,7 +51,7 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     marginBottom: pixelRatioLayoutSize(7),
   },
-  cameraButton:{
+  cameraButton: {
     ...STYLES.alignCenterBoth,
     backgroundColor: COLORS[25],
     // backgroundColor: 'orange',
@@ -70,14 +74,14 @@ export const styles = StyleSheet.create({
     }),
   },
   contentContainer: {
-    width: '100%', 
-    paddingHorizontal: 15, 
-    marginTop: pixelRatioLayoutSize(20)
+    width: '100%',
+    paddingHorizontal: 15,
+    marginTop: pixelRatioLayoutSize(20),
   },
   titleText: {
-    ...FONTS.Poppins_400_16,
+    ...FONTS.Poppins_400_14,
     color: COLORS[500],
-    textAlign: 'center'
+    textAlign: 'center',
   },
   socialBtn: {
     backgroundColor: COLORS.White,
@@ -87,11 +91,11 @@ export const styles = StyleSheet.create({
     ...STYLES.flexRow,
     width: '80%',
     paddingLeft: pixelRatioLayoutSize(25),
-    paddingVertical: pixelRatioLayoutSize(10)
+    paddingVertical: pixelRatioLayoutSize(10),
   },
   socialBtnText: {
-    ...FONTS.Poppins_400_18,
+    ...FONTS.Poppins_400_16,
     color: '#333333',
-    marginLeft: pixelRatioLayoutSize(10),
+    marginLeft: pixelRatioLayoutSize(16),
   },
 });

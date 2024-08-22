@@ -72,11 +72,7 @@ const SocialSharing = ({route}) => {
               </Text>
             </TouchableOpacity>
 
-            <View
-              style={{
-                paddingHorizontal: pixelRatioLayoutSize(30),
-                marginTop: pixelRatioLayoutSize(40),
-              }}>
+            <View style={styles.descContainer}>
               <Text style={{...styles.titleText}}>
                 Your posts will be automatically shared to social media when
                 accounts are connected
