@@ -85,10 +85,11 @@ export const UserProvider = ({children}: any) => {
         }
       },
       updateProfileInfo: async (data: any) => {
+        let callback = data?.callback ?? null;
+        delete data.callback;
+        let errorCallback = data?.errorCallback ?? null;
+        delete data.errorCallback;
         try {
-          let callback = data?.callback ?? null;
-          delete data.callback;
-
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
@@ -104,6 +105,7 @@ export const UserProvider = ({children}: any) => {
             callback(res);
           }
         } catch (error) {
+          errorCallback?.(error);
           logError('updateProfileInfo error' + error);
         }
       },

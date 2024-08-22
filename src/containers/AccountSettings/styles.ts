@@ -7,6 +7,10 @@ import {
 } from '../../../utils/theme';
 
 export const styles = StyleSheet.create({
+  errorPopupContainer: {
+    marginBottom: pixelRatioLayoutSize(20),
+    paddingRight: pixelRatioLayoutSize(12),
+  },
   inputStyle: {
     flex: 1,
     color: COLORS[800],
@@ -18,7 +22,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS[100],
     paddingHorizontal: 15,
-    marginTop:pixelRatioLayoutSize(12)
+    marginTop: pixelRatioLayoutSize(12),
   },
   container: {
     flex: 1,

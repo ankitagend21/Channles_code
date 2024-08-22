@@ -60,7 +60,7 @@ const Home = () => {
   const {refreshKey} = useContext(NetworkContext);
   const {state} = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
-  const [pageNo, setPageNo] = useState(1);
+  const [pageNo, setPageNo] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [nextBlogId, setNextBlogId] = useState('');
@@ -79,7 +79,8 @@ const Home = () => {
 
   useEffect(() => {
     getProfileInfo?.();
-    reloadBlogs(1);
+    setPageNo(1);
+    // reloadBlogs(1);
     const backAction = () => {
       console.log('back pressed');
       BackHandler.exitApp();
@@ -330,7 +331,6 @@ const Home = () => {
     setBeforeBlogId('');
     setRefreshing(true);
     setPageNo(1);
-    reloadBlogs(1, true);
     setRefreshing(false);
   };
   const handleRefreshCat = () => {
@@ -345,7 +345,6 @@ const Home = () => {
   };
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
-    reloadBlogs(pageNo + 1);
   };
   const handleLoadMoreCat = () => {
     setPageNo(pageNo + 1);

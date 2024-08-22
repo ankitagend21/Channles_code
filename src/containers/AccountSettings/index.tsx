@@ -14,7 +14,12 @@ import {
 } from 'react-native';
 import React, {useState, useContext, useEffect} from 'react';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
-import {Blog, CommentsComponent, Header} from '../../components';
+import {
+  AppErrorMessage,
+  Blog,
+  CommentsComponent,
+  Header,
+} from '../../components';
 import {ArrowBack, Microphone, PNG, Send, Camera, Pencil} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
@@ -30,6 +35,16 @@ const AccountSettings = ({route}) => {
   const [email, setEmail] = useState('');
   const [enableEdit, setEnableEdit] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [modalData, setModalData] = useState({
+    isVisible: false,
+    message: '',
+  });
+  const onCloseModal = () => {
+    setModalData({
+      isVisible: false,
+      message: '',
+    });
+  };
   useEffect(() => {
     const backAction = () => {
       navigation.goBack();
@@ -59,6 +74,7 @@ const AccountSettings = ({route}) => {
       handle: nickname,
       email: email,
       callback: getCallback,
+      errorCallback: errorCallback,
     };
     console.log('onSave Data--->', data);
     updateProfileInfo(data);
@@ -71,6 +87,14 @@ const AccountSettings = ({route}) => {
 
       setEnableEdit(false);
     }
+  };
+  const errorCallback = (error: any) => {
+    let message =
+      error == 'Handle Already Exists'
+        ? 'The Nickname is already taken.'
+        : error;
+    setModalData({isVisible: true, message: message});
+    setIsSaving(false);
   };
 
   const setEdit = () => {
@@ -161,6 +185,12 @@ const AccountSettings = ({route}) => {
           <View style={styles.subContainer2}>{UserProfileDetailsView()}</View>
         </ScrollView>
       </KeyboardAvoidingView>
+      <AppErrorMessage
+        message={modalData.message}
+        dismissModal={onCloseModal}
+        isModalVisible={modalData.isVisible}
+        containerStyle={styles.errorPopupContainer}
+      />
     </View>
   );
 };
