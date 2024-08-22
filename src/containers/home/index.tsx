@@ -99,8 +99,14 @@ const Home = () => {
   }, []);
 
   useEffect(() => {
-    if (refreshBlogsInHome) reloadBlogs(1);
+    if (refreshBlogsInHome) setPageNo(1);
+    //  reloadBlogs(1);
   }, [refreshBlogsInHome]);
+  useEffect(() => {
+    if (pageNo > 0) {
+      reloadBlogs(pageNo);
+    }
+  }, [pageNo]);
 
   const onViewableItemsChanged = useRef(({viewableItems}) => {
     if (viewableItems.length > 0) {
@@ -148,16 +154,15 @@ const Home = () => {
   const successCallback = (no_more_record, before_blog_id, res) => {
     resetRefresh(false);
     setIsNoMoreRecord(no_more_record);
-    // setNextBlogId(res.next_blog_id);
     setBeforeBlogId(before_blog_id);
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
-  };
-  useEffect(() => {
-    if (pageNo == 1 && blogs?.length == 0) {
+    if (pageNo == 1 && res?.length == 0) {
       fetchMoreCat(1);
     }
-  }, [blogs]);
+ 
+  };
+
   const blogFetchErrorCallback = () => {
     setBlogLoader(false);
     setIsNoMoreRecord(true);
@@ -206,7 +211,8 @@ const Home = () => {
   const followSuccessCallback = async () => {
     setPageNo(1);
     setFollowLoader(false);
-    reloadBlogs(1);
+    setPageNo(1);
+    // reloadBlogs(1);
   };
   const followErrorCallback = () => {
     setFollowLoader(false);
@@ -327,28 +333,22 @@ const Home = () => {
     );
   };
   const handleRefresh = () => {
+    setPageNo(0);
     setBlogs([]);
     setBeforeBlogId('');
     setRefreshing(true);
-    setPageNo(1);
+    setBlogLoader(true);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 800);
     setRefreshing(false);
   };
-  const handleRefreshCat = () => {
-    setRefreshing(true);
-    setPageNo(1);
-    setMoreCatList([]);
-    fetchMoreCat(1, true);
-    setRefreshing(false);
-  };
+
   const EmptyView = () => {
     if (!blogLoader && blogs?.length == 0) return FollowList();
   };
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
-  };
-  const handleLoadMoreCat = () => {
-    setPageNo(pageNo + 1);
-    fetchMoreCat(pageNo + 1);
   };
   return (
     <SafeAreaView style={styles.container}>
