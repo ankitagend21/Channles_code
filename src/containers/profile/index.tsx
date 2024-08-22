@@ -472,19 +472,25 @@ function Profile({route}): React.JSX.Element {
         </Text>
         <View style={styles.profileDetailsContainer1}>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.blog_post_cnt ?? 0}</Text>
+            <Text style={styles.title}>
+              {!!profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
+            </Text>
             <Text style={styles.value}>Post</Text>
           </View>
           <TouchableOpacity
             onPress={() => navigateToAccounts('Followers')}
             style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.follower_cnt ?? 0}</Text>
+            <Text style={styles.title}>
+              {!!profileInfo?.follower_cnt ? profileInfo?.follower_cnt : 0}
+            </Text>
             <Text style={styles.value}>Followers</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => navigateToAccounts('Following')}
             style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.following_cnt ?? 0}</Text>
+            <Text style={styles.title}>
+              {!!profileInfo?.following_cnt ? profileInfo?.following_cnt : 0}
+            </Text>
             <Text style={styles.value}>Following</Text>
           </TouchableOpacity>
         </View>

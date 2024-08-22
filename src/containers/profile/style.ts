@@ -115,10 +115,12 @@ const styles = StyleSheet.create({
     ...STYLES.alignCenterBoth,
     height: pixelRatioLayoutSize(64),
     width: pixelRatioLayoutSize(87),
+    marginHorizontal: pixelRatioLayoutSize(8),
   },
   userName: {
     ...FONTS.Poppins_500_16,
     color: COLORS[900],
+    marginHorizontal: pixelRatioLayoutSize(28),
     marginBottom: pixelRatioLayoutSize(5),
   },
   emptyViewTitle: {
@@ -143,6 +145,7 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
     justifyContent: 'space-between',
     width: '100%',
+    marginHorizontal: pixelRatioLayoutSize(8),
     marginBottom: pixelRatioLayoutSize(11),
   },
   profileDetailsContainer2: {
@@ -166,6 +169,7 @@ const styles = StyleSheet.create({
     ...FONTS.Poppins_300_10,
     textAlign: 'center',
     color: COLORS[700],
+    marginHorizontal: pixelRatioLayoutSize(28),
     marginBottom: pixelRatioLayoutSize(15),
   },
   profileCotaniner2: {
@@ -182,7 +186,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS[100],
     marginTop: pixelRatioLayoutSize(24),
     marginHorizontal: pixelRatioLayoutSize(28),
-    paddingHorizontal: pixelRatioLayoutSize(28),
   },
   profileImage1: {
     height: pixelRatioLayoutSize(96),
