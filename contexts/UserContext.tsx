@@ -24,9 +24,7 @@ import {
 } from '../utils/constants.json';
 import {appReducer, initialState} from '../reducers/UserReducer';
 import types from '../actions/ActionTypes';
-import {Api, logError} from '../utils';
-import DeviceInfo from 'react-native-device-info';
-import {Platform} from 'react-native';
+import {Api, getDeviceUniqueId, logError} from '../utils';
 import {LoginContext} from './LoginContext';
 
 /**
@@ -63,9 +61,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: GET_PROFILE_INFO,
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,
@@ -96,9 +92,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: UPDATE_PROFILE_INFO,
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,
@@ -120,9 +114,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: SIGN_OUT,
             user_secure_key: user_secure_key,
             iv_user_id: iv_user_id,
@@ -151,9 +143,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: FOLLOW_REQUEST_BLOG,
             blogger_id: data.blogger_id,
             action: data.type,
@@ -206,7 +196,7 @@ export const UserProvider = ({children}: any) => {
       },
 
       fetchFollowerList: async (data: any) => {
-         let callback = data?.callback;
+        let callback = data?.callback;
         delete data.callback;
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
@@ -214,9 +204,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: FETCH_USR_FOLLOWER,
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,
@@ -251,9 +239,7 @@ export const UserProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: FETCH_USR_FOLLOWING,
             iv_user_id: iv_user_id,
             user_secure_key: user_secure_key,

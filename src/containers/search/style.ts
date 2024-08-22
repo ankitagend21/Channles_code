@@ -77,20 +77,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS[50],
     marginTop: pixelRatioLayoutSize(14),
-    ...(Platform.OS == 'ios'
-      ? {
-          shadowColor:COLORS.Black,
-          shadowOffset: {
-            width: 0,
-            height: 2,
-          },
-          shadowOpacity: 0.25,
-          shadowRadius: 3.84,
-        }
-      : {elevation: 2, shadowColor:COLORS.Black}),
+    elevation: 10,
+    shadowColor: COLORS[400],
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
     marginHorizontal: pixelRatioLayoutSize(16),
     backgroundColor: COLORS[25],
-    borderRadius: 6,
+    borderRadius: 18,
     paddingHorizontal: pixelRatioLayoutSize(14),
     height: pixelRatioLayoutSize(52),
     ...STYLES.flexRow,
@@ -102,14 +99,23 @@ const styles = StyleSheet.create({
     marginLeft: pixelRatioLayoutSize(16),
   },
   searchListContainer: {
-    marginHorizontal: pixelRatioLayoutSize(10),
+    marginHorizontal: pixelRatioLayoutSize(16),
     backgroundColor: COLORS[25],
-    borderRadius: 6,
+    borderRadius: 18,
     paddingHorizontal: pixelRatioLayoutSize(18),
     paddingVertical: pixelRatioLayoutSize(21),
     marginTop: pixelRatioLayoutSize(15),
     marginBottom: pixelRatioLayoutSize(70),
     maxHeight: SIZES.height * 0.7,
+    minHeight: pixelRatioLayoutSize(409),
+    elevation: 10,
+    shadowColor: COLORS[400],
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
   },
 
   profileImageStyle: {

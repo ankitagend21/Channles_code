@@ -309,7 +309,7 @@ function SearchScreen(): React.JSX.Element {
         containerStyle={styles.headerContainerStyle}
       />
       <View style={styles.searchInputContainer}>
-        <Search color={COLORS[400]}/>
+        <Search color={COLORS[900]}/>
         <TextInput
           onChangeText={setSearchKey}
           value={searchKey}

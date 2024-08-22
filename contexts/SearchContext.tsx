@@ -16,9 +16,7 @@ import {
 } from '../utils/constants.json';
 import {appReducer, initialState} from '../reducers/SearchReducer';
 import types from '../actions/ActionTypes';
-import {Api, logError} from '../utils';
-import DeviceInfo from 'react-native-device-info';
-import {Platform} from 'react-native';
+import {Api, getDeviceUniqueId, logError} from '../utils';
 import {LoginContext} from './LoginContext';
 
 /**
@@ -58,9 +56,7 @@ export const SearchProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: FETCH_MORE_CATEGORY_BLOG,
             iv_user_id: iv_user_id,
             page_size: PAGINATION_MORE_CATEGORY_BLOG_PAGE_SIZE,
@@ -89,9 +85,7 @@ export const SearchProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: BLOGGER_SEARCH,
             iv_user_id: iv_user_id,
             search_string: data.searchKey,

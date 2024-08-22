@@ -49,7 +49,7 @@ import {
   SearchContext,
   UserContext,
 } from '../../../contexts';
-import {setUpdatedBlogItem} from '../../../utils';
+import {getDeviceUniqueId, setUpdatedBlogItem} from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
 const Home = () => {
@@ -90,7 +90,6 @@ const Home = () => {
       'hardwareBackPress',
       backAction,
     );
-
     return async () => {
       await TrackPlayer.reset();
 
@@ -162,7 +161,7 @@ const Home = () => {
     setBlogLoader(false);
     setIsNoMoreRecord(true);
   };
-  const reloadBlogs = (page = pageNo) => {
+  const reloadBlogs = async (page = pageNo) => {
     setBlogLoader(true);
     fetchBlogs?.({
       // page_no: page,

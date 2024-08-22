@@ -36,8 +36,16 @@ import {
   HIDE,
 } from '../utils/blogActionContants.json';
 import DeviceInfo from 'react-native-device-info';
+import {sanitizedUniqueId} from './validation';
 export const logError = (err: any): void => {
   console.log(err);
+};
+export const getDeviceUniqueId = async () => {
+  const deviceId = await DeviceInfo.getUniqueId();
+  if (Platform.OS == 'android') return `vb${deviceId}`;
+  else {
+    return `${sanitizedUniqueId(deviceId)}`;
+  }
 };
 export const setUpdatedBlogItem = async (
   array: any,

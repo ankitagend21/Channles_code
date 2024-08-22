@@ -22,9 +22,7 @@ import {
 } from '../utils/constants.json';
 import {appReducer, initialState} from '../reducers/BlogReducer';
 import types from '../actions/ActionTypes';
-import {Api, logError} from '../utils';
-import DeviceInfo from 'react-native-device-info';
-import {Platform} from 'react-native';
+import {Api, getDeviceUniqueId, logError} from '../utils';
 import {LoginContext} from './LoginContext';
 
 /**
@@ -121,9 +119,7 @@ export const BlogProvider = ({children}: any) => {
           const res = await Api({
             device_id: !!iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: FETCH_VOBOLOS,
             user_secure_key: user_secure_key,
 
@@ -246,9 +242,7 @@ export const BlogProvider = ({children}: any) => {
           const res = await Api({
             device_id: iv_user_device_id
               ? iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: FETCH_BLOG_ACTIVITY,
             iv_user_id: iv_user_id,
             blog_id: data.blog_id,

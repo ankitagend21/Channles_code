@@ -19,9 +19,7 @@ import {
 
 import {appReducer, initialState} from '../reducers/LoginReducer';
 import types from '../actions/ActionTypes';
-import {Api, logError} from '../utils';
-import DeviceInfo from 'react-native-device-info';
-import {Platform} from 'react-native';
+import {Api, getDeviceUniqueId, logError} from '../utils';
 
 /**
  * Creating the Context with Type Safety
@@ -113,10 +111,7 @@ export const LoginProvider = ({children}: any) => {
         delete data.errorCallback;
         try {
           const res = await Api({
-            device_id:
-              Platform.OS == 'ios'
-                ? DeviceInfo.getDeviceId()
-                : `vb${DeviceInfo.getDeviceId()}`,
+            device_id: getDeviceUniqueId(),
             cmd: JOIN_USER,
             phone_num: data.login_id,
             phone_num_edited: true,
@@ -142,10 +137,7 @@ export const LoginProvider = ({children}: any) => {
         delete data.errorCallback;
         try {
           const res = await Api({
-            device_id:
-              Platform.OS == 'ios'
-                ? DeviceInfo.getDeviceId()
-                : `vb${DeviceInfo.getDeviceId()}`,
+            device_id: getDeviceUniqueId(),
             cmd: VERIFY_USER,
             pin: data.pin,
             reg_secure_key: data.reg_secure_key,
@@ -170,9 +162,7 @@ export const LoginProvider = ({children}: any) => {
           const res = await Api({
             device_id: state.iv_user_device_id
               ? state.iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: GENERATE_VERI_CODE,
             send_pin_by: 'otp',
 
@@ -198,9 +188,7 @@ export const LoginProvider = ({children}: any) => {
           const res = await Api({
             device_id: data.iv_user_device_id
               ? data.iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cloud_secure_key: data.fcmToken,
             user_secure_key: data.user_secure_key,
             iv_user_id: data.iv_user_id,
@@ -223,9 +211,7 @@ export const LoginProvider = ({children}: any) => {
           const res = await Api({
             device_id: state.iv_user_device_id
               ? state.iv_user_device_id
-              : Platform.OS == 'ios'
-              ? DeviceInfo.getDeviceId()
-              : `vb${DeviceInfo.getDeviceId()}`,
+              : getDeviceUniqueId(),
             cmd: SIGN_OUT,
             user_secure_key: state.user_secure_key,
             iv_user_id: state.iv_user_id,
