@@ -618,6 +618,7 @@ function Profile({route}): React.JSX.Element {
       ) : (
         <LoaderView style={{flex: 1}} />
       )}
+
       {!isCelebrity && isDrawerOpen && (
         <MenuDrawer
           isDrawerOpen={isDrawerOpen}

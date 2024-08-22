@@ -144,6 +144,7 @@ const HomeScreenStack = () => {
 const BottomTabs = () => {
   const {profileData} = useContext(UserContext);
   useEffect(() => {}, [profileData]);
+  // alert(JSON.stringify(profileData))
   return (
     <View
       style={{

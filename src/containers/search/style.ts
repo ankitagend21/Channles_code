@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS[50],
     marginTop: pixelRatioLayoutSize(14),
-    elevation: 10,
+    elevation: 4,
     shadowColor: COLORS[400],
     shadowOffset: {
       width: 0,

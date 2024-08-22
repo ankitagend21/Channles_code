@@ -1,10 +1,11 @@
 import {View, Image, Text, ViewStyle} from 'react-native';
-import React from 'react';
+import React, {useContext} from 'react';
 import {AppLogo, AppLogo1, AppName, Close, PNG} from '../../assets';
 import styles from './styles';
 import {pixelRatioFontSize} from '../../../utils/theme';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
+import {LoginContext, UserContext} from '../../../contexts';
 type indexProps = {
   title?: string;
   isAppHeader?: boolean;
@@ -33,6 +34,9 @@ const index = ({
   PrimaryButtonIcon,
   isRightIconEnabled = false,
 }: indexProps) => {
+  const {iv_user_id} = useContext(LoginContext);
+  const {profileData} = useContext(UserContext);
+
   const navigation = useNavigation();
   return isAppHeader ? (
     <View style={[styles.headerContainer, containerStyle]}>
@@ -48,7 +52,6 @@ const index = ({
       {isLeftIconEnabled ? (
         <TouchableOpacity
           onPress={() => {
-
             leftButtonPress
               ? leftButtonPress()
               : !fromProfile
@@ -64,6 +67,7 @@ const index = ({
         ]}>
         {title}
       </Text>
+      {/* {alert(JSON.stringify(profileData) +' ' + iv_user_id)} */}
       {isRightIconEnabled &&
         (!!primaryButtonTitle ? (
           <Text onPress={primaryButtonPress} style={styles.postButtonTitle}>
@@ -73,7 +77,11 @@ const index = ({
           !!PrimaryButtonIcon && (
             <TouchableOpacity
               onPress={primaryButtonPress}
-              style={{paddingLeft: 15, paddingVertical: 5}}>
+              style={[
+                profileData?.user_id == iv_user_id
+                  ? styles.editIconContainer
+                  : styles.rightIconContainer,
+              ]}>
               <PrimaryButtonIcon />
             </TouchableOpacity>
           )

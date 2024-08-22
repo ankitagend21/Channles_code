@@ -7,6 +7,24 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  rightIconContainer: {paddingLeft: 15, paddingVertical: 5},
+  editIconContainer: {
+    height: pixelRatioLayoutSize(41),
+    width: pixelRatioLayoutSize(41),
+    ...STYLES.alignCenterBoth,
+    borderWidth: 1,
+    backgroundColor: COLORS.White,
+    borderColor: COLORS[50],
+    borderRadius: 22,
+    shadowColor: COLORS[400],
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.21,
+    shadowRadius: 43,
+    elevation: 2,
+  },
   appNameStyle: {marginLeft: -pixelRatioLayoutSize(4)},
   logoStyle: {
     height: pixelRatioLayoutSize(56),
