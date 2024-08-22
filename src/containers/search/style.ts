@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     marginTop: pixelRatioLayoutSize(14),
     ...(Platform.OS == 'ios'
       ? {
-          shadowColor: 'rgba(0,0,0, .3)',
+          shadowColor:COLORS.Black,
           shadowOffset: {
             width: 0,
             height: 2,
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
           shadowOpacity: 0.25,
           shadowRadius: 3.84,
         }
-      : {elevation: 1}),
+      : {elevation: 2, shadowColor:COLORS.Black}),
     marginHorizontal: pixelRatioLayoutSize(16),
     backgroundColor: COLORS[25],
     borderRadius: 6,

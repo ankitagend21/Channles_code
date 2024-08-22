@@ -139,7 +139,12 @@ export const BlogProvider = ({children}: any) => {
           });
           if (res) {
             if (res.blog_msgs) {
-              callback?.(res.no_more_record, res.before_blog_id, res.blog_msgs);
+              callback?.(
+                res.no_more_record,
+                res.before_blog_id,
+                res.blog_msgs,
+                data.page,
+              );
               type == 'user_blog'
                 ? dispatch({
                     type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,

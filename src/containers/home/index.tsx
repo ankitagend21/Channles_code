@@ -310,6 +310,9 @@ const Home = () => {
           ListFooterComponent={
             <View style={{height: pixelRatioLayoutSize(90), width: '100%'}} />
           }
+          removeClippedSubviews
+          maxToRenderPerBatch={10}
+          initialNumToRender={10}
           renderItem={renderSearchFollowItems}
           // onEndReached={() => {
           //   isNoMoreRecord != null &&
@@ -324,10 +327,10 @@ const Home = () => {
     );
   };
   const handleRefresh = () => {
+    setBlogs([]);
     setBeforeBlogId('');
     setRefreshing(true);
     setPageNo(1);
-    setBlogs([]);
     reloadBlogs(1, true);
     setRefreshing(false);
   };

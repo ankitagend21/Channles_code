@@ -130,16 +130,12 @@ function Profile({route}): React.JSX.Element {
     return () => backHandler.remove();
   }, []);
   useEffect(() => {
-    const refresh = navigation.addListener('focus', () => {
-      setBlogLoader(true);
-      resetBlogs?.();
-      setBlogs([]);
-      // setUserId(iv_user_id);
-      getProfile();
-    });
-
-    return refresh;
-  }, [navigation]);
+    setBlogLoader(true);
+    resetBlogs?.();
+    setBlogs([]);
+    // setUserId(iv_user_id);
+    getProfile();
+  }, []);
   useEffect(() => {
     if (updatedBlog) {
       resetBlogArray(updatedBlog);
@@ -428,7 +424,9 @@ function Profile({route}): React.JSX.Element {
   };
 
   const goToEditProfile = () => {
-    navigation.navigate('EditProfile');
+    navigation.navigate('EditProfile', {
+      handleRefresh: handleRefresh,
+    });
   };
 
   const signoutCallback = async () => {
@@ -449,6 +447,7 @@ function Profile({route}): React.JSX.Element {
     navigation.navigate('AccountsListing', {
       title: title,
       bloggerId: bloggerId,
+      handleRefresh: handleRefresh,
     });
   };
   const UserProfileDetailsView = () => {

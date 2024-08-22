@@ -35,14 +35,15 @@ const styles = StyleSheet.create({
   mobileContainer: {paddingHorizontal: 0},
   signInTitle: {
     color: COLORS[900],
-    ...FONTS.Poppins_600_20,
+    ...FONTS.Inter_600_22,
     textAlign: 'left',
   },
   signInDesc: {
     textAlign: 'left',
     color: COLORS[600],
     ...FONTS.Poppins_300_14,
-    marginTop: pixelRatioLayoutSize(16),
+    marginTop: pixelRatioLayoutSize(13),
+    marginRight: pixelRatioLayoutSize(12),
   },
   hello: {
     color: COLORS[25],

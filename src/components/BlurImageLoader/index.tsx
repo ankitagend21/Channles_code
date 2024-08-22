@@ -18,11 +18,11 @@ const BlurImageLoader = ({source, style, defaultSource}) => {
         style={style}
         resizeMode="cover"
         onLoad={() => {
-          console.log(':LOaidng start');
+          // console.log(':LOaidng start');
           setLoading(false);
         }}
         onError={() => {
-          console.log(':LOaidng end');
+          // console.log(':LOaidng end');
           setLoading(false);
         }}
       />

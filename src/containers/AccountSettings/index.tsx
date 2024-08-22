@@ -65,6 +65,8 @@ const AccountSettings = ({route}) => {
   const getCallback = (cbRes: any) => {
     if (cbRes !== undefined) {
       // navigation.goBack();
+      route.params.handleRefresh?.();
+
       setEnableEdit(false);
     }
   };

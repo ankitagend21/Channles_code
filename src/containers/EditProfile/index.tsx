@@ -81,6 +81,7 @@ const EditProfile = ({route}) => {
   const getCallback = (cbRes: any) => {
     if (cbRes !== undefined) {
       setIsLoading(false);
+      route.params.handleRefresh?.();
       navigation.goBack();
     }
   };

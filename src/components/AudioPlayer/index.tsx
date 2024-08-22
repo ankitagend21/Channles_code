@@ -97,7 +97,7 @@ const AudioPlayer = ({
   // console.log(
   //   playbackState + ' ' + isPlaying + ' ' + JSON.stringify(item),
   // );
-  console.log(JSON.stringify(activeTrack), item);
+  // console.log(JSON.stringify(activeTrack), item);
 
   return (
     <View

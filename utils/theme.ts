@@ -63,6 +63,11 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(29),
   },
+  Inter_600_22: {
+    fontSize: pixelRatioFontSize(22),
+    fontFamily: FONTFAMILY.Inter_600,
+    lineHeight: pixelRatioFontSize(26.6),
+  },
   Inter_600_16: {
     fontSize: pixelRatioFontSize(16),
     fontFamily: FONTFAMILY.Inter_600,
@@ -71,7 +76,7 @@ export const FONTS = {
   Inter_600_14: {
     fontSize: pixelRatioFontSize(14),
     fontFamily: FONTFAMILY.Inter_600,
-    lineHeight: pixelRatioFontSize(16.94),
+    lineHeight: pixelRatioFontSize(21),
   },
   Poppins_600_36: {
     fontSize: pixelRatioFontSize(36),

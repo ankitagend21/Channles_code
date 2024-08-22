@@ -16,7 +16,12 @@ import {
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
-import {ArrowBack, FollowerPlaceholder, ProfilePlaceholder} from '../../assets';
+import {
+  ArrowBack,
+  FollowerPlaceholder,
+  PNG,
+  ProfilePlaceholder,
+} from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
@@ -112,6 +117,7 @@ const Accounts = ({route}) => {
   };
   const successCallback = () => {
     setFollowLoading(false);
+    route.params.handleRefresh?.();
     fetchAccounts(1);
   };
   const errorCallback = () => {
@@ -124,6 +130,7 @@ const Accounts = ({route}) => {
           <Image
             source={{uri: item.profile_picture_thumbnail_URI}}
             resizeMode="cover"
+            defaultSource={PNG.ProfilePlaceholder}
             style={styles.likeProfileImageStyle}
           />
         ) : (

@@ -1,9 +1,15 @@
 import {PixelRatio, StyleSheet} from 'react-native';
-import {COLORS, FONTS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  SIZES,
+  STYLES,
+} from '../../../utils/theme';
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    height: pixelRatioLayoutSize(46),
+    height: pixelRatioLayoutSize(50),
     paddingHorizontal: pixelRatioLayoutSize(17),
   },
   otpContainerStyle: {
@@ -14,7 +20,7 @@ const styles = StyleSheet.create({
   otpTextStyle: {
     borderWidth: 1.5,
     borderBottomWidth: 1,
-    borderRadius: 8,
+    borderRadius: 10,
     height: pixelRatioLayoutSize(50),
     width: SIZES.width * 0.21,
     marginRight: pixelRatioLayoutSize(2.8),
@@ -24,9 +30,9 @@ const styles = StyleSheet.create({
   inputContainer: {
     // borderWidth: 1,
     // borderColor: COLORS[200],
-    // borderRadius: 8,
+    // borderRadius: 10,
     // justifyContent: 'space-between',
-    // height: pixelRatioLayoutSize(46),
+    // height: pixelRatioLayoutSize(50),
     // paddingHorizontal: pixelRatioLayoutSize(11),
   },
   inputContainer1: {
@@ -34,19 +40,21 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: COLORS[200],
     backgroundColor: COLORS.White,
-    borderRadius: 8,
+    borderRadius: 10,
     justifyContent: 'center',
-    height: pixelRatioLayoutSize(46),
+    height: pixelRatioLayoutSize(50),
     paddingHorizontal: pixelRatioLayoutSize(11),
   },
   countryCodeContainer: {
     marginRight: pixelRatioLayoutSize(7),
     borderWidth: 1.5,
-    paddingHorizontal: pixelRatioLayoutSize(6),
+    // paddingHorizontal: pixelRatioLayoutSize(6),
     borderColor: COLORS[200],
-    borderRadius: 8,
+    borderRadius: 10,
     backgroundColor: COLORS.White,
-    justifyContent: 'space-between',
+    height: pixelRatioLayoutSize(50),
+    width: pixelRatioLayoutSize(54),
+    ...STYLES.alignCenterBoth,
   },
   iconStyle: {marginLeft: -8},
   input: {
@@ -54,12 +62,13 @@ const styles = StyleSheet.create({
     color: COLORS[900],
     ...FONTS.Poppins_500_14,
     marginTop: 4,
-    height: pixelRatioLayoutSize(46),
+    height: pixelRatioLayoutSize(50),
   },
   countryCode: {
     color: COLORS[900],
     ...FONTS.Poppins_500_14,
-    height: pixelRatioLayoutSize(46),
+    // height: pixelRatioLayoutSize(50),
+    // width: pixelRatioLayoutSize(54),
   },
   title: {
     color: COLORS.Black,

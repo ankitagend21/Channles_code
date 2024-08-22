@@ -263,16 +263,21 @@ function Login(): React.JSX.Element {
           </Text>
           {isResentOTPSent ? (
             <Text style={styles.resentScreenDesc}>
-              {`OTP Send to ${phone}     `}
+              {`OTP Send to ${phone}   `}
               <Text onPress={reset} style={styles.editNumberLabel}>
                 Edit
               </Text>
             </Text>
+          ) : isOTPSent ? (
+            <Text style={styles.signInDesc}>
+              {`An OTP will be sent to ${phone} for verification   `}
+              <Text onPress={reset} style={styles.editNumberLabel}>
+                Change Number
+              </Text>
+            </Text>
           ) : (
             <Text style={styles.signInDesc}>
-              {isOTPSent
-                ? 'Enter your OTP'
-                : 'We will send an OTP for verification'}
+              We will send an OTP for verification
             </Text>
           )}
           <View style={styles.inputFieldsContainer}>
@@ -283,6 +288,7 @@ function Login(): React.JSX.Element {
                 isValidationCode
                 isOTPError={isOTPError}
                 title=""
+                phone={phone}
                 inputFieldContainerStyle={styles.validationContainer}
               />
             ) : (

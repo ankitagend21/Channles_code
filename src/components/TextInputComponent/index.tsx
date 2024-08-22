@@ -11,6 +11,7 @@ import styles from './styles';
 import {ArrowDown, Eye} from '../../assets';
 import {
   COLORS,
+  FONTS,
   pixelRatioFontSize,
   pixelRatioLayoutSize,
   STYLES,
@@ -93,7 +94,18 @@ const index: React.FC<indexProps> = ({
               editable={false}
               value={`+${countryCode}`}
               onChangeText={value => {}}
-              style={styles.countryCode}
+              style={[
+                styles.countryCode,
+                !!value
+                  ? {
+                      ...FONTS.Poppins_600_16,
+                      color: COLORS[900],
+                    }
+                  : {
+                      ...FONTS.Poppins_500_14,
+                      color: COLORS[400],
+                    },
+              ]}
             />
             {/* <ArrowDown style={styles.iconStyle} /> */}
           </TouchableOpacity>
@@ -103,8 +115,21 @@ const index: React.FC<indexProps> = ({
               maxLength={10}
               keyboardType="number-pad"
               onChangeText={onChangeText}
-              style={styles.input}
+              style={[
+                styles.input,
+                !!value
+                  ? {
+                      ...FONTS.Poppins_600_16,
+                      color: COLORS[900],
+                    }
+                  : {
+                      ...FONTS.Poppins_500_14,
+                      color: COLORS[400],
+                    },
+              ]}
               returnKeyType="go"
+              placeholder="Phone Number"
+              placeholderTextColor={COLORS[400]}
               onSubmitEditing={onSubmitEditing}
               {...props}
             />
