@@ -6,6 +6,10 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  playButtonStyle: {
+    height: pixelRatioLayoutSize(16),
+    width: pixelRatioLayoutSize(16),
+  },
   playbackContainer: {
     flex: 1,
     height: 30,

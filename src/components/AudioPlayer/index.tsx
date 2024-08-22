@@ -107,6 +107,7 @@ const AudioPlayer = ({
       }>
       <TouchableOpacity
         disabled={playbackState == State.Buffering}
+        style={styles.playButtonStyle}
         onPress={() => {
           playbackState == State.Playing && isPlaying
             ? onPauseTrack?.()
