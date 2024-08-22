@@ -2,7 +2,7 @@ import {View, Image, Text, ViewStyle} from 'react-native';
 import React, {useContext} from 'react';
 import {AppLogo, AppLogo1, AppName, Close, PNG} from '../../assets';
 import styles from './styles';
-import {pixelRatioFontSize} from '../../../utils/theme';
+import {FONTS, pixelRatioFontSize} from '../../../utils/theme';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import {LoginContext, UserContext} from '../../../contexts';
@@ -10,6 +10,7 @@ type indexProps = {
   title?: string;
   isAppHeader?: boolean;
   isLeftIconEnabled?: boolean;
+  disablePrimaryButton?: boolean;
   isRightIconEnabled?: boolean;
   isTitleCenterAligned?: boolean;
   LeftIcon?: any;
@@ -26,6 +27,7 @@ const index = ({
   primaryButtonPress,
   leftButtonPress,
   isLeftIconEnabled = false,
+  disablePrimaryButton = false,
   isAppHeader = false,
   containerStyle,
   fromProfile,
@@ -69,7 +71,18 @@ const index = ({
       </Text>
       {isRightIconEnabled &&
         (!!primaryButtonTitle ? (
-          <Text onPress={primaryButtonPress} style={styles.postButtonTitle}>
+          <Text
+            disabled={disablePrimaryButton}
+            onPress={primaryButtonPress}
+            style={[
+              styles.postButtonTitle,
+              primaryButtonTitle.includes('Post')
+                ? FONTS.Poppins_600_18
+                : FONTS.Poppins_600_14,
+              {
+                opacity: disablePrimaryButton ? 0.4 : 1,
+              },
+            ]}>
             {primaryButtonTitle}
           </Text>
         ) : (

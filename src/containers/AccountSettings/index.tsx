@@ -29,6 +29,7 @@ const AccountSettings = ({route}) => {
   const [nickname, setNickname] = useState('');
   const [email, setEmail] = useState('');
   const [enableEdit, setEnableEdit] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   useEffect(() => {
     const backAction = () => {
       navigation.goBack();
@@ -52,6 +53,7 @@ const AccountSettings = ({route}) => {
   }, [profileData]);
 
   const onSave = () => {
+    setIsSaving(true);
     let data = {
       screen_name: username,
       handle: nickname,
@@ -65,7 +67,7 @@ const AccountSettings = ({route}) => {
   const getCallback = (cbRes: any) => {
     if (cbRes !== undefined) {
       // navigation.goBack();
-      route.params.handleRefresh?.();
+      setIsSaving(false);
 
       setEnableEdit(false);
     }
@@ -96,7 +98,7 @@ const AccountSettings = ({route}) => {
           />
 
           <Text
-            style={{...styles.titleText, marginTop: pixelRatioLayoutSize(20)}}>
+            style={{...styles.titleText, marginTop: pixelRatioLayoutSize(26)}}>
             Nick Name
           </Text>
           <TextInput
@@ -111,7 +113,7 @@ const AccountSettings = ({route}) => {
           />
 
           <Text
-            style={{...styles.titleText, marginTop: pixelRatioLayoutSize(20)}}>
+            style={{...styles.titleText, marginTop: pixelRatioLayoutSize(26)}}>
             Email
           </Text>
           <TextInput
@@ -126,13 +128,13 @@ const AccountSettings = ({route}) => {
           />
         </View>
 
-        {enableEdit && (
+        {/* {enableEdit && (
           <View style={{marginTop: pixelRatioLayoutSize(40)}}>
             <TouchableOpacity onPress={onSave} style={styles.saveBtn}>
               <Text style={styles.saveBtnText}>Save</Text>
             </TouchableOpacity>
           </View>
-        )}
+        )} */}
       </View>
     );
   };
@@ -141,13 +143,14 @@ const AccountSettings = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Account Settings'}
+        title={enableEdit ? '' : 'Account Settings'}
         isTitleCenterAligned={true}
         isLeftIconEnabled
-        isRightIconEnabled={!enableEdit}
+        isRightIconEnabled
         LeftIcon={ArrowBack}
-        PrimaryButtonIcon={Pencil}
-        primaryButtonPress={setEdit}
+        PrimaryButtonIcon={enableEdit ? null : Pencil}
+        primaryButtonTitle={enableEdit ? (isSaving ? 'Saving...' : 'Save') : ''}
+        primaryButtonPress={enableEdit ? onSave : setEdit}
       />
       <KeyboardAvoidingView style={{flex: 1}}>
         <ScrollView

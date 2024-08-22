@@ -430,10 +430,13 @@ function AddPost({route}): React.JSX.Element {
           // resetRefresh(true);
           // navigation.navigate('BottomTabs');
         }}
+        disablePrimaryButton={
+          !(isImageAdded || isVideoAdded || isAudioAdded || !!postMesage)
+        }
         isLeftIconEnabled={true}
         isRightIconEnabled={true}
       />
-      {!isLoading ? (
+       {!isLoading ? (
         <KeyboardAvoidingView style={{flex: 1}}>
           <ScrollView
             ref={scrollRef}
