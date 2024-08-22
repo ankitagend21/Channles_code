@@ -286,9 +286,10 @@ function Profile({route}): React.JSX.Element {
     getBlogs(1, tabs[index].order_type);
   };
   useEffect(() => {
-    pageNo > 0 && getBlogs?.(pageNo);
-    // pageNo > 0 && alert('trigg');
-  }, [pageNo]);
+    if (pageNo > 0) {
+      getBlogs?.(pageNo);
+    }
+  }, [pageNo, profileInfo]);
 
   const renderTabItems = ({item, index}) => {
     return profileInfo?.user_id == iv_user_id ? (
@@ -425,7 +426,7 @@ function Profile({route}): React.JSX.Element {
 
   const goToEditProfile = () => {
     navigation.navigate('EditProfile', {
-      handleRefresh: handleRefresh,
+      handleRefresh: getProfile,
     });
   };
 
