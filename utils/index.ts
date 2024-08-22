@@ -40,12 +40,24 @@ import {sanitizedUniqueId} from './validation';
 export const logError = (err: any): void => {
   console.log(err);
 };
+
 export const getDeviceUniqueId = async () => {
   const deviceId = await DeviceInfo.getUniqueId();
   if (Platform.OS == 'android') return `vb${deviceId}`;
   else {
     return `${sanitizedUniqueId(deviceId)}`;
   }
+};
+export const reFormatNumberToShort = (num: any) => {
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1) + 'M';
+  } else if (num >= 1000) {
+    const formatted = (num / 1000).toFixed(1);
+    return formatted.endsWith('.0')
+      ? formatted.slice(0, -2) + 'k'
+      : formatted + 'k';
+  }
+  return num.toString();
 };
 export const setUpdatedBlogItem = async (
   array: any,

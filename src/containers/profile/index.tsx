@@ -60,7 +60,7 @@ import {
   PENDING,
   ASCENDING,
 } from '../../../utils/constants.json';
-import {setUpdatedBlogItem} from '../../../utils';
+import {reFormatNumberToShort, setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 function Profile({route}): React.JSX.Element {
   const {getProfileInfo, followOrUnFollowBlogger, signOutUser} =
@@ -481,7 +481,9 @@ function Profile({route}): React.JSX.Element {
             onPress={() => navigateToAccounts('Followers')}
             style={styles.itemContainer}>
             <Text style={styles.title}>
-              {!!profileInfo?.follower_cnt ? profileInfo?.follower_cnt : 0}
+              {!!profileInfo?.follower_cnt
+                ? reFormatNumberToShort(profileInfo?.follower_cnt)
+                : 0}
             </Text>
             <Text style={styles.value}>Followers</Text>
           </TouchableOpacity>
@@ -489,7 +491,9 @@ function Profile({route}): React.JSX.Element {
             onPress={() => navigateToAccounts('Following')}
             style={styles.itemContainer}>
             <Text style={styles.title}>
-              {!!profileInfo?.following_cnt ? profileInfo?.following_cnt : 0}
+              {!!profileInfo?.following_cnt
+                ? reFormatNumberToShort(profileInfo?.following_cnt)
+                : 0}
             </Text>
             <Text style={styles.value}>Following</Text>
           </TouchableOpacity>
@@ -541,21 +545,33 @@ function Profile({route}): React.JSX.Element {
 
         <View style={styles.profileDetailsContainer2}>
           <View style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.blog_post_cnt ?? 0}</Text>
+            <Text style={styles.title}>
+              {profileInfo?.blog_post_cnt
+                ? reFormatNumberToShort(profileInfo?.blog_post_cnt)
+                : 0}
+            </Text>
             <Text style={styles.value}>Post</Text>
           </View>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
             onPress={() => navigateToAccounts('Followers')}
             style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.follower_cnt ?? 0}</Text>
+            <Text style={styles.title}>
+              {profileInfo?.follower_cnt
+                ? reFormatNumberToShort(profileInfo?.follower_cnt)
+                : 0}
+            </Text>
             <Text style={styles.value}>Followers</Text>
           </TouchableOpacity>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
             onPress={() => navigateToAccounts('Following')}
             style={styles.itemContainer}>
-            <Text style={styles.title}>{profileInfo?.following_Cnt ?? 0}</Text>
+            <Text style={styles.title}>
+              {profileInfo?.following_Cnt
+                ? reFormatNumberToShort(profileInfo?.following_Cnt)
+                : 0}
+            </Text>
             <Text style={styles.value}>Following</Text>
           </TouchableOpacity>
         </View>

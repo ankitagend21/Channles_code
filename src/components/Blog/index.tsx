@@ -50,6 +50,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import TrackPlayer from 'react-native-track-player';
 import FastImage from 'react-native-fast-image';
+import {reFormatNumberToShort} from '../../../utils';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -524,12 +525,14 @@ const Blog: React.FC<BlogProps> = ({
               ) : (
                 <Likes
                   height={pixelRatioLayoutSize(18)}
-                  width={pixelRatioLayoutSize(21)}
+                  width={pixelRatioLayoutSize(20)}
                 />
               )}
             </Animated.View>
 
-            <Text style={[styles.likes]}>{blogItem?.like_cnt}</Text>
+            <Text style={[styles.likes]}>
+              {reFormatNumberToShort(blogItem?.like_cnt)}
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={navigateToComments}
@@ -538,7 +541,9 @@ const Blog: React.FC<BlogProps> = ({
               height={pixelRatioLayoutSize(20)}
               width={pixelRatioLayoutSize(20)}
             />
-            <Text style={[styles.likes]}>{blogItem?.comment_cnt}</Text>
+            <Text style={[styles.likes]}>
+              {reFormatNumberToShort(blogItem?.comment_cnt)}
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={repostBlog}
@@ -547,7 +552,9 @@ const Blog: React.FC<BlogProps> = ({
               height={pixelRatioLayoutSize(20)}
               width={pixelRatioLayoutSize(20)}
             />
-            <Text style={[styles.likes]}>{blogItem?.shares_cnt}</Text>
+            <Text style={[styles.likes]}>
+              {reFormatNumberToShort(blogItem?.shares_cnt)}
+            </Text>
           </TouchableOpacity>
         </View>
 
