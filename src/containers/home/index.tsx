@@ -160,7 +160,6 @@ const Home = () => {
     if (pageNo == 1 && res?.length == 0) {
       fetchMoreCat(1);
     }
- 
   };
 
   const blogFetchErrorCallback = () => {
@@ -410,8 +409,8 @@ const Home = () => {
           source={require('../../assets/img/add_bg.png')}
           resizeMode="contain"
           style={{
-            height: pixelRatioLayoutSize(248),
-            width: pixelRatioLayoutSize(128),
+            height: pixelRatioLayoutSize(200),
+            width: pixelRatioLayoutSize(120),
             position: 'absolute',
             opacity: 0.9,
           }}

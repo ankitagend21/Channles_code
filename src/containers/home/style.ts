@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     height: pixelRatioLayoutSize(80),
-    width: pixelRatioLayoutSize(40),
+    width: pixelRatioLayoutSize(34),
     position: 'absolute',
     overflow: 'hidden',
     // borderWidth:2,
