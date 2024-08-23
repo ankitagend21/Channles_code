@@ -73,13 +73,8 @@ import TrackPlayer, {isPlaying} from 'react-native-track-player';
 
 const Comments = ({route}) => {
   const {profileData, getProfileInfo} = useContext(UserContext);
-  const {
-    playingTrackId,
-    fetchBlogActivities,
-    createBlogActivities,
-    updateBlog,
-    updatedBlog,
-  } = useContext(BlogContext);
+  const {fetchBlogActivities, createBlogActivities, updateBlog, updatedBlog} =
+    useContext(BlogContext);
   const flatlistRef = useRef<FlatList>(null);
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
@@ -87,9 +82,9 @@ const Comments = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
+  const {blogIndex} = route.params;
+
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
-  const blogIndex = route.params.blogIndex;
-  // const setBlogItem = route.params.setBlogItem;
 
   const [pageNo, setPageNo] = useState(1);
   const [beforeActivityId, setBeforeActivityId] = useState(null);
@@ -109,6 +104,8 @@ const Comments = ({route}) => {
   const [comments, setCommets] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
+  const [playingIndex, setPlayingIndex] = useState(blogIndex);
+  const [unMutedIndex, setUnMutedIndex] = useState(blogIndex);
 
   useEffect(() => {
     const backAction = () => {
@@ -328,6 +325,9 @@ const Comments = ({route}) => {
           resetComments={setPlaying}
           disableComment={true}
           refresh={goback}
+          unMutedIndex={unMutedIndex}
+          playingIndex={playingIndex}
+          setUnMutedIndex={setUnMutedIndex}
         />
         <View style={styles.divider} />
         <View style={styles.commentsSectionContainer}>
@@ -336,7 +336,15 @@ const Comments = ({route}) => {
         </View>
       </>
     );
-  }, [blogItem, blogIndex, goback, setPlaying]);
+  }, [
+    blogItem,
+    blogIndex,
+    goback,
+    setPlaying,
+    unMutedIndex,
+    playingIndex,
+    updatedBlog,
+  ]);
 
   return (
     <View style={styles.container}>
@@ -354,7 +362,7 @@ const Comments = ({route}) => {
         keyExtractor={keyExtractor}
         renderItem={renderComments}
         ListEmptyComponent={!commentsLoader && <EmptyView />}
-        ListHeaderComponent={headerComponent}
+        ListHeaderComponent={blogItem && headerComponent}
         ListFooterComponent={
           commentsLoader && (
             <AppLoader containerStyle={{marginTop: pixelRatioLayoutSize(50)}} />

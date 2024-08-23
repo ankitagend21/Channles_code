@@ -107,14 +107,18 @@ const Blog = ({
     updateBlog(blogItem);
     refresh?.();
   };
-  const navigateToComments = () => {
+  const navigateToComments = async () => {
+    setUnMutedIndex('');
+    await updateBlog(blogItem);
     navigation.navigate('Comments', {
       blogItem,
       blogIndex,
       setBlogItem,
     });
   };
-  const navigateToLikes = () => {
+  const navigateToLikes = async () => {
+    setUnMutedIndex('');
+    await updateBlog(blogItem);
     navigation.navigate('Likes', {
       blogIndex,
       blogItem,
@@ -229,7 +233,9 @@ const Blog = ({
       blog_id: blogItem?.msg_id,
     });
   };
-  const navigateToCelebProfile = () => {
+  const navigateToCelebProfile = async () => {
+    setUnMutedIndex('');
+    await updateBlog(blogItem);
     navigation.navigate('CelebProfile', {
       isCelebrity: true,
       blogItem,

@@ -40,6 +40,8 @@ const Likes = ({route}) => {
   const [pageNo, setPageNo] = useState(0);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(false);
   const [selectedBlogger, setSelectedBlogger] = useState(null);
+  const [playingIndex, setPlayingIndex] = useState(blogIndex);
+  const [unMutedIndex, setUnMutedIndex] = useState(blogIndex);
 
   useEffect(() => {
     fetchLikes(1);
@@ -190,6 +192,9 @@ const Likes = ({route}) => {
               blogIndex={blogIndex}
               setBlogItem={() => {}}
               refresh={goback}
+              unMutedIndex={unMutedIndex}
+              playingIndex={playingIndex}
+              setUnMutedIndex={setUnMutedIndex}
             />
             <View style={styles.divider} />
             <View style={styles.likesSectionContainer}>
