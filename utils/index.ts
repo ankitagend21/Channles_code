@@ -69,38 +69,40 @@ export const setUpdatedBlogItem = async (
    */
   const updatedBlogs = [...array];
   let blogIndex = updatedBlogs.findIndex(item => item.msg_id == blog.msg_id);
-  switch (action) {
-    case REMOVE:
-    case HIDE:
-    case REPORT:
-      updatedBlogs.splice(blogIndex, 1);
-      return updatedBlogs;
-    case UPDATE_COUNT:
-      updatedBlogs.splice(blogIndex, 1, blog);
-    case UPDATE_PLAYING_STATUS:
-      updatedBlogs.map((item, index) => {
-        item = {...item, isPlaying: index == blogIndex};
-      });
-      return updatedBlogs;
-    case UPDATE_COMMENT_COUNT:
-      updatedBlogs[blogIndex].comment_cnt++;
-      return updatedBlogs;
-    case UPDATE_REPOST_COUNT:
-      updatedBlogs[blogIndex].repost_cnt++;
-      return updatedBlogs;
-    case UPDATE_LIKE_COUNT:
-      isLiked
-        ? updatedBlogs[blogIndex].like_cnt++
-        : updatedBlogs[blogIndex].like_cnt--;
-      return updatedBlogs;
+  if (blogIndex > -1) {
+    switch (action) {
+      case REMOVE:
+      case HIDE:
+      case REPORT:
+        updatedBlogs.splice(blogIndex, 1);
+        return updatedBlogs;
+      case UPDATE_COUNT:
+        updatedBlogs.splice(blogIndex, 1, blog);
+      case UPDATE_PLAYING_STATUS:
+        updatedBlogs.map((item, index) => {
+          item = {...item, isPlaying: index == blogIndex};
+        });
+        return updatedBlogs;
+      case UPDATE_COMMENT_COUNT:
+        updatedBlogs[blogIndex].comment_cnt++;
+        return updatedBlogs;
+      case UPDATE_REPOST_COUNT:
+        updatedBlogs[blogIndex].repost_cnt++;
+        return updatedBlogs;
+      case UPDATE_LIKE_COUNT:
+        isLiked
+          ? updatedBlogs[blogIndex].like_cnt++
+          : updatedBlogs[blogIndex].like_cnt--;
+        return updatedBlogs;
 
-    default:
-      break;
+      default:
+        break;
+    }
   }
-  if (remove) {
-    updatedBlogs.splice(j, 1);
-  } else updatedBlogs.splice(j, 1, value);
-  setBlogs(updatedBlogs);
+  // if (remove) {
+  //   updatedBlogs.splice(j, 1);
+  // } else updatedBlogs.splice(j, 1, value);
+  // setBlogs(updatedBlogs);
 };
 export const getImageFileName = iv_user_id => {
   /**
