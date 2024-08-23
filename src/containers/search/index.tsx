@@ -46,7 +46,7 @@ import Animated from 'react-native-reanimated';
 function SearchScreen(): React.JSX.Element {
   const {bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList} =
     useContext(SearchContext);
-  const {followOrUnFollowBlogger} = useContext(UserContext);
+  const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [searchKey, setSearchKey] = useState('');
@@ -170,6 +170,7 @@ function SearchScreen(): React.JSX.Element {
   };
   const followSuccessCallback = () => {
     setFollowLoader(false);
+    // getProfileInfo?.()
   };
   const followErrorCallback = () => {
     setFollowLoader(false);
@@ -309,7 +310,7 @@ function SearchScreen(): React.JSX.Element {
         containerStyle={styles.headerContainerStyle}
       />
       <View style={styles.searchInputContainer}>
-        <Search color={COLORS[900]}/>
+        <Search color={COLORS[900]} />
         <TextInput
           onChangeText={setSearchKey}
           value={searchKey}

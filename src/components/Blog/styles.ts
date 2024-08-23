@@ -35,8 +35,8 @@ const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(9),
     color: COLORS[800],
     textAlign: 'justify',
-    marginLeft: pixelRatioLayoutSize(22),
-    marginRight: pixelRatioLayoutSize(22),
+    marginLeft: pixelRatioLayoutSize(12),
+    marginRight: pixelRatioLayoutSize(12),
   },
   menuItem: {
     flexDirection: 'row',
@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     marginRight: pixelRatioLayoutSize(7),
     shadowColor: COLORS.Black,
-    elevation: 40,
+    elevation: 20,
     shadowOffset: {
       width: 0,
       height: 4,

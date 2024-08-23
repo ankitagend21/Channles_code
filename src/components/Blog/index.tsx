@@ -41,7 +41,7 @@ import {
 } from '../../../utils/constants.json';
 import {AppConfirmationModal, AppMessageModal} from '..';
 import Video from 'react-native-video';
-import {BlogContext, LoginContext} from '../../../contexts';
+import {BlogContext, LoginContext, UserContext} from '../../../contexts';
 import Animated, {
   runOnJS,
   useAnimatedStyle,
@@ -82,6 +82,7 @@ const Blog = ({
   const {createBlogActivities, updateBlog, followOrUnFollowBlogger} =
     useContext(BlogContext);
   const {iv_user_id} = useContext(LoginContext);
+  const {getProfileInfo} = useContext(UserContext);
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
   const [confirmationModal, setConfirmationModal] = useState({
@@ -169,16 +170,20 @@ const Blog = ({
     newBlogItem.shares_cnt++;
     updateBlog(newBlogItem);
   };
+  const followSuccessCallback = () => {
+    // getProfileInfo?.();
+  };
   const followBlogger = () => {
     followOrUnFollowBlogger({
       type: FOLLOW,
       blogger_id: blogItem.from_blogger_id,
+      callback: followSuccessCallback,
     });
   };
   const unFollowBlogger = () => {
     followOrUnFollowBlogger({
       type: UNFOLLOW,
-      blogger_id: blogItem.from_blogger_id,
+      blogger_id: followSuccessCallback,
     });
   };
   const hideBlogContent = () => {
@@ -415,7 +420,22 @@ const Blog = ({
         </View>
       ) : null}
 
-      <View style={styles.profileDetailsContainer}>
+      <View
+        style={[
+          styles.profileDetailsContainer,
+          {
+            paddingLeft:
+              blogItem.msg_content_type == TEXT_TYPE ||
+              blogItem.msg_content_type == AUDIO_TYPE
+                ? pixelRatioLayoutSize(12)
+                : pixelRatioLayoutSize(22),
+            paddingRight:
+              blogItem.msg_content_type == TEXT_TYPE ||
+              blogItem.msg_content_type == AUDIO_TYPE
+                ? pixelRatioLayoutSize(12)
+                : pixelRatioLayoutSize(24),
+          },
+        ]}>
         <TouchableOpacity
           onPress={navigateToCelebProfile}
           style={styles.profileDetailsSubContainer}>
@@ -577,7 +597,10 @@ const Blog = ({
                       headers: {Authorization: 'someAuthToken'},
                       priority: FastImage.priority.normal,
                     }}
-                    style={styles.likesGroupImageStyle}
+                    style={[
+                      styles.likesGroupImageStyle,
+                      {marginLeft: index == 0 ? 0 : -13},
+                    ]}
                   />
                 ) : (
                   <View

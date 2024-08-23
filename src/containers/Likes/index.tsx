@@ -26,7 +26,7 @@ import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
 
 const Likes = ({route}) => {
   const {fetchBlogActivities, updatedBlog} = useContext(BlogContext);
-  const {followOrUnFollowBlogger} = useContext(UserContext);
+  const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
   const {iv_user_id} = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
@@ -86,10 +86,11 @@ const Likes = ({route}) => {
     setIsNoMoreRecord(true);
     setLikesLoader(false);
   };
-   
+
   const followSuccessCallback = () => {
     setFollowLoader(false);
     fetchLikes(1);
+    // getProfileInfo?.();
   };
   const followErrorCallback = () => {
     setFollowLoader(false);

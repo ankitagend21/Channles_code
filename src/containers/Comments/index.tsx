@@ -141,7 +141,6 @@ const Comments = ({route}) => {
     setCommets([]);
   }, [selectedFilter]);
   const handleLoadMore = () => {
-    // alert("ll")
     setPageNo(pageNo + 1);
   };
   const fetchComments = (page: number = pageNo) => {
@@ -445,11 +444,11 @@ const Comments = ({route}) => {
             </View>
           )}
           <TouchableOpacity
-            disabled={isCreatingComment}
+            disabled={isCreatingComment || (!reply && !audioFile)}
             onPress={() => createComment()}
             style={[
               styles.sendButtonCotnainer,
-              {opacity: isCreatingComment ? 0.4 : 1},
+              {opacity: isCreatingComment || (!reply && !audioFile) ? 0.4 : 1},
             ]}>
             <Send />
           </TouchableOpacity>

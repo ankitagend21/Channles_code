@@ -35,6 +35,7 @@ const Accounts = ({route}) => {
     followOrUnFollowBlogger,
     fetchFollowerList,
     fetchFollowingList,
+    getProfileInfo,
   } = useContext(UserContext);
   const {iv_user_id} = useContext(LoginContext);
   const {title, bloggerId} = route?.params;
