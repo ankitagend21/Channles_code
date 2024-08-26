@@ -210,6 +210,7 @@ const Home = () => {
   const followSuccessCallback = async () => {
     setPageNo(1);
     setFollowLoader(false);
+    getProfileInfo?.();
     setPageNo(1);
     // reloadBlogs(1);
   };

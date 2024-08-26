@@ -71,14 +71,15 @@ export const UserProvider = ({children}: any) => {
               data && !!data?.blogger_id ? data?.blogger_id : iv_user_id,
           });
           if (!!res && res?.login_id) {
-            (!data?.blogger_id || data?.blogger_id == iv_user_id) &&
+            if (!data?.blogger_id || data?.blogger_id == iv_user_id) {
               dispatch({
                 type: `${types.GET_USER_PROFILE}_${types.SUCCESS}`,
                 value: {
                   profileData: res,
                 },
-              }),
-              callback?.(res);
+              });
+            }
+            callback?.(res);
           }
         } catch (error) {
           errorCallback?.(error);

@@ -175,7 +175,7 @@ const Blog = ({
     updateBlog(newBlogItem);
   };
   const followSuccessCallback = () => {
-    // getProfileInfo?.();
+    getProfileInfo?.();
   };
   const followBlogger = () => {
     followOrUnFollowBlogger({

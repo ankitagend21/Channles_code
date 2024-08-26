@@ -120,6 +120,7 @@ const Accounts = ({route}) => {
     setFollowLoading(false);
     route.params.handleRefresh?.();
     fetchAccounts(1);
+    getProfileInfo();
   };
   const errorCallback = () => {
     setFollowLoading(false);

@@ -112,7 +112,7 @@ const index: React.FC<indexProps> = ({
           <View style={[styles.inputContainer1]}>
             <TextInput
               value={value}
-              maxLength={10}
+              // maxLength={10}
               keyboardType="number-pad"
               onChangeText={onChangeText}
               style={[

@@ -303,7 +303,7 @@ function Login(): React.JSX.Element {
                 onSubmitEditing={checkValidation}
                 value={phone}
                 onChangeText={setPhone}
-                maxLength={10}
+                // maxLength={10}
                 onChangeCountryCode={setCC}
                 title=""
                 countryCode={cc}

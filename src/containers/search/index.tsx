@@ -170,7 +170,7 @@ function SearchScreen(): React.JSX.Element {
   };
   const followSuccessCallback = () => {
     setFollowLoader(false);
-    // getProfileInfo?.()
+    getProfileInfo?.()
   };
   const followErrorCallback = () => {
     setFollowLoader(false);

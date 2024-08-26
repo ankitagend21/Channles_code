@@ -92,7 +92,7 @@ const Likes = ({route}) => {
   const followSuccessCallback = () => {
     setFollowLoader(false);
     fetchLikes(1);
-    // getProfileInfo?.();
+    getProfileInfo?.();
   };
   const followErrorCallback = () => {
     setFollowLoader(false);

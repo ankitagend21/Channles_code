@@ -24,9 +24,11 @@ import {ArrowBack, Microphone, PNG, Send, Camera, Pencil} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {UserContext} from '../../../contexts';
+import {emailValadation} from '../../../utils/validation';
 
 const AccountSettings = ({route}) => {
-  const {updateProfileInfo, profileData} = useContext(UserContext);
+  const {updateProfileInfo, getProfileInfo, profileData} =
+    useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
@@ -68,24 +70,36 @@ const AccountSettings = ({route}) => {
   }, [profileData]);
 
   const onSave = () => {
-    setIsSaving(true);
-    let data = {
-      screen_name: username,
-      handle: nickname,
-      email: email,
-      callback: getCallback,
-      errorCallback: errorCallback,
-    };
-    console.log('onSave Data--->', data);
-    updateProfileInfo(data);
+    if (!email || !username || !nickname) {
+      setModalData({
+        isVisible: true,
+        message: 'Please enter all fields.',
+      });
+    } else if (!emailValadation(email)) {
+      setModalData({
+        isVisible: true,
+        message: 'Please enter a valid Email.',
+      });
+    } else {
+      setIsSaving(true);
+      let data = {
+        screen_name: username,
+        handle: nickname,
+        email: email,
+        callback: getCallback,
+        errorCallback: errorCallback,
+      };
+      console.log('onSave Data--->', data);
+      updateProfileInfo(data);
+    }
   };
 
   const getCallback = (cbRes: any) => {
     if (cbRes !== undefined) {
       // navigation.goBack();
       setIsSaving(false);
-
       setEnableEdit(false);
+      getProfileInfo();
     }
   };
   const errorCallback = (error: any) => {

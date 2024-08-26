@@ -63,8 +63,13 @@ import {
 import {reFormatNumberToShort, setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 function Profile({route}): React.JSX.Element {
-  const {getProfileInfo, followOrUnFollowBlogger, signOutUser} =
-    useContext(UserContext);
+  const {
+    getProfileInfo,
+    followOrUnFollowBlogger,
+    signOutUser,
+    celebProfileData,
+    profileData,
+  } = useContext(UserContext);
   const {resetBlogs, fetchBlogs, updatedBlog, updateBlog} =
     useContext(BlogContext);
   const {iv_user_id, removeStoreData} = useContext(LoginContext);
@@ -126,9 +131,9 @@ function Profile({route}): React.JSX.Element {
       'hardwareBackPress',
       backAction,
     );
-
     return () => backHandler.remove();
   }, []);
+
   useEffect(() => {
     setBlogLoader(true);
     resetBlogs?.();
@@ -141,6 +146,14 @@ function Profile({route}): React.JSX.Element {
       resetBlogArray(updatedBlog);
     }
   }, [updatedBlog]);
+  useEffect(() => {
+    if (iv_user_id == profileInfo?.user_id && !!profileData) {
+      setProfileInfo(profileData);
+    }
+    if (iv_user_id != profileInfo?.user_id && !!celebProfileData) {
+      setProfileInfo(celebProfileData);
+    }
+  }, [profileData, celebProfileData]);
   const resetBlogArray = async (updatedBlog: any) => {
     const updatedBlogs = await setUpdatedBlogItem(
       [...blogs],
