@@ -1,5 +1,5 @@
 import {useContext, useEffect, useState} from 'react';
-import {BackHandler, View} from 'react-native';
+import {BackHandler, Keyboard, View} from 'react-native';
 import {NavigationContainer, useNavigation} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
@@ -143,14 +143,26 @@ const HomeScreenStack = () => {
 
 const BottomTabs = () => {
   const {profileData} = useContext(UserContext);
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
+  useEffect(() => {
+    const keyboardDidShow = () => setKeyboardVisible(true);
+    const keyboardDidHide = () => setKeyboardVisible(false);
+
+    Keyboard.addListener('keyboardDidShow', keyboardDidShow);
+    Keyboard.addListener('keyboardDidHide', keyboardDidHide);
+    return () => {
+      Keyboard?.removeListener('keyboardDidShow', keyboardDidShow);
+      Keyboard?.removeListener('keyboardDidHide', keyboardDidHide);
+    };
+  }, []);
   useEffect(() => {}, [profileData]);
-  // alert(JSON.stringify(profileData))
   return (
     <View
       style={{
         backgroundColor: 'white',
         height: 75,
         flex: 1,
+        marginBottom: !keyboardVisible ? 0 : -150,
         padding: 0,
       }}>
       <Tab.Navigator
