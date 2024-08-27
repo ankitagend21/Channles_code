@@ -7,6 +7,28 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  mainContainer: {justifyContent: 'flex-start', flex: 1},
+  repostedLabelContainer: {
+    paddingHorizontal: pixelRatioLayoutSize(11),
+    paddingVertical: pixelRatioLayoutSize(3),
+    borderRadius: 6,
+    marginLeft: pixelRatioLayoutSize(10),
+    backgroundColor: COLORS[50],
+    borderWidth: 0.5,
+    borderColor: COLORS[100],
+    shadowColor: COLORS.Black,
+    elevation: 8,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.5,
+    shadowRadius: 40,
+  },
+  repostedLabel: {
+    color: COLORS.KPrimary,
+    ...FONTS.Poppins_400_12,
+  },
   likersPlaceHolderImage: {
     height: pixelRatioLayoutSize(22),
     width: pixelRatioLayoutSize(22),
@@ -159,7 +181,8 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     width: pixelRatioLayoutSize(172),
   },
-  profileNameContainer: {flex: 1},
+  profileNameContainer: {},
+  commentProfileNameContainer: {flex:1},
   profileImageStyle: {
     height: pixelRatioLayoutSize(39),
     width: pixelRatioLayoutSize(39),
@@ -206,8 +229,8 @@ const styles = StyleSheet.create({
   profileDetailsSubContainer: {
     ...STYLES.flexRow,
     backgroundColor: 'transparent',
-    flex: 1,
-    width: SIZES.width - 50,
+    // flex: 1,borderWidth:1,
+    // width: SIZES.width - 500,
   },
   commentsContainer: {
     marginHorizontal: pixelRatioLayoutSize(16),

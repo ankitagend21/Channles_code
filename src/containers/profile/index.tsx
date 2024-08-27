@@ -515,6 +515,7 @@ function Profile({route}): React.JSX.Element {
       </View>
     );
   };
+  
   const CelebrityProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner2}>
@@ -584,8 +585,8 @@ function Profile({route}): React.JSX.Element {
             onPress={() => navigateToAccounts('Following')}
             style={styles.itemContainer}>
             <Text style={styles.title}>
-              {profileInfo?.following_Cnt
-                ? reFormatNumberToShort(profileInfo?.following_Cnt)
+              {profileInfo?.following_cnt
+                ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
             <Text style={styles.value}>Following</Text>
