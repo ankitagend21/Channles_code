@@ -54,9 +54,9 @@ const Index = ({
     const result = await audioRecorderPlayer.pauseRecorder();
     // audioRecorderPlayer.removeRecordBackListener();
     // setRecordedFiles(prev => [...prev, currentFilePath]);
-    setRecording(false);
+    // setRecording(false);
     setRecordingPaused(true);
-   };
+  };
 
   const onResumeRecorder = async () => {
     setRecording(true);
@@ -132,6 +132,7 @@ const Index = ({
 
   const onStopRecord = useCallback(async () => {
     setRecording(false);
+    setRecordingPaused(false);
     const result = await audioRecorderPlayer.stopRecorder();
     audioRecorderPlayer.removeRecordBackListener();
 
@@ -208,25 +209,37 @@ const Index = ({
           {playing && <Wave />}
           {/* <LottieView source={Animation.AudioWave} autoPlay loop /> */}
 
-          {
+          {recording && (
             <TouchableOpacity
+              style={{
+                height: pixelRatioLayoutSize(44),
+                width: pixelRatioLayoutSize(44),
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 25,
+                overflow: 'hidden',
+                marginVertical: pixelRatioLayoutSize(4),
+                backgroundColor: COLORS[100],
+                // paddingHorizontal: pixelRatioLayoutSize(8),
+                // marginVertical: pixelRatioLayoutSize(5),
+              }}
               onPress={() => {
                 !recordingPaused ? onPauseRecorder() : onResumeRecorder();
-              }}
-              style={{
-                paddingHorizontal: pixelRatioLayoutSize(8),
-                marginVertical: pixelRatioLayoutSize(5),
               }}>
-              {!recordingPaused ? <Pause /> : <Play />}
+              {!recordingPaused ? <Pause /> : <Play height={18} width={18} />}
             </TouchableOpacity>
-          }
+          )}
           <TouchableOpacity
             onPress={() => {
-              recording ? onStopRecord() : onStartRecord();
+              recordingPaused || recording ? onStopRecord() : onStartRecord();
             }}
             style={{...styles.stopBtn}}>
             <Text style={{...styles.stopBtnTxt}}>
-              {recording ? 'Stop Recording' : 'Start Recording'}
+              {recordingPaused || recording
+                ? 'Stop Recording'
+                : recordTime != '00:00'
+                ? 'Record Again'
+                : 'Start Recording'}
             </Text>
           </TouchableOpacity>
         </View>
