@@ -433,7 +433,6 @@ function AddPost({route}): React.JSX.Element {
         primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
         primaryButtonPress={() => {
           !isLoading ? onPost() : null;
-          // resetRefresh(true);
           // navigation.navigate('BottomTabs');
         }}
         disablePrimaryButton={
@@ -444,6 +443,7 @@ function AddPost({route}): React.JSX.Element {
         leftButtonPress={() => {
           resetState?.();
           navigation.navigate('BottomTabs');
+          // resetRefresh(true);
         }}
       />
       {!isLoading ? (

@@ -1,5 +1,5 @@
 import {useContext, useEffect, useState} from 'react';
-import {BackHandler, Keyboard, View} from 'react-native';
+import {Alert, BackHandler, Keyboard, Text, View} from 'react-native';
 import {NavigationContainer, useNavigation} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
@@ -43,6 +43,39 @@ const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 const TopTab = createMaterialTopTabNavigator();
 
+const Home = ({navigation}) => {
+  useEffect(() => {
+    alert('ljhg');
+    const handleBackPress = () => {
+      Alert.alert('Exit App', 'Are you sure you want to exit?', [
+        {
+          text: 'Cancel',
+          onPress: () => null,
+          style: 'cancel',
+        },
+        {
+          text: 'Yes',
+          onPress: () => BackHandler.exitApp(),
+        },
+      ]);
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackPress,
+    );
+
+    return () => backHandler.remove();
+  }, []);
+
+  return (
+    <View style={{}}>
+      <Text style={{color: 'red', fontSize: 12, marginTop: 200}}>
+        Home Screen
+      </Text>
+    </View>
+  );
+};
 const Navigation = () => {
   const navigation = useNavigation();
   const {isConnected} = useContext(NetworkContext);
@@ -54,6 +87,7 @@ const Navigation = () => {
       </View>
     );
   }
+
   return (
     <Stack.Navigator initialRouteName="Splash">
       <Stack.Screen
@@ -71,11 +105,7 @@ const Navigation = () => {
         name="Login"
         component={LoginScreen}
       />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="ForgotPassword"
-        component={ForgotPasswordScreen}
-      />
+
       <Stack.Screen
         name="Main"
         component={TopTabs}
@@ -129,18 +159,6 @@ const Navigation = () => {
     </Stack.Navigator>
   );
 };
-const HomeScreenStack = () => {
-  return (
-    <Stack.Navigator initialRouteName="HomeScreen">
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="HomeScreen"
-        component={HomeScreen}
-      />
-    </Stack.Navigator>
-  );
-};
-
 const BottomTabs = () => {
   const {profileData} = useContext(UserContext);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
@@ -184,14 +202,14 @@ const BottomTabs = () => {
             tabBarLabel: '',
             tabBarIcon: ({color, focused}) =>
               focused ? (
-                <View style={STYLES.alignCenterBoth}>
+                <View style={{...STYLES.alignCenterBoth, marginLeft: -50}}>
                   <HomeActiveTabIcon />
                   <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   />
                 </View>
               ) : (
-                <HomeTabIcon color={COLORS.White} />
+                <HomeTabIcon color={COLORS.White} style={{marginLeft: -50}} />
               ),
           }}
         />
@@ -221,8 +239,8 @@ const BottomTabs = () => {
             headerShown: false,
             tabBarLabel: '',
             tabBarIcon: ({color, focused}) => {
-              const ProfileIcon = () => (
-                <View style={styles.profileContainer}>
+              const ProfileIcon = ({ }) => (
+                <View style={{...styles.profileContainer, marginRight: -50}}>
                   {profileData && profileData?.profile_pic_uri ? (
                     <FastImage
                       source={{uri: profileData?.profile_pic_uri}}
@@ -245,14 +263,17 @@ const BottomTabs = () => {
                 </View>
               );
               return focused ? (
-                <View style={STYLES.alignCenterBoth}>
+                <View style={{...STYLES.alignCenterBoth}}>
                   <ProfileIcon />
                   <ActiveTabBorder
-                    style={{marginTop: pixelRatioLayoutSize(7)}}
+                    style={{marginTop: pixelRatioLayoutSize(7), marginRight:-50,}}
                   />
                 </View>
               ) : (
-                <ProfileIcon height={28} width={28} />
+                <ProfileIcon
+                  height={28}
+                  width={28}
+                 />
               );
             },
           }}

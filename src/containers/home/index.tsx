@@ -99,11 +99,18 @@ const Home = () => {
   }, []);
 
   useEffect(() => {
-    if (refreshBlogsInHome) setPageNo(1);
-    //  reloadBlogs(1);
+    if (refreshBlogsInHome) {
+      setPageNo(0);
+      setTimeout(() => {
+        setPageNo(1);
+      }, 300);
+      //  reloadBlogs(1);
+    }
   }, [refreshBlogsInHome]);
   useEffect(() => {
     if (pageNo > 0) {
+      setBlogLoader(true);
+      setBlogs([]);
       reloadBlogs(pageNo);
     }
   }, [pageNo]);
@@ -157,6 +164,7 @@ const Home = () => {
     setBeforeBlogId(before_blog_id);
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
+    setRefreshing(false);
     if (pageNo == 1 && res?.length == 0) {
       fetchMoreCat(1);
     }
@@ -164,6 +172,7 @@ const Home = () => {
 
   const blogFetchErrorCallback = () => {
     setBlogLoader(false);
+    setRefreshing(false);
     setIsNoMoreRecord(true);
   };
   const reloadBlogs = async (page = pageNo) => {
@@ -208,10 +217,12 @@ const Home = () => {
     setMoreCatList(list);
   };
   const followSuccessCallback = async () => {
-    setPageNo(1);
+    setPageNo(0);
     setFollowLoader(false);
     getProfileInfo?.();
-    setPageNo(1);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 300);
     // reloadBlogs(1);
   };
   const followErrorCallback = () => {

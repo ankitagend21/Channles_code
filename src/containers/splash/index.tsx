@@ -109,7 +109,7 @@ function Splash(props: any) {
       /> */}
       {/* <Text style={{color: 'white'}}>TT</Text> */}
       <LottieView
-        style={{height: '150%', width: '150%', backgroundColor: "yellow"}}
+        style={{height: '150%', width: '150%', backgroundColor: COLORS.White}}
         source={require('../../assets/animation/animation.json')}
         autoPlay
         loop={false}

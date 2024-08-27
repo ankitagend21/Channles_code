@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderBottomWidth: 1,
     borderRadius: 10,
-    height: pixelRatioLayoutSize(50),
+    height: SIZES.width * 0.21,//pixelRatioLayoutSize(50),
     width: SIZES.width * 0.21,
     marginRight: pixelRatioLayoutSize(2.8),
     ...FONTS.Poppins_600_16,
