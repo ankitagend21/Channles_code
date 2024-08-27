@@ -31,6 +31,7 @@ import styles from './style';
 import {PNG} from '../../assets';
 import {CommonActions, useNavigation} from '@react-navigation/native';
 import {LoginContext, UserContext} from '../../../contexts';
+import LottieView from 'lottie-react-native';
 
 function Splash(props: any) {
   const isDarkMode = useColorScheme() === 'dark';
@@ -100,11 +101,19 @@ function Splash(props: any) {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.KPrimary} />
-      <Image
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <Image
         source={PNG.AppLogo}
         style={styles.logoStyle}
         resizeMode="contain"
+      /> */}
+      {/* <Text style={{color: 'white'}}>TT</Text> */}
+      <LottieView
+        style={{height: '150%', width: '150%', backgroundColor: "yellow"}}
+        source={require('../../assets/animation/animation.json')}
+        autoPlay
+        loop={false}
+        duration={2000}
       />
     </SafeAreaView>
   );
