@@ -178,7 +178,7 @@ const BottomTabs = () => {
         }}>
         <Tab.Screen
           name="Home"
-          component={HomeScreenStack}
+          component={HomeScreen}
           options={{
             headerShown: false,
             tabBarLabel: '',

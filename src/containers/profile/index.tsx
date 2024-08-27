@@ -123,7 +123,8 @@ function Profile({route}): React.JSX.Element {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   useEffect(() => {
     const backAction = () => {
-      isCelebrity ? goBack() : BackHandler.exitApp();
+      isCelebrity ? goBack() : 
+      BackHandler.exitApp();
       return true;
     };
 
@@ -160,8 +161,7 @@ function Profile({route}): React.JSX.Element {
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-    // alert(JSON.stringify(updatedBlogs[0].like_cnt));
-    setBlogs(updatedBlogs);
+     setBlogs(updatedBlogs);
   };
   const getProfile = async () => {
     setProfileLoader(true);

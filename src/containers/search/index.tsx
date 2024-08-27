@@ -63,6 +63,7 @@ function SearchScreen(): React.JSX.Element {
   useEffect(() => {
     const backAction = () => {
       BackHandler.exitApp();
+      // navigation.navigate('Home');
       return true;
     };
 
@@ -170,7 +171,7 @@ function SearchScreen(): React.JSX.Element {
   };
   const followSuccessCallback = () => {
     setFollowLoader(false);
-    getProfileInfo?.()
+    getProfileInfo?.();
   };
   const followErrorCallback = () => {
     setFollowLoader(false);

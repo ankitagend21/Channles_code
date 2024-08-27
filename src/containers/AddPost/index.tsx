@@ -25,7 +25,7 @@ import {
   Alert,
 } from 'react-native';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import Video from 'react-native-video';
 import Modal from 'react-native-modal';
 import {createThumbnail} from 'react-native-create-thumbnail';
@@ -90,6 +90,12 @@ function AddPost({route}): React.JSX.Element {
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [pickerModalVisible, setPickerModal] = useState(false);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      resetState?.();
+    }, []),
+  );
 
   useEffect(() => {
     const backAction = () => {
@@ -435,8 +441,12 @@ function AddPost({route}): React.JSX.Element {
         }
         isLeftIconEnabled={true}
         isRightIconEnabled={true}
+        leftButtonPress={() => {
+          resetState?.();
+          navigation.navigate('BottomTabs');
+        }}
       />
-       {!isLoading ? (
+      {!isLoading ? (
         <KeyboardAvoidingView style={{flex: 1}}>
           <ScrollView
             ref={scrollRef}

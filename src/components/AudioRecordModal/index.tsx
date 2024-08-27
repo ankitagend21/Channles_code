@@ -56,8 +56,7 @@ const Index = ({
     // setRecordedFiles(prev => [...prev, currentFilePath]);
     setRecording(false);
     setRecordingPaused(true);
-    console.log(result);
-  };
+   };
 
   const onResumeRecorder = async () => {
     setRecording(true);
