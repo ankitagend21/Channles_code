@@ -168,9 +168,22 @@ const BottomTabs = () => {
 
     Keyboard.addListener('keyboardDidShow', keyboardDidShow);
     Keyboard.addListener('keyboardDidHide', keyboardDidHide);
+    const backAction = () => {
+      console.log('back pressed');
+      BackHandler.exitApp();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
     return () => {
       Keyboard?.removeAllListeners?.('keyboardDidShow');
       Keyboard?.removeAllListeners?.('keyboardDidHide');
+
+      backHandler.remove();
     };
   }, []);
   useEffect(() => {}, [profileData]);
@@ -239,7 +252,7 @@ const BottomTabs = () => {
             headerShown: false,
             tabBarLabel: '',
             tabBarIcon: ({color, focused}) => {
-              const ProfileIcon = ({ }) => (
+              const ProfileIcon = ({}) => (
                 <View style={{...styles.profileContainer, marginRight: -50}}>
                   {profileData && profileData?.profile_pic_uri ? (
                     <FastImage
@@ -266,14 +279,14 @@ const BottomTabs = () => {
                 <View style={{...STYLES.alignCenterBoth}}>
                   <ProfileIcon />
                   <ActiveTabBorder
-                    style={{marginTop: pixelRatioLayoutSize(7), marginRight:-50,}}
+                    style={{
+                      marginTop: pixelRatioLayoutSize(7),
+                      marginRight: -50,
+                    }}
                   />
                 </View>
               ) : (
-                <ProfileIcon
-                  height={28}
-                  width={28}
-                 />
+                <ProfileIcon height={28} width={28} />
               );
             },
           }}

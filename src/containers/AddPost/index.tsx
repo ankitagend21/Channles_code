@@ -442,8 +442,8 @@ function AddPost({route}): React.JSX.Element {
         isRightIconEnabled={true}
         leftButtonPress={() => {
           resetState?.();
-          navigation.navigate('BottomTabs');
           // resetRefresh(true);
+          navigation.navigate('BottomTabs');
         }}
       />
       {!isLoading ? (

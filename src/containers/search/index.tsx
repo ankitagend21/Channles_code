@@ -74,6 +74,9 @@ function SearchScreen(): React.JSX.Element {
 
     return () => backHandler.remove();
   }, []);
+  const goToAddNewPost = () => {
+    navigation.navigate('AddPost', {});
+  };
   const onGestureEvent = event => {
     if (
       event.nativeEvent.state === State.ACTIVE &&
@@ -366,6 +369,27 @@ function SearchScreen(): React.JSX.Element {
       ) : (
         searchKey?.length == 0 && moreCatList?.length > 0 && FollowList()
       )}
+      <TouchableOpacity
+        onPress={goToAddNewPost}
+        style={[styles.buttonContainer]}>
+        <Text
+          onPress={goToAddNewPost}
+          style={{
+            ...styles.addButtonText,
+          }}>
+          Add
+        </Text>
+        <Image
+          source={require('../../assets/img/add_bg.png')}
+          resizeMode="contain"
+          style={{
+            height: pixelRatioLayoutSize(200),
+            width: pixelRatioLayoutSize(120),
+            position: 'absolute',
+            opacity: 0.9,
+          }}
+        />
+      </TouchableOpacity>
     </SafeAreaView>
   );
 }

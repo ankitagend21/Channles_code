@@ -8,6 +8,27 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  buttonContainer: {
+    height: pixelRatioLayoutSize(80),
+    width: pixelRatioLayoutSize(34),
+    position: 'absolute',
+    overflow: 'hidden',
+    // borderWidth:2,
+    bottom: 44,
+    left: -4,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  addButtonText: {
+    ...FONTS.Poppins_500_14,
+    color: COLORS[25],
+    marginBottom: 12,
+    transform: [{rotate: '270deg'}],
+    zIndex: 100,
+    opacity: 1,
+  },
   tabTitle: {
     ...FONTS.Poppins_600_14,
     color: COLORS[900],
@@ -201,10 +222,8 @@ const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(7),
   },
   profileImage2: {
-    height: pixelRatioLayoutSize(98),
-    width: pixelRatioLayoutSize(102),
-    borderRadius: 6,
-    marginBottom: pixelRatioLayoutSize(7),
+    height: '100%',
+    width: '100%',
   },
   container: {
     flex: 1,

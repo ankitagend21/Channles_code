@@ -123,8 +123,7 @@ function Profile({route}): React.JSX.Element {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   useEffect(() => {
     const backAction = () => {
-      isCelebrity ? goBack() : 
-      BackHandler.exitApp();
+      isCelebrity ? goBack() : BackHandler.exitApp();
       return true;
     };
 
@@ -161,7 +160,7 @@ function Profile({route}): React.JSX.Element {
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-     setBlogs(updatedBlogs);
+    setBlogs(updatedBlogs);
   };
   const getProfile = async () => {
     setProfileLoader(true);
@@ -397,7 +396,7 @@ function Profile({route}): React.JSX.Element {
         ) : (
           <CelebrityProfileDetailsView />
         )}
-        <TabView />
+        {blogs?.length > 0 && <TabView />}
       </View>
     );
   };
@@ -515,7 +514,7 @@ function Profile({route}): React.JSX.Element {
       </View>
     );
   };
-  
+
   const CelebrityProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner2}>
@@ -667,6 +666,28 @@ function Profile({route}): React.JSX.Element {
           dismissModal={() => setAppModalData({isVisible: false, message: ''})}
         />
       )}
+
+      <TouchableOpacity
+        onPress={goToAddNewPost}
+        style={[styles.buttonContainer]}>
+        <Text
+          onPress={goToAddNewPost}
+          style={{
+            ...styles.addButtonText,
+          }}>
+          Add
+        </Text>
+        <Image
+          source={require('../../assets/img/add_bg.png')}
+          resizeMode="contain"
+          style={{
+            height: pixelRatioLayoutSize(200),
+            width: pixelRatioLayoutSize(120),
+            position: 'absolute',
+            opacity: 0.9,
+          }}
+        />
+      </TouchableOpacity>
     </SafeAreaView>
   );
 }

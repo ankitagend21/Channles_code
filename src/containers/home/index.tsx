@@ -102,6 +102,8 @@ const Home = () => {
     if (refreshBlogsInHome) {
       setPageNo(0);
       setTimeout(() => {
+        setBlogLoader(true);
+        setBlogs([]);
         setPageNo(1);
       }, 300);
       //  reloadBlogs(1);
@@ -109,8 +111,6 @@ const Home = () => {
   }, [refreshBlogsInHome]);
   useEffect(() => {
     if (pageNo > 0) {
-      setBlogLoader(true);
-      setBlogs([]);
       reloadBlogs(pageNo);
     }
   }, [pageNo]);

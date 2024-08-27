@@ -7,7 +7,11 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
-  mainContainer: {justifyContent: 'flex-start', flex: 1},
+  mainContainer: {
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+     flex: 1,
+  },
   repostedLabelContainer: {
     paddingHorizontal: pixelRatioLayoutSize(11),
     paddingVertical: pixelRatioLayoutSize(3),
@@ -182,7 +186,7 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(172),
   },
   profileNameContainer: {},
-  commentProfileNameContainer: {flex:1},
+  commentProfileNameContainer: {flex: 1},
   profileImageStyle: {
     height: pixelRatioLayoutSize(39),
     width: pixelRatioLayoutSize(39),
