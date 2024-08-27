@@ -636,8 +636,8 @@ const Blog = ({
               </Text>
             </TouchableOpacity>
           )}
-          {(blogItem.msg_content_type != VIDEO_TYPE ||
-            blogItem.msg_content_type != IMAGE_TYPE) &&
+          {(blogItem.msg_content_type == VIDEO_TYPE ||
+            blogItem.msg_content_type == IMAGE_TYPE) &&
             blogItem?.comment_cnt > 0 &&
             !disableComment && (
               <Text
@@ -669,8 +669,8 @@ const Blog = ({
             )}
           </Text>
         )}
-        {(blogItem.msg_content_type == VIDEO_TYPE ||
-          blogItem.msg_content_type == IMAGE_TYPE) &&
+        {(blogItem.msg_content_type == AUDIO_TYPE ||
+          blogItem.msg_content_type == TEXT_TYPE) &&
           blogItem?.comment_cnt > 0 &&
           !disableComment && (
             <Text
