@@ -10,7 +10,7 @@ import {
   Intro,
   AddPostScreen,
   ForgotPasswordScreen,
-  HomeScreen,
+  Home,
   SearchScreen,
   ProfileScreen,
   LikesScreen,
@@ -43,39 +43,6 @@ const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 const TopTab = createMaterialTopTabNavigator();
 
-const Home = ({navigation}) => {
-  useEffect(() => {
-    alert('ljhg');
-    const handleBackPress = () => {
-      Alert.alert('Exit App', 'Are you sure you want to exit?', [
-        {
-          text: 'Cancel',
-          onPress: () => null,
-          style: 'cancel',
-        },
-        {
-          text: 'Yes',
-          onPress: () => BackHandler.exitApp(),
-        },
-      ]);
-      return true;
-    };
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      handleBackPress,
-    );
-
-    return () => backHandler.remove();
-  }, []);
-
-  return (
-    <View style={{}}>
-      <Text style={{color: 'red', fontSize: 12, marginTop: 200}}>
-        Home Screen
-      </Text>
-    </View>
-  );
-};
 const Navigation = () => {
   const navigation = useNavigation();
   const {isConnected} = useContext(NetworkContext);
@@ -197,6 +164,7 @@ const BottomTabs = () => {
         padding: 0,
       }}>
       <Tab.Navigator
+        initialRouteName="Home"
         screenOptions={{
           tabBarActiveTintColor: COLORS.KPrimary,
           tabBarInactiveTintColor: COLORS[900],
@@ -209,7 +177,7 @@ const BottomTabs = () => {
         }}>
         <Tab.Screen
           name="Home"
-          component={HomeScreen}
+          component={Home}
           options={{
             headerShown: false,
             tabBarLabel: '',
@@ -297,7 +265,21 @@ const BottomTabs = () => {
 };
 const TopTabs = props => {
   const [isSwipeEnabled, setIsSwipeEnabled] = useState(true);
+  useEffect(() => {
+    const backAction = () => {
+      BackHandler.exitApp();
+      return true;
+    };
 
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => {
+      backHandler.remove();
+    };
+  }, []);
   return (
     <TopTab.Navigator
       screenOptions={{

@@ -60,7 +60,7 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
 
       await TrackPlayer.play();
     } catch (error) {
-      console.log(JSON.stringify(error));
+      // console.log(JSON.stringify(error));
     }
   };
   const pauseTrack = async () => {

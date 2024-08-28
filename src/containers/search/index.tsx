@@ -62,8 +62,8 @@ function SearchScreen(): React.JSX.Element {
   const keyExtractor = (item: LikeInterface) => item.id;
   useEffect(() => {
     const backAction = () => {
-      BackHandler.exitApp();
-      // navigation.navigate('Home');
+      // BackHandler.exitApp();
+      navigation.navigate('Home');
       return true;
     };
 
@@ -133,7 +133,6 @@ function SearchScreen(): React.JSX.Element {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsNoMoreRecord(no_more_record);
   };
-  console.log(moreCatList.length);
   const fetchExploreListError = res => {};
   const handleRefresh = () => {
     setMoreCatList([]);

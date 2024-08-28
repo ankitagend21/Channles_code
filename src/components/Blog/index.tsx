@@ -329,9 +329,7 @@ const Blog = ({
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) {
-      console.log(JSON.stringify(error));
-    }
+    } catch (error) {}
   };
   const startTrackRecentComment = async () => {
     await setPlayingBlog?.(true);
@@ -346,9 +344,7 @@ const Blog = ({
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) {
-      console.log(JSON.stringify(error));
-    }
+    } catch (error) {}
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();

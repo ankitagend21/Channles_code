@@ -78,6 +78,7 @@ function Profile({route}): React.JSX.Element {
   const [isCelebrity, setisCelebrity] = useState(
     route?.params?.isCelebrity ?? false,
   );
+  const [followLoader, setFollowLoader] = useState(false);
   const [profileInfo, setProfileInfo] = useState('');
   const [appModalData, setAppModalData] = useState({
     isVisible: false,
@@ -123,7 +124,7 @@ function Profile({route}): React.JSX.Element {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   useEffect(() => {
     const backAction = () => {
-      isCelebrity ? goBack() : BackHandler.exitApp();
+      isCelebrity ? goBack() : navigation.navigate('Home'); //BackHandler.exitApp();
       return true;
     };
 
@@ -131,6 +132,7 @@ function Profile({route}): React.JSX.Element {
       'hardwareBackPress',
       backAction,
     );
+
     return () => backHandler.remove();
   }, []);
 
@@ -172,6 +174,7 @@ function Profile({route}): React.JSX.Element {
   };
   const profileFetchErrorCallback = error => {
     setProfileLoader(false);
+    setFollowLoader(false);
   };
   const blogFetchErrorCallback = error => {
     setBlogLoader(false);
@@ -234,7 +237,8 @@ function Profile({route}): React.JSX.Element {
     setBlogLoader(true);
     setProfileInfo(res);
     setProfileLoader(false);
-    setPageNo(1);
+    setFollowLoader(false);
+    blogs?.length == 0 && setPageNo(1);
   };
 
   const goToAddNewPost = () => {
@@ -356,7 +360,7 @@ function Profile({route}): React.JSX.Element {
   };
 
   const renderBlogs = ({item, index}) => {
-    console.log(unMutedIndex + ' ' + playingIndex);
+    // console.log(unMutedIndex + ' ' + playingIndex);
     return (
       <Blog
         blogItem={item}
@@ -543,8 +547,10 @@ function Profile({route}): React.JSX.Element {
           <SecondaryOutlinedButton
             title={'Subscribed'}
             onPress={() => {
+              setFollowLoader(true);
               followBlogger();
             }}
+            isLoading={followLoader}
             buttonContainerStyle={styles.followingButtonStyle}
             // buttonTextStyle={styles.followButtonTitleStyle}
           />
@@ -552,8 +558,10 @@ function Profile({route}): React.JSX.Element {
           <SecondaryFilledButton
             title={'Subscribe'}
             onPress={() => {
+              setFollowLoader(true);
               followBlogger();
             }}
+            isLoading={followLoader}
             buttonContainerStyle={styles.followingButtonStyle}
             buttonTextStyle={styles.followButtonTitleStyle}
           />
@@ -612,6 +620,7 @@ function Profile({route}): React.JSX.Element {
       contentSize.height - paddingToBottom
     );
   };
+  // alert(JSON.stringify(profileInfo))
   return (
     <SafeAreaView
       style={[
@@ -619,7 +628,9 @@ function Profile({route}): React.JSX.Element {
         {backgroundColor: isCelebrity ? COLORS.White : COLORS[100]},
       ]}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      {!!profileInfo && !profileLoader ? (
+      {!profileInfo && !!profileLoader ? (
+        <LoaderView style={{flex: 1}} />
+      ) : (
         <>
           <Header
             title={
@@ -647,8 +658,6 @@ function Profile({route}): React.JSX.Element {
 
           {BlogListView()}
         </>
-      ) : (
-        <LoaderView style={{flex: 1}} />
       )}
 
       {!isCelebrity && isDrawerOpen && (
@@ -667,27 +676,29 @@ function Profile({route}): React.JSX.Element {
         />
       )}
 
-      <TouchableOpacity
-        onPress={goToAddNewPost}
-        style={[styles.buttonContainer]}>
-        <Text
+      {!isCelebrity && (
+        <TouchableOpacity
           onPress={goToAddNewPost}
-          style={{
-            ...styles.addButtonText,
-          }}>
-          Add
-        </Text>
-        <Image
-          source={require('../../assets/img/add_bg.png')}
-          resizeMode="contain"
-          style={{
-            height: pixelRatioLayoutSize(200),
-            width: pixelRatioLayoutSize(120),
-            position: 'absolute',
-            opacity: 0.9,
-          }}
-        />
-      </TouchableOpacity>
+          style={[styles.buttonContainer]}>
+          <Text
+            onPress={goToAddNewPost}
+            style={{
+              ...styles.addButtonText,
+            }}>
+            Add
+          </Text>
+          <Image
+            source={require('../../assets/img/add_bg.png')}
+            resizeMode="contain"
+            style={{
+              height: pixelRatioLayoutSize(200),
+              width: pixelRatioLayoutSize(120),
+              position: 'absolute',
+              opacity: 0.9,
+            }}
+          />
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   );
 }

@@ -123,7 +123,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
     setDrawerItems(array);
   };
   const onClickSubMenu = menuItem => {
-    console.log(menuItem);
+    // console.log(menuItem);
   };
   const DrawerItems = () => {
     return (

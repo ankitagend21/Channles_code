@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useState, useRef, useContext, useEffect} from 'react';
+import React, {useState, useRef, useContext, useEffect, useCallback} from 'react';
 import type {PropsWithChildren} from 'react';
 import {
   Image,
@@ -96,27 +96,47 @@ function AddPost({route}): React.JSX.Element {
       resetState?.();
     }, []),
   );
+  useFocusEffect(
+    useCallback(() => {
+      const backAction = () => {
+        resetState();
+        route.fromProfile
+          ? navigation.navigate('Profile')
+          : navigation.navigate('BottomTabs');
+        return true;
+      };
 
-  useEffect(() => {
-    const backAction = () => {
-      resetState();
-      route.fromProfile
-        ? navigation.navigate('Profile')
-        : navigation.navigate('BottomTabs');
-      return true;
-    };
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        backAction,
+      );
 
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
+      return async () => {
+        await TrackPlayer.reset();
+        backHandler.remove();
+      };
+    }, [navigation, route]),
+  );
+  // useEffect(() => {
+  //   const backAction = () => {
+  //     resetState();
+  //     route.fromProfile
+  //       ? navigation.navigate('Profile')
+  //       : navigation.navigate('BottomTabs');
+  //     return true;
+  //   };
 
-    return async () => {
-      await TrackPlayer.reset();
+  //   const backHandler = BackHandler.addEventListener(
+  //     'hardwareBackPress',
+  //     backAction,
+  //   );
 
-      backHandler.remove();
-    };
-  }, []);
+  //   return async () => {
+  //     await TrackPlayer.reset();
+
+  //     backHandler.remove();
+  //   };
+  // }, []);
   const resetState = () => {
     setRecordTime(0);
     setPostMesage('');
@@ -423,7 +443,7 @@ function AddPost({route}): React.JSX.Element {
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
-  console.log(JSON.stringify(postAudioData), isAudioAdded + ' ' + recordTime);
+  // console.log(JSON.stringify(postAudioData), isAudioAdded + ' ' + recordTime);
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />

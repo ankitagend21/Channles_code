@@ -16,6 +16,7 @@ import {
   Image,
   Animated,
   BackHandler,
+  Alert,
 } from 'react-native';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import {
@@ -41,7 +42,7 @@ import {
   SecondaryFilledButton,
 } from '../../components';
 import {PNG, ProfilePlaceholder} from '../../assets';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {
   BlogContext,
   LoginContext,
@@ -52,7 +53,7 @@ import {
 import {getDeviceUniqueId, setUpdatedBlogItem} from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
-const Home = () => {
+const Home = ({route}) => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
   const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
@@ -81,23 +82,28 @@ const Home = () => {
     getProfileInfo?.();
     setPageNo(1);
     // reloadBlogs(1);
-    const backAction = () => {
-      console.log('back pressed');
-      BackHandler.exitApp();
-      return true;
-    };
 
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
     return async () => {
       await TrackPlayer.reset();
-
-      backHandler.remove();
     };
   }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      console.log('HomeScreen: Adding back handler');
+      const handleBackPress = () => {
+        BackHandler.exitApp();
+        return true;
+      };
+
+      BackHandler.addEventListener('hardwareBackPress', handleBackPress);
+
+      return () => {
+        console.log('HomeScreen: Removing back handler');
+        BackHandler.removeEventListener('hardwareBackPress', handleBackPress);
+      };
+    }, []),
+  );
   useEffect(() => {
     if (refreshBlogsInHome) {
       setPageNo(0);
