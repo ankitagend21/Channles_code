@@ -54,7 +54,8 @@ const styles = StyleSheet.create({
     height: 1,
     width: '100%',
     backgroundColor: COLORS[200],
-    marginTop: pixelRatioLayoutSize(15),
+    marginTop: pixelRatioLayoutSize(11),
+    marginBottom: pixelRatioLayoutSize(15),
   },
   followButtonStyle: {
     height: pixelRatioLayoutSize(29),

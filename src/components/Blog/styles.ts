@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
     justifyContent: 'space-between',
     paddingLeft: pixelRatioLayoutSize(22),
-    paddingTop: pixelRatioLayoutSize(9),
+    marginTop: pixelRatioLayoutSize(9),
     position: 'absolute',
     paddingRight: pixelRatioLayoutSize(24),
     backgroundColor: 'transparent',

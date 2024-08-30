@@ -354,6 +354,10 @@ const Blog = ({
     blogItem?.msg_content_type == IMAGE_TYPE
       ? JSON.parse(blogItem?.msg_content)
       : null;
+  let profile_pic = blogItem?.is_shared
+    ? blogItem?.by_profile_picture_thumbnail_URI
+    : blogItem?.profile_picture_thumbnail_URI;
+
   return (
     <View style={[styles.container, containerStyle]}>
       {blogItem?.msg_content_type == IMAGE_TYPE &&
@@ -442,53 +446,31 @@ const Blog = ({
           <TouchableOpacity
             onPress={navigateToCelebProfile}
             style={styles.profileDetailsSubContainer}>
-            {
-              // blogItem?.by_profile_picture_thumbnail_URI ||
-              blogItem?.profile_picture_thumbnail_URI ? (
-                <FastImage
-                  source={{
-                    uri:
-                      //  blogItem?.by_profile_picture_thumbnail_URI
-                      //   ? blogItem?.by_profile_picture_thumbnail_URI
-                      // :
-                      blogItem?.profile_picture_thumbnail_URI,
-                  }}
-                  resizeMode="cover"
-                  style={styles.profileImageStyle}
-                />
-              ) : (
-                <View
-                  style={[
-                    styles.profileImageStyle,
-                    styles.profileImagePlaceholder,
-                  ]}>
-                  <ProfilePlaceholder
-                    height={pixelRatioLayoutSize(39)}
-                    width={pixelRatioLayoutSize(39)}
-                  />
-                </View>
-              )
-            }
-            <View style={styles.profileNameContainer}>
-              <Text
+            {profile_pic ? (
+              <FastImage
+                source={{
+                  uri: profile_pic,
+                }}
+                resizeMode="cover"
+                style={styles.profileImageStyle}
+              />
+            ) : (
+              <View
                 style={[
-                  styles.name,
-                  {
-                    color:
-                      blogItem.msg_content_type == TEXT_TYPE ||
-                      blogItem.msg_content_type == AUDIO_TYPE
-                        ? COLORS[900]
-                        : COLORS[50],
-                  },
+                  styles.profileImageStyle,
+                  styles.profileImagePlaceholder,
                 ]}>
-                {blogItem?.by_blogger_display_name
-                  ? blogItem?.by_blogger_display_name
-                  : blogItem?.blogger_display_name}
-              </Text>
-              {!!blogItem?.duration && (
+                <ProfilePlaceholder
+                  height={pixelRatioLayoutSize(39)}
+                  width={pixelRatioLayoutSize(39)}
+                />
+              </View>
+            )}
+            <View style={styles.profileNameContainer}>
+              <View style={STYLES.flexRow}>
                 <Text
                   style={[
-                    styles.duration,
+                    styles.name,
                     {
                       color:
                         blogItem.msg_content_type == TEXT_TYPE ||
@@ -497,18 +479,35 @@ const Blog = ({
                           : COLORS[50],
                     },
                   ]}>
-                  {blogItem.msg_content_type != TEXT_TYPE
-                    ? `${convertSecondsToMinutes(blogItem?.duration)} Mins`
-                    : ''}
+                  {blogItem?.by_blogger_display_name
+                    ? blogItem?.by_blogger_display_name
+                    : blogItem?.blogger_display_name}
                 </Text>
-              )}
+                {blogItem?.is_shared && (
+                  <View style={styles.repostedLabelContainer}>
+                    <Text style={styles.repostedLabel}>Reposted</Text>
+                  </View>
+                )}
+              </View>
+              {blogItem.msg_content_type != TEXT_TYPE &&
+                blogItem.msg_content_type != IMAGE_TYPE &&
+                !!blogItem?.duration && (
+                  <Text
+                    style={[
+                      styles.duration,
+                      {
+                        color:
+                          blogItem.msg_content_type == TEXT_TYPE ||
+                          blogItem.msg_content_type == AUDIO_TYPE
+                            ? COLORS[900]
+                            : COLORS[50],
+                      },
+                    ]}>
+                    {`${convertSecondsToMinutes(blogItem?.duration)} Mins`}
+                  </Text>
+                )}
             </View>
           </TouchableOpacity>
-          {blogItem?.is_shared && (
-            <View style={styles.repostedLabelContainer}>
-              <Text style={styles.repostedLabel}>Reposted</Text>
-            </View>
-          )}
         </View>
         <Menu
           icons={

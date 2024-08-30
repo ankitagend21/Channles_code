@@ -70,7 +70,7 @@ function Profile({route}): React.JSX.Element {
     celebProfileData,
     profileData,
   } = useContext(UserContext);
-  const {resetBlogs, fetchBlogs, updatedBlog, updateBlog} =
+  const {resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog} =
     useContext(BlogContext);
   const {iv_user_id, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
@@ -115,7 +115,7 @@ function Profile({route}): React.JSX.Element {
   const [beforeBlogId, setBeforeBlogId] = useState('');
   const [blogs, setBlogs] = useState([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [profileLoader, setProfileLoader] = useState(false);
+  const [profileLoader, setProfileLoader] = useState(true);
   const [blogLoader, setBlogLoader] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
@@ -123,6 +123,23 @@ function Profile({route}): React.JSX.Element {
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   useEffect(() => {
+    if (refreshBlogsInHome) {
+      setBlogs([]);
+      setPageNo(0);
+      setBlogLoader(true);
+      setTimeout(() => {
+        setPageNo(1);
+      }, 300);
+    }
+  }, [refreshBlogsInHome]);
+
+  useEffect(() => {
+    setBlogLoader(true);
+    resetBlogs?.();
+    setBlogs([]);
+    // setUserId(iv_user_id);
+    getProfile();
+    setPageNo(1);
     const backAction = () => {
       isCelebrity ? goBack() : navigation.navigate('Home'); //BackHandler.exitApp();
       return true;
@@ -134,14 +151,6 @@ function Profile({route}): React.JSX.Element {
     );
 
     return () => backHandler.remove();
-  }, []);
-
-  useEffect(() => {
-    setBlogLoader(true);
-    resetBlogs?.();
-    setBlogs([]);
-    // setUserId(iv_user_id);
-    getProfile();
   }, []);
   useEffect(() => {
     if (updatedBlog) {
@@ -196,7 +205,8 @@ function Profile({route}): React.JSX.Element {
       console.log(JSON.stringify(error));
     }
   };
-  const getBlogs = async (page: number = pageNo, type?: string) => {
+  const getBlogs = async (page: number = pageNo) => {
+    let order_type = tabItems.find(item => item.isSelected)?.order_type;
     setBlogLoader(true);
     fetchBlogs?.({
       before_blog_id:
@@ -207,7 +217,7 @@ function Profile({route}): React.JSX.Element {
           : bloggerId,
       fetch_self: bloggerId == iv_user_id || profileInfo.user_id == iv_user_id,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
-      dt_sort_order: !!type ? type : undefined,
+      dt_sort_order: !!order_type ? order_type : undefined,
       page_no: page,
       fetch_profile_posted: !!bloggerId
         ? bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
@@ -233,12 +243,12 @@ function Profile({route}): React.JSX.Element {
     navigation.goBack();
   };
   const profileSuccessCallback = res => {
-    console.log('usesffect_profileData' + res.user_id);
-    setBlogLoader(true);
+    console.log('usesffect_profileData' + res.user_id, pageNo);
     setProfileInfo(res);
     setProfileLoader(false);
     setFollowLoader(false);
-    blogs?.length == 0 && setPageNo(1);
+
+    // (pageNo == 0 || pageNo == 1) && setPageNo(1);
   };
 
   const goToAddNewPost = () => {
@@ -248,11 +258,16 @@ function Profile({route}): React.JSX.Element {
     });
   };
   const handleRefresh = () => {
+    setBlogs([]);
+    setBlogLoader(true);
+    setPageNo(0);
     setRefreshing(true);
     setBeforeBlogId('');
-    // setPageNo(1);
-    getProfile();
-    setRefreshing(false);
+    setTimeout(() => {
+      getProfile();
+      setPageNo(1);
+      setRefreshing(false);
+    }, 300);
   };
   const onViewableItemsChanged = useRef(({viewableItems}) => {
     if (viewableItems.length > 0) {
@@ -291,6 +306,7 @@ function Profile({route}): React.JSX.Element {
   };
   const setTabSelected = (index: string) => {
     setBlogs([]);
+    setPageNo(0);
     setBlogLoader(true);
     let tabs = [...tabItems];
     tabs.map(item => {
@@ -298,14 +314,17 @@ function Profile({route}): React.JSX.Element {
     });
     tabs[index].isSelected = true;
     setTabItems(tabs);
-    setPageNo(1);
-    getBlogs(1, tabs[index].order_type);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 300);
   };
   useEffect(() => {
     if (pageNo > 0) {
       getBlogs?.(pageNo);
+    } else {
+      setBlogs([]);
     }
-  }, [pageNo, profileInfo]);
+  }, [pageNo]);
 
   const renderTabItems = ({item, index}) => {
     return profileInfo?.user_id == iv_user_id ? (
@@ -423,7 +442,10 @@ function Profile({route}): React.JSX.Element {
           data={blogs}
           overScrollMode="never"
           onEndReached={
-            isNoMoreRecord != null && (!isNoMoreRecord ? handleLoadMore : null)
+            blogs?.length > 0 &&
+            pageNo > 0 &&
+            isNoMoreRecord != null &&
+            (!isNoMoreRecord ? handleLoadMore : null)
           }
           onEndReachedThreshold={2.5}
           refreshing={refreshing}
@@ -620,7 +642,6 @@ function Profile({route}): React.JSX.Element {
       contentSize.height - paddingToBottom
     );
   };
-  // alert(JSON.stringify(profileInfo))
   return (
     <SafeAreaView
       style={[

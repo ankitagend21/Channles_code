@@ -91,8 +91,8 @@ const styles = StyleSheet.create({
     height: 1,
     width: '100%',
     backgroundColor: COLORS[200],
-    marginTop: pixelRatioLayoutSize(15),
-    // marginBottom: pixelRatioLayoutSize(11),
+    marginTop: pixelRatioLayoutSize(11),
+    marginBottom: pixelRatioLayoutSize(6),
   },
   sectionTitle: {
     fontSize: 24,
