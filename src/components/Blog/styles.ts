@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
   mainContainer: {
     justifyContent: 'flex-start',
     alignItems: 'center',
-     flex: 1,
+    flex: 1,
   },
   repostedLabelContainer: {
     paddingHorizontal: pixelRatioLayoutSize(11),
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   },
   muteIconStyle: {
     position: 'absolute',
-    bottom: pixelRatioLayoutSize(20),
+    top: SIZES.width - 50,
     right: pixelRatioLayoutSize(32),
   },
   optonsIconStyle: {

@@ -90,6 +90,7 @@ const Blog = ({
     callback: () => {},
   });
 
+  const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
   const [appModalMessage, setAppModalMessage] = useState('');
   const [isMuted, setIsMuted] = useState(true);
@@ -320,7 +321,7 @@ const Blog = ({
     await setPlayingBlog?.();
     await TrackPlayer.reset();
     try {
-      let duraiton = await TrackPlayer.getDuration();
+      let duration = await TrackPlayer.getDuration();
       let track = {
         id: blogItem?.msg_id,
         url: blogItem?.msg_content,
@@ -335,7 +336,7 @@ const Blog = ({
     await setPlayingBlog?.(true);
     await TrackPlayer.reset();
     try {
-      let duraiton = await TrackPlayer.getDuration();
+      let duration = await TrackPlayer.getDuration();
       let track = {
         id: blogItem?.recent_commenter_blogger_id,
         url: blogItem?.recent_comment_audio,
@@ -357,7 +358,8 @@ const Blog = ({
   let profile_pic = blogItem?.is_shared
     ? blogItem?.by_profile_picture_thumbnail_URI
     : blogItem?.profile_picture_thumbnail_URI;
-
+  let progressInMinutes = convertSecondsToMinutes(progress);
+  let durationInMinutes = convertSecondsToMinutes(blogItem?.duration);
   return (
     <View style={[styles.container, containerStyle]}>
       {blogItem?.msg_content_type == IMAGE_TYPE &&
@@ -393,6 +395,9 @@ const Blog = ({
             resizeMode="cover"
             style={styles.imageStyle}
             // controls={true}
+            onProgress={e => {
+              setProgress(Math.floor(e.currentTime));
+            }}
           />
         ) : (
           <BlurImageLoader
@@ -503,7 +508,11 @@ const Blog = ({
                             : COLORS[50],
                       },
                     ]}>
-                    {`${convertSecondsToMinutes(blogItem?.duration)} Mins`}
+                    {`${
+                      progress > 0 && progressInMinutes <= durationInMinutes
+                        ? progressInMinutes + '/'
+                        : ''
+                    }${durationInMinutes} Mins`}
                   </Text>
                 )}
             </View>
@@ -526,14 +535,11 @@ const Blog = ({
 
       {blogItem?.msg_content_type == VIDEO_TYPE && (
         <TouchableOpacity
+          style={styles.muteIconStyle}
           onPress={() => {
             setUnMutedIndex(unMutedIndex === blogIndex ? null : blogIndex);
           }}>
-          {unMutedIndex == blogIndex ? (
-            <UnMute style={styles.muteIconStyle} />
-          ) : (
-            <Mute style={styles.muteIconStyle} />
-          )}
+          {unMutedIndex == blogIndex ? <UnMute /> : <Mute />}
         </TouchableOpacity>
       )}
       <View style={[STYLES.flexRow, styles.likesContainer]}>
