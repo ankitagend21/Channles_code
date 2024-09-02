@@ -29,6 +29,7 @@ import {
   Platform,
   BackHandler,
   Alert,
+  Linking,
 } from 'react-native';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
@@ -427,32 +428,77 @@ function AddPost({route}): React.JSX.Element {
 
   const checkGalleryPermission = async () => {
     try {
-      const result = await check(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE);
-      if (result === RESULTS.DENIED) {
-        const requestResult = await request(
-          PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
-        );
-        if (requestResult === RESULTS.GRANTED) {
-          console.log('Gallery permission granted');
+      let permission;
+
+      if (Platform.OS === 'android') {
+        // Use WRITE_EXTERNAL_STORAGE for general storage access
+        permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+
+        // For Android 13+, use READ_MEDIA_IMAGES/VIDEO/AUDIO or MANAGE_EXTERNAL_STORAGE as needed
+        if (Platform.Version >= 33) {
+          permission = PERMISSIONS.ANDROID.READ_MEDIA_IMAGES; // Example, use the one you need
+        }
+      }
+
+      const status = await check(permission);
+
+      if (status === RESULTS.DENIED) {
+        const result = await request(permission);
+        if (result === RESULTS.GRANTED) {
+          console.log('Storage permission granted');
           onClickGallery();
+        } else if (result === RESULTS.BLOCKED) {
+          console.log(
+            'Storage permission is denied and not requestable anymore',
+          );
+          Alert.alert(
+            'Permission Required',
+            'Storage access is required for this feature. Please enable it in the app settings.',
+            [
+              {
+                text: 'Open Settings',
+                onPress: () => Linking.openSettings(),
+              },
+              {text: 'Cancel', style: 'cancel'},
+            ],
+          );
         } else {
-          console.log('Gallery permission denied');
+          console.log('Storage permission denied');
           Alert.alert(
             'Gallery Access Denied',
             'It looks like you have denied access to your gallery. To select photos or videos, please enable gallery permissions in your device settings.',
-            [{text: 'OK'}],
+            [
+              {
+                text: 'Open Settings',
+                onPress: () => Linking.openSettings(),
+              },
+              {text: 'Cancel', style: 'cancel'},
+            ],
             {cancelable: false},
           );
         }
-      } else if (result === RESULTS.GRANTED) {
-        console.log('Camera permission granted');
+      } else if (status === RESULTS.GRANTED) {
+        console.log('Storage permission already granted');
         onClickGallery();
+      } else if (status === RESULTS.BLOCKED) {
+        console.log('Storage permission is denied and not requestable anymore');
+        Alert.alert(
+          'Permission Required',
+          'Storage access is required for this feature. Please enable it in the app settings.',
+          [
+            {
+              text: 'Open Settings',
+              onPress: () => Linking.openSettings(),
+            },
+            {text: 'Cancel', style: 'cancel'},
+          ],
+        );
       }
-    } catch (error) {
-      console.error('Error checking or requesting gallery permission:', error);
+    } catch (err) {
+      console.warn(err);
     }
   };
-
+  
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
