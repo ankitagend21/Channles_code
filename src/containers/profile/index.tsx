@@ -59,6 +59,8 @@ import {
   UNFOLLOW,
   PENDING,
   ASCENDING,
+  CELEBRITY_USER_TYPE,
+  GENERAL_USER_TYPE,
 } from '../../../utils/constants.json';
 import {reFormatNumberToShort, setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
@@ -504,8 +506,27 @@ function Profile({route}): React.JSX.Element {
             width={pixelRatioLayoutSize(102)}
           />
         )}
-
-        <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
+        <View
+          style={[
+            STYLES.flexRow,
+            {
+              marginHorizontal: pixelRatioLayoutSize(28),
+              marginBottom: pixelRatioLayoutSize(5),
+            },
+          ]}>
+          <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
+          {profileInfo.blogger_type == CELEBRITY_USER_TYPE && (
+            <Image
+              source={PNG.VerifyIcon}
+              style={{
+                height: 18,
+                width: 18,
+                marginLeft: pixelRatioLayoutSize(4),
+              }}
+              resizeMode="contain"
+            />
+          )}
+        </View>
         <Text style={styles.desc1}>
           {profileInfo?.about_me ?? 'About - Not Provided'}
         </Text>
@@ -559,7 +580,27 @@ function Profile({route}): React.JSX.Element {
             />
           )}
         </View>
-        <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+        <View
+          style={[
+            STYLES.flexRow,
+            {
+              marginHorizontal: pixelRatioLayoutSize(0),
+              marginBottom: pixelRatioLayoutSize(5),
+            },
+          ]}>
+          <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+          {profileInfo.blogger_type == CELEBRITY_USER_TYPE && (
+            <Image
+              source={PNG.VerifyIcon}
+              style={{
+                height: 18,
+                width: 18,
+                marginLeft: pixelRatioLayoutSize(4),
+              }}
+              resizeMode="contain"
+            />
+          )}
+        </View>
         {!!profileInfo?.about_me && (
           <Text style={styles.desc2}>
             {profileInfo?.about_me ?? 'About - Not Provided'}
@@ -592,9 +633,7 @@ function Profile({route}): React.JSX.Element {
         <View style={styles.profileDetailsContainer2}>
           <View style={styles.itemContainer}>
             <Text style={styles.title}>
-              {profileInfo?.blog_post_cnt
-                ? reFormatNumberToShort(profileInfo?.blog_post_cnt)
-                : 0}
+              {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
             <Text style={styles.value}>Post</Text>
           </View>
@@ -655,9 +694,10 @@ function Profile({route}): React.JSX.Element {
         <>
           <Header
             title={
-              isCelebrity && profileInfo?.user_id != iv_user_id
-                ? 'Celebrity Profile'
-                : 'Profile'
+              'Profile'
+              // isCelebrity && profileInfo?.user_id != iv_user_id
+              //   ? 'Celebrity Profile'
+              //   : 'Profile'
             }
             isTitleCenterAligned={true}
             isLeftIconEnabled={true}

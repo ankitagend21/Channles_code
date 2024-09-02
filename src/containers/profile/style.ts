@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
   },
   menuButton: {
     ...STYLES.alignCenterBoth,
-    width: SIZES.width * 0.3,
+    width: SIZES.width * 0.31,
   },
   blogContainerStyle: {marginTop: 0},
   verticalDivider: {
@@ -126,7 +126,8 @@ const styles = StyleSheet.create({
   },
   menuContainer: {
     marginHorizontal: pixelRatioLayoutSize(15),
-    marginVertical: pixelRatioLayoutSize(18),
+    marginBottom: pixelRatioLayoutSize(18),
+    // marginTop: pixelRatioLayoutSize(18),
   },
   emptyViewcontainer: {
     ...STYLES.alignCenterBoth,
@@ -142,14 +143,10 @@ const styles = StyleSheet.create({
   userName: {
     ...FONTS.Poppins_500_16,
     color: COLORS[900],
-    marginHorizontal: pixelRatioLayoutSize(28),
-    marginBottom: pixelRatioLayoutSize(5),
   },
   userName2: {
     ...FONTS.Poppins_500_16,
     color: COLORS[900],
-    marginHorizontal: pixelRatioLayoutSize(0),
-    marginBottom: pixelRatioLayoutSize(5),
   },
   emptyViewTitle: {
     ...FONTS.Poppins_500_18,

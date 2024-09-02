@@ -75,6 +75,7 @@ export const PNG = {
   Unmute: require('../assets/icons/blog/unmute.png'),
   AddBG: require('../assets/img/add_bg.png'),
   ProfilePlaceholder: require('../assets/img/profile_placeholder.png'),
+  VerifyIcon: require('../assets/icons/profile/verify.png'),
 };
 
 export const Animation = {
