@@ -401,7 +401,13 @@ function Profile({route}): React.JSX.Element {
         horizontal
         data={tabItems}
         renderItem={renderTabItems}
-        style={styles.menuContainer}
+        style={[
+          styles.menuContainer,
+          {
+            marginTop:
+              profileInfo.user_id == iv_user_id ? pixelRatioLayoutSize(18) : 0,
+          },
+        ]}
       />
     );
   };

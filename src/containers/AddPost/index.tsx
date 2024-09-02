@@ -5,7 +5,13 @@
  * @format
  */
 
-import React, {useState, useRef, useContext, useEffect, useCallback} from 'react';
+import React, {
+  useState,
+  useRef,
+  useContext,
+  useEffect,
+  useCallback,
+} from 'react';
 import type {PropsWithChildren} from 'react';
 import {
   Image,
@@ -248,8 +254,11 @@ function AddPost({route}): React.JSX.Element {
     }).then(result => {
       console.log('selected image-->', result);
       const fileSize = result?.assets[0].fileSize;
+      const duration = result?.assets[0].duration;
       if (fileSize >= 20000000) {
         alert(`Please select a media of size less than 20 MB `);
+      } else if (duration > 300) {
+        alert(`Please select a media of duration less than 5 minutes `);
       } else processImage(result);
     });
   };
@@ -261,8 +270,11 @@ function AddPost({route}): React.JSX.Element {
       videoQuality: 'high',
     }).then(result => {
       const fileSize = result?.assets[0].fileSize;
+      const duration = result?.assets[0].duration;
       if (fileSize >= 20000000) {
         alert(`Please select a media of size less than 20 MB `);
+      } else if (duration > 300) {
+        alert(`Please select a media of duration less than 5 minutes `);
       } else processImage(result);
     });
   };
@@ -302,6 +314,7 @@ function AddPost({route}): React.JSX.Element {
       let data = {
         uri: fileUri,
         type: type,
+        duration: response.assets[0].duration,
         fileName: fileName,
       };
       console.log('data-->', data);

@@ -13,6 +13,7 @@ import {
   SafeAreaView,
   ScrollView,
   StatusBar,
+  Platform,
   StyleSheet,
   Text,
   useColorScheme,
@@ -39,6 +40,7 @@ import {PNG} from '../../assets';
 import {phoneValadation} from '../../../utils/validation';
 import {useNavigation} from '@react-navigation/native';
 import {LoginContext} from '../../../contexts';
+import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -143,16 +145,7 @@ function Login(): React.JSX.Element {
     setIsloading(true);
     signIn(data);
   };
-  async function requestUserPermission() {
-    const authStatus = await messaging().requestPermission();
-    const enabled =
-      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-    if (enabled) {
-      console.log('Authorization status:', authStatus);
-    }
-  }
   const getToken = async () => {
     try {
       await messaging().registerDeviceForRemoteMessages();
@@ -163,8 +156,60 @@ function Login(): React.JSX.Element {
       console.log(error);
     }
   };
+  const requestUserPermission = async () => {
+    const authStatus = await messaging().requestPermission();
+    const enabled =
+      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+    if (enabled) {
+      console.log('Authorization status:', authStatus);
+    } else {
+      console.log('Notification permission denied');
+    }
+  };
+  const requestNotificationPermission = async () => {
+    let permission;
+
+    // Determine the permission type based on the platform
+    if (Platform.OS === 'ios') {
+      permission = PERMISSIONS.IOS.NOTIFICATIONS;
+    } else if (Platform.OS === 'android') {
+      permission = PERMISSIONS.ANDROID.POST_NOTIFICATIONS;
+    }
+
+    // Check the current status of the permission
+    const status = await check(permission);
+
+    // Handle different permission statuses
+    switch (status) {
+      case RESULTS.UNAVAILABLE:
+        console.log(
+          'This feature is not available (on this device / in this context)',
+        );
+        break;
+      case RESULTS.DENIED:
+        console.log(
+          'The permission has not been requested / is denied but requestable',
+        );
+        const result = await request(permission);
+        if (result === RESULTS.GRANTED) {
+          console.log('Notification permission granted');
+          await requestUserPermission();
+        } else {
+          console.log('Notification permission denied');
+        }
+        break;
+      case RESULTS.GRANTED:
+        console.log('The permission is granted');
+        await requestUserPermission();
+        break;
+      case RESULTS.BLOCKED:
+        console.log('The permission is denied and not requestable anymore');
+        break;
+    }
+  };
   const otpSuccessCallback = async res => {
-    await requestUserPermission();
     const token = await getToken();
     await setUserData({
       user_secure_key: res.user_secure_key,
@@ -186,6 +231,7 @@ function Login(): React.JSX.Element {
       iv_user_id: res.iv_user_id,
       iv_user_device_id: res.iv_user_device_id,
     });
+    await requestNotificationPermission();
     navigation.navigate('Main');
   };
   const onCloseModal = () => {

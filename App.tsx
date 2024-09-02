@@ -10,7 +10,6 @@ import {CreateBlogProvider} from './contexts/CreateBlogContext';
 import {PaperProvider} from 'react-native-paper';
 import {NetworkProvider} from './contexts/NetworkContext';
 import TrackPlayer from 'react-native-track-player';
-
 const App: React.FC = () => {
   React.useEffect(() => {
     setupAudioPlayer();
