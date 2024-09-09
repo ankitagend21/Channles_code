@@ -38,7 +38,7 @@ const Accounts = ({route}) => {
     getProfileInfo,
   } = useContext(UserContext);
   const {iv_user_id} = useContext(LoginContext);
-  const {title, bloggerId} = route?.params;
+  const {title, bloggerId, bloggerName} = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(true);
   const [followLoading, setFollowLoading] = useState(false);
   const [selectedBlogger, setSelectedBlogger] = useState(null);
@@ -110,8 +110,12 @@ const Accounts = ({route}) => {
         <FollowerPlaceholder />
         <Text style={styles.emptyViewTitle}>
           {title?.toLowerCase() == 'followers'
-            ? "You'll see all the people who follow you here"
-            : "Once you follow people, you'll see them here"}
+            ? bloggerId == iv_user_id
+              ? "You'll see all the people who follow you here"
+              : `${bloggerName} doesn’t have any followers yet`
+            : bloggerId == iv_user_id
+            ? "Once you follow people, you'll see them here"
+            : `When ${bloggerName} follow people, you’ll see them here`}
         </Text>
       </View>
     );

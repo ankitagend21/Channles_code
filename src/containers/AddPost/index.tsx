@@ -41,6 +41,7 @@ import {
   FONTS,
   pixelRatioLayoutSize,
   scale,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
@@ -54,6 +55,10 @@ import {
   Wave,
   Trash,
   AddPlaceholder,
+  Gallery,
+  Camera1,
+  Gallery1,
+  Microphone1,
 } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import {
@@ -62,6 +67,8 @@ import {
   AppLoader,
   AudioRecordModal,
   MediaPickerModal,
+  PrimaryButton,
+  SecondaryFilledButton,
 } from '../../components';
 import {BlogContext, CreateBlogContext, LoginContext} from '../../../contexts';
 import {
@@ -498,7 +505,7 @@ function AddPost({route}): React.JSX.Element {
       console.warn(err);
     }
   };
-  
+
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
@@ -509,10 +516,10 @@ function AddPost({route}): React.JSX.Element {
       <Header
         title={'New Post'}
         isTitleCenterAligned={false}
-        primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
+        primaryButtonTitle={''}
+        // primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
         primaryButtonPress={() => {
-          !isLoading ? onPost() : null;
-          // navigation.navigate('BottomTabs');
+          // !isLoading ? onPost() : null;
         }}
         disablePrimaryButton={
           !(isImageAdded || isVideoAdded || isAudioAdded || !!postMesage)
@@ -525,7 +532,7 @@ function AddPost({route}): React.JSX.Element {
           navigation.navigate('BottomTabs');
         }}
       />
-      {!isLoading ? (
+      {
         <KeyboardAvoidingView style={{flex: 1}}>
           <ScrollView
             ref={scrollRef}
@@ -533,99 +540,109 @@ function AddPost({route}): React.JSX.Element {
             scrollEnabled
             overScrollMode="never"
             keyboardShouldPersistTaps="handled">
-            <View>
-              <View style={styles.mediaCaptionContainer}>
-                <Text onPress={focusInput} style={styles.captionStyle}>
-                  {postMesage !== '' ? postMesage : 'Type here....'}
-                </Text>
-              </View>
-              {!(isAudioAdded && !!postAudioData) && (
-                <View style={styles.mediaContainer}>
-                  {isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
-                    <Image
-                      source={{uri: postImageUrl}}
-                      style={styles.imageContainer}
-                      resizeMode="cover"
-                    />
-                  ) : isVideoAdded && !!postVideoUrl && postVideoUrl !== '' ? (
-                    <Video
-                      paused={true}
-                      source={{
-                        uri: postVideoUrl,
-                      }}
-                      // muted={isMuted}
-                      resizeMode="cover"
-                      style={styles.imageContainer}
-                      controls={true}
-                    />
-                  ) : (
-                    <AddPlaceholder style={styles.addPlaceholder} />
-                  )}
-                </View>
-              )}
-              {/* <View style={styles.mediaListContainer}>
-              <TouchableOpacity onPress={onClickCamera} style={styles.cameraButton}>
-                <Camera height={24} width={25} />
-              </TouchableOpacity>
-            </View> */}
-            </View>
-          </ScrollView>
-          {isAudioAdded && !!postAudioData && (
-            <View style={styles.playerContainer}>
-              <AudioPlayer
-                type={'comment'}
-                item={{
-                  id: postAudioData.fileName,
-                  url: postAudioData.uri,
-                  title: postAudioData.fileName,
+            <View style={styles.mediaCaptionContainer}>
+              <TextInput
+                value={postMesage}
+                multiline
+                ref={inputRef}
+                textAlignVertical="top"
+                onChangeText={setPostMesage}
+                style={{
+                  ...styles.captionStyle,
                 }}
-                key={postAudioData.fileName}
-                onStartTrack={startTrack}
-                onPauseTrack={pauseTrack}
+                placeholder="Type here...."
+                placeholderTextColor={COLORS[400]}
               />
             </View>
-          )}
-          <View style={styles.textInputContainer}>
-            <TouchableOpacity
-              style={styles.menuAnchorContainer}
-              onPress={() => {
-                setPickerModal(true);
-              }}>
-              <AddPlus />
-            </TouchableOpacity>
-            {/* <PostMenu
-              openCamera={onClickCamera}
-              openGallery={onClickGallery}
-              openVideo={onClickVideo}
-            /> */}
-            <TextInput
-              value={postMesage}
-              multiline
-              ref={inputRef}
-              textAlignVertical="center"
-              onChangeText={setPostMesage}
-              style={{
-                ...styles.captionStyle,
-                marginLeft: pixelRatioLayoutSize(10),
+            {((!isAudioAdded && !isImageAdded && !isVideoAdded) ||
+              !!recordModalVisible) && (
+              <View style={styles.mediaPickerContainer}>
+                <TouchableOpacity
+                  onPress={checkCameraPermission}
+                  style={styles.buttonContainer}>
+                  <Camera1 />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={checkGalleryPermission}
+                  style={styles.buttonContainer}>
+                  <Gallery1 />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    setRecordModalVisible(true);
+                  }}
+                  style={styles.buttonContainer}>
+                  <Microphone1 />
+                </TouchableOpacity>
+              </View>
+            )}
+
+            {!(isAudioAdded && !!postAudioData)
+              ? (isImageAdded || isVideoAdded) && (
+                  <View style={styles.mediaContainer}>
+                    {
+                      isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
+                        <Image
+                          source={{uri: postImageUrl}}
+                          style={styles.imageContainer}
+                          resizeMode="cover"
+                        />
+                      ) : isVideoAdded &&
+                        !!postVideoUrl &&
+                        postVideoUrl !== '' ? (
+                        <Video
+                          paused={true}
+                          source={{
+                            uri: postVideoUrl,
+                          }}
+                          // muted={isMuted}
+                          resizeMode="cover"
+                          style={styles.imageContainer}
+                          controls={true}
+                        />
+                      ) : null
+                      // <AddPlaceholder style={styles.addPlaceholder} />
+                    }
+                  </View>
+                )
+              : !recordModalVisible && (
+                  <View style={styles.playerContainer}>
+                    <AudioPlayer
+                      type={'comment'}
+                      item={{
+                        id: postAudioData.fileName,
+                        url: postAudioData.uri,
+                        title: postAudioData.fileName,
+                      }}
+                      key={postAudioData.fileName}
+                      onStartTrack={startTrack}
+                      onPauseTrack={pauseTrack}
+                    />
+                  </View>
+                )}
+
+            <SecondaryFilledButton
+              disabled={
+                isLoading ||
+                !(isImageAdded || isVideoAdded || isAudioAdded || !!postMesage)
+              }
+              isLoading={isLoading}
+              title={isLoading ? 'Posting...' : 'Post'}
+              onPress={onPost}
+              buttonContainerStyle={{
+                backgroundColor: COLORS.KPrimary,
+                width: SIZES.width - 104,
+                height: pixelRatioLayoutSize(42),
+                marginTop: pixelRatioLayoutSize(47),
+                borderRadius: 18,
               }}
-              placeholder="Add a text"
-              placeholderTextColor={COLORS[700]}
-              // onFocus={focusInput}
+              buttonTextStyle={{
+                ...FONTS.Inter_600_16,
+              }}
             />
-            <TouchableOpacity
-              onPress={() => setRecordModalVisible(true)}
-              style={{padding: 5, paddingRight: 0}}>
-              <Microphone
-                height={pixelRatioLayoutSize(26)}
-                width={pixelRatioLayoutSize(20)}
-                color={COLORS.KPrimary}
-              />
-            </TouchableOpacity>
-          </View>
+          </ScrollView>
         </KeyboardAvoidingView>
-      ) : (
-        <LoaderView style={{flex: 1}} />
-      )}
+      }
       <AudioRecordModal
         recordModalVisible={recordModalVisible}
         onCloseModal={onCloseModal}

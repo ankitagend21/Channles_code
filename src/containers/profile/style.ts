@@ -42,20 +42,21 @@ const styles = StyleSheet.create({
   },
   menuButton: {
     ...STYLES.alignCenterBoth,
-    width: SIZES.width * 0.31,
   },
-  blogContainerStyle: {marginTop: 0},
+  blogContainerStyle: {marginTop: 0, marginHorizontal: 12},
   verticalDivider: {
     height: '100%',
     width: 1,
     backgroundColor: COLORS[300],
   },
   divider: {
-    height: 1,
+    height: 6,
     width: '100%',
-    backgroundColor: COLORS[200],
+    backgroundColor: COLORS.KPrimary,
+    opacity: 0.07,
+    // backgroundColor: COLORS[200],
     marginTop: pixelRatioLayoutSize(11),
-    marginBottom: pixelRatioLayoutSize(15),
+    marginBottom: pixelRatioLayoutSize(6),
   },
   followButtonStyle: {
     height: pixelRatioLayoutSize(29),
@@ -125,7 +126,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(18),
   },
   menuContainer: {
-    marginHorizontal: pixelRatioLayoutSize(15),
     marginBottom: pixelRatioLayoutSize(18),
     // marginTop: pixelRatioLayoutSize(18),
   },
@@ -176,13 +176,14 @@ const styles = StyleSheet.create({
   profileDetailsContainer2: {
     ...STYLES.flexRow,
     justifyContent: 'space-between',
-    width: '100%',
+    width: SIZES.width - 30,
     marginBottom: pixelRatioLayoutSize(16),
     marginTop: pixelRatioLayoutSize(20),
     paddingTop: pixelRatioLayoutSize(18),
     paddingBottom: pixelRatioLayoutSize(12),
     backgroundColor: COLORS[50],
     borderRadius: 18,
+    alignSelf: 'center',
   },
   desc2: {
     ...FONTS.Poppins_300_10,
@@ -198,10 +199,11 @@ const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(15),
   },
   profileCotaniner2: {
-    marginHorizontal: pixelRatioLayoutSize(7),
+    // marginHorizontal: pixelRatioLayoutSize(7),
     backgroundColor: COLORS.White,
     marginTop: pixelRatioLayoutSize(19),
-    paddingHorizontal: pixelRatioLayoutSize(16),
+
+    // paddingHorizontal: pixelRatioLayoutSize(16),
   },
   profileCotaniner1: {
     ...STYLES.alignCenterBoth,
@@ -235,10 +237,13 @@ const styles = StyleSheet.create({
   },
   subContainer2: {
     width: '100%',
-    backgroundColor: COLORS[100],
+    backgroundColor: COLORS.White,
+    // marginHorizontal: 6,
   },
   blogListViewContainer: {
     backgroundColor: COLORS.White,
+    marginHorizontal: pixelRatioLayoutSize(12),
+    marginBottom: pixelRatioLayoutSize(12),
   },
   subContainer3: {
     width: '100%',

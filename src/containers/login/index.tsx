@@ -275,8 +275,8 @@ function Login(): React.JSX.Element {
     setModalData({
       isVisible: true,
       message:
-        res == 'attempt_limit_reached'
-          ? 'Your OTP attempt limit has been reached.'
+        res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
+          ? "You have reached today's maximum limit."
           : res,
     });
   };
@@ -328,9 +328,7 @@ function Login(): React.JSX.Element {
               </Text>
             </Text>
           ) : (
-            <Text style={styles.signInDesc}>
-              We will send an OTP for verification
-            </Text>
+            <Text style={styles.signInDesc}></Text>
           )}
           <View style={styles.inputFieldsContainer}>
             {!!isOTPSent ? (
@@ -379,7 +377,7 @@ function Login(): React.JSX.Element {
           isLoading={isLoading}
           disabled={isButtonDisabled}
           onPress={isOTPSent ? verifyOTP : checkValidation}
-          title={!isOTPSent ? 'Send OTP' : 'Verify OTP'}
+          title={!isOTPSent ? 'Get OTP' : 'Verify OTP'}
           buttonContainerStyle={{
             backgroundColor: isButtonDisabled ? COLORS[300] : COLORS.KPrimary,
             width: pixelRatioLayoutSize(256),

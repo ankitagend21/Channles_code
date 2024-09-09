@@ -22,8 +22,7 @@ export const styles = StyleSheet.create({
   subContainer: {
     flex: 1,
     paddingTop: pixelRatioLayoutSize(22),
-    paddingLeft: pixelRatioLayoutSize(7),
-    paddingRight: pixelRatioLayoutSize(22),
+    paddingHorizontal: pixelRatioLayoutSize(20),
   },
 
   contentContainer: {

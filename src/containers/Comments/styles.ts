@@ -9,6 +9,7 @@ import {
 export const styles = StyleSheet.create({
   playerContainer: {
     ...STYLES.flexRow,
+    flex: 1,
     marginTop: -pixelRatioLayoutSize(14),
     marginRight: pixelRatioLayoutSize(8),
   },
@@ -162,6 +163,8 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     height: pixelRatioLayoutSize(55),
     width: pixelRatioLayoutSize(50),
+    alignSelf: 'flex-end',
+    elevation: 2,
   },
   inputContainer: {
     ...STYLES.flexRow,

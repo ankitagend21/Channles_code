@@ -70,6 +70,7 @@ const Home = ({route}) => {
   const [followLoader, setFollowLoader] = useState(false);
   const [selectedUser, setSelecteUSer] = useState(null);
   const [moreCatList, setMoreCatList] = useState([]);
+  const [isScrolling, setScrolling] = useState(false);
 
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -326,6 +327,11 @@ const Home = ({route}) => {
       <View style={styles.followListContainer}>
         <Text style={styles.followLabel}>Subscribe</Text>
         <FlatList
+          onScroll={() => {
+            setScrolling(true);
+          }}
+          onMomentumScrollEnd={() => setScrolling(false)}
+          scrollEventThrottle={20}
           keyboardShouldPersistTaps="always"
           data={moreCatList}
           keyExtractor={keyExtractor}
@@ -389,6 +395,11 @@ const Home = ({route}) => {
         />
       </View> */}
       <FlatList
+        onScroll={() => {
+          setScrolling(true);
+        }}
+        onMomentumScrollEnd={() => setScrolling(false)}
+        scrollEventThrottle={20}
         nestedScrollEnabled
         data={blogs}
         overScrollMode="never"
@@ -413,27 +424,29 @@ const Home = ({route}) => {
         ListEmptyComponent={EmptyView()}
       />
 
-      <TouchableOpacity
-        onPress={goToAddNewPost}
-        style={[styles.buttonContainer]}>
-        <Text
+      {!isScrolling && (
+        <TouchableOpacity
           onPress={goToAddNewPost}
-          style={{
-            ...styles.addButtonText,
-          }}>
-          Add
-        </Text>
-        <Image
-          source={require('../../assets/img/add_bg.png')}
-          resizeMode="contain"
-          style={{
-            height: pixelRatioLayoutSize(200),
-            width: pixelRatioLayoutSize(120),
-            position: 'absolute',
-            opacity: 0.9,
-          }}
-        />
-      </TouchableOpacity>
+          style={[styles.buttonContainer]}>
+          <Text
+            onPress={goToAddNewPost}
+            style={{
+              ...styles.addButtonText,
+            }}>
+            Add
+          </Text>
+          <Image
+            source={require('../../assets/img/add_bg.png')}
+            resizeMode="contain"
+            style={{
+              height: pixelRatioLayoutSize(200),
+              width: pixelRatioLayoutSize(120),
+              position: 'absolute',
+              opacity: 0.9,
+            }}
+          />
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   );
 };

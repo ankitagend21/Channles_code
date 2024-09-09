@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     borderWidth: 0.5,
     borderColor: COLORS[100],
     shadowColor: COLORS.Black,
-    elevation: 8,
+    elevation: 4,
     shadowOffset: {
       width: 0,
       height: 4,
@@ -166,12 +166,13 @@ const styles = StyleSheet.create({
   likesGroupContainer: {
     ...STYLES.flexRow,
     flex: 1,
+    paddingTop: pixelRatioLayoutSize(9),
   },
 
   likesContainer: {
     paddingLeft: pixelRatioLayoutSize(14),
     paddingRight: pixelRatioLayoutSize(14),
-    paddingVertical: pixelRatioLayoutSize(9),
+    paddingTop: pixelRatioLayoutSize(9),
   },
   muteIconStyle: {
     position: 'absolute',
@@ -186,20 +187,23 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(172),
   },
   profileNameContainer: {},
-  commentProfileNameContainer: {flex: 1},
+  commentProfileNameContainer: {
+    flex: 1,
+    marginBottom: pixelRatioLayoutSize(4),
+  },
   profileImageStyle: {
     height: pixelRatioLayoutSize(39),
     width: pixelRatioLayoutSize(39),
     borderRadius: 40,
     marginRight: pixelRatioLayoutSize(7),
     shadowColor: COLORS.Black,
-    elevation: 20,
+    elevation: 10,
     shadowOffset: {
       width: 0,
       height: 4,
     },
     shadowOpacity: 0.18,
-    shadowRadius: 40,
+    shadowRadius: 20,
   },
   commentProfileImageStyle: {
     height: pixelRatioLayoutSize(33),
@@ -217,7 +221,7 @@ const styles = StyleSheet.create({
   },
   container: {
     alignSelf: 'center',
-    width: '100%',
+    width: SIZES.width,
     backgroundColor: COLORS.White,
     marginTop: pixelRatioLayoutSize(12),
   },

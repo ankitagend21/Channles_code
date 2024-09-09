@@ -86,6 +86,7 @@ const Blog = ({
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
   const [confirmationModal, setConfirmationModal] = useState({
+    title: '',
     message: '',
     callback: () => {},
   });
@@ -205,6 +206,7 @@ const Blog = ({
 
   const hideBlog = () => {
     setConfirmationModal({
+      title: 'Hide Blog',
       message: 'Are you sure to hide this content?',
       callback: hideBlogContent,
     });
@@ -223,6 +225,7 @@ const Blog = ({
   };
   const deleteBlog = () => {
     setConfirmationModal({
+      title: 'Delete Blog',
       message: 'Are you sure want to delete the content?',
       callback: deleteBlogContent,
     });
@@ -245,6 +248,7 @@ const Blog = ({
   };
   const repostBlog = () => {
     setConfirmationModal({
+      title: 'Re-post Blog',
       message: 'Are you sure want to re-post the content?',
       callback: shareBlog,
     });
@@ -252,12 +256,16 @@ const Blog = ({
   };
   const reportBlog = () => {
     setConfirmationModal({
+      title: 'Report Blog',
       message: 'Are you sure to report this content?',
       callback: reportBlogContent,
     });
     setConfirmationModalVisibility(true);
   };
   const timeSince = (timestamp: number) => {
+    if (timestamp.toString().includes('ago')) {
+      return timestamp;
+    }
     const now = Date.now();
     const secondsPast = (now - timestamp) / 1000;
     if (secondsPast < 60) {
@@ -755,6 +763,7 @@ const Blog = ({
           }}
           isModalVisible={confirmationModalVisibility}
           message={confirmationModal.message}
+          title={confirmationModal.title}
         />
       )}
       {messageModalVisibility && (

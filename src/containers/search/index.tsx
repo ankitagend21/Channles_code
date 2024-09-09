@@ -49,6 +49,7 @@ function SearchScreen(): React.JSX.Element {
   const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const [isScrolling, setScrolling] = useState(false);
   const [searchKey, setSearchKey] = useState('');
   const [pageNo, setPageNo] = useState(1);
   const [searchResult, setSearchResult] = useState([]);
@@ -284,6 +285,11 @@ function SearchScreen(): React.JSX.Element {
       <View style={styles.followListContainer}>
         <Text style={styles.followLabel}>Subscribe</Text>
         <FlatList
+          onScroll={() => {
+            setScrolling(true);
+          }}
+          onMomentumScrollEnd={() => setScrolling(false)}
+          scrollEventThrottle={20}
           keyboardShouldPersistTaps="always"
           data={moreCatList}
           keyExtractor={keyExtractor}
@@ -332,6 +338,11 @@ function SearchScreen(): React.JSX.Element {
       {searchKey?.length > 1 ? (
         <View style={styles.searchListContainer}>
           <Animated.FlatList
+            onScroll={() => {
+              setScrolling(true);
+            }}
+            onMomentumScrollEnd={() => setScrolling(false)}
+            scrollEventThrottle={20}
             keyboardShouldPersistTaps="always"
             data={searchResult}
             keyExtractor={keyExtractor}
@@ -368,27 +379,29 @@ function SearchScreen(): React.JSX.Element {
       ) : (
         searchKey?.length == 0 && moreCatList?.length > 0 && FollowList()
       )}
-      <TouchableOpacity
-        onPress={goToAddNewPost}
-        style={[styles.buttonContainer]}>
-        <Text
+      {!isScrolling && (
+        <TouchableOpacity
           onPress={goToAddNewPost}
-          style={{
-            ...styles.addButtonText,
-          }}>
-          Add
-        </Text>
-        <Image
-          source={require('../../assets/img/add_bg.png')}
-          resizeMode="contain"
-          style={{
-            height: pixelRatioLayoutSize(200),
-            width: pixelRatioLayoutSize(120),
-            position: 'absolute',
-            opacity: 0.9,
-          }}
-        />
-      </TouchableOpacity>
+          style={[styles.buttonContainer]}>
+          <Text
+            onPress={goToAddNewPost}
+            style={{
+              ...styles.addButtonText,
+            }}>
+            Add
+          </Text>
+          <Image
+            source={require('../../assets/img/add_bg.png')}
+            resizeMode="contain"
+            style={{
+              height: pixelRatioLayoutSize(200),
+              width: pixelRatioLayoutSize(120),
+              position: 'absolute',
+              opacity: 0.9,
+            }}
+          />
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   );
 }

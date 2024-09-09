@@ -63,6 +63,9 @@ export {default as PlayerPause} from '../assets/icons/comments/pause.svg';
 export {default as Alert} from '../assets/icons/alert.svg';
 export {default as AddPlaceholder} from '../assets/img/add_placeholder.svg';
 export {default as IntroBg} from '../assets/img/intro_bg.svg';
+export {default as Gallery1} from '../assets/icons/blog/gallery_1.svg';
+export {default as Camera1} from '../assets/icons/blog/camera_1.svg';
+export {default as Microphone1} from '../assets/icons/blog/microphone_1.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

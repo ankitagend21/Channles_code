@@ -88,9 +88,11 @@ const styles = StyleSheet.create({
   loaderStyle: {},
   listContainerStyle: {backgroundColor: COLORS.White},
   divider: {
-    height: 1,
+    height: 6,
     width: '100%',
-    backgroundColor: COLORS[200],
+    backgroundColor: COLORS.KPrimary,
+    opacity: 0.07,
+    // backgroundColor: COLORS[200],
     marginTop: pixelRatioLayoutSize(11),
     marginBottom: pixelRatioLayoutSize(6),
   },

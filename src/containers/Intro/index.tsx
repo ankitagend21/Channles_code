@@ -55,12 +55,12 @@ function Intro(props: any) {
           <IntroBg />
           <Text style={styles.sectionTitle}>Hey, Hello 👋</Text>
           <Text style={styles.sectionDesc}>
-            Get Closer to the Stars with Kirusa Channels!
+            Get connected to the celebrities with Kirusa Channels!
           </Text>
         </View>
 
         <PrimaryButton
-          title="Get Started"
+          title="Proceed"
           onPress={navigatToLogin}
           buttonContainerStyle={styles.buttonStyle}
           buttonTextStyle={styles.buttonTextStyle}

@@ -66,7 +66,7 @@ const SocialSharing = ({route}) => {
                 ...styles.socialBtn,
                 marginTop: pixelRatioLayoutSize(18),
               }}>
-              <TwitterLogo />
+              <TwitterLogo height={30} width={30} />
               <Text style={{...styles.socialBtnText}}>
                 Connect with Twitter
               </Text>
