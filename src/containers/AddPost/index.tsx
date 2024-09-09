@@ -79,6 +79,7 @@ import {
 import {AudioPlayer} from '../../components';
 import TrackPlayer from 'react-native-track-player';
 import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
+import RNFetchBlob from 'rn-fetch-blob';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -391,9 +392,10 @@ function AddPost({route}): React.JSX.Element {
     setPickerModal(!pickerModalVisible);
   };
   const startTrack = async () => {
+    // const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
+    // console.log('File Size:', stats.size);
     await TrackPlayer.reset();
     try {
-      let duraiton = await TrackPlayer.getDuration();
       let track = {
         id: postAudioData.fileName,
         url: postAudioData.uri,

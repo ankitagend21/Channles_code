@@ -37,6 +37,49 @@ import {
 } from '../utils/blogActionContants.json';
 import DeviceInfo from 'react-native-device-info';
 import {sanitizedUniqueId} from './validation';
+import Aes from 'react-native-aes-crypto';
+import {Buffer} from 'buffer';
+global.Buffer = Buffer;
+
+export const generateAppHash = async (packageName, sha256Fingerprint) => {
+  try {
+    // Clean up the SHA-256 fingerprint (remove colons and spaces)
+    const cleanedFingerprint = sha256Fingerprint
+      .replace(/:/g, '')
+      .replace(/ /g, '')
+      .toUpperCase();
+
+    // Combine the package name and cleaned fingerprint
+    const combinedString = `${packageName}\n${cleanedFingerprint}`;
+
+    // Convert combined string to UTF-8 bytes
+    const utf8CombinedString = Buffer.from(combinedString, 'utf8');
+
+    // Generate a random AES key (32 bytes key for AES-256)
+    const key = await Aes.randomKey(32);
+
+    // Generate a random initialization vector (IV) (16 bytes for AES)
+    const iv = await Aes.randomKey(16);
+
+    // Encrypt the combined string using AES-256-CBC
+    const encrypted = await Aes.encrypt(
+      utf8CombinedString.toString('utf8'),
+      key,
+      iv,
+      'aes-256-cbc',
+    );
+
+    // Convert encrypted data to Base64
+    const base64Hash = Buffer.from(encrypted, 'binary').toString('base64');
+
+    // Return the Base64-encoded string
+    return base64Hash.substring(0, 12);
+  } catch (error) {
+    console.error('Error generating App Hash:', error);
+    throw error;
+  }
+};
+
 export const logError = (err: any): void => {
   console.log(err);
 };
