@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   },
   searchInputContainer: {
     borderWidth: 1,
-    borderColor: COLORS[50],
+    borderColor: COLORS[200],
     marginTop: pixelRatioLayoutSize(14),
     elevation: 4,
     shadowColor: COLORS[400],

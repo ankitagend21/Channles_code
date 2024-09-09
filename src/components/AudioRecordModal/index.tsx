@@ -83,13 +83,16 @@ const Index = ({
 
     const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
     audioRecorderPlayer.addRecordBackListener(e => {
-      setRecordTime(
-        audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)).slice(0, 5),
-      );
-      let seconds = convertTimeToSeconds(
-        audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)).slice(0, 5),
-      );
+      let time = audioRecorderPlayer
+        .mmssss(Math.floor(e.currentPosition))
+        .slice(0, 5);
+      setRecordTime(time);
+      let seconds = convertTimeToSeconds(time);
       setTime?.(seconds);
+      if (time == '05:00') {
+        alert("5 ")
+        onStopRecord();
+      }
     });
   };
   function convertTimeToSeconds(timeString) {
@@ -130,6 +133,15 @@ const Index = ({
     }
   }, []);
 
+  const getAudioDuration = async filePath => {
+    try {
+      const duration = await audioRecorderPlayer.getDuration(filePath);
+      console.log('Duration:', duration); // Duration in seconds
+      return duration;
+    } catch (error) {
+      console.error('Error getting duration:', error);
+    }
+  };
   const onStopRecord = useCallback(async () => {
     setRecording(false);
     setRecordingPaused(false);

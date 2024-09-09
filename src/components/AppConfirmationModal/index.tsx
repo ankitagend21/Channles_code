@@ -5,6 +5,7 @@ import Modal from 'react-native-modal';
 type indexProps = {
   isModalVisible: boolean;
   message: string;
+  title: string;
   dismissModal?: () => void;
   onPressYes?: () => void;
   onPressNo?: () => void;
@@ -12,6 +13,7 @@ type indexProps = {
 const index = ({
   isModalVisible = false,
   message = '',
+  title = '',
   dismissModal,
   onPressYes,
   onPressNo,
@@ -24,23 +26,24 @@ const index = ({
       onBackdropPress={dismissModal}
       onBackButtonPress={dismissModal}>
       <View style={styles.container}>
+        {/* <Text style={styles.titleStyle}>{title}</Text> */}
         <Text style={styles.messageStyle}>{message}</Text>
-        <View style={styles.buttonContainer}>
-          <Text
-            onPress={() => {
-              onPressYes?.();
-              dismissModal?.();
-            }}
-            style={[styles.buttonTitle, styles.yesButtonStyle]}>
-            Yes
-          </Text>
+        <View style={[styles.buttonContainer]}>
           <Text
             onPress={() => {
               onPressNo?.();
               dismissModal?.();
             }}
-            style={styles.buttonTitle}>
+            style={[styles.buttonTitle, styles.noButtonStyle]}>
             No
+          </Text>
+          <Text
+            onPress={() => {
+              onPressYes?.();
+              dismissModal?.();
+            }}
+            style={[styles.buttonTitle]}>
+            Yes
           </Text>
         </View>
       </View>

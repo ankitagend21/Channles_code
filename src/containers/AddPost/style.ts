@@ -3,14 +3,29 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  buttonContainer: {
+    ...STYLES.alignCenterBoth,
+    backgroundColor: COLORS.KPrimary10,
+    height: SIZES.width * 0.25,
+    width: SIZES.width * 0.25,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: COLORS[100],
+    marginHorizontal: pixelRatioLayoutSize(9),
+  },
+  mediaPickerContainer: {
+    ...STYLES.flexRow,
+    marginTop: pixelRatioLayoutSize(25),
+    alignSelf: 'center',
+  },
   playerContainer: {
     alignSelf: 'center',
-    position: 'absolute',
-    bottom: pixelRatioLayoutSize(89),
+    marginTop: pixelRatioLayoutSize(25),
   },
   container: {flex: 1, backgroundColor: COLORS.White},
   menuAnchorContainer: {
@@ -27,8 +42,9 @@ const styles = StyleSheet.create({
     marginHorizontal: pixelRatioLayoutSize(9),
     borderWidth: 1,
     borderColor: COLORS[100],
-    marginTop: pixelRatioLayoutSize(5),
-    marginBottom: pixelRatioLayoutSize(16),
+    borderRadius: 18,
+    overflow: 'hidden',
+    marginTop: pixelRatioLayoutSize(25),
   },
   textInputContainer: {
     position: 'absolute',
@@ -54,17 +70,16 @@ const styles = StyleSheet.create({
     borderColor: COLORS[100],
     marginBottom: pixelRatioLayoutSize(15),
   },
-  captionStyle: {flex: 1, color: COLORS[700], ...FONTS.Poppins_400_14},
+  captionStyle: {flex: 1, color: COLORS[900], ...FONTS.Poppins_300_18},
   mediaCaptionContainer: {
-    minHeight: pixelRatioLayoutSize(207),
-    marginHorizontal: pixelRatioLayoutSize(9),
-    borderWidth: 1,
+    minHeight: pixelRatioLayoutSize(224),
+    marginHorizontal: pixelRatioLayoutSize(10),
     backgroundColor: COLORS[50],
-    borderColor: COLORS[100],
     marginBottom: pixelRatioLayoutSize(5),
     marginTop: pixelRatioLayoutSize(14),
     paddingHorizontal: pixelRatioLayoutSize(15),
     paddingVertical: pixelRatioLayoutSize(10),
+    borderRadius: 20,
   },
   cameraButton: {
     ...STYLES.alignCenterBoth,

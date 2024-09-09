@@ -14,6 +14,7 @@ type indexProps = {
   title: string;
   isLoading?: boolean;
   onPress: () => void;
+  disabled?: boolean;
 };
 
 const index: React.FC<indexProps> = ({
@@ -22,11 +23,17 @@ const index: React.FC<indexProps> = ({
   title,
   isLoading,
   onPress,
+  disabled,
 }) => {
   return (
     <TouchableOpacity
+      disabled={disabled}
       onPress={() => onPress?.()}
-      style={[styles.button, buttonContainerStyle]}>
+      style={[
+        styles.button,
+        buttonContainerStyle,
+        {opacity: disabled ? 0.8 : 1},
+      ]}>
       {isLoading ? (
         <ActivityIndicator color={COLORS.White} />
       ) : (

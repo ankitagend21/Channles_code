@@ -93,6 +93,14 @@ const styles = StyleSheet.create({
     marginTop: pixelRatioLayoutSize(16),
     paddingLeft: pixelRatioLayoutSize(13),
     paddingRight: pixelRatioLayoutSize(11),
+    shadowColor: COLORS[600],
+    elevation: 2,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 20,
   },
   wave: {
     ...STYLES.flexRow,

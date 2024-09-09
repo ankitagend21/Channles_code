@@ -1,7 +1,7 @@
 import SplashScreen from './Splash';
 import LoginScreen from './Login';
 import ForgotPasswordScreen from './ForgotPassword';
-import HomeScreen from './Home';
+import Home from './Home';
 import SearchScreen from './Search';
 import ProfileScreen from './Profile';
 import AddPostScreen from './AddPost';
@@ -19,7 +19,7 @@ export {
   LoginScreen,
   ForgotPasswordScreen,
   ProfileScreen,
-  HomeScreen,
+  Home,
   AddPostScreen,
   SearchScreen,
   LikesScreen,

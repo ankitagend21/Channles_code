@@ -16,6 +16,7 @@ import {
   Image,
   Animated,
   BackHandler,
+  Alert,
 } from 'react-native';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import {
@@ -41,7 +42,7 @@ import {
   SecondaryFilledButton,
 } from '../../components';
 import {PNG, ProfilePlaceholder} from '../../assets';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {
   BlogContext,
   LoginContext,
@@ -52,7 +53,7 @@ import {
 import {getDeviceUniqueId, setUpdatedBlogItem} from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
-const Home = () => {
+const Home = ({route}) => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
   const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
@@ -69,6 +70,7 @@ const Home = () => {
   const [followLoader, setFollowLoader] = useState(false);
   const [selectedUser, setSelecteUSer] = useState(null);
   const [moreCatList, setMoreCatList] = useState([]);
+  const [isScrolling, setScrolling] = useState(false);
 
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -81,23 +83,28 @@ const Home = () => {
     getProfileInfo?.();
     setPageNo(1);
     // reloadBlogs(1);
-    const backAction = () => {
-      console.log('back pressed');
-      BackHandler.exitApp();
-      return true;
-    };
 
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
     return async () => {
       await TrackPlayer.reset();
-
-      backHandler.remove();
     };
   }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      console.log('HomeScreen: Adding back handler');
+      const handleBackPress = () => {
+        BackHandler.exitApp();
+        return true;
+      };
+
+      BackHandler.addEventListener('hardwareBackPress', handleBackPress);
+
+      return () => {
+        console.log('HomeScreen: Removing back handler');
+        BackHandler.removeEventListener('hardwareBackPress', handleBackPress);
+      };
+    }, []),
+  );
   useEffect(() => {
     if (refreshBlogsInHome) {
       setPageNo(0);
@@ -320,6 +327,11 @@ const Home = () => {
       <View style={styles.followListContainer}>
         <Text style={styles.followLabel}>Subscribe</Text>
         <FlatList
+          onScroll={() => {
+            setScrolling(true);
+          }}
+          onMomentumScrollEnd={() => setScrolling(false)}
+          scrollEventThrottle={20}
           keyboardShouldPersistTaps="always"
           data={moreCatList}
           keyExtractor={keyExtractor}
@@ -383,6 +395,11 @@ const Home = () => {
         />
       </View> */}
       <FlatList
+        onScroll={() => {
+          setScrolling(true);
+        }}
+        onMomentumScrollEnd={() => setScrolling(false)}
+        scrollEventThrottle={20}
         nestedScrollEnabled
         data={blogs}
         overScrollMode="never"
@@ -407,27 +424,29 @@ const Home = () => {
         ListEmptyComponent={EmptyView()}
       />
 
-      <TouchableOpacity
-        onPress={goToAddNewPost}
-        style={[styles.buttonContainer]}>
-        <Text
+      {!isScrolling && (
+        <TouchableOpacity
           onPress={goToAddNewPost}
-          style={{
-            ...styles.addButtonText,
-          }}>
-          Add
-        </Text>
-        <Image
-          source={require('../../assets/img/add_bg.png')}
-          resizeMode="contain"
-          style={{
-            height: pixelRatioLayoutSize(200),
-            width: pixelRatioLayoutSize(120),
-            position: 'absolute',
-            opacity: 0.9,
-          }}
-        />
-      </TouchableOpacity>
+          style={[styles.buttonContainer]}>
+          <Text
+            onPress={goToAddNewPost}
+            style={{
+              ...styles.addButtonText,
+            }}>
+            Add
+          </Text>
+          <Image
+            source={require('../../assets/img/add_bg.png')}
+            resizeMode="contain"
+            style={{
+              height: pixelRatioLayoutSize(200),
+              width: pixelRatioLayoutSize(120),
+              position: 'absolute',
+              opacity: 0.9,
+            }}
+          />
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   );
 };

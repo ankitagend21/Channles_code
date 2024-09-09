@@ -12,6 +12,7 @@ export default StyleSheet.create({
     ...FONTS.Poppins_500_14,
     textAlign: 'center',
     color: COLORS[500],
+    marginHorizontal: pixelRatioLayoutSize(20),
   },
   accountsListContainer: {
     paddingVertical: pixelRatioLayoutSize(19),

@@ -89,7 +89,7 @@ const AccountSettings = ({route}) => {
         callback: getCallback,
         errorCallback: errorCallback,
       };
-      console.log('onSave Data--->', data);
+      // console.log('onSave Data--->', data);
       updateProfileInfo(data);
     }
   };

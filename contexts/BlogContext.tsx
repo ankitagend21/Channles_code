@@ -221,7 +221,7 @@ export const BlogProvider = ({children}: any) => {
           if (res) {
             console.log(JSON.stringify(res));
             if (callback) {
-              callback?.();
+              callback?.(res);
             }
           }
         } catch (error) {

@@ -160,7 +160,19 @@ const Comments = ({route}) => {
     res = res.map((item, index) => {
       return {...item, isPlaying: index === 0 && pageNo === 1};
     });
-
+    if (pageNo == 1) {
+      console.log('COMMENTED_PER', JSON.stringify(res[0]));
+      let recent_comment = res[0];
+      let item = {...blogItem};
+      item.recent_comment = recent_comment.comments;
+      item.recent_commenter = recent_comment.blogger_display_name;
+      item.recent_comment_date = recent_comment.activity_age;
+      item.recent_comment_type = recent_comment.comments_type;
+      item.recent_comment_audio = recent_comment.blog_comment_vbc_uri;
+      item.recent_commenter_blogger_id = recent_comment.blogger_id;
+      item.recent_commenter_profile_pic = recent_comment.profile_picture_thumbnail_URI;
+      updateBlog(item);
+    }
     setBeforeActivityId(before_activity_id);
 
     let updatedArray = [];
@@ -203,7 +215,7 @@ const Comments = ({route}) => {
     }
     createBlogActivities(data);
   };
-  const successCallback = () => {
+  const successCallback = res => {
     setPageNo(0);
     setIsCreatingComment(false);
     setReply('');
@@ -211,6 +223,7 @@ const Comments = ({route}) => {
     // fetchComments(1);
     let item = {...blogItem};
     item.comment_cnt = item.comment_cnt + 1;
+
     updateBlog(item);
     setTimeout(() => {
       setCommets([]);
@@ -391,7 +404,13 @@ const Comments = ({route}) => {
             ListFooterComponent={<View style={styles.repliesFooter} />}
           />
         )}
-        <View style={styles.profileDetailsContainer1}>
+        <View
+          style={[
+            styles.profileDetailsContainer1,
+            {
+              paddingBottom: 10,
+            },
+          ]}>
           {profileData?.profile_pic_uri ? (
             <Image
               source={{uri: profileData?.profile_pic_uri}}

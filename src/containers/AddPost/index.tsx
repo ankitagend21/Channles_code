@@ -5,7 +5,13 @@
  * @format
  */
 
-import React, {useState, useRef, useContext, useEffect} from 'react';
+import React, {
+  useState,
+  useRef,
+  useContext,
+  useEffect,
+  useCallback,
+} from 'react';
 import type {PropsWithChildren} from 'react';
 import {
   Image,
@@ -23,6 +29,7 @@ import {
   Platform,
   BackHandler,
   Alert,
+  Linking,
 } from 'react-native';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
@@ -34,6 +41,7 @@ import {
   FONTS,
   pixelRatioLayoutSize,
   scale,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
@@ -47,6 +55,10 @@ import {
   Wave,
   Trash,
   AddPlaceholder,
+  Gallery,
+  Camera1,
+  Gallery1,
+  Microphone1,
 } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import {
@@ -55,6 +67,8 @@ import {
   AppLoader,
   AudioRecordModal,
   MediaPickerModal,
+  PrimaryButton,
+  SecondaryFilledButton,
 } from '../../components';
 import {BlogContext, CreateBlogContext, LoginContext} from '../../../contexts';
 import {
@@ -65,6 +79,7 @@ import {
 import {AudioPlayer} from '../../components';
 import TrackPlayer from 'react-native-track-player';
 import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
+import RNFetchBlob from 'rn-fetch-blob';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -96,27 +111,47 @@ function AddPost({route}): React.JSX.Element {
       resetState?.();
     }, []),
   );
+  useFocusEffect(
+    useCallback(() => {
+      const backAction = () => {
+        resetState();
+        route.fromProfile
+          ? navigation.navigate('Profile')
+          : navigation.navigate('BottomTabs');
+        return true;
+      };
 
-  useEffect(() => {
-    const backAction = () => {
-      resetState();
-      route.fromProfile
-        ? navigation.navigate('Profile')
-        : navigation.navigate('BottomTabs');
-      return true;
-    };
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        backAction,
+      );
 
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
+      return async () => {
+        await TrackPlayer.reset();
+        backHandler.remove();
+      };
+    }, [navigation, route]),
+  );
+  // useEffect(() => {
+  //   const backAction = () => {
+  //     resetState();
+  //     route.fromProfile
+  //       ? navigation.navigate('Profile')
+  //       : navigation.navigate('BottomTabs');
+  //     return true;
+  //   };
 
-    return async () => {
-      await TrackPlayer.reset();
+  //   const backHandler = BackHandler.addEventListener(
+  //     'hardwareBackPress',
+  //     backAction,
+  //   );
 
-      backHandler.remove();
-    };
-  }, []);
+  //   return async () => {
+  //     await TrackPlayer.reset();
+
+  //     backHandler.remove();
+  //   };
+  // }, []);
   const resetState = () => {
     setRecordTime(0);
     setPostMesage('');
@@ -228,8 +263,11 @@ function AddPost({route}): React.JSX.Element {
     }).then(result => {
       console.log('selected image-->', result);
       const fileSize = result?.assets[0].fileSize;
+      const duration = result?.assets[0].duration;
       if (fileSize >= 20000000) {
         alert(`Please select a media of size less than 20 MB `);
+      } else if (duration > 300) {
+        alert(`Please select a media of duration less than 5 minutes `);
       } else processImage(result);
     });
   };
@@ -241,8 +279,11 @@ function AddPost({route}): React.JSX.Element {
       videoQuality: 'high',
     }).then(result => {
       const fileSize = result?.assets[0].fileSize;
+      const duration = result?.assets[0].duration;
       if (fileSize >= 20000000) {
         alert(`Please select a media of size less than 20 MB `);
+      } else if (duration > 300) {
+        alert(`Please select a media of duration less than 5 minutes `);
       } else processImage(result);
     });
   };
@@ -282,6 +323,7 @@ function AddPost({route}): React.JSX.Element {
       let data = {
         uri: fileUri,
         type: type,
+        duration: response.assets[0].duration,
         fileName: fileName,
       };
       console.log('data-->', data);
@@ -350,9 +392,10 @@ function AddPost({route}): React.JSX.Element {
     setPickerModal(!pickerModalVisible);
   };
   const startTrack = async () => {
+    // const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
+    // console.log('File Size:', stats.size);
     await TrackPlayer.reset();
     try {
-      let duraiton = await TrackPlayer.getDuration();
       let track = {
         id: postAudioData.fileName,
         url: postAudioData.uri,
@@ -394,46 +437,91 @@ function AddPost({route}): React.JSX.Element {
 
   const checkGalleryPermission = async () => {
     try {
-      const result = await check(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE);
-      if (result === RESULTS.DENIED) {
-        const requestResult = await request(
-          PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
-        );
-        if (requestResult === RESULTS.GRANTED) {
-          console.log('Gallery permission granted');
+      let permission;
+
+      if (Platform.OS === 'android') {
+        // Use WRITE_EXTERNAL_STORAGE for general storage access
+        permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+
+        // For Android 13+, use READ_MEDIA_IMAGES/VIDEO/AUDIO or MANAGE_EXTERNAL_STORAGE as needed
+        if (Platform.Version >= 33) {
+          permission = PERMISSIONS.ANDROID.READ_MEDIA_IMAGES; // Example, use the one you need
+        }
+      }
+
+      const status = await check(permission);
+
+      if (status === RESULTS.DENIED) {
+        const result = await request(permission);
+        if (result === RESULTS.GRANTED) {
+          console.log('Storage permission granted');
           onClickGallery();
+        } else if (result === RESULTS.BLOCKED) {
+          console.log(
+            'Storage permission is denied and not requestable anymore',
+          );
+          Alert.alert(
+            'Permission Required',
+            'Storage access is required for this feature. Please enable it in the app settings.',
+            [
+              {
+                text: 'Open Settings',
+                onPress: () => Linking.openSettings(),
+              },
+              {text: 'Cancel', style: 'cancel'},
+            ],
+          );
         } else {
-          console.log('Gallery permission denied');
+          console.log('Storage permission denied');
           Alert.alert(
             'Gallery Access Denied',
             'It looks like you have denied access to your gallery. To select photos or videos, please enable gallery permissions in your device settings.',
-            [{text: 'OK'}],
+            [
+              {
+                text: 'Open Settings',
+                onPress: () => Linking.openSettings(),
+              },
+              {text: 'Cancel', style: 'cancel'},
+            ],
             {cancelable: false},
           );
         }
-      } else if (result === RESULTS.GRANTED) {
-        console.log('Camera permission granted');
+      } else if (status === RESULTS.GRANTED) {
+        console.log('Storage permission already granted');
         onClickGallery();
+      } else if (status === RESULTS.BLOCKED) {
+        console.log('Storage permission is denied and not requestable anymore');
+        Alert.alert(
+          'Permission Required',
+          'Storage access is required for this feature. Please enable it in the app settings.',
+          [
+            {
+              text: 'Open Settings',
+              onPress: () => Linking.openSettings(),
+            },
+            {text: 'Cancel', style: 'cancel'},
+          ],
+        );
       }
-    } catch (error) {
-      console.error('Error checking or requesting gallery permission:', error);
+    } catch (err) {
+      console.warn(err);
     }
   };
 
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
-  console.log(JSON.stringify(postAudioData), isAudioAdded + ' ' + recordTime);
+  // console.log(JSON.stringify(postAudioData), isAudioAdded + ' ' + recordTime);
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={'New Post'}
         isTitleCenterAligned={false}
-        primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
+        primaryButtonTitle={''}
+        // primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
         primaryButtonPress={() => {
-          !isLoading ? onPost() : null;
-          // navigation.navigate('BottomTabs');
+          // !isLoading ? onPost() : null;
         }}
         disablePrimaryButton={
           !(isImageAdded || isVideoAdded || isAudioAdded || !!postMesage)
@@ -446,7 +534,7 @@ function AddPost({route}): React.JSX.Element {
           navigation.navigate('BottomTabs');
         }}
       />
-      {!isLoading ? (
+      {
         <KeyboardAvoidingView style={{flex: 1}}>
           <ScrollView
             ref={scrollRef}
@@ -454,99 +542,109 @@ function AddPost({route}): React.JSX.Element {
             scrollEnabled
             overScrollMode="never"
             keyboardShouldPersistTaps="handled">
-            <View>
-              <View style={styles.mediaCaptionContainer}>
-                <Text onPress={focusInput} style={styles.captionStyle}>
-                  {postMesage !== '' ? postMesage : 'Type here....'}
-                </Text>
-              </View>
-              {!(isAudioAdded && !!postAudioData) && (
-                <View style={styles.mediaContainer}>
-                  {isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
-                    <Image
-                      source={{uri: postImageUrl}}
-                      style={styles.imageContainer}
-                      resizeMode="cover"
-                    />
-                  ) : isVideoAdded && !!postVideoUrl && postVideoUrl !== '' ? (
-                    <Video
-                      paused={true}
-                      source={{
-                        uri: postVideoUrl,
-                      }}
-                      // muted={isMuted}
-                      resizeMode="cover"
-                      style={styles.imageContainer}
-                      controls={true}
-                    />
-                  ) : (
-                    <AddPlaceholder style={styles.addPlaceholder} />
-                  )}
-                </View>
-              )}
-              {/* <View style={styles.mediaListContainer}>
-              <TouchableOpacity onPress={onClickCamera} style={styles.cameraButton}>
-                <Camera height={24} width={25} />
-              </TouchableOpacity>
-            </View> */}
-            </View>
-          </ScrollView>
-          {isAudioAdded && !!postAudioData && (
-            <View style={styles.playerContainer}>
-              <AudioPlayer
-                type={'comment'}
-                item={{
-                  id: postAudioData.fileName,
-                  url: postAudioData.uri,
-                  title: postAudioData.fileName,
+            <View style={styles.mediaCaptionContainer}>
+              <TextInput
+                value={postMesage}
+                multiline
+                ref={inputRef}
+                textAlignVertical="top"
+                onChangeText={setPostMesage}
+                style={{
+                  ...styles.captionStyle,
                 }}
-                key={postAudioData.fileName}
-                onStartTrack={startTrack}
-                onPauseTrack={pauseTrack}
+                placeholder="Type here...."
+                placeholderTextColor={COLORS[400]}
               />
             </View>
-          )}
-          <View style={styles.textInputContainer}>
-            <TouchableOpacity
-              style={styles.menuAnchorContainer}
-              onPress={() => {
-                setPickerModal(true);
-              }}>
-              <AddPlus />
-            </TouchableOpacity>
-            {/* <PostMenu
-              openCamera={onClickCamera}
-              openGallery={onClickGallery}
-              openVideo={onClickVideo}
-            /> */}
-            <TextInput
-              value={postMesage}
-              multiline
-              ref={inputRef}
-              textAlignVertical="center"
-              onChangeText={setPostMesage}
-              style={{
-                ...styles.captionStyle,
-                marginLeft: pixelRatioLayoutSize(10),
+            {((!isAudioAdded && !isImageAdded && !isVideoAdded) ||
+              !!recordModalVisible) && (
+              <View style={styles.mediaPickerContainer}>
+                <TouchableOpacity
+                  onPress={checkCameraPermission}
+                  style={styles.buttonContainer}>
+                  <Camera1 />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={checkGalleryPermission}
+                  style={styles.buttonContainer}>
+                  <Gallery1 />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    setRecordModalVisible(true);
+                  }}
+                  style={styles.buttonContainer}>
+                  <Microphone1 />
+                </TouchableOpacity>
+              </View>
+            )}
+
+            {!(isAudioAdded && !!postAudioData)
+              ? (isImageAdded || isVideoAdded) && (
+                  <View style={styles.mediaContainer}>
+                    {
+                      isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
+                        <Image
+                          source={{uri: postImageUrl}}
+                          style={styles.imageContainer}
+                          resizeMode="cover"
+                        />
+                      ) : isVideoAdded &&
+                        !!postVideoUrl &&
+                        postVideoUrl !== '' ? (
+                        <Video
+                          paused={true}
+                          source={{
+                            uri: postVideoUrl,
+                          }}
+                          // muted={isMuted}
+                          resizeMode="cover"
+                          style={styles.imageContainer}
+                          controls={true}
+                        />
+                      ) : null
+                      // <AddPlaceholder style={styles.addPlaceholder} />
+                    }
+                  </View>
+                )
+              : !recordModalVisible && (
+                  <View style={styles.playerContainer}>
+                    <AudioPlayer
+                      type={'comment'}
+                      item={{
+                        id: postAudioData.fileName,
+                        url: postAudioData.uri,
+                        title: postAudioData.fileName,
+                      }}
+                      key={postAudioData.fileName}
+                      onStartTrack={startTrack}
+                      onPauseTrack={pauseTrack}
+                    />
+                  </View>
+                )}
+
+            <SecondaryFilledButton
+              disabled={
+                isLoading ||
+                !(isImageAdded || isVideoAdded || isAudioAdded || !!postMesage)
+              }
+              isLoading={isLoading}
+              title={isLoading ? 'Posting...' : 'Post'}
+              onPress={onPost}
+              buttonContainerStyle={{
+                backgroundColor: COLORS.KPrimary,
+                width: SIZES.width - 104,
+                height: pixelRatioLayoutSize(42),
+                marginTop: pixelRatioLayoutSize(47),
+                borderRadius: 18,
               }}
-              placeholder="Add a text"
-              placeholderTextColor={COLORS[700]}
-              // onFocus={focusInput}
+              buttonTextStyle={{
+                ...FONTS.Inter_600_16,
+              }}
             />
-            <TouchableOpacity
-              onPress={() => setRecordModalVisible(true)}
-              style={{padding: 5, paddingRight: 0}}>
-              <Microphone
-                height={pixelRatioLayoutSize(26)}
-                width={pixelRatioLayoutSize(20)}
-                color={COLORS.KPrimary}
-              />
-            </TouchableOpacity>
-          </View>
+          </ScrollView>
         </KeyboardAvoidingView>
-      ) : (
-        <LoaderView style={{flex: 1}} />
-      )}
+      }
       <AudioRecordModal
         recordModalVisible={recordModalVisible}
         onCloseModal={onCloseModal}

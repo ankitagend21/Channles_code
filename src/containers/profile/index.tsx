@@ -59,6 +59,8 @@ import {
   UNFOLLOW,
   PENDING,
   ASCENDING,
+  CELEBRITY_USER_TYPE,
+  GENERAL_USER_TYPE,
 } from '../../../utils/constants.json';
 import {reFormatNumberToShort, setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
@@ -70,7 +72,7 @@ function Profile({route}): React.JSX.Element {
     celebProfileData,
     profileData,
   } = useContext(UserContext);
-  const {resetBlogs, fetchBlogs, updatedBlog, updateBlog} =
+  const {resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog} =
     useContext(BlogContext);
   const {iv_user_id, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
@@ -78,6 +80,7 @@ function Profile({route}): React.JSX.Element {
   const [isCelebrity, setisCelebrity] = useState(
     route?.params?.isCelebrity ?? false,
   );
+  const [followLoader, setFollowLoader] = useState(false);
   const [profileInfo, setProfileInfo] = useState('');
   const [appModalData, setAppModalData] = useState({
     isVisible: false,
@@ -114,25 +117,24 @@ function Profile({route}): React.JSX.Element {
   const [beforeBlogId, setBeforeBlogId] = useState('');
   const [blogs, setBlogs] = useState([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [profileLoader, setProfileLoader] = useState(false);
+  const [profileLoader, setProfileLoader] = useState(true);
   const [blogLoader, setBlogLoader] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
+  const [isScrolling, setScrolling] = useState(false);
   useEffect(() => {
-    const backAction = () => {
-      isCelebrity ? goBack() : BackHandler.exitApp();
-      return true;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
-    return () => backHandler.remove();
-  }, []);
+    if (refreshBlogsInHome) {
+      setBlogs([]);
+      setPageNo(0);
+      setBlogLoader(true);
+      setTimeout(() => {
+        setPageNo(1);
+      }, 300);
+    }
+  }, [refreshBlogsInHome]);
 
   useEffect(() => {
     setBlogLoader(true);
@@ -140,6 +142,18 @@ function Profile({route}): React.JSX.Element {
     setBlogs([]);
     // setUserId(iv_user_id);
     getProfile();
+    setPageNo(1);
+    const backAction = () => {
+      isCelebrity ? goBack() : navigation.navigate('Home'); //BackHandler.exitApp();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
   }, []);
   useEffect(() => {
     if (updatedBlog) {
@@ -172,6 +186,7 @@ function Profile({route}): React.JSX.Element {
   };
   const profileFetchErrorCallback = error => {
     setProfileLoader(false);
+    setFollowLoader(false);
   };
   const blogFetchErrorCallback = error => {
     setBlogLoader(false);
@@ -193,7 +208,8 @@ function Profile({route}): React.JSX.Element {
       console.log(JSON.stringify(error));
     }
   };
-  const getBlogs = async (page: number = pageNo, type?: string) => {
+  const getBlogs = async (page: number = pageNo) => {
+    let order_type = tabItems.find(item => item.isSelected)?.order_type;
     setBlogLoader(true);
     fetchBlogs?.({
       before_blog_id:
@@ -204,7 +220,7 @@ function Profile({route}): React.JSX.Element {
           : bloggerId,
       fetch_self: bloggerId == iv_user_id || profileInfo.user_id == iv_user_id,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
-      dt_sort_order: !!type ? type : undefined,
+      dt_sort_order: !!order_type ? order_type : undefined,
       page_no: page,
       fetch_profile_posted: !!bloggerId
         ? bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
@@ -230,11 +246,12 @@ function Profile({route}): React.JSX.Element {
     navigation.goBack();
   };
   const profileSuccessCallback = res => {
-    console.log('usesffect_profileData' + res.user_id);
-    setBlogLoader(true);
+    console.log('usesffect_profileData' + res.user_id, pageNo);
     setProfileInfo(res);
     setProfileLoader(false);
-    setPageNo(1);
+    setFollowLoader(false);
+
+    // (pageNo == 0 || pageNo == 1) && setPageNo(1);
   };
 
   const goToAddNewPost = () => {
@@ -244,11 +261,16 @@ function Profile({route}): React.JSX.Element {
     });
   };
   const handleRefresh = () => {
+    setBlogs([]);
+    setBlogLoader(true);
+    setPageNo(0);
     setRefreshing(true);
     setBeforeBlogId('');
-    // setPageNo(1);
-    getProfile();
-    setRefreshing(false);
+    setTimeout(() => {
+      getProfile();
+      setPageNo(1);
+      setRefreshing(false);
+    }, 300);
   };
   const onViewableItemsChanged = useRef(({viewableItems}) => {
     if (viewableItems.length > 0) {
@@ -287,6 +309,7 @@ function Profile({route}): React.JSX.Element {
   };
   const setTabSelected = (index: string) => {
     setBlogs([]);
+    setPageNo(0);
     setBlogLoader(true);
     let tabs = [...tabItems];
     tabs.map(item => {
@@ -294,54 +317,76 @@ function Profile({route}): React.JSX.Element {
     });
     tabs[index].isSelected = true;
     setTabItems(tabs);
-    setPageNo(1);
-    getBlogs(1, tabs[index].order_type);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 300);
   };
   useEffect(() => {
     if (pageNo > 0) {
       getBlogs?.(pageNo);
+    } else {
+      setBlogs([]);
     }
-  }, [pageNo, profileInfo]);
+  }, [pageNo]);
 
   const renderTabItems = ({item, index}) => {
-    return profileInfo?.user_id == iv_user_id ? (
-      item.isSelected ? (
-        <SecondaryOutlinedButton
-          title={item.title}
+    const w = (SIZES.width - 20) * 0.33;
+    return (
+      // profileInfo?.user_id == iv_user_id ? (
+      //   item.isSelected ? (
+      //     <SecondaryOutlinedButton
+      //       title={item.title}
+      //       onPress={() => {
+      //         setTabSelected(index);
+      //       }}
+      //       buttonContainerStyle={styles.menuButtonStyle1}
+      //       buttonTextStyle={styles.secondaryButtonText}
+      //     />
+      //   ) : (
+      //     <PrimaryButton
+      //       onPress={() => {
+      //         setTabSelected(index);
+      //       }}
+      //       title={item.title}
+      //       buttonContainerStyle={styles.menuButtonStyle2}
+      //       buttonTextStyle={styles.primaryButtonText}
+      //     />
+      //   )
+      // ) : (
+      <View
+        style={{
+          width: w,
+        }}>
+        <TouchableOpacity
           onPress={() => {
             setTabSelected(index);
           }}
-          buttonContainerStyle={styles.menuButtonStyle1}
-          buttonTextStyle={styles.secondaryButtonText}
-        />
-      ) : (
-        <PrimaryButton
-          onPress={() => {
-            setTabSelected(index);
-          }}
-          title={item.title}
-          buttonContainerStyle={styles.menuButtonStyle2}
-          buttonTextStyle={styles.primaryButtonText}
-        />
-      )
-    ) : (
-      <TouchableOpacity
-        onPress={() => {
-          setTabSelected(index);
-        }}
-        style={styles.menuButton}>
-        <Text style={styles.tabTitle}>{item.title}</Text>
-        {item.isSelected && (
-          <View
-            style={[
-              styles.activeBorder,
-              {
-                width: index == 0 ? '20%' : '40%',
-              },
-            ]}
-          />
-        )}
-      </TouchableOpacity>
+          style={[
+            styles.menuButton,
+            {
+              flex: 1,
+              alignSelf:
+                index == 0
+                  ? 'flex-start'
+                  : index == tabItems?.length - 1
+                  ? 'flex-end'
+                  : 'center',
+            },
+          ]}>
+          <Text style={styles.tabTitle}>{item.title}</Text>
+          {item.isSelected && (
+            <View
+              style={[
+                styles.activeBorder,
+                {
+                  width: index == 0 ? w * 0.2 : w * 0.4,
+                },
+              ]}
+            />
+          )}
+        </TouchableOpacity>
+      </View>
+      // );
     );
   };
   const followSuccessCallback = () => {
@@ -356,7 +401,7 @@ function Profile({route}): React.JSX.Element {
   };
 
   const renderBlogs = ({item, index}) => {
-    console.log(unMutedIndex + ' ' + playingIndex);
+    // console.log(unMutedIndex + ' ' + playingIndex);
     return (
       <Blog
         blogItem={item}
@@ -375,8 +420,16 @@ function Profile({route}): React.JSX.Element {
       <FlatList
         horizontal
         data={tabItems}
+        showsHorizontalScrollIndicator={false}
         renderItem={renderTabItems}
-        style={styles.menuContainer}
+        contentContainerStyle={{}}
+        style={[
+          styles.menuContainer,
+          {
+            marginTop:
+              profileInfo.user_id == iv_user_id ? pixelRatioLayoutSize(18) : 0,
+          },
+        ]}
       />
     );
   };
@@ -387,7 +440,8 @@ function Profile({route}): React.JSX.Element {
           styles.subContainer2,
           {
             backgroundColor:
-              profileInfo.user_id == iv_user_id ? COLORS[100] : COLORS.White,
+              // profileInfo.user_id == iv_user_id ? COLORS[100] :
+              COLORS.White,
           },
         ]}>
         <View style={styles.subContainer1} />
@@ -405,6 +459,11 @@ function Profile({route}): React.JSX.Element {
     return (
       <>
         <FlatList
+          onScroll={() => {
+            setScrolling(true);
+          }}
+          onMomentumScrollEnd={() => setScrolling(false)}
+          scrollEventThrottle={20}
           style={{
             ...styles.blogListViewContainer,
             backgroundColor: isCelebrity
@@ -419,7 +478,10 @@ function Profile({route}): React.JSX.Element {
           data={blogs}
           overScrollMode="never"
           onEndReached={
-            isNoMoreRecord != null && (!isNoMoreRecord ? handleLoadMore : null)
+            blogs?.length > 0 &&
+            pageNo > 0 &&
+            isNoMoreRecord != null &&
+            (!isNoMoreRecord ? handleLoadMore : null)
           }
           onEndReachedThreshold={2.5}
           refreshing={refreshing}
@@ -456,55 +518,82 @@ function Profile({route}): React.JSX.Element {
       callback: signoutCallback,
     });
   };
-  navigateToAccounts = (title: string) => {
+  const navigateToAccounts = (title: string) => {
     navigation.navigate('AccountsListing', {
       title: title,
       bloggerId: bloggerId,
+      bloggerName: profileInfo.screen_name,
       handleRefresh: handleRefresh,
     });
   };
   const UserProfileDetailsView = () => {
     return (
-      <View style={styles.profileCotaniner1}>
-        {!!profileInfo?.profile_pic_uri ? (
-          <Image
-            source={{uri: profileInfo?.profile_pic_uri}}
-            style={styles.profileImage1}
-            resizeMode="cover"
-          />
-        ) : (
-          <ProfilePlaceholder
-            height={pixelRatioLayoutSize(98)}
-            width={pixelRatioLayoutSize(102)}
-          />
+      <View style={styles.profileCotaniner2}>
+        <View style={styles.profileImageContainer2}>
+          {!!profileInfo?.profile_pic_uri ? (
+            <Image
+              source={{uri: profileInfo?.profile_pic_uri}}
+              style={styles.profileImage2}
+              resizeMode="cover"
+            />
+          ) : (
+            <ProfilePlaceholder
+              height={pixelRatioLayoutSize(63)}
+              width={pixelRatioLayoutSize(63)}
+              color={COLORS[400]}
+            />
+          )}
+        </View>
+        <View
+          style={[
+            STYLES.flexRow,
+            {
+              marginHorizontal: pixelRatioLayoutSize(0),
+              marginBottom: pixelRatioLayoutSize(5),
+            },
+          ]}>
+          <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+          {profileInfo.blogger_type == CELEBRITY_USER_TYPE && (
+            <Image
+              source={PNG.AppLogo}
+              style={{
+                height: 22,
+                width: 22,
+                marginLeft: pixelRatioLayoutSize(4),
+              }}
+              resizeMode="contain"
+            />
+          )}
+        </View>
+        {!!profileInfo?.about_me && (
+          <Text style={styles.desc2}>
+            {profileInfo?.about_me ?? 'About - Not Provided'}
+          </Text>
         )}
-
-        <Text style={styles.userName}>{profileInfo?.screen_name}</Text>
-        <Text style={styles.desc1}>
-          {profileInfo?.about_me ?? 'About - Not Provided'}
-        </Text>
-        <View style={styles.profileDetailsContainer1}>
+        <View style={styles.profileDetailsContainer2}>
           <View style={styles.itemContainer}>
             <Text style={styles.title}>
-              {!!profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
+              {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
             <Text style={styles.value}>Post</Text>
           </View>
+          <View style={styles.verticalDivider} />
           <TouchableOpacity
             onPress={() => navigateToAccounts('Followers')}
             style={styles.itemContainer}>
             <Text style={styles.title}>
-              {!!profileInfo?.follower_cnt
+              {profileInfo?.follower_cnt
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
             </Text>
             <Text style={styles.value}>Followers</Text>
           </TouchableOpacity>
+          <View style={styles.verticalDivider} />
           <TouchableOpacity
             onPress={() => navigateToAccounts('Following')}
             style={styles.itemContainer}>
             <Text style={styles.title}>
-              {!!profileInfo?.following_cnt
+              {profileInfo?.following_cnt
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
@@ -533,7 +622,27 @@ function Profile({route}): React.JSX.Element {
             />
           )}
         </View>
-        <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+        <View
+          style={[
+            STYLES.flexRow,
+            {
+              marginHorizontal: pixelRatioLayoutSize(0),
+              marginBottom: pixelRatioLayoutSize(5),
+            },
+          ]}>
+          <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+          {profileInfo.blogger_type == CELEBRITY_USER_TYPE && (
+            <Image
+              source={PNG.AppLogo}
+              style={{
+                height: 22,
+                width: 22,
+                marginLeft: pixelRatioLayoutSize(4),
+              }}
+              resizeMode="contain"
+            />
+          )}
+        </View>
         {!!profileInfo?.about_me && (
           <Text style={styles.desc2}>
             {profileInfo?.about_me ?? 'About - Not Provided'}
@@ -543,8 +652,10 @@ function Profile({route}): React.JSX.Element {
           <SecondaryOutlinedButton
             title={'Subscribed'}
             onPress={() => {
+              setFollowLoader(true);
               followBlogger();
             }}
+            isLoading={followLoader}
             buttonContainerStyle={styles.followingButtonStyle}
             // buttonTextStyle={styles.followButtonTitleStyle}
           />
@@ -552,8 +663,10 @@ function Profile({route}): React.JSX.Element {
           <SecondaryFilledButton
             title={'Subscribe'}
             onPress={() => {
+              setFollowLoader(true);
               followBlogger();
             }}
+            isLoading={followLoader}
             buttonContainerStyle={styles.followingButtonStyle}
             buttonTextStyle={styles.followButtonTitleStyle}
           />
@@ -562,9 +675,7 @@ function Profile({route}): React.JSX.Element {
         <View style={styles.profileDetailsContainer2}>
           <View style={styles.itemContainer}>
             <Text style={styles.title}>
-              {profileInfo?.blog_post_cnt
-                ? reFormatNumberToShort(profileInfo?.blog_post_cnt)
-                : 0}
+              {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
             <Text style={styles.value}>Post</Text>
           </View>
@@ -616,23 +727,32 @@ function Profile({route}): React.JSX.Element {
     <SafeAreaView
       style={[
         styles.container,
-        {backgroundColor: isCelebrity ? COLORS.White : COLORS[100]},
+        {
+          backgroundColor:
+            //  isCelebrity ?
+            COLORS.White,
+          // : COLORS[100]
+        },
       ]}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      {!!profileInfo && !profileLoader ? (
+      {!profileInfo && !!profileLoader ? (
+        <LoaderView style={{flex: 1}} />
+      ) : (
         <>
           <Header
             title={
-              isCelebrity && profileInfo?.user_id != iv_user_id
-                ? 'Celebrity Profile'
-                : 'Profile'
+              'Profile'
+              // isCelebrity && profileInfo?.user_id != iv_user_id
+              //   ? 'Celebrity Profile'
+              //   : 'Profile'
             }
             isTitleCenterAligned={true}
             isLeftIconEnabled={true}
             isRightIconEnabled={profileInfo?.user_id == iv_user_id}
             LeftIcon={
-              isCelebrity && profileInfo?.user_id != iv_user_id
-                ? ArrowBack
+              isCelebrity
+                ? //&&  profileInfo?.user_id != iv_user_id
+                  ArrowBack
                 : Menu
             }
             containerStyle={styles.headerContainerStyle}
@@ -647,8 +767,6 @@ function Profile({route}): React.JSX.Element {
 
           {BlogListView()}
         </>
-      ) : (
-        <LoaderView style={{flex: 1}} />
       )}
 
       {!isCelebrity && isDrawerOpen && (
@@ -667,27 +785,29 @@ function Profile({route}): React.JSX.Element {
         />
       )}
 
-      <TouchableOpacity
-        onPress={goToAddNewPost}
-        style={[styles.buttonContainer]}>
-        <Text
+      {!isCelebrity && !isScrolling && (
+        <TouchableOpacity
           onPress={goToAddNewPost}
-          style={{
-            ...styles.addButtonText,
-          }}>
-          Add
-        </Text>
-        <Image
-          source={require('../../assets/img/add_bg.png')}
-          resizeMode="contain"
-          style={{
-            height: pixelRatioLayoutSize(200),
-            width: pixelRatioLayoutSize(120),
-            position: 'absolute',
-            opacity: 0.9,
-          }}
-        />
-      </TouchableOpacity>
+          style={[styles.buttonContainer]}>
+          <Text
+            onPress={goToAddNewPost}
+            style={{
+              ...styles.addButtonText,
+            }}>
+            Add
+          </Text>
+          <Image
+            source={require('../../assets/img/add_bg.png')}
+            resizeMode="contain"
+            style={{
+              height: pixelRatioLayoutSize(200),
+              width: pixelRatioLayoutSize(120),
+              position: 'absolute',
+              opacity: 0.9,
+            }}
+          />
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   );
 }

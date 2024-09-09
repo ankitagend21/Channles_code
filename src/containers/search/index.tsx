@@ -49,6 +49,7 @@ function SearchScreen(): React.JSX.Element {
   const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const [isScrolling, setScrolling] = useState(false);
   const [searchKey, setSearchKey] = useState('');
   const [pageNo, setPageNo] = useState(1);
   const [searchResult, setSearchResult] = useState([]);
@@ -62,8 +63,8 @@ function SearchScreen(): React.JSX.Element {
   const keyExtractor = (item: LikeInterface) => item.id;
   useEffect(() => {
     const backAction = () => {
-      BackHandler.exitApp();
-      // navigation.navigate('Home');
+      // BackHandler.exitApp();
+      navigation.navigate('Home');
       return true;
     };
 
@@ -133,7 +134,6 @@ function SearchScreen(): React.JSX.Element {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsNoMoreRecord(no_more_record);
   };
-  console.log(moreCatList.length);
   const fetchExploreListError = res => {};
   const handleRefresh = () => {
     setMoreCatList([]);
@@ -285,6 +285,11 @@ function SearchScreen(): React.JSX.Element {
       <View style={styles.followListContainer}>
         <Text style={styles.followLabel}>Subscribe</Text>
         <FlatList
+          onScroll={() => {
+            setScrolling(true);
+          }}
+          onMomentumScrollEnd={() => setScrolling(false)}
+          scrollEventThrottle={20}
           keyboardShouldPersistTaps="always"
           data={moreCatList}
           keyExtractor={keyExtractor}
@@ -333,6 +338,11 @@ function SearchScreen(): React.JSX.Element {
       {searchKey?.length > 1 ? (
         <View style={styles.searchListContainer}>
           <Animated.FlatList
+            onScroll={() => {
+              setScrolling(true);
+            }}
+            onMomentumScrollEnd={() => setScrolling(false)}
+            scrollEventThrottle={20}
             keyboardShouldPersistTaps="always"
             data={searchResult}
             keyExtractor={keyExtractor}
@@ -369,27 +379,29 @@ function SearchScreen(): React.JSX.Element {
       ) : (
         searchKey?.length == 0 && moreCatList?.length > 0 && FollowList()
       )}
-      <TouchableOpacity
-        onPress={goToAddNewPost}
-        style={[styles.buttonContainer]}>
-        <Text
+      {!isScrolling && (
+        <TouchableOpacity
           onPress={goToAddNewPost}
-          style={{
-            ...styles.addButtonText,
-          }}>
-          Add
-        </Text>
-        <Image
-          source={require('../../assets/img/add_bg.png')}
-          resizeMode="contain"
-          style={{
-            height: pixelRatioLayoutSize(200),
-            width: pixelRatioLayoutSize(120),
-            position: 'absolute',
-            opacity: 0.9,
-          }}
-        />
-      </TouchableOpacity>
+          style={[styles.buttonContainer]}>
+          <Text
+            onPress={goToAddNewPost}
+            style={{
+              ...styles.addButtonText,
+            }}>
+            Add
+          </Text>
+          <Image
+            source={require('../../assets/img/add_bg.png')}
+            resizeMode="contain"
+            style={{
+              height: pixelRatioLayoutSize(200),
+              width: pixelRatioLayoutSize(120),
+              position: 'absolute',
+              opacity: 0.9,
+            }}
+          />
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   );
 }

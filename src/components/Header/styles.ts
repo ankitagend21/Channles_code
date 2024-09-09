@@ -34,8 +34,8 @@ const styles = StyleSheet.create({
   headerContainer: {
     // paddingVertical: pixelRatioLayoutSize(22),
     height: pixelRatioLayoutSize(75),
-    paddingLeft: pixelRatioLayoutSize(18),
-    paddingRight: pixelRatioLayoutSize(22),
+    paddingLeft: pixelRatioLayoutSize(12),
+    paddingRight: pixelRatioLayoutSize(12),
     backgroundColor: COLORS.White,
     zIndex: 500,
     ...(Platform.OS == 'ios'

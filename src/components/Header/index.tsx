@@ -2,7 +2,7 @@ import {View, Image, Text, ViewStyle} from 'react-native';
 import React, {useContext} from 'react';
 import {AppLogo, AppLogo1, AppName, Close, PNG} from '../../assets';
 import styles from './styles';
-import {FONTS, pixelRatioFontSize} from '../../../utils/theme';
+import {FONTS, pixelRatioFontSize, pixelRatioLayoutSize} from '../../../utils/theme';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import {LoginContext, UserContext} from '../../../contexts';
@@ -41,7 +41,15 @@ const index = ({
 
   const navigation = useNavigation();
   return isAppHeader ? (
-    <View style={[styles.headerContainer, containerStyle]}>
+    <View
+      style={[
+        styles.headerContainer,
+        containerStyle,
+        {
+          paddingLeft: pixelRatioLayoutSize(12),
+          paddingRight: pixelRatioLayoutSize(12),
+        },
+      ]}>
       <Image
         source={PNG.AppLogo}
         style={styles.logoStyle}

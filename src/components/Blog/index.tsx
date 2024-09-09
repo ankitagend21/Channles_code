@@ -86,10 +86,12 @@ const Blog = ({
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
   const [confirmationModal, setConfirmationModal] = useState({
+    title: '',
     message: '',
     callback: () => {},
   });
 
+  const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
   const [appModalMessage, setAppModalMessage] = useState('');
   const [isMuted, setIsMuted] = useState(true);
@@ -204,6 +206,7 @@ const Blog = ({
 
   const hideBlog = () => {
     setConfirmationModal({
+      title: 'Hide Blog',
       message: 'Are you sure to hide this content?',
       callback: hideBlogContent,
     });
@@ -222,6 +225,7 @@ const Blog = ({
   };
   const deleteBlog = () => {
     setConfirmationModal({
+      title: 'Delete Blog',
       message: 'Are you sure want to delete the content?',
       callback: deleteBlogContent,
     });
@@ -244,6 +248,7 @@ const Blog = ({
   };
   const repostBlog = () => {
     setConfirmationModal({
+      title: 'Re-post Blog',
       message: 'Are you sure want to re-post the content?',
       callback: shareBlog,
     });
@@ -251,12 +256,16 @@ const Blog = ({
   };
   const reportBlog = () => {
     setConfirmationModal({
+      title: 'Report Blog',
       message: 'Are you sure to report this content?',
       callback: reportBlogContent,
     });
     setConfirmationModalVisibility(true);
   };
   const timeSince = (timestamp: number) => {
+    if (timestamp.toString().includes('ago')) {
+      return timestamp;
+    }
     const now = Date.now();
     const secondsPast = (now - timestamp) / 1000;
     if (secondsPast < 60) {
@@ -320,7 +329,7 @@ const Blog = ({
     await setPlayingBlog?.();
     await TrackPlayer.reset();
     try {
-      let duraiton = await TrackPlayer.getDuration();
+      let duration = await TrackPlayer.getDuration();
       let track = {
         id: blogItem?.msg_id,
         url: blogItem?.msg_content,
@@ -329,15 +338,13 @@ const Blog = ({
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) {
-      console.log(JSON.stringify(error));
-    }
+    } catch (error) {}
   };
   const startTrackRecentComment = async () => {
     await setPlayingBlog?.(true);
     await TrackPlayer.reset();
     try {
-      let duraiton = await TrackPlayer.getDuration();
+      let duration = await TrackPlayer.getDuration();
       let track = {
         id: blogItem?.recent_commenter_blogger_id,
         url: blogItem?.recent_comment_audio,
@@ -346,9 +353,7 @@ const Blog = ({
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) {
-      console.log(JSON.stringify(error));
-    }
+    } catch (error) {}
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();
@@ -358,6 +363,11 @@ const Blog = ({
     blogItem?.msg_content_type == IMAGE_TYPE
       ? JSON.parse(blogItem?.msg_content)
       : null;
+  let profile_pic = blogItem?.is_shared
+    ? blogItem?.by_profile_picture_thumbnail_URI
+    : blogItem?.profile_picture_thumbnail_URI;
+  let progressInMinutes = convertSecondsToMinutes(progress);
+  let durationInMinutes = convertSecondsToMinutes(blogItem?.duration);
   return (
     <View style={[styles.container, containerStyle]}>
       {blogItem?.msg_content_type == IMAGE_TYPE &&
@@ -393,6 +403,9 @@ const Blog = ({
             resizeMode="cover"
             style={styles.imageStyle}
             // controls={true}
+            onProgress={e => {
+              setProgress(Math.floor(e.currentTime));
+            }}
           />
         ) : (
           <BlurImageLoader
@@ -446,53 +459,31 @@ const Blog = ({
           <TouchableOpacity
             onPress={navigateToCelebProfile}
             style={styles.profileDetailsSubContainer}>
-            {
-              // blogItem?.by_profile_picture_thumbnail_URI ||
-              blogItem?.profile_picture_thumbnail_URI ? (
-                <FastImage
-                  source={{
-                    uri:
-                      //  blogItem?.by_profile_picture_thumbnail_URI
-                      //   ? blogItem?.by_profile_picture_thumbnail_URI
-                      // :
-                      blogItem?.profile_picture_thumbnail_URI,
-                  }}
-                  resizeMode="cover"
-                  style={styles.profileImageStyle}
-                />
-              ) : (
-                <View
-                  style={[
-                    styles.profileImageStyle,
-                    styles.profileImagePlaceholder,
-                  ]}>
-                  <ProfilePlaceholder
-                    height={pixelRatioLayoutSize(39)}
-                    width={pixelRatioLayoutSize(39)}
-                  />
-                </View>
-              )
-            }
-            <View style={styles.profileNameContainer}>
-              <Text
+            {profile_pic ? (
+              <FastImage
+                source={{
+                  uri: profile_pic,
+                }}
+                resizeMode="cover"
+                style={styles.profileImageStyle}
+              />
+            ) : (
+              <View
                 style={[
-                  styles.name,
-                  {
-                    color:
-                      blogItem.msg_content_type == TEXT_TYPE ||
-                      blogItem.msg_content_type == AUDIO_TYPE
-                        ? COLORS[900]
-                        : COLORS[50],
-                  },
+                  styles.profileImageStyle,
+                  styles.profileImagePlaceholder,
                 ]}>
-                {blogItem?.by_blogger_display_name
-                  ? blogItem?.by_blogger_display_name
-                  : blogItem?.blogger_display_name}
-              </Text>
-              {!!blogItem?.duration && (
+                <ProfilePlaceholder
+                  height={pixelRatioLayoutSize(39)}
+                  width={pixelRatioLayoutSize(39)}
+                />
+              </View>
+            )}
+            <View style={styles.profileNameContainer}>
+              <View style={STYLES.flexRow}>
                 <Text
                   style={[
-                    styles.duration,
+                    styles.name,
                     {
                       color:
                         blogItem.msg_content_type == TEXT_TYPE ||
@@ -501,18 +492,39 @@ const Blog = ({
                           : COLORS[50],
                     },
                   ]}>
-                  {blogItem.msg_content_type != TEXT_TYPE
-                    ? `${convertSecondsToMinutes(blogItem?.duration)} Mins`
-                    : ''}
+                  {blogItem?.by_blogger_display_name
+                    ? blogItem?.by_blogger_display_name
+                    : blogItem?.blogger_display_name}
                 </Text>
-              )}
+                {blogItem?.is_shared && (
+                  <View style={styles.repostedLabelContainer}>
+                    <Text style={styles.repostedLabel}>Reposted</Text>
+                  </View>
+                )}
+              </View>
+              {blogItem.msg_content_type != TEXT_TYPE &&
+                blogItem.msg_content_type != IMAGE_TYPE &&
+                !!blogItem?.duration && (
+                  <Text
+                    style={[
+                      styles.duration,
+                      {
+                        color:
+                          blogItem.msg_content_type == TEXT_TYPE ||
+                          blogItem.msg_content_type == AUDIO_TYPE
+                            ? COLORS[900]
+                            : COLORS[50],
+                      },
+                    ]}>
+                    {`${
+                      progress > 0 && progressInMinutes <= durationInMinutes
+                        ? progressInMinutes + '/'
+                        : ''
+                    }${durationInMinutes} Mins`}
+                  </Text>
+                )}
             </View>
           </TouchableOpacity>
-          {blogItem?.is_shared && (
-            <View style={styles.repostedLabelContainer}>
-              <Text style={styles.repostedLabel}>Reposted</Text>
-            </View>
-          )}
         </View>
         <Menu
           icons={
@@ -531,14 +543,11 @@ const Blog = ({
 
       {blogItem?.msg_content_type == VIDEO_TYPE && (
         <TouchableOpacity
+          style={styles.muteIconStyle}
           onPress={() => {
             setUnMutedIndex(unMutedIndex === blogIndex ? null : blogIndex);
           }}>
-          {unMutedIndex == blogIndex ? (
-            <UnMute style={styles.muteIconStyle} />
-          ) : (
-            <Mute style={styles.muteIconStyle} />
-          )}
+          {unMutedIndex == blogIndex ? <UnMute /> : <Mute />}
         </TouchableOpacity>
       )}
       <View style={[STYLES.flexRow, styles.likesContainer]}>
@@ -754,6 +763,7 @@ const Blog = ({
           }}
           isModalVisible={confirmationModalVisibility}
           message={confirmationModal.message}
+          title={confirmationModal.title}
         />
       )}
       {messageModalVisibility && (
