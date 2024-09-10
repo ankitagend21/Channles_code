@@ -19,7 +19,9 @@ import {
   useColorScheme,
   View,
   ViewStyle,
+  PermissionsAndroid,
 } from 'react-native';
+import {getHash, startOtpListener, useOtpVerify} from 'react-native-otp-verify';
 import messaging from '@react-native-firebase/messaging';
 import {
   COLORS,
@@ -41,11 +43,13 @@ import {phoneValadation} from '../../../utils/validation';
 import {useNavigation} from '@react-navigation/native';
 import {LoginContext} from '../../../contexts';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
+import SimCardsManager from 'react-native-sim-cards-manager';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [keyboardStatus, setKeyboardStatus] = useState(false);
+  const [simInfo, setSimInfo] = useState(null);
   const [isOTPSent, setIsOTPSent] = useState(false);
   const [isResentOTPSent, setIsResentOTPSent] = useState(false);
   const [isLoading, setIsloading] = useState(false);
@@ -67,6 +71,7 @@ function Login(): React.JSX.Element {
     joinUser,
     setDeviceInfo,
     storeData,
+    setSimData,
   } = useContext(LoginContext);
   const [endTime, setEndTime] = useState<Date | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(59);
@@ -96,6 +101,56 @@ function Login(): React.JSX.Element {
     }
   }, [endTime]);
 
+  const requestSimPermission = async () => {
+    try {
+      if (Platform.OS === 'android') {
+        const granted = await PermissionsAndroid.requestMultiple([
+          PermissionsAndroid.PERMISSIONS.READ_PHONE_STATE,
+          PermissionsAndroid.PERMISSIONS.READ_PHONE_NUMBERS,
+        ]);
+
+        if (
+          granted['android.permission.READ_PHONE_STATE'] ===
+            PermissionsAndroid.RESULTS.GRANTED &&
+          granted['android.permission.READ_PHONE_NUMBERS'] ===
+            PermissionsAndroid.RESULTS.GRANTED
+        ) {
+          console.log('Both phone state and phone numbers permissions granted');
+          getSimcards(1);
+        } else {
+          console.log('Phone state or phone numbers permission denied');
+          getSimcards(0);
+        }
+      }
+    } catch (error) {}
+  };
+  const getSimcards = async (value?: number) => {
+    const info = await SimCardsManager.getSimCardsNative();
+    console.log(info, info[1]?.phoneNumber, cc + phone);
+    const sim =
+      !value || info?.length == 0
+        ? {
+            opr_info_edited: false,
+            sim_opr_mcc_mnc: 'na',
+            sim_country_iso: '',
+            sim_network_opr_mcc_mnc: '40466',
+            sim_network_opr_nm: '',
+            sim_opr_nm: '',
+            sim_serial_num: '-1',
+          }
+        : {
+            opr_info_edited: false,
+            sim_opr_mcc_mnc: 'na',
+            sim_country_iso: info?.[1]?.isoCountryCode,
+            sim_network_opr_mcc_mnc: '40466',
+            sim_network_opr_nm: info?.[0]?.carrierName,
+            sim_opr_nm: info?.[0]?.carrierName,
+            sim_serial_num: !!info?.[0]?.simSerialNumber
+              ? info?.[0]?.simSerialNumber
+              : '-1',
+          };
+    setSimInfo(sim);
+  };
   const resendSuccessCallback = () => {
     setIsloading(false);
   };
@@ -117,6 +172,7 @@ function Login(): React.JSX.Element {
     }
   };
   useEffect(() => {
+    requestPhonePermission();
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
       () => {
@@ -134,6 +190,9 @@ function Login(): React.JSX.Element {
       keyboardDidHideListener.remove();
     };
   }, []);
+  const requestPhonePermission = async () => {
+    await requestSimPermission();
+  };
   const verifyOTP = () => {
     let data = {
       pin: code,
@@ -255,6 +314,7 @@ function Login(): React.JSX.Element {
         login_id: cc + phone,
         phone_num_edited: true,
         country_code: cc,
+        ...simInfo,
         callback: joinSuccessCallback,
         errorCallback: joinErrorCallback,
       });

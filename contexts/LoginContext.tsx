@@ -50,6 +50,22 @@ export const LoginProvider = ({children}: any) => {
 
   const myContext = useMemo(() => {
     return {
+      setSimData: async (data: any) => {
+        try {
+          dispatch({
+            type: `${types.SET_SIM_DATA}_${types.SUCCESS}`,
+            value: {
+              sim_country_iso: data.sim_country_iso,
+              sim_network_opr_mcc_mnc: data.sim_network_opr_mcc_mnc,
+              sim_network_opr_nm: data.sim_network_opr_nm,
+              sim_opr_nm: data.sim_opr_nm,
+              sim_serial_num: data.sim_serial_num,
+            },
+          });
+        } catch (e) {
+          console.error('Error saving data to AsyncStorage', e);
+        }
+      },
       storeData: async (data: any) => {
         try {
           await AsyncStorage.multiSet([
@@ -116,8 +132,13 @@ export const LoginProvider = ({children}: any) => {
             phone_num: data.login_id,
             phone_num_edited: true,
             opr_info_edited: true,
+
             country_code: data.country_code,
-            // pwd: 'Nanthana#123',
+            sim_country_iso: data.sim_country_iso,
+            sim_network_opr_mcc_mnc: data?.sim_network_opr_mcc_mnc,
+            sim_network_opr_nm: data.sim_network_opr_nm,
+            sim_opr_nm: data.sim_opr_nm,
+            sim_serial_num: data.sim_serial_num,
           });
           if (res) {
             callback?.(res);

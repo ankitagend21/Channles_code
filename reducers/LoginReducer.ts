@@ -6,7 +6,11 @@ export interface LoginState {
   iv_user_id?: any;
   iv_user_device_id?: any;
   user_secure_key?: any;
-
+  sim_country_iso: string;
+  sim_network_opr_mcc_mnc: string;
+  sim_network_opr_nm: string;
+  sim_opr_nm: string;
+  sim_serial_num: string;
   // other state properties
 }
 
@@ -22,6 +26,11 @@ export const initialState: LoginState = {
   iv_user_id: '',
   iv_user_device_id: '',
   user_secure_key: '',
+  sim_country_iso: '',
+  sim_network_opr_mcc_mnc: '',
+  sim_network_opr_nm: '',
+  sim_opr_nm: '',
+  sim_serial_num: '',
   // iv_user_id: '11921400',
   // iv_user_device_id: '280141',
   // user_secure_key:
@@ -43,6 +52,7 @@ export const appReducer = (
         user_secure_key: action.value?.user_secure_key,
         iv_user_device_id: action.value?.iv_user_device_id,
       };
+
     case `${types.SIGNOUT}_${types.SUCCESS}`:
       return initialState;
     default:

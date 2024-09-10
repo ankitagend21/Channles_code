@@ -17,6 +17,8 @@ import {
   useColorScheme,
   View,
   ViewStyle,
+  PermissionsAndroid,
+  Platform,
 } from 'react-native';
 
 import {
@@ -36,7 +38,7 @@ function Intro(props: any) {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
-  const navigatToLogin = () => {
+  const navigatToLogin = async () => {
     navigation.dispatch(
       CommonActions.reset({
         index: 1,
@@ -44,12 +46,10 @@ function Intro(props: any) {
       }),
     );
   };
+
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.White}
-      />
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <View style={styles.subContainer}>
         <View>
           <IntroBg />

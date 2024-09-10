@@ -12,6 +12,8 @@ import {NetworkProvider} from './contexts/NetworkContext';
 import TrackPlayer from 'react-native-track-player';
 import * as Sentry from '@sentry/react-native';
 import {generateAppHash} from './utils';
+import SimCardsManagerModule from 'react-native-sim-cards-manager';
+
 Sentry.init({
   dsn: 'https://932da3a25c894cad9437772b70afbbf2@glitchtip.inovatrik.com/12',
 });

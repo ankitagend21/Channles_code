@@ -1,4 +1,4 @@
-import {Platform} from 'react-native';
+import {Dimensions, PixelRatio, Platform} from 'react-native';
 import {
   APP_SECURE_KEY,
   ANDROID,
@@ -165,6 +165,31 @@ export const getAudioFileName = iv_user_id => {
    */
   return `aud_${iv_user_id}_${Math.floor(Date.now() / 1000)}.iv`;
 };
+export const getDeviceResolution = async () => {
+  const {width, height} = Dimensions.get('window');
+  return `${width}x${height}`;
+};
+
+// Get device density
+export const getDeviceDensity = () => {
+  const pixelDensity = PixelRatio.get();
+  let densityBucket = '';
+
+  if (pixelDensity >= 4) {
+    densityBucket = 'xxxhdpi';
+  } else if (pixelDensity >= 3) {
+    densityBucket = 'xxhdpi';
+  } else if (pixelDensity >= 2) {
+    densityBucket = 'xhdpi';
+  } else if (pixelDensity >= 1.5) {
+    densityBucket = 'hdpi';
+  } else if (pixelDensity >= 1) {
+    densityBucket = 'mdpi';
+  } else {
+    densityBucket = 'ldpi';
+  }
+  return densityBucket;
+};
 export const Api = (
   // url: string,
   // method: string,
@@ -195,17 +220,18 @@ export const Api = (
         client_app_ver: CLIENT_APP_VERSION,
         api_ver: API_VERSION,
         device_model: DeviceInfo.getModel(),
-        // device_mac_addr: DEVICE_MAC_ADDRESS,
-        // device_resolution: DEVICE_RESOLUTION,
-        // device_density: DEVICE_DENSITY,
+        device_mac_addr: await DeviceInfo.getMacAddress(),
+        // device_resolution: await getDeviceResolution(),
+        device_density: getDeviceDensity(),
         // imei_meid_esn: IMEI_MEID_ESN,
         // opr_info_edited: OPR_INFO_EDITED,
-        // sim_opr_mcc_mnc: 'na',
+        sim_opr_mcc_mnc: 'na',
         // sim_country_iso: SIM_COUNTRY_ISO,
         // sim_network_opr_mcc_mnc: SIM_NETWORK_OPR_MCC_MNC,
         // sim_network_opr_nm: SIM_NETOWRK_OPR_NM,
         // sim_opr_nm: SIM_OPR_NM,
         // sim_serial_num: SIM_SERIAL_NUM,
+
         ...body,
       };
       formData.append('data', JSON.stringify(apiBody));
