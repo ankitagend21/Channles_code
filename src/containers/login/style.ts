@@ -78,5 +78,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(24),
     ...STYLES.flexRow,
   },
+
+  resultView: {
+    margin: 10,
+    color:'red'
+  },
+  resultHeader: {
+    color:'red',
+    fontSize: 18,
+    marginBottom: 5,
+  },
+  box: {
+    color:'red',
+    width: 60,
+    height: 60,
+    marginVertical: 20,
+  },
 });
 export default styles;

@@ -137,8 +137,9 @@ const index: React.FC<indexProps> = ({
         </View>
       ) : !!isValidationCode ? (
         <View style={{marginTop: -40}}>
-          <OTPTextInput
+           <OTPTextInput
             ref={ref}
+            defaultValue={value}
             inputCount={4}
             offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
             tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
@@ -146,6 +147,7 @@ const index: React.FC<indexProps> = ({
             textInputStyle={styles.otpTextStyle}
             handleTextChange={onChangeText}
             keyboardType="number-pad"
+            // {...props}
           />
         </View>
       ) : (

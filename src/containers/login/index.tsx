@@ -21,7 +21,13 @@ import {
   ViewStyle,
   PermissionsAndroid,
 } from 'react-native';
-import {getHash, startOtpListener, useOtpVerify} from 'react-native-otp-verify';
+import {
+  getHash,
+  removeListener,
+  requestHint,
+  startOtpListener,
+  useOtpVerify,
+} from 'react-native-otp-verify';
 import messaging from '@react-native-firebase/messaging';
 import {
   COLORS,
@@ -44,10 +50,17 @@ import {useNavigation} from '@react-navigation/native';
 import {LoginContext} from '../../../contexts';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import SimCardsManager from 'react-native-sim-cards-manager';
+import OTPTextView from 'react-native-otp-textinput';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const otpRef = useRef<OTPTextView>();
+
+  const [hashFromMethod, setHashFromMethod] = useState<string[]>();
+  const [otpFromMethod, setOtpFromMethod] = useState<string>();
+  const [hint, setHint] = useState<string>();
+
   const [keyboardStatus, setKeyboardStatus] = useState(false);
   const [simInfo, setSimInfo] = useState(null);
   const [isOTPSent, setIsOTPSent] = useState(false);
@@ -71,10 +84,28 @@ function Login(): React.JSX.Element {
     joinUser,
     setDeviceInfo,
     storeData,
-    setSimData,
   } = useContext(LoginContext);
   const [endTime, setEndTime] = useState<Date | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(59);
+  const {hash, otp, message, timeoutError, stopListener, startListener} =
+    useOtpVerify({numberOfDigits: 4});
+  const [isListening, setListening] = useState(false);
+  useEffect(() => {
+    if (!!otp) {
+      setCode(otp.toString());
+      otpRef.current?.setValue(otp, true);
+      setListening(false);
+    }
+    console.log(otp);
+  }, [otp]);
+  useEffect(() => {
+    if (code?.length == 4) {
+      // setIsloading(true);
+      // verifyOTP();
+    }
+  }, [code]);
+  
+
   useEffect(() => {
     const startTime = new Date();
     const timerEndTime = new Date(startTime.getTime() + 59000);
@@ -185,6 +216,18 @@ function Login(): React.JSX.Element {
         setKeyboardStatus(false);
       },
     );
+    getHash()
+      .then(res => {
+        console.log(JSON.stringify(res));
+        setHashFromMethod(res);
+      })
+      .catch(console.log);
+    // requestHint()
+    //   .then(res => {
+    //     setPhone(res);
+    //     setHint(res);
+    //   })
+    //   .catch(console.log);
     return () => {
       keyboardDidShowListener.remove();
       keyboardDidHideListener.remove();
@@ -329,6 +372,13 @@ function Login(): React.JSX.Element {
     setIsloading(false);
     setRegSecureKey(res.reg_secure_key);
     setIsOTPSent(true);
+    startOtpListener(setOtpFromMethod);
+    // setListening(true);
+    setListening(false);
+    setTimeout(() => {
+      removeListener();
+      setListening(false);
+    }, 30000);
   };
   const joinErrorCallback = async (res: any) => {
     setIsloading(false);
@@ -355,6 +405,15 @@ function Login(): React.JSX.Element {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
 
       <KeyboardAvoidingView style={styles.subContainer1}>
+        {/* <View style={styles.resultView}>
+          <Text style={styles.resultHeader}>Using Hook</Text>
+          <Text style={{color: 'red'}}>Your Hash is: {hash}</Text>
+          <Text style={{color: 'red'}}>Your otp is: {otp}</Text>
+          <Text style={{color: 'red'}}>
+            Timeout Error: {String(timeoutError)}
+          </Text>
+          <Text style={{color: 'red'}}>listening: {String(isListening)}</Text>
+        </View> */}
         <ScrollView
           keyboardShouldPersistTaps="handled"
           overScrollMode="never"
@@ -379,28 +438,38 @@ function Login(): React.JSX.Element {
             </Text>
           ) : isOTPSent ? (
             <Text style={styles.signInDesc}>
-              {`An OTP will be sent to ${phone} for verification   `}
-              <Text
-                onPress={reset}
-                disabled={isLoading}
-                style={styles.editNumberLabel}>
-                Change Number
-              </Text>
+              {isListening
+                ? `Wait for OTP..."${String(
+                    timeoutError,
+                  )}+ ${otp} + ${message} +' +${hash}`
+                : `An OTP has been sent to ${phone} for verification   `}
+              {!isListening && (
+                <Text
+                  onPress={reset}
+                  disabled={isLoading}
+                  style={styles.editNumberLabel}>
+                  Relogin
+                </Text>
+              )}
             </Text>
           ) : (
             <Text style={styles.signInDesc}></Text>
           )}
           <View style={styles.inputFieldsContainer}>
             {!!isOTPSent ? (
-              <TextInputComponent
-                value={code}
-                onChangeText={setCode}
-                isValidationCode
-                isOTPError={isOTPError}
-                title=""
-                phone={phone}
-                inputFieldContainerStyle={styles.validationContainer}
-              />
+              !isListening && (
+                <TextInputComponent
+                  value={code}
+                  onChangeText={setCode}
+                  isValidationCode
+                  isOTPError={isOTPError}
+                  title=""
+                  ref={otpRef}
+                  phone={phone}
+                  editable={!isListening}
+                  inputFieldContainerStyle={styles.validationContainer}
+                />
+              )
             ) : (
               <TextInputComponent
                 isMobile
