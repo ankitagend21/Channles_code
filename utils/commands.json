@@ -20,5 +20,7 @@
   "SEND_VOICE": "send_voice",
   "UPLOAD_PIC": "upload_pic",
   "FETCH_USR_FOLLOWER": "fetch_usr_follower",
-  "FETCH_USR_FOLLOWING": "fetch_usr_following"
+  "FETCH_USR_FOLLOWING": "fetch_usr_following",
+  "MEDIA_CONFIG_INFO": "media_config_info",
+  "UPDATE_TOPIC_STATUS": "update_topic_status"
 }

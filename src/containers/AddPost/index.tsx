@@ -45,21 +45,8 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import {
-  Close,
-  Microphone,
-  Camera,
-  AddPlus,
-  Recording,
-  Pause,
-  Wave,
-  Trash,
-  AddPlaceholder,
-  Gallery,
-  Camera1,
-  Gallery1,
-  Microphone1,
-} from '../../assets';
+import {Camera, useCameraDevice} from 'react-native-vision-camera';
+import {Camera1, Gallery1, Microphone1, Video1} from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import {
   Header,
@@ -83,14 +70,28 @@ import RNFetchBlob from 'rn-fetch-blob';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
+  // const device = useCameraDevice('back', {
+  //   physicalDevices: [
+  //     'ultra-wide-angle-camera',
+  //     'wide-angle-camera',
+  //     'telephoto-camera',
+  //   ],
+  // });
+  // alert(JSON.stringify(device))
+  const camera = useRef<Camera>(null);
+
   const {postTextBlog, postImageBlog, postVideoBlog, postAudioBlog} =
     useContext(CreateBlogContext);
   const {playingTrackId, resetRefresh} = useContext(BlogContext);
-  const {iv_user_id} = useContext(LoginContext);
+  const {iv_user_id, fetchMediaConfigInfo} = useContext(LoginContext);
   const navigation = useNavigation();
   const scrollRef = useRef(null);
   const inputRef = useRef<TextInput>(null);
 
+  const [mediaFormats, setMediaFormats] = useState(null);
+  const [textLength, setTextLength] = useState(null);
+  const [mediaSize, setMediaSize] = useState(null);
+  const [mediaDuration, setMediaDuration] = useState(null);
   const [recordTime, setRecordTime] = useState(0);
   const [postMesage, setPostMesage] = useState('');
   const [postImageUrl, setPostImageUrl] = useState('');
@@ -109,6 +110,7 @@ function AddPost({route}): React.JSX.Element {
   useFocusEffect(
     React.useCallback(() => {
       resetState?.();
+      fetchMediaConfigs();
     }, []),
   );
   useFocusEffect(
@@ -132,6 +134,17 @@ function AddPost({route}): React.JSX.Element {
       };
     }, [navigation, route]),
   );
+  const fetchMediaConfigs = () => {
+    fetchMediaConfigInfo({
+      callback: fetchMediaConfigInfoCallback,
+      errorCallback: fetchMediaConfigInfoErrorCallback,
+    });
+  };
+  const fetchMediaConfigInfoCallback = res => {
+    setMediaDuration(res.duration);
+    setMediaFormats(res.format);
+  };
+  const fetchMediaConfigInfoErrorCallback = error => {};
   // useEffect(() => {
   //   const backAction = () => {
   //     resetState();
@@ -153,6 +166,10 @@ function AddPost({route}): React.JSX.Element {
   //   };
   // }, []);
   const resetState = () => {
+    setMediaFormats(null);
+    setTextLength(null);
+    setMediaSize(null);
+    setMediaDuration(null);
     setRecordTime(0);
     setPostMesage('');
     setPostImageUrl('');
@@ -254,9 +271,9 @@ function AddPost({route}): React.JSX.Element {
     }
   };
 
-  const onClickCamera = () => {
+  const onClickCamera = (type: string) => {
     launchCamera({
-      mediaType: 'mixed',
+      mediaType: type == 'photo' ? 'photo' : 'video',
       quality: 0.9,
       videoQuality: 'high',
       durationLimit: 300,
@@ -285,16 +302,6 @@ function AddPost({route}): React.JSX.Element {
       } else if (duration > 300) {
         alert(`Please select a media of duration less than 5 minutes `);
       } else processImage(result);
-    });
-  };
-
-  const onClickVideo = () => {
-    openPicker({
-      mediaType: 'video',
-      sortOrder: 'none',
-    }).then(result => {
-      console.log('selected video-->', result);
-      processVideo(result);
     });
   };
 
@@ -408,14 +415,14 @@ function AddPost({route}): React.JSX.Element {
       console.log(JSON.stringify(error));
     }
   };
-  const checkCameraPermission = async () => {
+  const checkCameraPermission = async type => {
     try {
       const result = await check(PERMISSIONS.ANDROID.CAMERA);
       if (result === RESULTS.DENIED) {
         const requestResult = await request(PERMISSIONS.ANDROID.CAMERA);
         if (requestResult === RESULTS.GRANTED) {
           console.log('Camera permission granted');
-          onClickCamera();
+          onClickCamera(type);
         } else {
           Alert.alert(
             'Camera Access Denied',
@@ -428,7 +435,7 @@ function AddPost({route}): React.JSX.Element {
         }
       } else if (result === RESULTS.GRANTED) {
         console.log('Camera permission granted');
-        onClickCamera();
+        onClickCamera(type);
       }
     } catch (error) {
       console.error('Error checking or requesting camera permission:', error);
@@ -560,9 +567,18 @@ function AddPost({route}): React.JSX.Element {
               !!recordModalVisible) && (
               <View style={styles.mediaPickerContainer}>
                 <TouchableOpacity
-                  onPress={checkCameraPermission}
+                  onPress={() => {
+                    checkCameraPermission('photo');
+                  }}
                   style={styles.buttonContainer}>
                   <Camera1 />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    checkCameraPermission('video');
+                  }}
+                  style={styles.buttonContainer}>
+                  <Video1 height={25} width={25} />
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={checkGalleryPermission}
@@ -671,6 +687,43 @@ function AddPost({route}): React.JSX.Element {
         isVisible={pickerModalVisible}
         onCloseModal={onClosePickerModal}
       />
+      {/* <ReanimatedCamera
+        style={StyleSheet.absoluteFill}
+        device={device}
+        isActive={true}
+        ref={camera}
+        // onInitialized={onInitialized}
+        // onError={onError}
+        onStarted={() => console.log('Camera started!')}
+        onStopped={() => console.log('Camera stopped!')}
+        onPreviewStarted={() => console.log('Preview started!')}
+        onPreviewStopped={() => console.log('Preview stopped!')}
+        onOutputOrientationChanged={o =>
+          console.log(`Output orientation changed to ${o}!`)
+        }
+        onPreviewOrientationChanged={o =>
+          console.log(`Preview orientation changed to ${o}!`)
+        }
+        onUIRotationChanged={degrees =>
+          console.log(`UI Rotation changed: ${degrees}°`)
+        }
+        // format={format}
+        // fps={fps}
+        // photoHdr={photoHdr}
+        // videoHdr={videoHdr}
+        photoQualityBalance="quality"
+        // lowLightBoost={device.supportsLowLightBoost && enableNightMode}
+        enableZoomGesture={false}
+        // animatedProps={cameraAnimatedProps}
+        exposure={0}
+        enableFpsGraph={true}
+        outputOrientation="device"
+        photo={true}
+        video={true}
+        // audio={microphone.hasPermission}
+        // enableLocation={location.hasPermission}
+        // frameProcessor={frameProcessor}
+      /> */}
     </SafeAreaView>
   );
 }

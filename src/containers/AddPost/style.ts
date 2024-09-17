@@ -11,8 +11,8 @@ const styles = StyleSheet.create({
   buttonContainer: {
     ...STYLES.alignCenterBoth,
     backgroundColor: COLORS.KPrimary10,
-    height: SIZES.width * 0.25,
-    width: SIZES.width * 0.25,
+    height: SIZES.width * 0.19,
+    width: SIZES.width * 0.19,
     borderRadius: 18,
     borderWidth: 1,
     borderColor: COLORS[100],

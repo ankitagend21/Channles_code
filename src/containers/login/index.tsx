@@ -104,7 +104,6 @@ function Login(): React.JSX.Element {
       // verifyOTP();
     }
   }, [code]);
-  
 
   useEffect(() => {
     const startTime = new Date();
@@ -399,7 +398,7 @@ function Login(): React.JSX.Element {
   };
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
-    : !phone || phone?.length < 10;
+    : !phone || phone?.length < 4;
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />

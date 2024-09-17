@@ -566,7 +566,7 @@ const Blog = ({
                 />
               ) : (
                 <Likes
-                  height={pixelRatioLayoutSize(18)}
+                  height={pixelRatioLayoutSize(20)}
                   width={pixelRatioLayoutSize(20)}
                 />
               )}

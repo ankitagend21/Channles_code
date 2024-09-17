@@ -14,6 +14,7 @@ import {
   SEND_TEXT_BLOG,
   SEND_IMAGE_BLOG,
   SEND_VIDEO_BLOG,
+  MEDIA_CONFIG_INFO,
 } from '../utils/commands.json';
 import {
   COMMENT_TYPE,

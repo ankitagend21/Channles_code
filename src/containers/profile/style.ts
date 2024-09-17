@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   desc2: {
-    ...FONTS.Poppins_300_10,
+    ...FONTS.Poppins_300_14,
     textAlign: 'left',
     color: COLORS[700],
     marginBottom: pixelRatioLayoutSize(13),

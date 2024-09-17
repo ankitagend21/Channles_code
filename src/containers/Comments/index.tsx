@@ -67,11 +67,12 @@ import AudioRecorderPlayer, {
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
 import RNFetchBlob from 'rn-fetch-blob';
-import {BlogContext} from '../../../contexts';
+import {BlogContext, LoginContext} from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
 import TrackPlayer, {isPlaying} from 'react-native-track-player';
 
 const Comments = ({route}) => {
+  const {fetchMediaConfigInfo} = useContext(LoginContext);
   const {profileData, getProfileInfo} = useContext(UserContext);
   const {fetchBlogActivities, createBlogActivities, updateBlog, updatedBlog} =
     useContext(BlogContext);
@@ -106,6 +107,7 @@ const Comments = ({route}) => {
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [playingIndex, setPlayingIndex] = useState(blogIndex);
   const [unMutedIndex, setUnMutedIndex] = useState(blogIndex);
+  const [replyTextLength, setReplyTextLength] = useState(50);
 
   useEffect(() => {
     const backAction = () => {
@@ -122,12 +124,23 @@ const Comments = ({route}) => {
     setCommets([]);
     !profileData && getProfileInfo?.();
     fetchComments(1);
+    fetchMediaConfigs();
     return async () => {
       await TrackPlayer.reset();
 
       backHandler.remove();
     };
   }, []);
+  const fetchMediaConfigs = () => {
+    fetchMediaConfigInfo({
+      callback: fetchMediaConfigInfoCallback,
+      errorCallback: fetchMediaConfigInfoErrorCallback,
+    });
+  };
+  const fetchMediaConfigInfoCallback = res => {
+    setReplyTextLength(res?.text?.text_content);
+  };
+  const fetchMediaConfigInfoErrorCallback = error => {};
   useEffect(() => {
     if (pageNo > 0) {
       fetchComments(pageNo);
@@ -170,7 +183,8 @@ const Comments = ({route}) => {
       item.recent_comment_type = recent_comment.comments_type;
       item.recent_comment_audio = recent_comment.blog_comment_vbc_uri;
       item.recent_commenter_blogger_id = recent_comment.blogger_id;
-      item.recent_commenter_profile_pic = recent_comment.profile_picture_thumbnail_URI;
+      item.recent_commenter_profile_pic =
+        recent_comment.profile_picture_thumbnail_URI;
       updateBlog(item);
     }
     setBeforeActivityId(before_activity_id);
@@ -434,6 +448,7 @@ const Comments = ({route}) => {
               <TextInput
                 editable={!isCreatingComment}
                 value={reply}
+                maxLength={replyTextLength}
                 placeholder="Add a comment"
                 placeholderTextColor={COLORS[700]}
                 onChangeText={value => {

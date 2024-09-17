@@ -790,11 +790,12 @@ function Profile({route}): React.JSX.Element {
           onPress={goToAddNewPost}
           style={[styles.buttonContainer]}>
           <Text
+            allowFontScaling={false}
             onPress={goToAddNewPost}
             style={{
               ...styles.addButtonText,
             }}>
-            Add
+            Post
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}

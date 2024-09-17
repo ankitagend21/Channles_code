@@ -17,6 +17,7 @@ import {
   FOLLOW_REQUEST_BLOG,
   UPLOAD_PIC,
   SIGN_OUT,
+  UPDATE_TOPIC_STATUS,
 } from '../utils/commands.json';
 import {
   PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
@@ -130,6 +131,34 @@ export const UserProvider = ({children}: any) => {
           }
         } catch (error) {
           logError('signOut err form prof:-' + error);
+        }
+      },
+      updatePushNotificationInfo: async (data: any) => {
+        let callback = data.callback;
+        delete data.callback;
+        let errorCallback = data.errorCallback;
+        delete data.errorCallback;
+        try {
+          const res = await Api({
+            device_id: iv_user_device_id
+              ? iv_user_device_id
+              : await getDeviceUniqueId(),
+            cmd: UPDATE_TOPIC_STATUS,
+            user_secure_key: user_secure_key,
+            iv_user_id: iv_user_id,
+            ...data,
+          });
+          if (!!res) {
+            console.log(
+              'updatePushNotificationInfo res form prof:- ',
+              JSON.stringify(res),
+            );
+
+            callback?.(res);
+          }
+        } catch (error) {
+          errorCallback?.(error);
+          logError('updatePushNotificationInfo err form prof:-' + error);
         }
       },
       resetAccountsList: async () => {
