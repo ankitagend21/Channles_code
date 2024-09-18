@@ -404,6 +404,7 @@ function Profile({route}): React.JSX.Element {
     // console.log(unMutedIndex + ' ' + playingIndex);
     return (
       <Blog
+        isFromProfile={true}
         blogItem={item}
         blogIndex={index}
         setBlogItem={setUpdatedBlogs}

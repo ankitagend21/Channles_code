@@ -23,7 +23,12 @@ import {
   Repost,
   UnMute,
 } from '../../assets';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  STYLES,
+} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {AudioPlayer, BlurImageLoader, Menu} from '..';
 import {
@@ -63,6 +68,7 @@ type BlogProps = {
   setUnMutedIndex: Function;
   resetComments?: Function;
   refresh?: Function;
+  isFromProfile?: Function;
 };
 
 const Blog = ({
@@ -76,6 +82,7 @@ const Blog = ({
   setUnMutedIndex,
   resetComments,
   refresh,
+  isFromProfile,
 }: BlogProps) => {
   const navigation = useNavigation();
   const scale = useSharedValue(1);
@@ -457,6 +464,7 @@ const Blog = ({
         ]}>
         <View style={[STYLES.flexRowStart, styles.mainContainer]}>
           <TouchableOpacity
+            activeOpacity={0.9}
             onPress={navigateToCelebProfile}
             style={styles.profileDetailsSubContainer}>
             {profile_pic ? (
@@ -491,6 +499,7 @@ const Blog = ({
                           ? COLORS[900]
                           : COLORS[50],
                     },
+                    isFromProfile && {...FONTS.Poppins_500_16},
                   ]}>
                   {blogItem?.by_blogger_display_name
                     ? blogItem?.by_blogger_display_name
