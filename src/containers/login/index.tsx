@@ -20,6 +20,7 @@ import {
   View,
   ViewStyle,
   PermissionsAndroid,
+  NativeModules,
 } from 'react-native';
 import {
   getHash,
@@ -56,7 +57,7 @@ function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const otpRef = useRef<OTPTextView>();
-
+  const {HashKeyModule} = NativeModules;
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
@@ -227,6 +228,14 @@ function Login(): React.JSX.Element {
     //     setHint(res);
     //   })
     //   .catch(console.log);
+
+    // HashKeyModule.getHashKeyEvent((error, hashKey) => {
+    //   if (error) {
+    //     console.log('Error retrieving hash key:', error);
+    //   } else {
+    //     console.log('Hash key retrieved:', hashKey);
+    //   }
+    // });
     return () => {
       keyboardDidShowListener.remove();
       keyboardDidHideListener.remove();

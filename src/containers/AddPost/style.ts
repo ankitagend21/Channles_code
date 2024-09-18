@@ -70,7 +70,17 @@ const styles = StyleSheet.create({
     borderColor: COLORS[100],
     marginBottom: pixelRatioLayoutSize(15),
   },
-  captionStyle: {flex: 1, color: COLORS[900], ...FONTS.Poppins_300_18},
+  captionStyle: {
+    flex: 1,
+    color: COLORS[900],
+    ...FONTS.Poppins_300_18,
+  },
+  charLengthStyle: {
+    alignSelf: 'flex-end',
+    color: COLORS[900],
+    ...FONTS.Poppins_300_10,
+    marginRight: pixelRatioLayoutSize(25),
+  },
   mediaCaptionContainer: {
     minHeight: pixelRatioLayoutSize(224),
     marginHorizontal: pixelRatioLayoutSize(10),

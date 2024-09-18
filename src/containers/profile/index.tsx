@@ -167,6 +167,7 @@ function Profile({route}): React.JSX.Element {
     if (iv_user_id != profileInfo?.user_id && !!celebProfileData) {
       setProfileInfo(celebProfileData);
     }
+    // alert(profileInfo?.blog_category)
   }, [profileData, celebProfileData]);
   const resetBlogArray = async (updatedBlog: any) => {
     const updatedBlogs = await setUpdatedBlogItem(
@@ -554,7 +555,7 @@ function Profile({route}): React.JSX.Element {
             },
           ]}>
           <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
-          {profileInfo.blogger_type == CELEBRITY_USER_TYPE && (
+          {profileInfo.blog_category == CELEBRITY_USER_TYPE && (
             <Image
               source={PNG.AppLogo}
               style={{
@@ -632,7 +633,7 @@ function Profile({route}): React.JSX.Element {
             },
           ]}>
           <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
-          {profileInfo.blogger_type == CELEBRITY_USER_TYPE && (
+          {profileInfo.blog_category == CELEBRITY_USER_TYPE && (
             <Image
               source={PNG.AppLogo}
               style={{

@@ -56,6 +56,7 @@ import {
   MediaPickerModal,
   PrimaryButton,
   SecondaryFilledButton,
+  AppErrorMessage,
 } from '../../components';
 import {BlogContext, CreateBlogContext, LoginContext} from '../../../contexts';
 import {
@@ -88,10 +89,14 @@ function AddPost({route}): React.JSX.Element {
   const scrollRef = useRef(null);
   const inputRef = useRef<TextInput>(null);
 
-  const [mediaFormats, setMediaFormats] = useState(null);
-  const [textLength, setTextLength] = useState(null);
-  const [mediaSize, setMediaSize] = useState(null);
-  const [mediaDuration, setMediaDuration] = useState(null);
+  const [messageData, setMessageData] = useState({
+    message: '',
+    isModalVisible: false,
+  });
+  const [mediaFormats, setMediaFormats] = useState({});
+  const [textLength, setTextLength] = useState({});
+  const [mediaSize, setMediaSize] = useState({});
+  const [mediaDuration, setMediaDuration] = useState({});
   const [recordTime, setRecordTime] = useState(0);
   const [postMesage, setPostMesage] = useState('');
   const [postImageUrl, setPostImageUrl] = useState('');
@@ -143,6 +148,8 @@ function AddPost({route}): React.JSX.Element {
   const fetchMediaConfigInfoCallback = res => {
     setMediaDuration(res.duration);
     setMediaFormats(res.format);
+    setTextLength(res.text);
+    setMediaSize(res.size);
   };
   const fetchMediaConfigInfoErrorCallback = error => {};
   // useEffect(() => {
@@ -185,13 +192,77 @@ function AddPost({route}): React.JSX.Element {
     setRecordModalVisible(false);
     setPickerModal(false);
   };
-  const onPost = () => {
-    if (isImageAdded) {
-      postImage();
-    } else if (isVideoAdded) {
-      postVideo();
-    } else if (isAudioAdded) {
-      postAudio();
+  const getMB = bytes => {
+    const megabytes = bytes / (1024 * 1024);
+    const roundedUpToNext = Math.ceil(megabytes / 20) * 20;
+    return roundedUpToNext;
+  };
+  const getMinutes = seconds => {
+    return seconds / 60;
+  };
+  const onPost = async () => {
+    if (isImageAdded || isVideoAdded || isAudioAdded) {
+      if (postMesage?.length > textLength?.text_content_annotation) {
+        setMessageData({
+          isModalVisible: true,
+          message: `The caption should not exceed the character limit of ${textLength?.text_content_annotation}.`,
+        });
+      } else if (isImageAdded) {
+        const fileSize = postImageData.size;
+        const bytes = mediaSize.image;
+
+        if (fileSize >= bytes) {
+          setMessageData({
+            isModalVisible: true,
+            message: `Please select a media of size less than ${getMB(
+              bytes,
+            )} MB `,
+          });
+        } else postImage();
+      } else if (isVideoAdded) {
+        const fileSize = postVideoData.size;
+        const duration = postVideoData.duration;
+        const bytes = mediaSize.video;
+
+        if (fileSize >= bytes) {
+          setMessageData({
+            isModalVisible: true,
+            message: `Please select a media of size less than ${getMB(
+              bytes,
+            )} MB `,
+          });
+        } else if (duration > mediaDuration?.video) {
+          setMessageData({
+            isModalVisible: true,
+            message: `Please select a media of duration less than ${getMinutes(
+              mediaDuration?.video,
+            )} minutes`,
+          });
+        }
+        postVideo();
+      } else if (isAudioAdded) {
+        const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
+        console.log('File Size:', fileSize);
+        const fileSize = stats.size;
+        const duration = recordTime;
+        const bytes = mediaSize.audio;
+        if (fileSize >= bytes) {
+          setMessageData({
+            isModalVisible: true,
+            message: `Please select a media of size less than ${getMB(
+              bytes,
+            )} MB `,
+          });
+        } else if (duration > mediaDuration?.audio) {
+          setMessageData({
+            isModalVisible: true,
+            message: `Please select a media of duration less than ${getMinutes(
+              mediaDuration?.audio,
+            )} minutes`,
+          });
+        }
+        postAudio();
+      }
     } else if (postMesage !== '') {
       postText();
     }
@@ -279,13 +350,25 @@ function AddPost({route}): React.JSX.Element {
       durationLimit: 300,
     }).then(result => {
       console.log('selected image-->', result);
-      const fileSize = result?.assets[0].fileSize;
-      const duration = result?.assets[0].duration;
-      if (fileSize >= 20000000) {
-        alert(`Please select a media of size less than 20 MB `);
-      } else if (duration > 300) {
-        alert(`Please select a media of duration less than 5 minutes `);
-      } else processImage(result);
+      // const fileSize = result?.assets[0].fileSize;
+      // const duration = result?.assets[0].duration;
+      // const bytes = isImageAdded
+      //   ? mediaSize.image
+      //   : isVideoAdded
+      //   ? mediaSize.video
+      //   : isAudioAdded
+      //   ? mediaSize.audio
+      //   : 20000000;
+      // if (fileSize >= bytes) {
+      //   const megabytes = bytes / (1024 * 1024);
+      //   const roundedUpToNext = Math.ceil(megabytes / 20) * 20;
+      //   alert(megabytes + ' ' + roundedUpToNext);
+
+      //   alert(`Please select a media of size less than ${roundedUpToNext} MB `);
+      // } else if (duration > 300) {
+      //   alert(`Please select a media of duration less than 5 minutes `);
+      // } else
+      processImage(result);
     });
   };
 
@@ -295,13 +378,14 @@ function AddPost({route}): React.JSX.Element {
       quality: 0.9,
       videoQuality: 'high',
     }).then(result => {
-      const fileSize = result?.assets[0].fileSize;
-      const duration = result?.assets[0].duration;
-      if (fileSize >= 20000000) {
-        alert(`Please select a media of size less than 20 MB `);
-      } else if (duration > 300) {
-        alert(`Please select a media of duration less than 5 minutes `);
-      } else processImage(result);
+      // const fileSize = result?.assets[0].fileSize;
+      // const duration = result?.assets[0].duration;
+      // if (fileSize >= 20000000) {
+      //   alert(`Please select a media of size less than 20 MB `);
+      // } else if (duration > 300) {
+      //   alert(`Please select a media of duration less than 5 minutes `);
+      // } else
+      processImage(result);
     });
   };
 
@@ -325,13 +409,14 @@ function AddPost({route}): React.JSX.Element {
       let fileUri = item?.uri;
       let type = item?.type;
       let fileName = type?.includes('video')
-        ? getVideoFileName(iv_user_id)
+        ? getVideoFileName(iv_user_id, mediaFormats.video)
         : getImageFileName(iv_user_id);
       let data = {
         uri: fileUri,
         type: type,
         duration: response.assets[0].duration,
         fileName: fileName,
+        size: response?.assets[0].fileSize,
       };
       console.log('data-->', data);
       if (data.type?.includes('video')) {
@@ -556,6 +641,11 @@ function AddPost({route}): React.JSX.Element {
                 ref={inputRef}
                 textAlignVertical="top"
                 onChangeText={setPostMesage}
+                maxLength={
+                  isAudioAdded || isVideoAdded || isImageAdded
+                    ? textLength?.text_content_annotation
+                    : textLength?.text_content
+                }
                 style={{
                   ...styles.captionStyle,
                 }}
@@ -563,6 +653,20 @@ function AddPost({route}): React.JSX.Element {
                 placeholderTextColor={COLORS[400]}
               />
             </View>
+            {(isAudioAdded || isImageAdded || isVideoAdded) &&
+            textLength?.text_content_annotation > 0 ? (
+              <Text style={{...styles.charLengthStyle}}>
+                (
+                {`${postMesage?.length}/${textLength?.text_content_annotation}`}
+                )
+              </Text>
+            ) : (
+              textLength?.text_content > 0 && (
+                <Text style={{...styles.charLengthStyle}}>
+                  ({`${postMesage?.length}/${textLength?.text_content}`})
+                </Text>
+              )
+            )}
             {((!isAudioAdded && !isImageAdded && !isVideoAdded) ||
               !!recordModalVisible) && (
               <View style={styles.mediaPickerContainer}>
@@ -652,6 +756,7 @@ function AddPost({route}): React.JSX.Element {
                 width: SIZES.width - 104,
                 height: pixelRatioLayoutSize(42),
                 marginTop: pixelRatioLayoutSize(47),
+                marginBottom: pixelRatioLayoutSize(20),
                 borderRadius: 18,
               }}
               buttonTextStyle={{
@@ -662,6 +767,7 @@ function AddPost({route}): React.JSX.Element {
         </KeyboardAvoidingView>
       }
       <AudioRecordModal
+        mediaFormat={mediaFormats?.audio}
         recordModalVisible={recordModalVisible}
         onCloseModal={onCloseModal}
         setTime={time => setRecordTime(time)}
@@ -724,6 +830,17 @@ function AddPost({route}): React.JSX.Element {
         // enableLocation={location.hasPermission}
         // frameProcessor={frameProcessor}
       /> */}
+      <AppErrorMessage
+        message={messageData.message}
+        isModalVisible={messageData.isModalVisible}
+        dismissModal={() => {
+          setMessageData({
+            message: '',
+            isModalVisible: false,
+          });
+        }}
+        containerStyle={{marginBottom: 20}}
+      />
     </SafeAreaView>
   );
 }

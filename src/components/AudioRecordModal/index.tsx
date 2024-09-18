@@ -34,12 +34,14 @@ type RecorderProps = {
   onCloseModal: Function;
   setAudioFile: Function;
   setTime?: Function;
+  mediaFormat?: Function;
 };
 const Index = ({
   recordModalVisible,
   onCloseModal,
   setAudioFile,
   setTime,
+  mediaFormat,
 }: RecorderProps) => {
   const audioRecorderPlayer = useRef(new AudioRecorderPlayer()).current; //new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
@@ -78,8 +80,10 @@ const Index = ({
 
     const path =
       Platform.OS === 'android'
-        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.iv`
-        : `/voice${Date.now()}.iv`;
+        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.${
+            !!mediaFormat ? mediaFormat : 'iv'
+          }`
+        : `/voice${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'}`;
 
     const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
     audioRecorderPlayer.addRecordBackListener(e => {
@@ -90,7 +94,6 @@ const Index = ({
       let seconds = convertTimeToSeconds(time);
       setTime?.(seconds);
       if (time == '05:00') {
-        alert("5 ")
         onStopRecord();
       }
     });
@@ -148,7 +151,7 @@ const Index = ({
     const result = await audioRecorderPlayer.stopRecorder();
     audioRecorderPlayer.removeRecordBackListener();
 
-    var filename = getAudioFileName(iv_user_id);
+    var filename = getAudioFileName(iv_user_id, mediaFormat);
     // result.substring(result.lastIndexOf('/') + 1, result.length);
     const file = {
       uri: result,
@@ -196,7 +199,7 @@ const Index = ({
             onPress={async () => {
               const result = await audioRecorderPlayer.stopRecorder();
               audioRecorderPlayer.removeRecordBackListener();
-              setTime?.(0);
+              // setTime?.(0);
               recordTime == '00:00' && setAudioFile(null);
               setRecordTime('00:00');
               onCloseModal();
