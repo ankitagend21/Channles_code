@@ -12,6 +12,7 @@ export interface AuthState {
   blogLikes?: any;
   bloggerSearchResult?: any;
   profileData?: any;
+  categoriesList?: any;
   accounts?: any;
   // other state properties
 }
@@ -38,6 +39,7 @@ export const initialState: AuthState = {
   blogLikes: [],
   profileData: {},
   accounts: {},
+  categoriesList: [],
 };
 
 export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
@@ -65,6 +67,8 @@ export const appReducer = (state: AuthState, action: AuthAction): AuthState => {
     //   return {...state, bloggerSearchResult: action.value?.result};
     case `${types.GET_USER_PROFILE}_${types.SUCCESS}`:
       return {...state, profileData: action.value?.profileData};
+    case `${types.GET_CATEGORIES}_${types.SUCCESS}`:
+      return {...state, categoriesList: action.value};
     case `${types.FETCH_ACCOUNTS}_${types.SUCCESS}`:
       return {...state, accounts: action.value};
     // case `${types.SIGNOUT}_${types.SUCCESS}`:

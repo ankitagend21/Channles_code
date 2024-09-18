@@ -22,5 +22,6 @@
   "FETCH_USR_FOLLOWER": "fetch_usr_follower",
   "FETCH_USR_FOLLOWING": "fetch_usr_following",
   "MEDIA_CONFIG_INFO": "media_config_info",
-  "UPDATE_TOPIC_STATUS": "update_topic_status"
+  "UPDATE_TOPIC_STATUS": "update_topic_status",
+  "GET_CATEGORY_INFO": "get_category_info"
 }

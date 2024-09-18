@@ -67,10 +67,12 @@ import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 function Profile({route}): React.JSX.Element {
   const {
     getProfileInfo,
+    fetchCategories,
     followOrUnFollowBlogger,
     signOutUser,
     celebProfileData,
     profileData,
+    categoriesList,
   } = useContext(UserContext);
   const {resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog} =
     useContext(BlogContext);
@@ -125,6 +127,7 @@ function Profile({route}): React.JSX.Element {
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   const [isScrolling, setScrolling] = useState(false);
+  const [categories, setCategories] = useState([]);
   useEffect(() => {
     if (refreshBlogsInHome) {
       setBlogs([]);
@@ -135,8 +138,19 @@ function Profile({route}): React.JSX.Element {
       }, 300);
     }
   }, [refreshBlogsInHome]);
-
   useEffect(() => {
+    if (categoriesList) {
+      setCategories(categoriesList);
+      console.log(categories);
+    }
+  }, [categoriesList]);
+  const fetchCategoriesCallback = res => {};
+  const fetchCategoriesErrCallback = err => {};
+  useEffect(() => {
+    fetchCategories({
+      callback: fetchCategoriesCallback,
+      errorCallback: fetchCategoriesErrCallback,
+    });
     setBlogLoader(true);
     resetBlogs?.();
     setBlogs([]);
@@ -555,17 +569,7 @@ function Profile({route}): React.JSX.Element {
             },
           ]}>
           <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
-          {profileInfo.blog_category == CELEBRITY_USER_TYPE && (
-            <Image
-              source={PNG.AppLogo}
-              style={{
-                height: 22,
-                width: 22,
-                marginLeft: pixelRatioLayoutSize(4),
-              }}
-              resizeMode="contain"
-            />
-          )}
+          {getCategoryIcon(profileInfo.blog_category)}
         </View>
         {!!profileInfo?.about_me && (
           <Text style={styles.desc2}>
@@ -605,7 +609,108 @@ function Profile({route}): React.JSX.Element {
       </View>
     );
   };
-
+  const getCategoryIcon = (type: string) => {
+    switch (type) {
+      case `General`:
+        return (
+          <Image
+            source={PNG.AppLogo}
+            style={{
+              height: 22,
+              width: 22,
+              marginLeft: pixelRatioLayoutSize(4),
+            }}
+            resizeMode="contain"
+          />
+        );
+      case `Paid`:
+        return (
+          <Image
+            source={PNG.AppLogo}
+            style={{
+              height: 22,
+              width: 22,
+              marginLeft: pixelRatioLayoutSize(4),
+            }}
+            resizeMode="contain"
+          />
+        );
+      case `Entertainment & Info`:
+        return (
+          <Image
+            source={PNG.AppLogo}
+            style={{
+              height: 22,
+              width: 22,
+              marginLeft: pixelRatioLayoutSize(4),
+            }}
+            resizeMode="contain"
+          />
+        );
+      case 'Celebrities':
+        return (
+          <Image
+            source={PNG.AppLogo}
+            style={{
+              height: 22,
+              width: 22,
+              marginLeft: pixelRatioLayoutSize(4),
+            }}
+            resizeMode="contain"
+          />
+        );
+      case 'Sports':
+        return (
+          <Image
+            source={PNG.AppLogo}
+            style={{
+              height: 22,
+              width: 22,
+              marginLeft: pixelRatioLayoutSize(4),
+            }}
+            resizeMode="contain"
+          />
+        );
+      case 'Brands & Campaigns':
+        return (
+          <Image
+            source={PNG.AppLogo}
+            style={{
+              height: 22,
+              width: 22,
+              marginLeft: pixelRatioLayoutSize(4),
+            }}
+            resizeMode="contain"
+          />
+        );
+      case 'Music':
+        return (
+          <Image
+            source={PNG.AppLogo}
+            style={{
+              height: 22,
+              width: 22,
+              marginLeft: pixelRatioLayoutSize(4),
+            }}
+            resizeMode="contain"
+          />
+        );
+      case `Editor's Picks`:
+        return (
+          <Image
+            source={PNG.AppLogo}
+            style={{
+              height: 22,
+              width: 22,
+              marginLeft: pixelRatioLayoutSize(4),
+            }}
+            resizeMode="contain"
+          />
+        );
+      default:
+        return null;
+    }
+  };
   const CelebrityProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner2}>
@@ -633,17 +738,7 @@ function Profile({route}): React.JSX.Element {
             },
           ]}>
           <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
-          {profileInfo.blog_category == CELEBRITY_USER_TYPE && (
-            <Image
-              source={PNG.AppLogo}
-              style={{
-                height: 22,
-                width: 22,
-                marginLeft: pixelRatioLayoutSize(4),
-              }}
-              resizeMode="contain"
-            />
-          )}
+          {getCategoryIcon(profileInfo.blog_category)}
         </View>
         {!!profileInfo?.about_me && (
           <Text style={styles.desc2}>
