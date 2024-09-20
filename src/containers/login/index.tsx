@@ -101,16 +101,18 @@ function Login(): React.JSX.Element {
   }, [otp]);
   useEffect(() => {
     if (code?.length == 4) {
-      // setIsloading(true);
-      // verifyOTP();
+      setIsloading(true);
+      verifyOTP();
     }
   }, [code]);
 
   useEffect(() => {
-    const startTime = new Date();
-    const timerEndTime = new Date(startTime.getTime() + 59000);
-    setEndTime(timerEndTime);
-    setIsResendEnabled(false);
+    if (isOTPSent) {
+      const startTime = new Date();
+      const timerEndTime = new Date(startTime.getTime() + 59000);
+      setEndTime(timerEndTime);
+      setIsResendEnabled(false);
+    }
   }, [isOTPSent]);
   useEffect(() => {
     if (endTime) {
@@ -189,7 +191,10 @@ function Login(): React.JSX.Element {
     setIsloading(false);
     setModalData({
       isVisible: true,
-      message: res,
+      message:
+        res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
+          ? "You have reached today's maximum limit."
+          : res,
     });
   };
   const handleResendOTP = () => {
@@ -222,12 +227,6 @@ function Login(): React.JSX.Element {
         setHashFromMethod(res);
       })
       .catch(console.log);
-    // requestHint()
-    //   .then(res => {
-    //     setPhone(res);
-    //     setHint(res);
-    //   })
-    //   .catch(console.log);
 
     // HashKeyModule.getHashKeyEvent((error, hashKey) => {
     //   if (error) {
@@ -381,8 +380,7 @@ function Login(): React.JSX.Element {
     setRegSecureKey(res.reg_secure_key);
     setIsOTPSent(true);
     startOtpListener(setOtpFromMethod);
-    // setListening(true);
-    setListening(false);
+    setListening(true);
     setTimeout(() => {
       removeListener();
       setListening(false);
@@ -447,10 +445,11 @@ function Login(): React.JSX.Element {
           ) : isOTPSent ? (
             <Text style={styles.signInDesc}>
               {isListening
-                ? `Wait for OTP..."${String(
-                    timeoutError,
-                  )}+ ${otp} + ${message} +' +${hash}`
-                : `An OTP has been sent to ${phone} for verification   `}
+                ? `Wait for OTP...`
+                : // "${String(
+                  //     timeoutError,
+                  //   )}+ ${otp} + ${message} +' +${hash}
+                  `An OTP has been sent to ${phone} for verification   `}
               {!isListening && (
                 <Text
                   onPress={reset}
@@ -484,7 +483,7 @@ function Login(): React.JSX.Element {
                 onSubmitEditing={checkValidation}
                 value={phone}
                 onChangeText={setPhone}
-                // maxLength={10}
+                maxLength={10}
                 onChangeCountryCode={setCC}
                 title=""
                 countryCode={cc}
