@@ -79,7 +79,7 @@ android {
         applicationId "com.kirusa.ivchannels"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 22
+        versionCode 24
         versionName "1.0"
     }
     signingConfigs {
@@ -88,7 +88,7 @@ android {
             // storePassword 'android'
             // keyAlias 'androiddebugkey'
             // keyPassword 'android'
-            storeFile file(MYAPP_RELEASE_STORE_FILE)
+              storeFile file(MYAPP_RELEASE_STORE_FILE)
             storePassword MYAPP_RELEASE_STORE_PASSWORD
             keyAlias MYAPP_RELEASE_KEY_ALIAS
             keyPassword MYAPP_RELEASE_KEY_PASSWORD

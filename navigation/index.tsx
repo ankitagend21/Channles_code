@@ -20,6 +20,7 @@ import {
   AccountSettings,
   SocialSharing,
   PushNotifications,
+  LanguageSettings
 } from '../src/containers';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../utils/theme';
 import {
@@ -122,6 +123,11 @@ const Navigation = () => {
         options={{headerShown: false}}
         name="PushNotifications"
         component={PushNotifications}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="LanguageSettings"
+        component={LanguageSettings}
       />
     </Stack.Navigator>
   );

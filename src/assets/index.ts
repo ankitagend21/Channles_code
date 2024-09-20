@@ -67,6 +67,7 @@ export {default as IntroBg} from '../assets/img/intro_bg.svg';
 export {default as Gallery1} from '../assets/icons/blog/gallery_1.svg';
 export {default as Camera1} from '../assets/icons/blog/camera_1.svg';
 export {default as Microphone1} from '../assets/icons/blog/microphone_1.svg';
+export {default as LanguageSettings } from '../assets/icons/drawer/language.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

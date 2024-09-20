@@ -17,6 +17,7 @@ import {
   Bell,
   Close,
   Gear,
+  LanguageSettings,
   Patents,
   PNG,
   Privacy,
@@ -85,6 +86,15 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
           onPress: () => {
             toggleDrawer?.();
             navigation.navigate('PushNotifications');
+          },
+        },
+        {
+          id: 2,
+          name: 'Language Settings',
+          icon: LanguageSettings,
+          onPress: () => {
+            toggleDrawer?.();
+            navigation.navigate('LanguageSettings');
           },
         },
         {
