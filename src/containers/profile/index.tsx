@@ -147,6 +147,8 @@ function Profile({route}): React.JSX.Element {
   const fetchCategoriesCallback = res => {};
   const fetchCategoriesErrCallback = err => {};
   useEffect(() => {
+    setPageNo(0);
+
     fetchCategories({
       callback: fetchCategoriesCallback,
       errorCallback: fetchCategoriesErrCallback,
@@ -156,7 +158,9 @@ function Profile({route}): React.JSX.Element {
     setBlogs([]);
     // setUserId(iv_user_id);
     getProfile();
-    setPageNo(1);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 300);
     const backAction = () => {
       isCelebrity ? goBack() : navigation.navigate('Home'); //BackHandler.exitApp();
       return true;
@@ -213,6 +217,7 @@ function Profile({route}): React.JSX.Element {
     before_blog_id: number,
     res: any,
   ) => {
+
     try {
       setBeforeBlogId(before_blog_id);
       setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
@@ -225,7 +230,9 @@ function Profile({route}): React.JSX.Element {
   };
   const getBlogs = async (page: number = pageNo) => {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
+    
     setBlogLoader(true);
+
     fetchBlogs?.({
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,

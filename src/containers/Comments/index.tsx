@@ -372,7 +372,12 @@ const Comments = ({route}) => {
     playingIndex,
     updatedBlog,
   ]);
-
+  const navigateToCelebProfile = (blogger_id: any) => {
+    navigation.navigate('CelebProfile', {
+      isCelebrity: true,
+      blogger_id: blogger_id,
+    });
+  };
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
@@ -426,13 +431,16 @@ const Comments = ({route}) => {
             },
           ]}>
           {profileData?.profile_pic_uri ? (
-            <Image
-              source={{uri: profileData?.profile_pic_uri}}
-              resizeMode="cover"
-              style={styles.replyProfileImageStyle}
-            />
+            <TouchableOpacity onPress={() => navigateToCelebProfile(null)}>
+              <Image
+                source={{uri: profileData?.profile_pic_uri}}
+                resizeMode="cover"
+                style={styles.replyProfileImageStyle}
+              />
+            </TouchableOpacity>
           ) : (
-            <View
+            <TouchableOpacity
+              onPress={() => navigateToCelebProfile(null)}
               style={[
                 styles.replyProfileImageStyle,
                 styles.profileImagePlaceholder,
@@ -441,7 +449,7 @@ const Comments = ({route}) => {
                 height={pixelRatioLayoutSize(37)}
                 width={pixelRatioLayoutSize(37)}
               />
-            </View>
+            </TouchableOpacity>
           )}
           {!audioFile && (
             <View style={styles.inputContainer}>

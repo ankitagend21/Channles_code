@@ -107,10 +107,18 @@ const Likes = ({route}) => {
       errorCallback: followErrorCallback,
     });
   };
-
+  const navigateToCelebProfile = (blogger_id: any) => {
+    navigation.navigate('CelebProfile', {
+      isCelebrity: true,
+      blogger_id: blogger_id,
+    });
+  };
   const renderLikes = ({item, index}) => {
     return (
-      <View style={styles.profileDetailsContainer}>
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={() => navigateToCelebProfile(item.blogger_id)}
+        style={styles.profileDetailsContainer}>
         {item.profile_picture_thumbnail_URI ? (
           <Image
             source={{uri: item.profile_picture_thumbnail_URI}}
@@ -157,7 +165,7 @@ const Likes = ({route}) => {
               title={'Unsubscribe'}
             />
           ))}
-      </View>
+      </TouchableOpacity>
     );
   };
   const handleLoadMore = () => {

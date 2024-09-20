@@ -36,6 +36,7 @@ import {Play} from '../../assets';
 import {AudioPlayer} from '..';
 import {BlogContext} from '../../../contexts';
 import TrackPlayer, {State, usePlaybackState} from 'react-native-track-player';
+import {useNavigation} from '@react-navigation/native';
 type indexProps = {
   comment?: object;
   index?: number;
@@ -45,6 +46,7 @@ type indexProps = {
 
 const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
   const audioRef = useRef<IWaveformRef>(null);
+  const navigation = useNavigation();
   const startTrack = async () => {
     setPlaying?.(index);
 
@@ -66,6 +68,12 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
+  const navigateToCelebProfile = (blogger_id: any) => {
+    navigation.navigate('CelebProfile', {
+      isCelebrity: true,
+      blogger_id: blogger_id,
+    });
+  };
   return (
     <>
       <View
@@ -77,7 +85,11 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
           },
         ]}>
         {!comment.profile_picture_thumbnail_URI ? (
-          <View
+          <TouchableOpacity
+            activeOpacity={0.9}
+            onPress={() => {
+              navigateToCelebProfile(comment.blogger_id);
+            }}
             style={[
               styles.commentProfileImageStyle,
               styles.profileImagePlaceholder,
@@ -87,13 +99,19 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
               width={pixelRatioLayoutSize(22)}
               color={COLORS[400]}
             />
-          </View>
+          </TouchableOpacity>
         ) : (
-          <Image
-            source={{uri: comment.profile_picture_thumbnail_URI}}
-            resizeMode="cover"
-            style={styles.commentProfileImageStyle}
-          />
+          <TouchableOpacity
+            activeOpacity={0.9}
+            onPress={() => {
+              navigateToCelebProfile(comment.blogger_id);
+            }}>
+            <Image
+              source={{uri: comment.profile_picture_thumbnail_URI}}
+              resizeMode="cover"
+              style={styles.commentProfileImageStyle}
+            />
+          </TouchableOpacity>
         )}
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
