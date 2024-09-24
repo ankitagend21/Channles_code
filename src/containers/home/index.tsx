@@ -53,9 +53,11 @@ import {
 import {getDeviceUniqueId, setUpdatedBlogItem} from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
+import {useTranslation} from 'react-i18next';
 const Home = ({route}) => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
+  const {t} = useTranslation();
   const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
   const {fetchExploreList} = useContext(SearchContext);
   const {refreshKey} = useContext(NetworkContext);
@@ -304,7 +306,7 @@ const Home = ({route}) => {
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
             disabled={followLoader}
-            title={'Subscribe'}
+            title={t('subscribe')}
           />
         ) : (
           <SecondaryOutlinedButton
@@ -316,7 +318,7 @@ const Home = ({route}) => {
             }}
             buttonContainerStyle={styles.followingButtonStyle}
             disabled={followLoader}
-            title={'Unsubscribe'}
+            title={t('unsubscribe')}
           />
         )}
       </TouchableOpacity>
@@ -325,7 +327,7 @@ const Home = ({route}) => {
   const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
-        <Text style={styles.followLabel}>Subscribe</Text>
+        <Text style={styles.followLabel}>{t('subscribe')}</Text>
         <FlatList
           onScroll={() => {
             setScrolling(true);
@@ -434,7 +436,7 @@ const Home = ({route}) => {
             style={{
               ...styles.addButtonText,
             }}>
-            Post
+            {t('post')}
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}

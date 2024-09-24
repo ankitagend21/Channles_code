@@ -29,9 +29,11 @@ import {styles} from './styles';
 import {LoginContext, UserContext} from '../../../contexts';
 import messaging from '@react-native-firebase/messaging';
 import {checkNotifications} from 'react-native-permissions';
+import {useTranslation} from 'react-i18next';
 
 const PushNotifications = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
+  const {t} = useTranslation();
   const navigation = useNavigation();
   const [granted, setGranted] = useState(false);
   const [loader, setLoader] = useState(false);
@@ -253,7 +255,7 @@ const PushNotifications = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Push Notification'}
+        title={t('push_notification')}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -261,7 +263,7 @@ const PushNotifications = ({route}) => {
 
       <View style={styles.subContainer}>
         <View style={styles.labelContainer}>
-          <Text style={styles.label}>Allow Push Notification</Text>
+          <Text style={styles.label}>{t('allow_push_notification')}</Text>
           <Switch
             trackColor={{false: COLORS[200], true: COLORS.KPrimary}}
             thumbColor={granted ? COLORS.White : COLORS.KPrimary}

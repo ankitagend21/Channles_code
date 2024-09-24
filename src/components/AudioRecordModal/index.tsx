@@ -28,6 +28,7 @@ import RNFetchBlob from 'rn-fetch-blob';
 import {getAudioFileName} from '../../../utils';
 import {LoginContext} from '../../../contexts';
 import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
+import {useTranslation} from 'react-i18next';
 
 type RecorderProps = {
   recordModalVisible: boolean;
@@ -43,6 +44,7 @@ const Index = ({
   setTime,
   mediaFormat,
 }: RecorderProps) => {
+  const {t} = useTranslation();
   const audioRecorderPlayer = useRef(new AudioRecorderPlayer()).current; //new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
@@ -104,9 +106,9 @@ const Index = ({
   }
   const showPermissionDeniedAlert = () => {
     Alert.alert(
-      'Audio Recording Access Denied',
-      'It looks like you have denied access to record audio. To use the audio recording feature, please enable microphone permissions in your device settings.',
-      [{text: 'OK'}],
+      t('audio_permission_alert_title'),
+      t('audio_permission_alert_desc'),
+      [{text: t('ok')}],
       {cancelable: false},
     );
   };
@@ -251,10 +253,10 @@ const Index = ({
             style={{...styles.stopBtn}}>
             <Text style={{...styles.stopBtnTxt}}>
               {recordingPaused || recording
-                ? 'Stop Recording'
+                ? t('stop_recording')
                 : recordTime != '00:00'
-                ? 'Record Again'
-                : 'Start Recording'}
+                ? t('record_again')
+                : t('start_recording')}
             </Text>
           </TouchableOpacity>
         </View>

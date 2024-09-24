@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {ArrowBack, Tick} from '../../assets';
-import {Header} from '../../components';
+import {AppMessageModal, Header} from '../../components';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
 import {styles} from './styles';
 import {useNavigation} from '@react-navigation/native';
@@ -18,16 +18,20 @@ import {getLocales} from 'react-native-localize';
 const LanguageSettings = () => {
   const {t, i18n} = useTranslation();
   const navigation = useNavigation();
+  const [messageData, setMessageData] = useState({
+    isVisible: false,
+    message: '',
+  });
   const [languages, setLanguages] = useState([
     {
       id: 1,
-      name: 'English',
+      name: t('english'),
       languageTag: 'en',
       isEnabled: false,
     },
     {
       id: 2,
-      name: 'French',
+      name: t('french'),
       languageTag: 'fr',
       isEnabled: false,
     },
@@ -35,7 +39,12 @@ const LanguageSettings = () => {
   const changeLanguage = async (langIndex: number) => {
     let langT = languages[langIndex].languageTag;
     await AsyncStorage.setItem('languageTag', langT);
-    i18n.changeLanguage(langT);
+    i18n.changeLanguage(langT).then(res => {
+      // setMessageData({
+      //   isVisible: true,
+      //   message: t('app_language_changed'),
+      // });
+    });
     setLangArray(langT);
   };
   const setLangArray = (languageTag: string) => {
@@ -76,7 +85,7 @@ const LanguageSettings = () => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={t('greeting')}
+        title={t('language_settings')}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -101,6 +110,16 @@ const LanguageSettings = () => {
           );
         })}
       </View>
+      <AppMessageModal
+        isModalVisible={messageData?.isVisible}
+        message={messageData?.message}
+        dismissModal={() => {
+          setMessageData({
+            isVisible: false,
+            message: '',
+          });
+        }}
+      />
     </View>
   );
 };

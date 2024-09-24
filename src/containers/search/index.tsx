@@ -42,6 +42,7 @@ import {useNavigation} from '@react-navigation/native';
 import {SearchContext, UserContext} from '../../../contexts';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
+import {useTranslation} from 'react-i18next';
 
 function SearchScreen(): React.JSX.Element {
   const {bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList} =
@@ -49,6 +50,7 @@ function SearchScreen(): React.JSX.Element {
   const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const {t} = useTranslation();
   const [isScrolling, setScrolling] = useState(false);
   const [searchKey, setSearchKey] = useState('');
   const [pageNo, setPageNo] = useState(1);
@@ -235,7 +237,7 @@ function SearchScreen(): React.JSX.Element {
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Subscribe'}
+            title={t('subscribe')}
           />
         ) : (
           <SecondaryOutlinedButton
@@ -246,7 +248,7 @@ function SearchScreen(): React.JSX.Element {
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
             buttonContainerStyle={styles.followingButtonStyle}
-            title={'Unsubscribe'}
+            title={t('unsubscribe')}
           />
         )}
       </TouchableOpacity>
@@ -283,7 +285,7 @@ function SearchScreen(): React.JSX.Element {
   const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
-        <Text style={styles.followLabel}>Subscribe</Text>
+        <Text style={styles.followLabel}>{t('subscribe')}</Text>
         <FlatList
           onScroll={() => {
             setScrolling(true);
@@ -314,7 +316,7 @@ function SearchScreen(): React.JSX.Element {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Search'}
+        title={t('search')}
         isTitleCenterAligned={true}
         containerStyle={styles.headerContainerStyle}
       />
@@ -357,7 +359,7 @@ function SearchScreen(): React.JSX.Element {
                     style={styles.placeholderStyle}
                   />
                   <Text style={styles.placeholderTitleStyle}>
-                    No user found
+                    {t('no_user_found')}
                   </Text>
                 </View>
               )
@@ -389,7 +391,7 @@ function SearchScreen(): React.JSX.Element {
             style={{
               ...styles.addButtonText,
             }}>
-            Post
+            {t('post')}
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}

@@ -22,27 +22,7 @@ import {
   CountryPicker,
   CountryList,
 } from 'react-native-country-codes-picker';
-
-const ListHeaderComponent = ({countries, lang, onPress}) => {
-  return (
-    <View
-      style={{
-        paddingBottom: 20,
-      }}>
-      <Text>Popular countries</Text>
-      {countries?.map((country, index) => {
-        return (
-          <CountryButton
-            key={index}
-            item={country}
-            name={country?.name?.[lang || 'en']}
-            onPress={() => onPress(country)}
-          />
-        );
-      })}
-    </View>
-  );
-};
+import {useTranslation} from 'react-i18next';
 
 type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
@@ -79,7 +59,7 @@ const index: React.FC<indexProps> = ({
   ...props
 }) => {
   const [show, setShow] = useState(false);
-
+  const {t} = useTranslation();
   return (
     <View style={[inputFieldContainerStyle]}>
       {!!title && (
@@ -128,7 +108,7 @@ const index: React.FC<indexProps> = ({
                     },
               ]}
               returnKeyType="go"
-              placeholder="Phone Number"
+              placeholder={t('phone_number')}
               placeholderTextColor={COLORS[400]}
               onSubmitEditing={onSubmitEditing}
               {...props}

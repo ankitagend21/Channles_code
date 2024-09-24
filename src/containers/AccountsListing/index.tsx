@@ -27,6 +27,7 @@ import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
 import {LoginContext, UserContext} from '../../../contexts';
+import {useTranslation} from 'react-i18next';
 
 const Accounts = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
@@ -38,6 +39,7 @@ const Accounts = ({route}) => {
     fetchFollowingList,
     getProfileInfo,
   } = useContext(UserContext);
+  const {t} = useTranslation();
   const {iv_user_id} = useContext(LoginContext);
   const {title, bloggerId, bloggerName} = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(true);
@@ -90,7 +92,7 @@ const Accounts = ({route}) => {
   };
   const fetchAccounts = async (page = pageNo) => {
     setAccountsLoader(true);
-    title?.toLowerCase() == 'followers'
+    title?.toLowerCase() == t('followers').toLowerCase()
       ? fetchFollowerList?.({
           page: page,
           blogger_id: !!bloggerId ? bloggerId : iv_user_id,
@@ -110,13 +112,13 @@ const Accounts = ({route}) => {
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder />
         <Text style={styles.emptyViewTitle}>
-          {title?.toLowerCase() == 'followers'
+          {title?.toLowerCase() == t('followers').toLowerCase()
             ? bloggerId == iv_user_id
-              ? "You'll see all the people who follow you here"
-              : `${bloggerName} doesn’t have any followers yet`
+              ? t('followers_placeholder_1')
+              : `${bloggerName} ${t('followers_placeholder_2')}`
             : bloggerId == iv_user_id
-            ? "Once you follow people, you'll see them here"
-            : `When ${bloggerName} follow people, you’ll see them here`}
+            ? t('following_placeholder_1')
+            : `${t('when')} ${bloggerName} ${t('following_placeholder_2')}`}
         </Text>
       </View>
     );
@@ -182,7 +184,7 @@ const Accounts = ({route}) => {
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Subscribe'}
+            title={t('subscribe')}
           />
         ) : (
           <SecondaryOutlinedButton
@@ -198,7 +200,7 @@ const Accounts = ({route}) => {
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Unsubscribe'}
+            title={t('unsubscribe')}
           />
         )}
       </TouchableOpacity>
@@ -210,7 +212,7 @@ const Accounts = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={title ?? 'Follower'}
+        title={title ?? t('follower')}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}

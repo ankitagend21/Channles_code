@@ -33,10 +33,12 @@ import {styles} from './styles';
 import {LoginContext, UserContext} from '../../../contexts';
 import {getImageFileName} from '../../../utils';
 import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
+import {useTranslation} from 'react-i18next';
 
 const EditProfile = ({route}) => {
   const {updateProfileInfo, uploadProfilePic, profileData} =
     useContext(UserContext);
+  const {t} = useTranslation();
   const {iv_user_id} = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
@@ -188,9 +190,9 @@ const EditProfile = ({route}) => {
         </View> */}
 
         <View style={styles.contentContainer}>
-          <Text style={styles.titleText}>Name</Text>
+          <Text style={styles.titleText}>{t('name')}</Text>
           <TextInput
-            placeholder="Name"
+            placeholder={t('name')}
             onChangeText={n => setUsername(n)}
             defaultValue={username}
             style={styles.inputStyle}
@@ -199,10 +201,10 @@ const EditProfile = ({route}) => {
 
           <Text
             style={{...styles.titleText, marginTop: pixelRatioLayoutSize(20)}}>
-            About
+            {t('about')}
           </Text>
           <TextInput
-            placeholder="About"
+            placeholder={t('about')}
             multiline={true}
             onChangeText={abt => setAbout(abt)}
             textAlignVertical="top"
@@ -213,7 +215,7 @@ const EditProfile = ({route}) => {
 
         <View style={{marginTop: pixelRatioLayoutSize(20)}}>
           <TouchableOpacity onPress={onSave} style={styles.saveBtn}>
-            <Text style={styles.saveBtnText}>Save</Text>
+            <Text style={styles.saveBtnText}>{t('save')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -233,9 +235,9 @@ const EditProfile = ({route}) => {
           onClickCamera();
         } else {
           Alert.alert(
-            'Camera Access Denied',
-            'It looks like you have denied access to the camera. To use the camera functionality, please enable camera permissions in your device settings.',
-            [{text: 'OK'}],
+            t('camera_permission_alert_title'),
+            t('camera_permission_alert_desc'),
+            [{text: t('ok')}],
             {cancelable: false},
           );
 
@@ -276,27 +278,27 @@ const EditProfile = ({route}) => {
             'Storage permission is denied and not requestable anymore',
           );
           Alert.alert(
-            'Permission Required',
-            'Storage access is required for this feature. Please enable it in the app settings.',
+            t('permission_required'),
+            t('storage_permission_alert_desc'),
             [
               {
-                text: 'Open Settings',
+                text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              {text: 'Cancel', style: 'cancel'},
+              {text: t('cancel'), style: 'cancel'},
             ],
           );
         } else {
           console.log('Storage permission denied');
           Alert.alert(
-            'Gallery Access Denied',
-            'It looks like you have denied access to your gallery. To select photos or videos, please enable gallery permissions in your device settings.',
+            t('gallery_permission_alert_title'),
+            t('gallery_permission_alert_desc'),
             [
               {
-                text: 'Open Settings',
+                text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              {text: 'Cancel', style: 'cancel'},
+              {text: t('cancel'), style: 'cancel'},
             ],
             {cancelable: false},
           );
@@ -307,14 +309,14 @@ const EditProfile = ({route}) => {
       } else if (status === RESULTS.BLOCKED) {
         console.log('Storage permission is denied and not requestable anymore');
         Alert.alert(
-          'Permission Required',
-          'Storage access is required for this feature. Please enable it in the app settings.',
+          t('permission_required'),
+          t('storage_permission_alert_desc'),
           [
             {
-              text: 'Open Settings',
+              text: t('open_settings'),
               onPress: () => Linking.openSettings(),
             },
-            {text: 'Cancel', style: 'cancel'},
+            {text: t('cancel'), style: 'cancel'},
           ],
         );
       }
@@ -327,7 +329,7 @@ const EditProfile = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Edit Profile'}
+        title={t('edit_profile')}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}

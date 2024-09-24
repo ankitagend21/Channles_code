@@ -34,8 +34,10 @@ import {IntroBg, PNG} from '../../assets';
 import {CommonActions, useNavigation} from '@react-navigation/native';
 import {PrimaryButton} from '../../components';
 import {LoginContext} from '../../../contexts';
+import {useTranslation} from 'react-i18next';
 
 function Intro(props: any) {
+  const {t} = useTranslation();
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [desc, setDesc] = useState('');
@@ -50,7 +52,7 @@ function Intro(props: any) {
     });
   };
   const fetchConfigCallback = res => {
-     setDesc(
+    setDesc(
       res.display_comment ??
         'Get connected to the celebrities with Kirusa Channels!',
     );
@@ -72,12 +74,12 @@ function Intro(props: any) {
       <View style={styles.subContainer}>
         <View>
           <IntroBg />
-          <Text style={styles.sectionTitle}>Hey, Hello 👋</Text>
+          <Text style={styles.sectionTitle}>{t('intro_title')} 👋</Text>
           <Text style={styles.sectionDesc}>{desc}</Text>
         </View>
 
         <PrimaryButton
-          title="Proceed"
+          title={t('proceed')}
           onPress={navigatToLogin}
           buttonContainerStyle={styles.buttonStyle}
           buttonTextStyle={styles.buttonTextStyle}

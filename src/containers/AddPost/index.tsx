@@ -68,6 +68,7 @@ import {AudioPlayer} from '../../components';
 import TrackPlayer from 'react-native-track-player';
 import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
+import {useTranslation} from 'react-i18next';
 
 function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -80,7 +81,7 @@ function AddPost({route}): React.JSX.Element {
   // });
   // alert(JSON.stringify(device))
   const camera = useRef<Camera>(null);
-
+  const {t} = useTranslation();
   const {postTextBlog, postImageBlog, postVideoBlog, postAudioBlog} =
     useContext(CreateBlogContext);
   const {playingTrackId, resetRefresh} = useContext(BlogContext);
@@ -205,7 +206,9 @@ function AddPost({route}): React.JSX.Element {
       if (postMesage?.length > textLength?.text_content_annotation) {
         setMessageData({
           isModalVisible: true,
-          message: `The caption should not exceed the character limit of ${textLength?.text_content_annotation}.`,
+          message: `${t('caption_length_error')} ${
+            textLength?.text_content_annotation
+          }.`,
         });
       } else if (isImageAdded) {
         const fileSize = postImageData.size;
@@ -214,9 +217,7 @@ function AddPost({route}): React.JSX.Element {
         if (fileSize >= bytes) {
           setMessageData({
             isModalVisible: true,
-            message: `Please select a media of size less than ${getMB(
-              bytes,
-            )} MB `,
+            message: `${t('media_size_error')} ${getMB(bytes)} MB `,
           });
         } else postImage();
       } else if (isVideoAdded) {
@@ -227,38 +228,33 @@ function AddPost({route}): React.JSX.Element {
         if (fileSize >= bytes) {
           setMessageData({
             isModalVisible: true,
-            message: `Please select a media of size less than ${getMB(
-              bytes,
-            )} MB `,
+            message: `${t('media_size_error')} ${getMB(bytes)} MB `,
           });
         } else if (duration > mediaDuration?.video) {
           setMessageData({
             isModalVisible: true,
-            message: `Please select a media of duration less than ${getMinutes(
+            message: `${t('media_duration_error')} ${getMinutes(
               mediaDuration?.video,
-            )} minutes`,
+            )} ${t('minutes')}`,
           });
         }
         postVideo();
       } else if (isAudioAdded) {
         const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
-        console.log('File Size:', fileSize);
         const fileSize = stats.size;
         const duration = recordTime;
         const bytes = mediaSize.audio;
         if (fileSize >= bytes) {
           setMessageData({
             isModalVisible: true,
-            message: `Please select a media of size less than ${getMB(
-              bytes,
-            )} MB `,
+            message: `${t('media_size_error')} ${getMB(bytes)} MB `,
           });
         } else if (duration > mediaDuration?.audio) {
           setMessageData({
             isModalVisible: true,
-            message: `Please select a media of duration less than ${getMinutes(
+            message: `${t('media_duration_error')} ${getMinutes(
               mediaDuration?.audio,
-            )} minutes`,
+            )} ${t('minutes')}`,
           });
         }
         postAudio();
@@ -364,9 +360,9 @@ function AddPost({route}): React.JSX.Element {
       //   const roundedUpToNext = Math.ceil(megabytes / 20) * 20;
       //   alert(megabytes + ' ' + roundedUpToNext);
 
-      //   alert(`Please select a media of size less than ${roundedUpToNext} MB `);
+      //   alert(`${t("media_size_error")} ${roundedUpToNext} MB `);
       // } else if (duration > 300) {
-      //   alert(`Please select a media of duration less than 5 minutes `);
+      //   alert(`${t("media_duration_error")} 5 minutes `);
       // } else
       processImage(result);
     });
@@ -381,9 +377,9 @@ function AddPost({route}): React.JSX.Element {
       // const fileSize = result?.assets[0].fileSize;
       // const duration = result?.assets[0].duration;
       // if (fileSize >= 20000000) {
-      //   alert(`Please select a media of size less than 20 MB `);
+      //   alert(`${t("media_size_error")} 20 MB `);
       // } else if (duration > 300) {
-      //   alert(`Please select a media of duration less than 5 minutes `);
+      //   alert(`${t("media_duration_error")} 5 minutes `);
       // } else
       processImage(result);
     });
@@ -510,9 +506,9 @@ function AddPost({route}): React.JSX.Element {
           onClickCamera(type);
         } else {
           Alert.alert(
-            'Camera Access Denied',
-            'It looks like you have denied access to the camera. To use the camera functionality, please enable camera permissions in your device settings.',
-            [{text: 'OK'}],
+            t('camera_permission_alert_title'),
+            t('camera_permission_alert_desc'),
+            [{text: t('ok')}],
             {cancelable: false},
           );
 
@@ -553,27 +549,27 @@ function AddPost({route}): React.JSX.Element {
             'Storage permission is denied and not requestable anymore',
           );
           Alert.alert(
-            'Permission Required',
-            'Storage access is required for this feature. Please enable it in the app settings.',
+            t('permission_required'),
+            t('storage_permission_alert_desc'),
             [
               {
-                text: 'Open Settings',
+                text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              {text: 'Cancel', style: 'cancel'},
+              {text: t('cancel'), style: 'cancel'},
             ],
           );
         } else {
           console.log('Storage permission denied');
           Alert.alert(
-            'Gallery Access Denied',
-            'It looks like you have denied access to your gallery. To select photos or videos, please enable gallery permissions in your device settings.',
+            t('gallery_permission_alert_title'),
+            t('gallery_permission_alert_desc'),
             [
               {
-                text: 'Open Settings',
+                text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              {text: 'Cancel', style: 'cancel'},
+              {text: t('cancel'), style: 'cancel'},
             ],
             {cancelable: false},
           );
@@ -584,14 +580,14 @@ function AddPost({route}): React.JSX.Element {
       } else if (status === RESULTS.BLOCKED) {
         console.log('Storage permission is denied and not requestable anymore');
         Alert.alert(
-          'Permission Required',
-          'Storage access is required for this feature. Please enable it in the app settings.',
+          t('permission_required'),
+          t('storage_permission_alert_desc'),
           [
             {
-              text: 'Open Settings',
+              text: t('open_settings'),
               onPress: () => Linking.openSettings(),
             },
-            {text: 'Cancel', style: 'cancel'},
+            {text: t('cancel'), style: 'cancel'},
           ],
         );
       }
@@ -608,7 +604,7 @@ function AddPost({route}): React.JSX.Element {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'New Post'}
+        title={t('new_post')}
         isTitleCenterAligned={false}
         primaryButtonTitle={''}
         // primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
@@ -649,7 +645,7 @@ function AddPost({route}): React.JSX.Element {
                 style={{
                   ...styles.captionStyle,
                 }}
-                placeholder="Type here...."
+                placeholder={`${t('type_here')}....`}
                 placeholderTextColor={COLORS[400]}
               />
             </View>
@@ -749,7 +745,7 @@ function AddPost({route}): React.JSX.Element {
                 !(isImageAdded || isVideoAdded || isAudioAdded || !!postMesage)
               }
               isLoading={isLoading}
-              title={isLoading ? 'Posting...' : 'Post'}
+              title={isLoading ? `${t('posting')}...` : t('post')}
               onPress={onPost}
               buttonContainerStyle={{
                 backgroundColor: COLORS.KPrimary,

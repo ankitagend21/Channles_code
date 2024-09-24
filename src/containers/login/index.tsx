@@ -52,9 +52,11 @@ import {LoginContext} from '../../../contexts';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import SimCardsManager from 'react-native-sim-cards-manager';
 import OTPTextView from 'react-native-otp-textinput';
+import {useTranslation} from 'react-i18next';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
+  const {t} = useTranslation();
   const navigation = useNavigation();
   const otpRef = useRef<OTPTextView>();
   const {HashKeyModule} = NativeModules;
@@ -193,7 +195,7 @@ function Login(): React.JSX.Element {
       isVisible: true,
       message:
         res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
-          ? "You have reached today's maximum limit."
+          ? `${t('you_have_reached_maximum_limit')}.`
           : res,
     });
   };
@@ -371,7 +373,7 @@ function Login(): React.JSX.Element {
     } else {
       setModalData({
         isVisible: true,
-        message: 'Enter a valid phone number',
+        message: t('enter_a_valid_phone_number'),
       });
     }
   };
@@ -392,7 +394,7 @@ function Login(): React.JSX.Element {
       isVisible: true,
       message:
         res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
-          ? "You have reached today's maximum limit."
+          ? `${t('you_have_reached_maximum_limit')}.`
           : res,
     });
   };
@@ -427,35 +429,37 @@ function Login(): React.JSX.Element {
           style={{flex: 1}}>
           <Text style={styles.signInTitle}>
             {isResentOTPSent
-              ? 'Verify OTP'
+              ? t('verify_otp')
               : isOTPSent
-              ? 'Enter OTP'
-              : 'Enter your mobile number'}
+              ? t('enter_otp')
+              : t('enter_your_mobile_number')}
           </Text>
           {isResentOTPSent ? (
             <Text style={styles.resentScreenDesc}>
-              {`OTP Send to ${phone}   `}
+              {`${t('otp_send_to')} ${phone}   `}
               <Text
                 onPress={reset}
                 disabled={isLoading}
                 style={styles.editNumberLabel}>
-                Edit
+                {t('edit')}
               </Text>
             </Text>
           ) : isOTPSent ? (
             <Text style={styles.signInDesc}>
               {isListening
-                ? `Wait for OTP...`
+                ? `${t('wait_for_otp')}...`
                 : // "${String(
                   //     timeoutError,
                   //   )}+ ${otp} + ${message} +' +${hash}
-                  `An OTP has been sent to ${phone} for verification   `}
+                  `${t('an_otp_has_been_sent_to')} ${phone} ${t(
+                    'for_verification',
+                  )}   `}
               {!isListening && (
                 <Text
                   onPress={reset}
                   disabled={isLoading}
                   style={styles.editNumberLabel}>
-                  Relogin
+                  {t('relogin')}
                 </Text>
               )}
             </Text>
@@ -502,7 +506,7 @@ function Login(): React.JSX.Element {
                   styles.resend,
                   {color: isResendEnabled ? COLORS.KPrimary : COLORS[400]},
                 ]}>
-                Resend OTP
+                {t('resend_otp')}
               </Text>
             </View>
           )}
@@ -513,7 +517,7 @@ function Login(): React.JSX.Element {
           isLoading={isLoading}
           disabled={isButtonDisabled}
           onPress={isOTPSent ? verifyOTP : checkValidation}
-          title={!isOTPSent ? 'Get OTP' : 'Verify OTP'}
+          title={!isOTPSent ? t('get_otp') : t('verify_otp')}
           buttonContainerStyle={{
             backgroundColor: isButtonDisabled ? COLORS[300] : COLORS.KPrimary,
             width: pixelRatioLayoutSize(256),

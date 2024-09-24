@@ -70,6 +70,7 @@ import RNFetchBlob from 'rn-fetch-blob';
 import {BlogContext, LoginContext} from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
 import TrackPlayer, {isPlaying} from 'react-native-track-player';
+import {useTranslation} from 'react-i18next';
 
 const Comments = ({route}) => {
   const {fetchMediaConfigInfo} = useContext(LoginContext);
@@ -83,6 +84,7 @@ const Comments = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
+  const {t} = useTranslation();
   const {blogIndex} = route.params;
 
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
@@ -266,9 +268,9 @@ const Comments = ({route}) => {
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
-        <Text style={styles.emptyViewTitle}>No comments Yet</Text>
+        <Text style={styles.emptyViewTitle}>{t('no_comments_yet')}</Text>
         <Text style={{...styles.emptyViewDesc}}>
-          Be the first to leave a comment on this post
+          {t('comments_placeholder_desc')}
         </Text>
       </View>
     );
@@ -358,7 +360,7 @@ const Comments = ({route}) => {
         />
         <View style={styles.divider} />
         <View style={styles.commentsSectionContainer}>
-          <Text style={[styles.commentsSectionTitle]}>{'Comments'}</Text>
+          <Text style={[styles.commentsSectionTitle]}>{t('comments')}</Text>
           {/* Filter buttons and other UI elements */}
         </View>
       </>
@@ -382,7 +384,7 @@ const Comments = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Comments'}
+        title={t('comments')}
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -457,7 +459,7 @@ const Comments = ({route}) => {
                 editable={!isCreatingComment}
                 value={reply}
                 maxLength={replyTextLength}
-                placeholder="Add a comment"
+                placeholder={t('add_a_comment')}
                 placeholderTextColor={COLORS[700]}
                 onChangeText={value => {
                   setReply(value);

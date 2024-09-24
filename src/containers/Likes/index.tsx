@@ -23,8 +23,10 @@ import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {BlogContext, LoginContext, UserContext} from '../../../contexts';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
+import {useTranslation} from 'react-i18next';
 
 const Likes = ({route}) => {
+  const {t} = useTranslation();
   const {fetchBlogActivities, updatedBlog} = useContext(BlogContext);
   const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
   const {iv_user_id} = useContext(LoginContext);
@@ -152,7 +154,7 @@ const Likes = ({route}) => {
                 followBlogger(FOLLOW, item.blogger_id);
               }}
               buttonContainerStyle={styles.followButtonTitleStyle}
-              title={'Subscribe'}
+              title={t('subscribe')}
             />
           ) : (
             <SecondaryOutlinedButton
@@ -162,7 +164,7 @@ const Likes = ({route}) => {
                 followBlogger(UNFOLLOW, item.blogger_id);
               }}
               buttonContainerStyle={styles.followButtonStyle}
-              title={'Unsubscribe'}
+              title={t('unsubscribe')}
             />
           ))}
       </TouchableOpacity>
@@ -183,7 +185,7 @@ const Likes = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Likes'}
+        title={t('likes')}
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -206,7 +208,7 @@ const Likes = ({route}) => {
             />
             <View style={styles.divider} />
             <View style={styles.likesSectionContainer}>
-              <Text style={[styles.likesSectionTitle]}>{'Likes'}</Text>
+              <Text style={[styles.likesSectionTitle]}>{t('likes')}</Text>
             </View>
           </>
         }

@@ -64,6 +64,7 @@ import {
 } from '../../../utils/constants.json';
 import {reFormatNumberToShort, setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
+import {useTranslation} from 'react-i18next';
 function Profile({route}): React.JSX.Element {
   const {
     getProfileInfo,
@@ -76,6 +77,7 @@ function Profile({route}): React.JSX.Element {
   } = useContext(UserContext);
   const {resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog} =
     useContext(BlogContext);
+  const {t} = useTranslation();
   const {iv_user_id, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -93,19 +95,19 @@ function Profile({route}): React.JSX.Element {
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
-      title: 'All',
+      title: t('all'),
       isSelected: true,
       order_type: '',
     },
     {
       id: 1,
-      title: 'Latest',
+      title: t('latest'),
       isSelected: false,
       order_type: '', //DESCENDING
     },
     {
       id: 2,
-      title: 'Oldest',
+      title: t('oldest'),
       isSelected: false,
       order_type: ASCENDING,
     },
@@ -217,7 +219,6 @@ function Profile({route}): React.JSX.Element {
     before_blog_id: number,
     res: any,
   ) => {
-
     try {
       setBeforeBlogId(before_blog_id);
       setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
@@ -230,7 +231,7 @@ function Profile({route}): React.JSX.Element {
   };
   const getBlogs = async (page: number = pageNo) => {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
-    
+
     setBlogLoader(true);
 
     fetchBlogs?.({
@@ -315,15 +316,15 @@ function Profile({route}): React.JSX.Element {
     return (
       <View style={[styles.emptyViewcontainer]}>
         {iv_user_id == profileInfo?.user_id ? (
-          <Text style={styles.emptyViewTitle}>You do not have post</Text>
+          <Text style={styles.emptyViewTitle}>{t('you_do_not_have_post')}</Text>
         ) : (
-          <Text style={styles.emptyViewTitle}>No posts yet!</Text>
+          <Text style={styles.emptyViewTitle}>{t('no_posts_yet')}!</Text>
         )}
         {iv_user_id == profileInfo?.user_id && (
           <Text
             onPress={goToAddNewPost}
             style={{...styles.emptyViewButton, paddingBottom: 10}}>
-            Create your first post
+            {t('create_your_first_post')}
           </Text>
         )}
       </View>
@@ -580,7 +581,7 @@ function Profile({route}): React.JSX.Element {
         </View>
         {!!profileInfo?.about_me && (
           <Text style={styles.desc2}>
-            {profileInfo?.about_me ?? 'About - Not Provided'}
+            {profileInfo?.about_me ?? t('about_not_provided')}
           </Text>
         )}
         <View style={styles.profileDetailsContainer2}>
@@ -588,7 +589,7 @@ function Profile({route}): React.JSX.Element {
             <Text style={styles.title}>
               {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
-            <Text style={styles.value}>Post</Text>
+            <Text style={styles.value}>{t('post')}</Text>
           </View>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
@@ -599,7 +600,7 @@ function Profile({route}): React.JSX.Element {
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
             </Text>
-            <Text style={styles.value}>Followers</Text>
+            <Text style={styles.value}>{t('followers')}</Text>
           </TouchableOpacity>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
@@ -610,7 +611,7 @@ function Profile({route}): React.JSX.Element {
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
-            <Text style={styles.value}>Following</Text>
+            <Text style={styles.value}>{t('following')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -749,12 +750,12 @@ function Profile({route}): React.JSX.Element {
         </View>
         {!!profileInfo?.about_me && (
           <Text style={styles.desc2}>
-            {profileInfo?.about_me ?? 'About - Not Provided'}
+            {profileInfo?.about_me ?? t('about_not_provided')}
           </Text>
         )}
         {profileInfo.follow_status == UNFOLLOW ? (
           <SecondaryOutlinedButton
-            title={'Subscribed'}
+            title={t('subscribed')}
             onPress={() => {
               setFollowLoader(true);
               followBlogger();
@@ -765,7 +766,7 @@ function Profile({route}): React.JSX.Element {
           />
         ) : (
           <SecondaryFilledButton
-            title={'Subscribe'}
+            title={t('subscribe')}
             onPress={() => {
               setFollowLoader(true);
               followBlogger();
@@ -781,7 +782,7 @@ function Profile({route}): React.JSX.Element {
             <Text style={styles.title}>
               {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
-            <Text style={styles.value}>Post</Text>
+            <Text style={styles.value}>{t('post')}</Text>
           </View>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
@@ -792,7 +793,7 @@ function Profile({route}): React.JSX.Element {
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
             </Text>
-            <Text style={styles.value}>Followers</Text>
+            <Text style={styles.value}>{t('followers')}</Text>
           </TouchableOpacity>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
@@ -803,7 +804,7 @@ function Profile({route}): React.JSX.Element {
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
-            <Text style={styles.value}>Following</Text>
+            <Text style={styles.value}>{t('following')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -844,12 +845,10 @@ function Profile({route}): React.JSX.Element {
       ) : (
         <>
           <Header
-            title={
-              'Profile'
-              // isCelebrity && profileInfo?.user_id != iv_user_id
-              //   ? 'Celebrity Profile'
-              //   : 'Profile'
-            }
+            title={t('profile')}
+            // isCelebrity && profileInfo?.user_id != iv_user_id
+            //   ? 'Celebrity Profile'
+            //   : 'Profile'
             isTitleCenterAligned={true}
             isLeftIconEnabled={true}
             isRightIconEnabled={profileInfo?.user_id == iv_user_id}
@@ -899,7 +898,7 @@ function Profile({route}): React.JSX.Element {
             style={{
               ...styles.addButtonText,
             }}>
-            Post
+            {t('post')}
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}

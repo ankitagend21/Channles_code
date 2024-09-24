@@ -102,12 +102,6 @@ function Splash(props: any) {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      {/* <Image
-        source={PNG.AppLogo}
-        style={styles.logoStyle}
-        resizeMode="contain"
-      /> */}
-      {/* <Text style={{color: 'white'}}>TT</Text> */}
       <LottieView
         style={{height: '250%', width: '250%', backgroundColor: COLORS.White}}
         source={require('../../assets/animation/animation.json')}
