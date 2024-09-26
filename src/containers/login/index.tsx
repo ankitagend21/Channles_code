@@ -230,13 +230,13 @@ function Login(): React.JSX.Element {
       })
       .catch(console.log);
 
-    // HashKeyModule.getHashKeyEvent((error, hashKey) => {
-    //   if (error) {
-    //     console.log('Error retrieving hash key:', error);
-    //   } else {
-    //     console.log('Hash key retrieved:', hashKey);
-    //   }
-    // });
+    HashKeyModule.getHashKeyEvent((error, hashKey) => {
+      if (error) {
+        console.log('Error retrieving hash key:', error);
+      } else {
+        console.log('Hash key retrieved:', hashKey);
+      }
+    });
     return () => {
       keyboardDidShowListener.remove();
       keyboardDidHideListener.remove();

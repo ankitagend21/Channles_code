@@ -509,7 +509,7 @@ const Blog = ({
                 </Text>
                 {blogItem?.is_shared && (
                   <View style={styles.repostedLabelContainer}>
-                    <Text style={styles.repostedLabel}>{t('resposted')}</Text>
+                    <Text style={styles.repostedLabel}>{t('reposted')}</Text>
                   </View>
                 )}
               </View>
