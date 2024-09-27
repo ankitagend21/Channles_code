@@ -17,6 +17,7 @@ import {
   useColorScheme,
   View,
   ViewStyle,
+  Platform
 } from 'react-native';
 
 import {
@@ -32,6 +33,8 @@ import {PNG} from '../../assets';
 import {CommonActions, useNavigation} from '@react-navigation/native';
 import {LoginContext, UserContext} from '../../../contexts';
 import LottieView from 'lottie-react-native';
+
+const IS_IOS = Platform.OS === 'ios';
 
 function Splash(props: any) {
   const isDarkMode = useColorScheme() === 'dark';
@@ -88,6 +91,7 @@ function Splash(props: any) {
         fcmToken,
       });
     } else {
+      console.log('setData else part');
       setTimeout(async () => {
         navigation.dispatch(
           CommonActions.reset({
@@ -96,7 +100,7 @@ function Splash(props: any) {
           }),
         );
         // navigation.navigate('Login');
-      }, 2000);
+      }, IS_IOS ? 15000 : 2000);
     }
   };
   return (
@@ -113,7 +117,7 @@ function Splash(props: any) {
         source={require('../../assets/animation/animation.json')}
         autoPlay
         loop={false}
-        duration={2000}
+        duration={IS_IOS ? 7000 : 2000}
       />
     </SafeAreaView>
   );
