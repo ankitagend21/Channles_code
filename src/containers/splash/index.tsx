@@ -91,7 +91,6 @@ function Splash(props: any) {
         fcmToken,
       });
     } else {
-      console.log('setData else part');
       setTimeout(async () => {
         navigation.dispatch(
           CommonActions.reset({
@@ -100,7 +99,7 @@ function Splash(props: any) {
           }),
         );
         // navigation.navigate('Login');
-      }, IS_IOS ? 15000 : 2000);
+      }, IS_IOS ? 17000 : 2000);
     }
   };
   return (
