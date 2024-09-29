@@ -1,0 +1,59 @@
+import {View, FlatList, Text} from 'react-native';
+import React from 'react';
+import {SecondaryOutlinedButton} from '..';
+import styles from './styles';
+import {COLORS, FONTS, pixelRatioLayoutSize} from '../../../utils/theme';
+type CategoryFilterProps = {
+  array: any;
+  onChange?: Function;
+  activeItem?: number;
+};
+const CategoryFilter = ({
+  array,
+  activeItem = 0,
+  onChange,
+}: CategoryFilterProps) => {
+  return (
+    <View
+      style={[
+        styles.container,
+        {
+          paddingBottom:
+            array?.length > 0
+              ? pixelRatioLayoutSize(14)
+              : pixelRatioLayoutSize(0),
+          backgroundColor: array?.length > 0 ? COLORS[200] : '',
+        },
+      ]}>
+      <FlatList
+        data={array}
+        horizontal
+        contentContainerStyle={{height: 38}}
+        showsHorizontalScrollIndicator={false}
+        renderItem={({item, index}) => {
+          return (
+            <SecondaryOutlinedButton
+              buttonContainerStyle={[
+                {
+                  borderColor:
+                    index == activeItem ? COLORS.KPrimary : COLORS.White,
+                },
+                styles.buttonContainer,
+              ]}
+              buttonTextStyle={{
+                ...FONTS.Poppins_600_10,
+                color: index == activeItem ? COLORS.KPrimary : COLORS[900],
+              }}
+              title={item.categoryDesc}
+              onPress={() => {
+                onChange?.(index, item.categoryId);
+              }}
+            />
+          );
+        }}
+      />
+    </View>
+  );
+};
+
+export default CategoryFilter;

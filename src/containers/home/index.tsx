@@ -16,19 +16,9 @@ import {
   Image,
   Animated,
   BackHandler,
-  Alert,
 } from 'react-native';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
-import {
-  UPDATE_COMMENT_COUNT,
-  UPDATE_LIKE_COUNT,
-  UPDATE_REPOST_COUNT,
-  REMOVE,
-  REPORT,
-  HIDE,
-  UPDATE_COUNT,
-  UPDATE_PLAYING_STATUS,
-} from '../../../utils/blogActionContants.json';
+import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 import {FOLLOW, UNFOLLOW} from '../../../utils/constants.json';
 import {useColorScheme} from 'react-native';
 import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
@@ -40,6 +30,7 @@ import {
   AppLoader,
   SecondaryOutlinedButton,
   SecondaryFilledButton,
+  CategoryFilter,
 } from '../../components';
 import {PNG, ProfilePlaceholder} from '../../assets';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
@@ -58,12 +49,19 @@ const Home = ({route}) => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
   const {t} = useTranslation();
-  const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
+  const {
+    getProfileInfo,
+    followOrUnFollowBlogger,
+    fetchCategories,
+    categoriesList,
+  } = useContext(UserContext);
   const {fetchExploreList} = useContext(SearchContext);
   const {refreshKey} = useContext(NetworkContext);
   const {state} = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
+  const [activeCategoryId, setActiveCategoryId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [nextBlogId, setNextBlogId] = useState('');
@@ -82,6 +80,7 @@ const Home = ({route}) => {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
 
   useEffect(() => {
+    fetchCategories({});
     getProfileInfo?.();
     setPageNo(1);
     // reloadBlogs(1);
@@ -189,6 +188,7 @@ const Home = ({route}) => {
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
+      category_id: !!activeCategoryId ? activeCategoryId : 1,
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
       errorCallback: blogFetchErrorCallback,
@@ -375,27 +375,21 @@ const Home = ({route}) => {
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
   };
+  const onChangeCategory = (index, categoryId) => {
+    setActiveCategoryId(categoryId);
+    setPageNo(0);
+    setBlogLoader(true);
+    setBlogs([]);
+    setActiveCategoryIndex(index);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 300);
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header isAppHeader={true} />
-      {/* <View
-        style={{
-          width: SIZES.width * 0.8,
-           borderWidth: 2,
-          alignSelf: 'center',
-        }}>
-        <Waveform
-          mode="static"
-          ref={audioref}
-          path={'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'}
-          candleSpace={1}
-          candleWidth={2}
-          scrubColor={COLORS.KPrimary}
-          onPlayerStateChange={playerState => console.log(playerState)}
-          onPanStateChange={isMoving => console.log(isMoving)}
-        />
-      </View> */}
+
       <FlatList
         onScroll={() => {
           setScrolling(true);
@@ -420,10 +414,19 @@ const Home = ({route}) => {
         viewabilityConfig={{
           itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
         }}
+        ListHeaderComponent={
+          <CategoryFilter
+            onChange={(index, categoryId) =>
+              onChangeCategory(index, categoryId)
+            }
+            activeItem={activeCategoryIndex}
+            array={categoriesList}
+          />
+        }
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }
-        ListEmptyComponent={EmptyView()}
+        // ListEmptyComponent={EmptyView()}
       />
 
       {!isScrolling && (

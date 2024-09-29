@@ -40,6 +40,7 @@ import {
   Header,
   MenuDrawer,
   PrimaryButton,
+  ProfileIcon,
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
@@ -618,106 +619,7 @@ function Profile({route}): React.JSX.Element {
     );
   };
   const getCategoryIcon = (type: string) => {
-    switch (type) {
-      case `General`:
-        return (
-          <Image
-            source={PNG.AppLogo}
-            style={{
-              height: 22,
-              width: 22,
-              marginLeft: pixelRatioLayoutSize(4),
-            }}
-            resizeMode="contain"
-          />
-        );
-      case `Paid`:
-        return (
-          <Image
-            source={PNG.AppLogo}
-            style={{
-              height: 22,
-              width: 22,
-              marginLeft: pixelRatioLayoutSize(4),
-            }}
-            resizeMode="contain"
-          />
-        );
-      case `Entertainment & Info`:
-        return (
-          <Image
-            source={PNG.AppLogo}
-            style={{
-              height: 22,
-              width: 22,
-              marginLeft: pixelRatioLayoutSize(4),
-            }}
-            resizeMode="contain"
-          />
-        );
-      case 'Celebrities':
-        return (
-          <Image
-            source={PNG.AppLogo}
-            style={{
-              height: 22,
-              width: 22,
-              marginLeft: pixelRatioLayoutSize(4),
-            }}
-            resizeMode="contain"
-          />
-        );
-      case 'Sports':
-        return (
-          <Image
-            source={PNG.AppLogo}
-            style={{
-              height: 22,
-              width: 22,
-              marginLeft: pixelRatioLayoutSize(4),
-            }}
-            resizeMode="contain"
-          />
-        );
-      case 'Brands & Campaigns':
-        return (
-          <Image
-            source={PNG.AppLogo}
-            style={{
-              height: 22,
-              width: 22,
-              marginLeft: pixelRatioLayoutSize(4),
-            }}
-            resizeMode="contain"
-          />
-        );
-      case 'Music':
-        return (
-          <Image
-            source={PNG.AppLogo}
-            style={{
-              height: 22,
-              width: 22,
-              marginLeft: pixelRatioLayoutSize(4),
-            }}
-            resizeMode="contain"
-          />
-        );
-      case `Editor's Picks`:
-        return (
-          <Image
-            source={PNG.AppLogo}
-            style={{
-              height: 22,
-              width: 22,
-              marginLeft: pixelRatioLayoutSize(4),
-            }}
-            resizeMode="contain"
-          />
-        );
-      default:
-        return null;
-    }
+    return <ProfileIcon category={type} />;
   };
   const CelebrityProfileDetailsView = () => {
     return (

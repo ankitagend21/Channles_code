@@ -378,7 +378,14 @@ const Blog = ({
   let progressInMinutes = convertSecondsToMinutes(progress);
   let durationInMinutes = convertSecondsToMinutes(blogItem?.duration);
   return (
-    <View style={[styles.container, containerStyle]}>
+    <View
+      style={[
+        styles.container,
+        containerStyle,
+        {
+          // marginTop: isFromProfile ? pixelRatioLayoutSize(12) : 0,
+        },
+      ]}>
       {blogItem?.msg_content_type == IMAGE_TYPE &&
       jsonContent?.img?.[0]?.url ? (
         <BlurImageLoader

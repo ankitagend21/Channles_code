@@ -20,3 +20,5 @@ export {default as AudioRecordModal} from './AudioRecordModal';
 export {default as MediaPickerModal} from './MediaPickerModal';
 export {default as BlurImageLoader} from './BlurImageLoader';
 export {default as OTPInput} from './OTPInput';
+export {default as CategoryFilter} from './CategoryFilter';
+export {default as ProfileIcon} from './ProfileIcon';
