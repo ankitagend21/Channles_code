@@ -13,6 +13,7 @@ import {
   FETCH_VOBOLOS,
   BLOG_ACTIVITY,
   FETCH_BLOG_ACTIVITY,
+  FETCH_CATEGORY_VOBOLOS,
 } from '../utils/commands.json';
 import {
   COMMENT_TYPE,
@@ -120,7 +121,7 @@ export const BlogProvider = ({children}: any) => {
             device_id: !!iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
-            cmd: FETCH_VOBOLOS,
+            cmd: !!data.category_id ? FETCH_CATEGORY_VOBOLOS : FETCH_VOBOLOS,
             user_secure_key: user_secure_key,
 
             iv_user_id: iv_user_id,

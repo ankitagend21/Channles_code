@@ -174,7 +174,7 @@ const Home = ({route}) => {
     setBlogLoader(false);
     setRefreshing(false);
     if (pageNo == 1 && res?.length == 0) {
-      fetchMoreCat(1);
+    fetchMoreCat(1);
     }
   };
 
@@ -245,6 +245,7 @@ const Home = ({route}) => {
     setIsLoading(true);
 
     fetchExploreList({
+      category_id: !!activeCategoryId ? activeCategoryId : 1,
       callback: fetchExploreListSuccess,
       errorCallback: fetchExploreListError,
     });
@@ -382,6 +383,7 @@ const Home = ({route}) => {
     setBlogs([]);
     setActiveCategoryIndex(index);
     setTimeout(() => {
+      setMoreCatList([]);
       setPageNo(1);
     }, 300);
   };
@@ -426,7 +428,7 @@ const Home = ({route}) => {
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }
-        // ListEmptyComponent={EmptyView()}
+        ListEmptyComponent={EmptyView()}
       />
 
       {!isScrolling && (

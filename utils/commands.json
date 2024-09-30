@@ -7,6 +7,7 @@
   "SEND_IMAGE_BLOG": "send_image_blog",
   "SEND_VIDEO_BLOG": "send_video_blog",
   "FETCH_VOBOLOS": "fetch_vobolos",
+  "FETCH_CATEGORY_VOBOLOS": "fetch_category_vobolos",
   "BLOG_ACTIVITY": "blog_activity",
   "FETCH_BLOG_ACTIVITY": "fetch_blog_activities",
   "UPDATE_PROFILE_INFO": "update_profile_info",
