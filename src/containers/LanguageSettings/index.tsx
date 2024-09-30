@@ -25,13 +25,13 @@ const LanguageSettings = () => {
   const [languages, setLanguages] = useState([
     {
       id: 1,
-      name: t('english'),
+      name: 'english',
       languageTag: 'en',
       isEnabled: false,
     },
     {
       id: 2,
-      name: t('french'),
+      name: 'french',
       languageTag: 'fr',
       isEnabled: false,
     },
@@ -98,7 +98,7 @@ const LanguageSettings = () => {
                 changeLanguage(index);
               }}
               style={styles.langaugeItemContainer}>
-              <Text style={[styles.name]}>{item.name}</Text>
+              <Text style={[styles.name]}>{t(item.name)}</Text>
               {item.isEnabled && (
                 <Tick
                   color={COLORS[900]}
