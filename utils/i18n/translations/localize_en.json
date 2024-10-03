@@ -126,5 +126,11 @@
   "cancel": "Cancel",
   "resposted": "Resposted",
   "app_language_changed": "App language has been changed",
-  "permission_required": "Permission Required"
+  "permission_required": "Permission Required",
+  "categories": "Categories",
+  "region": "Region",
+  "reset": "Reset",
+  "apply": "Apply",
+  "filter": "Filter",
+  "select": "Select"
 }

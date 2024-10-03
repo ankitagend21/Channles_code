@@ -206,7 +206,7 @@ const PushNotifications = ({route}) => {
   };
   const keyExtractor = item => item?.id;
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });
@@ -283,7 +283,9 @@ const PushNotifications = ({route}) => {
           onRefresh={handleRefresh}
           keyExtractor={keyExtractor}
           style={styles.accountsListContainer}
-          ListFooterComponent={!!accountsLoader && <AppLoader />}
+          ListFooterComponent={
+            !!accountsLoader && !loader && !subscribingLoader && <AppLoader />
+          }
           renderItem={renderAccountItem}
         />
       </View>

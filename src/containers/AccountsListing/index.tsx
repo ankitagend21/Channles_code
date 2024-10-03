@@ -45,7 +45,7 @@ const Accounts = ({route}) => {
   const [accountsLoader, setAccountsLoader] = useState(true);
   const [followLoading, setFollowLoading] = useState(false);
   const [selectedBlogger, setSelectedBlogger] = useState(null);
-  const [pageNo, setPageNo] = useState(1);
+  const [pageNo, setPageNo] = useState(0);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const [accounts, setAccounts] = useState([]);
@@ -54,7 +54,7 @@ const Accounts = ({route}) => {
     resetAccountsList();
     // setAccounts([]);
     setTimeout(() => {
-      fetchAccounts(1);
+      setPageNo(1);
     }, 800);
     const backAction = () => {
       navigation.goBack();
@@ -68,7 +68,11 @@ const Accounts = ({route}) => {
 
     return () => backHandler.remove();
   }, []);
-
+  useEffect(() => {
+    if (pageNo > 0) {
+      fetchAccounts(pageNo);
+    }
+  }, [pageNo]);
   const fetchAccountsCallback = (no_more_record: any, res: any) => {
     setIsNoMoreRecord(no_more_record);
 
@@ -81,14 +85,17 @@ const Accounts = ({route}) => {
   };
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
-    fetchAccounts(pageNo + 1);
+    // fetchAccounts(pageNo + 1);
   };
 
   const handleRefresh = () => {
+    setPageNo(0);
     setRefreshing(true);
-    setPageNo(1);
-    fetchAccounts(1);
-    setRefreshing(false);
+    setTimeout(() => {
+      setPageNo(1);
+      // fetchAccounts(1);
+      setRefreshing(false);
+    }, 800);
   };
   const fetchAccounts = async (page = pageNo) => {
     setAccountsLoader(true);
@@ -124,16 +131,20 @@ const Accounts = ({route}) => {
     );
   };
   const successCallback = () => {
+    setPageNo(0);
     setFollowLoading(false);
     route.params.handleRefresh?.();
-    fetchAccounts(1);
+    // fetchAccounts(1);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 800);
     getProfileInfo();
   };
   const errorCallback = () => {
     setFollowLoading(false);
   };
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });

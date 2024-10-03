@@ -193,6 +193,7 @@ const EditProfile = ({route}) => {
           <Text style={styles.titleText}>{t('name')}</Text>
           <TextInput
             placeholder={t('name')}
+            maxLength={20}
             onChangeText={n => setUsername(n)}
             defaultValue={username}
             style={styles.inputStyle}

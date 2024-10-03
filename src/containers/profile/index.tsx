@@ -96,19 +96,19 @@ function Profile({route}): React.JSX.Element {
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
-      title: t('all'),
+      title: 'all',
       isSelected: true,
       order_type: '',
     },
     {
       id: 1,
-      title: t('latest'),
+      title: 'latest',
       isSelected: false,
       order_type: '', //DESCENDING
     },
     {
       id: 2,
-      title: t('oldest'),
+      title: 'oldest',
       isSelected: false,
       order_type: ASCENDING,
     },
@@ -173,7 +173,7 @@ function Profile({route}): React.JSX.Element {
       'hardwareBackPress',
       backAction,
     );
-
+    
     return () => backHandler.remove();
   }, []);
   useEffect(() => {
@@ -397,7 +397,7 @@ function Profile({route}): React.JSX.Element {
                   : 'center',
             },
           ]}>
-          <Text style={styles.tabTitle}>{item.title}</Text>
+          <Text style={styles.tabTitle}>{t(item.title)}</Text>
           {item.isSelected && (
             <View
               style={[
@@ -544,7 +544,7 @@ function Profile({route}): React.JSX.Element {
     });
   };
   const navigateToAccounts = (title: string) => {
-    navigation.navigate('AccountsListing', {
+    navigation.push('AccountsListing', {
       title: title,
       bloggerId: bloggerId,
       bloggerName: profileInfo.screen_name,
@@ -793,7 +793,13 @@ function Profile({route}): React.JSX.Element {
       {!isCelebrity && !isScrolling && (
         <TouchableOpacity
           onPress={goToAddNewPost}
-          style={[styles.buttonContainer]}>
+          style={[
+            styles.buttonContainer,
+            t('post')?.length > 4 && {
+              width: pixelRatioLayoutSize(60),
+              left: -14,
+            },
+          ]}>
           <Text
             allowFontScaling={false}
             onPress={goToAddNewPost}
@@ -806,8 +812,14 @@ function Profile({route}): React.JSX.Element {
             source={require('../../assets/img/add_bg.png')}
             resizeMode="contain"
             style={{
-              height: pixelRatioLayoutSize(200),
-              width: pixelRatioLayoutSize(120),
+              height:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(300)
+                  : pixelRatioLayoutSize(200),
+              width:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(150)
+                  : pixelRatioLayoutSize(120),
               position: 'absolute',
               opacity: 0.9,
             }}

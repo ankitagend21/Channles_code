@@ -110,7 +110,7 @@ const Likes = ({route}) => {
     });
   };
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });

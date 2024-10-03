@@ -74,6 +74,7 @@ const styles = StyleSheet.create({
     flex: 1,
     color: COLORS[900],
     ...FONTS.Poppins_300_18,
+    maxHeight: SIZES.height * 0.58,
   },
   charLengthStyle: {
     alignSelf: 'flex-end',

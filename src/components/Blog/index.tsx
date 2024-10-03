@@ -249,7 +249,7 @@ const Blog = ({
   const navigateToCelebProfile = async () => {
     setUnMutedIndex('');
     await updateBlog(blogItem);
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogItem,
       blogger_id: blogItem.blogger_id ?? blogItem.from_blogger_id,

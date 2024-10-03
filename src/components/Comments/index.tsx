@@ -69,7 +69,7 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
     await TrackPlayer.pause();
   };
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });

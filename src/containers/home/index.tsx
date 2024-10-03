@@ -174,7 +174,7 @@ const Home = ({route}) => {
     setBlogLoader(false);
     setRefreshing(false);
     if (pageNo == 1 && res?.length == 0) {
-    fetchMoreCat(1);
+      fetchMoreCat(1);
     }
   };
 
@@ -214,7 +214,7 @@ const Home = ({route}) => {
   };
   const keyExtractor = (item: LikeInterface) => item.id;
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });
@@ -434,7 +434,13 @@ const Home = ({route}) => {
       {!isScrolling && (
         <TouchableOpacity
           onPress={goToAddNewPost}
-          style={[styles.buttonContainer]}>
+          style={[
+            styles.buttonContainer,
+            t('post')?.length > 4 && {
+              width: pixelRatioLayoutSize(60),
+              left: -14,
+            },
+          ]}>
           <Text
             allowFontScaling={false}
             onPress={goToAddNewPost}
@@ -447,8 +453,14 @@ const Home = ({route}) => {
             source={require('../../assets/img/add_bg.png')}
             resizeMode="contain"
             style={{
-              height: pixelRatioLayoutSize(200),
-              width: pixelRatioLayoutSize(120),
+              height:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(300)
+                  : pixelRatioLayoutSize(200),
+              width:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(150)
+                  : pixelRatioLayoutSize(120),
               position: 'absolute',
               opacity: 0.9,
             }}

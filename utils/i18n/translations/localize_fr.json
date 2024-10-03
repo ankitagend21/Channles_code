@@ -125,5 +125,11 @@
   "open_settings": "Ouvrez les paramètres",
   "cancel": "Annuler",
   "app_language_changed": "La langue de l’application a été modifiée",
-  "permission_required": "Autorisation requise"
+  "permission_required": "Autorisation requise",
+  "categories": "Categories",
+  "region": "Region",
+  "reset": "Reset",
+  "apply": "Apply",
+  "filter": "Filter",
+  "select": "Select"
 }

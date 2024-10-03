@@ -45,7 +45,8 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import {Camera, useCameraDevice} from 'react-native-vision-camera';
+import {CameraRoll} from '@react-native-camera-roll/camera-roll';
+
 import {Camera1, Gallery1, Microphone1, Video1} from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import {
@@ -80,7 +81,6 @@ function AddPost({route}): React.JSX.Element {
   //   ],
   // });
   // alert(JSON.stringify(device))
-  const camera = useRef<Camera>(null);
   const {t} = useTranslation();
   const {postTextBlog, postImageBlog, postVideoBlog, postAudioBlog} =
     useContext(CreateBlogContext);
@@ -145,6 +145,18 @@ function AddPost({route}): React.JSX.Element {
       callback: fetchMediaConfigInfoCallback,
       errorCallback: fetchMediaConfigInfoErrorCallback,
     });
+  };
+  const loadPhotos = async () => {
+    CameraRoll.getPhotos({
+      first: 20,
+      assetType: 'Photos',
+    })
+      .then(r => {
+        alert(JSON.stringify(r));
+      })
+      .catch(err => {
+        alert(err);
+      });
   };
   const fetchMediaConfigInfoCallback = res => {
     setMediaDuration(res.duration);
@@ -369,6 +381,7 @@ function AddPost({route}): React.JSX.Element {
   };
 
   const onClickGallery = () => {
+    // loadPhotos();
     launchImageLibrary({
       mediaType: 'mixed',
       quality: 0.9,
@@ -387,7 +400,7 @@ function AddPost({route}): React.JSX.Element {
 
   const processImage = async (response: any) => {
     setIsAudioAdded(false);
-    setPostAudioData('');
+    setPostAudioData(null);
 
     setPostImageUrl('');
     setPostImageData('');
@@ -627,8 +640,8 @@ function AddPost({route}): React.JSX.Element {
           <ScrollView
             ref={scrollRef}
             style={{flex: 1}}
-            scrollEnabled
             overScrollMode="never"
+            nestedScrollEnabled={true}
             keyboardShouldPersistTaps="handled">
             <View style={styles.mediaCaptionContainer}>
               <TextInput

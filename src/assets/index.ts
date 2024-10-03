@@ -69,6 +69,7 @@ export {default as Camera1} from '../assets/icons/blog/camera_1.svg';
 export {default as Microphone1} from '../assets/icons/blog/microphone_1.svg';
 export {default as LanguageSettings } from '../assets/icons/drawer/language.svg';
 export {default as CelebICon } from '../assets/icons/profile/celeb.svg';
+export {default as Filter } from '../assets/icons/filter.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),
