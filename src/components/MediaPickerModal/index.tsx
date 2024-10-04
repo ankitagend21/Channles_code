@@ -2,7 +2,7 @@ import {View, Text, TouchableOpacity} from 'react-native';
 import React from 'react';
 import Modal from 'react-native-modal';
 import styles from './styles';
-import {Camera, Gallery} from '../../assets';
+import {Camera2, Gallery} from '../../assets';
 import {pixelRatioLayoutSize} from '../../../utils/theme';
 type MediaPickerProps = {
   isVisible: boolean;
@@ -37,7 +37,7 @@ const Index = ({
               onCloseModal();
               openCamera?.();
             }}>
-            <Camera
+            <Camera2
               height={pixelRatioLayoutSize(29)}
               width={pixelRatioLayoutSize(29)}
             />
