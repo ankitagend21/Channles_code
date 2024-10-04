@@ -2,10 +2,15 @@ import {View, Image, Text, ViewStyle} from 'react-native';
 import React, {useContext} from 'react';
 import {AppLogo, AppLogo1, AppName, Close, PNG} from '../../assets';
 import styles from './styles';
-import {FONTS, pixelRatioFontSize, pixelRatioLayoutSize} from '../../../utils/theme';
+import {
+  FONTS,
+  pixelRatioFontSize,
+  pixelRatioLayoutSize,
+} from '../../../utils/theme';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import {LoginContext, UserContext} from '../../../contexts';
+import {useTranslation} from 'react-i18next';
 type indexProps = {
   title?: string;
   isAppHeader?: boolean;
@@ -38,6 +43,7 @@ const index = ({
 }: indexProps) => {
   const {iv_user_id} = useContext(LoginContext);
   const {profileData} = useContext(UserContext);
+  const {t} = useTranslation();
 
   const navigation = useNavigation();
   return isAppHeader ? (
@@ -84,7 +90,7 @@ const index = ({
             onPress={primaryButtonPress}
             style={[
               styles.postButtonTitle,
-              primaryButtonTitle.includes('Post')
+              primaryButtonTitle.includes(t('post'))
                 ? FONTS.Poppins_600_18
                 : FONTS.Poppins_600_14,
               {

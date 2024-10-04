@@ -25,12 +25,14 @@ import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {UserContext} from '../../../contexts';
 import {emailValadation} from '../../../utils/validation';
+import {useTranslation} from 'react-i18next';
 
 const AccountSettings = ({route}) => {
   const {updateProfileInfo, getProfileInfo, profileData} =
     useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const {t} = useTranslation();
 
   const [username, setUsername] = useState('');
   const [nickname, setNickname] = useState('');
@@ -73,12 +75,12 @@ const AccountSettings = ({route}) => {
     if (!email || !username || !nickname) {
       setModalData({
         isVisible: true,
-        message: 'Please enter all fields.',
+        message: `${t('please_enter_all_fields')}.`,
       });
     } else if (!emailValadation(email)) {
       setModalData({
         isVisible: true,
-        message: 'Please enter a valid Email.',
+        message: `${t('please_enter_a_valid_email')}`,
       });
     } else {
       setIsSaving(true);
@@ -104,9 +106,7 @@ const AccountSettings = ({route}) => {
   };
   const errorCallback = (error: any) => {
     let message =
-      error == 'Handle Already Exists'
-        ? 'The Nickname is already taken.'
-        : error;
+      error == 'Handle Already Exists' ? `${t('nich_name_taken')}.` : error;
     setModalData({isVisible: true, message: message});
     setIsSaving(false);
   };
@@ -122,9 +122,9 @@ const AccountSettings = ({route}) => {
     return (
       <View style={styles.profileCotaniner1}>
         <View style={styles.contentContainer}>
-          <Text style={styles.titleText}>Name</Text>
+          <Text style={styles.titleText}>{t('name')}</Text>
           <TextInput
-            placeholder="Name"
+            placeholder={t('name')}
             editable={enableEdit}
             onChangeText={n => setUsername(n)}
             defaultValue={username}
@@ -137,10 +137,10 @@ const AccountSettings = ({route}) => {
 
           <Text
             style={{...styles.titleText, marginTop: pixelRatioLayoutSize(26)}}>
-            Nick Name
+            {t('nick_name')}
           </Text>
           <TextInput
-            placeholder="Nick Name"
+            placeholder={t('nick_name')}
             editable={enableEdit}
             onChangeText={nname => setNickname(nname)}
             defaultValue={nickname}
@@ -152,10 +152,10 @@ const AccountSettings = ({route}) => {
 
           <Text
             style={{...styles.titleText, marginTop: pixelRatioLayoutSize(26)}}>
-            Email
+            {t('email')}
           </Text>
           <TextInput
-            placeholder="Email"
+            placeholder={t('email')}
             editable={enableEdit}
             onChangeText={em => setEmail(em)}
             defaultValue={email}
@@ -181,13 +181,15 @@ const AccountSettings = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={enableEdit ? '' : 'Account Settings'}
+        title={enableEdit ? '' : t('account_settings')}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         isRightIconEnabled
         LeftIcon={ArrowBack}
         PrimaryButtonIcon={enableEdit ? null : Pencil}
-        primaryButtonTitle={enableEdit ? (isSaving ? 'Saving...' : 'Save') : ''}
+        primaryButtonTitle={
+          enableEdit ? (isSaving ? `${t('saving')}...` : t('save')) : ''
+        }
         primaryButtonPress={enableEdit ? onSave : setEdit}
       />
       <KeyboardAvoidingView style={{flex: 1}}>

@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useContext, useEffect} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import type {PropsWithChildren} from 'react';
 import {
   Image,
@@ -33,10 +33,31 @@ import styles from './style';
 import {IntroBg, PNG} from '../../assets';
 import {CommonActions, useNavigation} from '@react-navigation/native';
 import {PrimaryButton} from '../../components';
+import {LoginContext} from '../../../contexts';
+import {useTranslation} from 'react-i18next';
 
 function Intro(props: any) {
+  const {t} = useTranslation();
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const [desc, setDesc] = useState('');
+  const {fetchMediaConfigInfo} = useContext(LoginContext);
+  useEffect(() => {
+    fetchConfig();
+  });
+  const fetchConfig = () => {
+    fetchMediaConfigInfo({
+      callback: fetchConfigCallback,
+      errorCallback: fetchConfigErrorCallback,
+    });
+  };
+  const fetchConfigCallback = res => {
+    setDesc(
+      res.display_comment ??
+        'Get connected to the celebrities with Kirusa Channels!',
+    );
+  };
+  const fetchConfigErrorCallback = error => {};
 
   const navigatToLogin = async () => {
     navigation.dispatch(
@@ -53,14 +74,12 @@ function Intro(props: any) {
       <View style={styles.subContainer}>
         <View>
           <IntroBg />
-          <Text style={styles.sectionTitle}>Hey, Hello 👋</Text>
-          <Text style={styles.sectionDesc}>
-            Get connected to the celebrities with Kirusa Channels!
-          </Text>
+          <Text style={styles.sectionTitle}>{t('intro_title')} 👋</Text>
+          <Text style={styles.sectionDesc}>{desc}</Text>
         </View>
 
         <PrimaryButton
-          title="Proceed"
+          title={t('proceed')}
           onPress={navigatToLogin}
           buttonContainerStyle={styles.buttonStyle}
           buttonTextStyle={styles.buttonTextStyle}

@@ -61,8 +61,9 @@ export const SearchProvider = ({children}: any) => {
             iv_user_id: iv_user_id,
             page_size: PAGINATION_MORE_CATEGORY_BLOG_PAGE_SIZE,
             page_no: data.page_no,
+            search_string: data.searchKey,
             user_secure_key: user_secure_key,
-            category_id: -1,
+            category_id: !!data.category_id ? data.category_id : -1,
           });
           if (res) {
             console.log(JSON.stringify(res));
@@ -81,6 +82,8 @@ export const SearchProvider = ({children}: any) => {
       searchBlogger: async (data: any) => {
         let callback = data.callback;
         delete data.callback;
+        let errorCallback = data.errorCallback;
+        delete data.errorCallback;
         try {
           const res = await Api({
             device_id: iv_user_device_id
@@ -91,12 +94,13 @@ export const SearchProvider = ({children}: any) => {
             search_string: data.searchKey,
             page_size: PAGINATION_SEARCH_PAGE_SIZE,
             page_no: data.page_no,
+            category_id: data.category_id,
             user_secure_key: user_secure_key,
           });
           if (res) {
             console.log(JSON.stringify(res));
             if (res.more_blogger_list) {
-              callback?.(res.no_more_record);
+              callback?.(res.no_more_record, res.more_blogger_list);
               dispatch({
                 type: `${types.SEARCH_BLOGGER}_${types.SUCCESS}`,
                 value: {result: res.more_blogger_list},
@@ -105,6 +109,7 @@ export const SearchProvider = ({children}: any) => {
           }
         } catch (error) {
           // logError(error);
+          errorCallback?.(error);
         }
         console.log('Signing in with datkkka:', data);
       },

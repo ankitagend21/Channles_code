@@ -7,6 +7,7 @@
   "SEND_IMAGE_BLOG": "send_image_blog",
   "SEND_VIDEO_BLOG": "send_video_blog",
   "FETCH_VOBOLOS": "fetch_vobolos",
+  "FETCH_CATEGORY_VOBOLOS": "fetch_category_vobolos",
   "BLOG_ACTIVITY": "blog_activity",
   "FETCH_BLOG_ACTIVITY": "fetch_blog_activities",
   "UPDATE_PROFILE_INFO": "update_profile_info",
@@ -20,5 +21,8 @@
   "SEND_VOICE": "send_voice",
   "UPLOAD_PIC": "upload_pic",
   "FETCH_USR_FOLLOWER": "fetch_usr_follower",
-  "FETCH_USR_FOLLOWING": "fetch_usr_following"
+  "FETCH_USR_FOLLOWING": "fetch_usr_following",
+  "MEDIA_CONFIG_INFO": "media_config_info",
+  "UPDATE_TOPIC_STATUS": "update_topic_status",
+  "GET_CATEGORY_INFO": "get_category_info"
 }

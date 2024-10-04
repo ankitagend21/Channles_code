@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, Image, StyleSheet, ActivityIndicator} from 'react-native';
 import {AppLoader} from '..';
 import styles from './styles';
@@ -7,7 +7,10 @@ import FastImage from 'react-native-fast-image';
 
 const BlurImageLoader = ({source, style, defaultSource}) => {
   const [loading, setLoading] = useState(true);
-
+  useEffect(() => {
+    // Preload the image
+    FastImage.preload([{uri: source.uri}]);
+  }, [source]);
   return (
     <View style={style}>
       <FastImage

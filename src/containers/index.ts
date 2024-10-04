@@ -12,6 +12,7 @@ import AccountSettings from './AccountSettings';
 import AccountsListing from './AccountsListing';
 import SocialSharing from './SocialSharing';
 import PushNotifications from './PushNotifications';
+import LanguageSettings from './LanguageSettings';
 import Intro from './Intro';
 
 export {
@@ -29,5 +30,6 @@ export {
   AccountsListing,
   SocialSharing,
   PushNotifications,
+  LanguageSettings,
   Intro,
 };

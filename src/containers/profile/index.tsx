@@ -40,6 +40,7 @@ import {
   Header,
   MenuDrawer,
   PrimaryButton,
+  ProfileIcon,
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
@@ -64,16 +65,20 @@ import {
 } from '../../../utils/constants.json';
 import {reFormatNumberToShort, setUpdatedBlogItem} from '../../../utils';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
+import {useTranslation} from 'react-i18next';
 function Profile({route}): React.JSX.Element {
   const {
     getProfileInfo,
+    fetchCategories,
     followOrUnFollowBlogger,
     signOutUser,
     celebProfileData,
     profileData,
+    categoriesList,
   } = useContext(UserContext);
   const {resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog} =
     useContext(BlogContext);
+  const {t} = useTranslation();
   const {iv_user_id, removeStoreData} = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -91,19 +96,19 @@ function Profile({route}): React.JSX.Element {
   const [tabItems, setTabItems] = useState([
     {
       id: 0,
-      title: 'All',
+      title: 'all',
       isSelected: true,
       order_type: '',
     },
     {
       id: 1,
-      title: 'Latest',
+      title: 'latest',
       isSelected: false,
       order_type: '', //DESCENDING
     },
     {
       id: 2,
-      title: 'Oldest',
+      title: 'oldest',
       isSelected: false,
       order_type: ASCENDING,
     },
@@ -125,6 +130,7 @@ function Profile({route}): React.JSX.Element {
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   const [isScrolling, setScrolling] = useState(false);
+  const [categories, setCategories] = useState([]);
   useEffect(() => {
     if (refreshBlogsInHome) {
       setBlogs([]);
@@ -135,14 +141,29 @@ function Profile({route}): React.JSX.Element {
       }, 300);
     }
   }, [refreshBlogsInHome]);
-
   useEffect(() => {
+    if (categoriesList) {
+      setCategories(categoriesList);
+      console.log(categories);
+    }
+  }, [categoriesList]);
+  const fetchCategoriesCallback = res => {};
+  const fetchCategoriesErrCallback = err => {};
+  useEffect(() => {
+    setPageNo(0);
+
+    fetchCategories({
+      callback: fetchCategoriesCallback,
+      errorCallback: fetchCategoriesErrCallback,
+    });
     setBlogLoader(true);
     resetBlogs?.();
     setBlogs([]);
     // setUserId(iv_user_id);
     getProfile();
-    setPageNo(1);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 300);
     const backAction = () => {
       isCelebrity ? goBack() : navigation.navigate('Home'); //BackHandler.exitApp();
       return true;
@@ -152,7 +173,7 @@ function Profile({route}): React.JSX.Element {
       'hardwareBackPress',
       backAction,
     );
-
+    
     return () => backHandler.remove();
   }, []);
   useEffect(() => {
@@ -167,6 +188,7 @@ function Profile({route}): React.JSX.Element {
     if (iv_user_id != profileInfo?.user_id && !!celebProfileData) {
       setProfileInfo(celebProfileData);
     }
+    // alert(profileInfo?.blog_category)
   }, [profileData, celebProfileData]);
   const resetBlogArray = async (updatedBlog: any) => {
     const updatedBlogs = await setUpdatedBlogItem(
@@ -210,7 +232,9 @@ function Profile({route}): React.JSX.Element {
   };
   const getBlogs = async (page: number = pageNo) => {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
+
     setBlogLoader(true);
+
     fetchBlogs?.({
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
@@ -293,15 +317,15 @@ function Profile({route}): React.JSX.Element {
     return (
       <View style={[styles.emptyViewcontainer]}>
         {iv_user_id == profileInfo?.user_id ? (
-          <Text style={styles.emptyViewTitle}>You do not have post</Text>
+          <Text style={styles.emptyViewTitle}>{t('you_do_not_have_post')}</Text>
         ) : (
-          <Text style={styles.emptyViewTitle}>No posts yet!</Text>
+          <Text style={styles.emptyViewTitle}>{t('no_posts_yet')}!</Text>
         )}
         {iv_user_id == profileInfo?.user_id && (
           <Text
             onPress={goToAddNewPost}
             style={{...styles.emptyViewButton, paddingBottom: 10}}>
-            Create your first post
+            {t('create_your_first_post')}
           </Text>
         )}
       </View>
@@ -373,7 +397,7 @@ function Profile({route}): React.JSX.Element {
                   : 'center',
             },
           ]}>
-          <Text style={styles.tabTitle}>{item.title}</Text>
+          <Text style={styles.tabTitle}>{t(item.title)}</Text>
           {item.isSelected && (
             <View
               style={[
@@ -404,6 +428,7 @@ function Profile({route}): React.JSX.Element {
     // console.log(unMutedIndex + ' ' + playingIndex);
     return (
       <Blog
+        isFromProfile={true}
         blogItem={item}
         blogIndex={index}
         setBlogItem={setUpdatedBlogs}
@@ -519,7 +544,7 @@ function Profile({route}): React.JSX.Element {
     });
   };
   const navigateToAccounts = (title: string) => {
-    navigation.navigate('AccountsListing', {
+    navigation.push('AccountsListing', {
       title: title,
       bloggerId: bloggerId,
       bloggerName: profileInfo.screen_name,
@@ -553,21 +578,11 @@ function Profile({route}): React.JSX.Element {
             },
           ]}>
           <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
-          {profileInfo.blogger_type == CELEBRITY_USER_TYPE && (
-            <Image
-              source={PNG.AppLogo}
-              style={{
-                height: 22,
-                width: 22,
-                marginLeft: pixelRatioLayoutSize(4),
-              }}
-              resizeMode="contain"
-            />
-          )}
+          {getCategoryIcon(profileInfo.blog_category)}
         </View>
         {!!profileInfo?.about_me && (
           <Text style={styles.desc2}>
-            {profileInfo?.about_me ?? 'About - Not Provided'}
+            {profileInfo?.about_me ?? t('about_not_provided')}
           </Text>
         )}
         <View style={styles.profileDetailsContainer2}>
@@ -575,7 +590,7 @@ function Profile({route}): React.JSX.Element {
             <Text style={styles.title}>
               {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
-            <Text style={styles.value}>Post</Text>
+            <Text style={styles.value}>{t('post')}</Text>
           </View>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
@@ -586,7 +601,7 @@ function Profile({route}): React.JSX.Element {
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
             </Text>
-            <Text style={styles.value}>Followers</Text>
+            <Text style={styles.value}>{t('followers')}</Text>
           </TouchableOpacity>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
@@ -597,13 +612,15 @@ function Profile({route}): React.JSX.Element {
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
-            <Text style={styles.value}>Following</Text>
+            <Text style={styles.value}>{t('following')}</Text>
           </TouchableOpacity>
         </View>
       </View>
     );
   };
-
+  const getCategoryIcon = (type: string) => {
+    return <ProfileIcon category={type} />;
+  };
   const CelebrityProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner2}>
@@ -631,26 +648,16 @@ function Profile({route}): React.JSX.Element {
             },
           ]}>
           <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
-          {profileInfo.blogger_type == CELEBRITY_USER_TYPE && (
-            <Image
-              source={PNG.AppLogo}
-              style={{
-                height: 22,
-                width: 22,
-                marginLeft: pixelRatioLayoutSize(4),
-              }}
-              resizeMode="contain"
-            />
-          )}
+          {getCategoryIcon(profileInfo.blog_category)}
         </View>
         {!!profileInfo?.about_me && (
           <Text style={styles.desc2}>
-            {profileInfo?.about_me ?? 'About - Not Provided'}
+            {profileInfo?.about_me ?? t('about_not_provided')}
           </Text>
         )}
         {profileInfo.follow_status == UNFOLLOW ? (
           <SecondaryOutlinedButton
-            title={'Subscribed'}
+            title={t('subscribed')}
             onPress={() => {
               setFollowLoader(true);
               followBlogger();
@@ -661,7 +668,7 @@ function Profile({route}): React.JSX.Element {
           />
         ) : (
           <SecondaryFilledButton
-            title={'Subscribe'}
+            title={t('subscribe')}
             onPress={() => {
               setFollowLoader(true);
               followBlogger();
@@ -677,7 +684,7 @@ function Profile({route}): React.JSX.Element {
             <Text style={styles.title}>
               {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
-            <Text style={styles.value}>Post</Text>
+            <Text style={styles.value}>{t('post')}</Text>
           </View>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
@@ -688,7 +695,7 @@ function Profile({route}): React.JSX.Element {
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
             </Text>
-            <Text style={styles.value}>Followers</Text>
+            <Text style={styles.value}>{t('followers')}</Text>
           </TouchableOpacity>
           <View style={styles.verticalDivider} />
           <TouchableOpacity
@@ -699,7 +706,7 @@ function Profile({route}): React.JSX.Element {
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
-            <Text style={styles.value}>Following</Text>
+            <Text style={styles.value}>{t('following')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -740,12 +747,10 @@ function Profile({route}): React.JSX.Element {
       ) : (
         <>
           <Header
-            title={
-              'Profile'
-              // isCelebrity && profileInfo?.user_id != iv_user_id
-              //   ? 'Celebrity Profile'
-              //   : 'Profile'
-            }
+            title={t('profile')}
+            // isCelebrity && profileInfo?.user_id != iv_user_id
+            //   ? 'Celebrity Profile'
+            //   : 'Profile'
             isTitleCenterAligned={true}
             isLeftIconEnabled={true}
             isRightIconEnabled={profileInfo?.user_id == iv_user_id}
@@ -788,20 +793,33 @@ function Profile({route}): React.JSX.Element {
       {!isCelebrity && !isScrolling && (
         <TouchableOpacity
           onPress={goToAddNewPost}
-          style={[styles.buttonContainer]}>
+          style={[
+            styles.buttonContainer,
+            t('post')?.length > 4 && {
+              width: pixelRatioLayoutSize(60),
+              left: -14,
+            },
+          ]}>
           <Text
+            allowFontScaling={false}
             onPress={goToAddNewPost}
             style={{
               ...styles.addButtonText,
             }}>
-            Add
+            {t('post')}
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}
             resizeMode="contain"
             style={{
-              height: pixelRatioLayoutSize(200),
-              width: pixelRatioLayoutSize(120),
+              height:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(300)
+                  : pixelRatioLayoutSize(200),
+              width:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(150)
+                  : pixelRatioLayoutSize(120),
               position: 'absolute',
               opacity: 0.9,
             }}

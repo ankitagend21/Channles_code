@@ -32,28 +32,42 @@ import {
 import styles from './style';
 import {
   AppLoader,
+  FilterModal,
   Header,
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
 import {FOLLOW, UNFOLLOW} from '../../../utils/constants.json';
-import {Clear, Close, PNG, ProfilePlaceholder, Search} from '../../assets';
+import {
+  Clear,
+  Close,
+  Filter,
+  PNG,
+  ProfilePlaceholder,
+  Search,
+} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {SearchContext, UserContext} from '../../../contexts';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
+import {useTranslation} from 'react-i18next';
 
 function SearchScreen(): React.JSX.Element {
   const {bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList} =
     useContext(SearchContext);
-  const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
+  const {followOrUnFollowBlogger, getProfileInfo, categoriesList} =
+    useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const {t} = useTranslation();
   const [isScrolling, setScrolling] = useState(false);
   const [searchKey, setSearchKey] = useState('');
-  const [pageNo, setPageNo] = useState(1);
+  const [pageNo, setPageNo] = useState(0);
   const [searchResult, setSearchResult] = useState([]);
   const [moreCatList, setMoreCatList] = useState([]);
+  const [filterModalVisible, setFilterModalVisible] = useState(false);
+  const [selectedCategoryValue, setSelectedCategoryValue] = useState('');
+  const [selectedCategoryId, setSelectedCategoryId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [followLoader, setFollowLoader] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
@@ -62,6 +76,8 @@ function SearchScreen(): React.JSX.Element {
   const [selectedUser, setSelecteUSer] = useState(null);
   const keyExtractor = (item: LikeInterface) => item.id;
   useEffect(() => {
+    setPageNo(1);
+    setIsNoMoreRecord(null);
     const backAction = () => {
       // BackHandler.exitApp();
       navigation.navigate('Home');
@@ -92,24 +108,45 @@ function SearchScreen(): React.JSX.Element {
   const successCallback = no_more_record => {
     setIsNoMoreRecord(no_more_record);
   };
-  const filterPeople = (page = pageNo) => {
-    /**
-     * Call api only when search key has a minimum length of 2
-     */
-    setPageNo(page);
-    setIsLoading(true);
-    searchBlogger({searchKey, page_no: page, callback: successCallback});
-  };
+  // const filterPeople = (page = pageNo) => {
+  //   alert('l');
+  //   /**
+  //    * Call api only when search key has a minimum length of 2
+  //    */
+  //   setIsLoading(true);
+  //   console.warn(selectedCategoryId);
+  //   fetchExploreList({
+  //     searchKey,
+  //     category_id: selectedCategoryId ? selectedCategoryId : undefined,
+  //     page_no: page,
+  //     callback: successCallback,
+  //   });
+  //   // searchBlogger({
+  //   // category_id: selectedCategoryId ? selectedCategoryId : undefined,
+  //   //   searchKey,
+  //   //   page_no: page,
+  //   //   callback: successCallback,
+  //   // });
+  // };
   const fetchMoreCat = (page = pageNo) => {
     /**
      * Get more category blogs to follow
      */
-    setPageNo(page);
     setIsLoading(true);
-    fetchExploreList({
-      callback: fetchExploreListSuccess,
-      errorCallback: fetchExploreListError,
-    });
+    searchKey?.length > 0
+      ? searchBlogger({
+          category_id: selectedCategoryId ? selectedCategoryId : undefined,
+          searchKey,
+          page_no: page,
+          callback: fetchExploreListSuccess,
+          errorCallback: fetchExploreListError,
+        })
+      : fetchExploreList({
+          searchKey,
+          category_id: selectedCategoryId ? selectedCategoryId : undefined,
+          callback: fetchExploreListSuccess,
+          errorCallback: fetchExploreListError,
+        });
   };
   // useEffect(() => {
   //   if (selectedUser > -1) {
@@ -120,54 +157,65 @@ function SearchScreen(): React.JSX.Element {
   //   }
   // }, [selectedUser]);
   useEffect(() => {
+    if (pageNo > 0) {
+      setIsLoading(true);
+      fetchMoreCat(pageNo);
+    }
+  }, [pageNo]);
+  useEffect(() => {
     if (searchKey?.length > 1) {
-      setPageNo(1);
-      setSearchResult([]);
-      filterPeople(1);
-    } else if (searchKey == '') {
-      setPageNo(1);
-      setSearchResult([]);
-      fetchMoreCat(1);
+      setMoreCatList([]);
+      setIsLoading(true);
+      setPageNo(0);
+      setTimeout(() => {
+        setPageNo(1);
+      }, 800);
+    } else {
+      setIsLoading(false);
+      setPageNo(0);
+      setIsNoMoreRecord(null);
+      setMoreCatList([]);
+      if (searchKey?.length == 0) {
+        setPageNo(1);
+      }
     }
   }, [searchKey]);
   const fetchExploreListSuccess = (no_more_record, array) => {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
+    setIsLoading(false);
     setIsNoMoreRecord(no_more_record);
   };
   const fetchExploreListError = res => {};
   const handleRefresh = () => {
+    setPageNo(0);
     setMoreCatList([]);
-    setSearchResult([]);
     setRefreshing(true);
-    setPageNo(1);
-    searchKey?.length == 0 ? fetchMoreCat(1) : filterPeople(1);
-    setRefreshing(false);
+    setTimeout(() => {
+      setPageNo(1);
+      setRefreshing(false);
+    }, 800);
+    // searchKey?.length == 0 ? fetchMoreCat(1) : filterPeople(1);
   };
 
   const handleLoadMore = () => {
-    setPageNo(pageNo + 1);
-    searchKey?.length == 0
-      ? fetchMoreCat(pageNo + 1)
-      : filterPeople(pageNo + 1);
+    moreCatList?.length > 0 && setPageNo(pageNo + 1);
+    // searchKey?.length == 0
+    //   ? fetchMoreCat(pageNo + 1)
+    //   : filterPeople(pageNo + 1);
   };
-  useEffect(() => {
-    setSearchResult(
-      pageNo === 1
-        ? bloggerSearchResult
-        : [...searchResult, ...bloggerSearchResult],
-    );
-    // setSearchResult(bloggerSearchResult);
+  // useEffect(() => {
+  //   setSearchResult(
+  //     pageNo === 1
+  //       ? bloggerSearchResult
+  //       : [...searchResult, ...bloggerSearchResult],
+  //   );
+  //   // setSearchResult(bloggerSearchResult);
 
-    setIsLoading(false);
-  }, [bloggerSearchResult]);
-  useEffect(() => {
-    setMoreCatList(
-      pageNo === 1 ? moreCateList : [...moreCatList, ...moreCateList],
-    );
-    setIsLoading(false);
-  }, [moreCateList]);
+  //   setIsLoading(false);
+  // }, [bloggerSearchResult]);
+
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });
@@ -235,7 +283,7 @@ function SearchScreen(): React.JSX.Element {
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Subscribe'}
+            title={t('subscribe')}
           />
         ) : (
           <SecondaryOutlinedButton
@@ -246,7 +294,7 @@ function SearchScreen(): React.JSX.Element {
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
             buttonContainerStyle={styles.followingButtonStyle}
-            title={'Unsubscribe'}
+            title={t('unsubscribe')}
           />
         )}
       </TouchableOpacity>
@@ -283,7 +331,7 @@ function SearchScreen(): React.JSX.Element {
   const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
-        <Text style={styles.followLabel}>Subscribe</Text>
+        <Text style={styles.followLabel}>{t('subscribe')}</Text>
         <FlatList
           onScroll={() => {
             setScrolling(true);
@@ -307,6 +355,7 @@ function SearchScreen(): React.JSX.Element {
           onRefresh={handleRefresh}
           style={styles.followListSubContainer}
         />
+        {isLoading && <AppLoader />}
       </View>
     );
   };
@@ -314,26 +363,49 @@ function SearchScreen(): React.JSX.Element {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Search'}
+        title={t('search')}
         isTitleCenterAligned={true}
         containerStyle={styles.headerContainerStyle}
       />
-      <View style={styles.searchInputContainer}>
-        <Search color={COLORS[900]} />
-        <TextInput
-          onChangeText={setSearchKey}
-          value={searchKey}
-          placeholder=""
-          style={styles.searhcKeyStyle}
-        />
-        {searchKey?.length > 0 && (
-          <TouchableOpacity
-            onPress={() => {
-              setSearchKey('');
-            }}>
-            <Clear color={COLORS[900]} height={24} width={24} />
-          </TouchableOpacity>
-        )}
+      <View style={{...STYLES.flexRow}}>
+        <View style={[styles.searchInputContainer, {flex: 1}]}>
+          <Search color={COLORS[900]} />
+          <TextInput
+            onChangeText={setSearchKey}
+            value={searchKey}
+            placeholder=""
+            style={styles.searhcKeyStyle}
+          />
+          {searchKey?.length > 0 && (
+            <TouchableOpacity
+              onPress={() => {
+                setSearchKey('');
+              }}>
+              <Clear color={COLORS[900]} height={24} width={24} />
+            </TouchableOpacity>
+          )}
+        </View>
+        <TouchableOpacity
+          onPress={() => {
+            setFilterModalVisible(true);
+          }}
+          style={styles.filterContainer}>
+          <Filter />
+          {!!selectedCategoryId && (
+            <View
+              style={{
+                position: 'absolute',
+                right: 10,
+                top: 10,
+                backgroundColor: COLORS.KPrimary,
+                height: 10,
+                width: 10,
+                zIndex: 10,
+                borderRadius: 10,
+              }}
+            />
+          )}
+        </TouchableOpacity>
       </View>
       {searchKey?.length > 1 ? (
         <View style={styles.searchListContainer}>
@@ -344,7 +416,8 @@ function SearchScreen(): React.JSX.Element {
             onMomentumScrollEnd={() => setScrolling(false)}
             scrollEventThrottle={20}
             keyboardShouldPersistTaps="always"
-            data={searchResult}
+            data={moreCatList}
+            // data={searchResult}
             keyExtractor={keyExtractor}
             overScrollMode="never"
             scrollEnabled={true}
@@ -357,7 +430,7 @@ function SearchScreen(): React.JSX.Element {
                     style={styles.placeholderStyle}
                   />
                   <Text style={styles.placeholderTitleStyle}>
-                    No user found
+                    {t('no_user_found')}
                   </Text>
                 </View>
               )
@@ -377,31 +450,71 @@ function SearchScreen(): React.JSX.Element {
           {isLoading && <AppLoader />}
         </View>
       ) : (
-        searchKey?.length == 0 && moreCatList?.length > 0 && FollowList()
+        searchKey?.length == 0 && FollowList()
       )}
       {!isScrolling && (
         <TouchableOpacity
           onPress={goToAddNewPost}
-          style={[styles.buttonContainer]}>
+          style={[
+            styles.buttonContainer,
+            t('post')?.length > 4 && {
+              width: pixelRatioLayoutSize(60),
+              left: -14,
+            },
+          ]}>
           <Text
+            allowFontScaling={false}
             onPress={goToAddNewPost}
             style={{
               ...styles.addButtonText,
             }}>
-            Add
+            {t('post')}
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}
             resizeMode="contain"
             style={{
-              height: pixelRatioLayoutSize(200),
-              width: pixelRatioLayoutSize(120),
+              height:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(300)
+                  : pixelRatioLayoutSize(200),
+              width:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(150)
+                  : pixelRatioLayoutSize(120),
               position: 'absolute',
               opacity: 0.9,
             }}
           />
         </TouchableOpacity>
       )}
+      <FilterModal
+        data={categoriesList}
+        isModalVisible={filterModalVisible}
+        selectedValue={selectedCategoryValue}
+        filterAccounts={() => {
+          setMoreCatList([]);
+          setIsLoading(true);
+          setPageNo(0);
+          setTimeout(() => {
+            setPageNo(1);
+          }, 800);
+
+          setFilterModalVisible(false);
+        }}
+        onChangeValue={(value, index) => {
+          if (value == t('select')) {
+            setSelectedCategoryValue('');
+            setSelectedCategoryId('');
+          } else {
+            setSelectedCategoryValue(value);
+            setSelectedCategoryId(categoriesList[index - 1].categoryId);
+          }
+        }}
+        dismissModal={() => {
+          setFilterModalVisible(false);
+        }}
+      />
     </SafeAreaView>
   );
 }

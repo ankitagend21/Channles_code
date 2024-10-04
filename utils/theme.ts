@@ -42,6 +42,7 @@ export const COLORS = {
   KPrimary: '#F63955', //'#DE4858',
   KPrimary10: '#F639551A',
   Black: '#000000',
+  Shadow: '#ededed',
   Gradient: '#f5f5f5',
 };
 
@@ -114,10 +115,20 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(21),
   },
+  Poppins_600_13: {
+    fontSize: pixelRatioFontSize(13),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(20),
+  },
   Poppins_600_12: {
     fontSize: pixelRatioFontSize(12),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(18),
+  },
+  Poppins_600_10: {
+    fontSize: pixelRatioFontSize(10),
+    fontFamily: FONTFAMILY.Poppins_600,
+    lineHeight: pixelRatioFontSize(16),
   },
   Poppins_500_18: {
     fontSize: pixelRatioFontSize(18),

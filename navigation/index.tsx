@@ -1,7 +1,7 @@
 import {useContext, useEffect, useState} from 'react';
 import {Alert, BackHandler, Keyboard, Text, View} from 'react-native';
 import {NavigationContainer, useNavigation} from '@react-navigation/native';
-import {createStackNavigator} from '@react-navigation/stack';
+import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {
@@ -20,6 +20,7 @@ import {
   AccountSettings,
   SocialSharing,
   PushNotifications,
+  LanguageSettings,
 } from '../src/containers';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../utils/theme';
 import {
@@ -56,7 +57,12 @@ const Navigation = () => {
   }
 
   return (
-    <Stack.Navigator initialRouteName="Splash">
+    <Stack.Navigator
+      screenOptions={{
+        ...TransitionPresets.SlideFromRightIOS, // Example of slide animation
+        gestureEnabled: true, // Enable gesture-based navigation
+      }}
+      initialRouteName="Splash">
       <Stack.Screen
         options={{headerShown: false}}
         name="Splash"
@@ -76,7 +82,12 @@ const Navigation = () => {
       <Stack.Screen
         name="Main"
         component={TopTabs}
-        options={{headerShown: false}}
+        options={{
+          headerShown: false,
+          presentation: 'modal', 
+          ...TransitionPresets.DefaultTransition,
+          gestureEnabled: true, 
+        }}
       />
       <Stack.Screen
         options={{headerShown: false}}
@@ -96,6 +107,11 @@ const Navigation = () => {
       <Stack.Screen
         options={{headerShown: false}}
         name="CelebProfile"
+        component={ProfileScreen}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="InnerCelebProfile"
         component={ProfileScreen}
       />
       <Stack.Screen
@@ -122,6 +138,11 @@ const Navigation = () => {
         options={{headerShown: false}}
         name="PushNotifications"
         component={PushNotifications}
+      />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="LanguageSettings"
+        component={LanguageSettings}
       />
     </Stack.Navigator>
   );

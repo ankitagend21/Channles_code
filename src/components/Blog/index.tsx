@@ -23,7 +23,12 @@ import {
   Repost,
   UnMute,
 } from '../../assets';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  STYLES,
+} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {AudioPlayer, BlurImageLoader, Menu} from '..';
 import {
@@ -51,6 +56,7 @@ import Animated, {
 import TrackPlayer from 'react-native-track-player';
 import FastImage from 'react-native-fast-image';
 import {reFormatNumberToShort} from '../../../utils';
+import {useTranslation} from 'react-i18next';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -63,6 +69,7 @@ type BlogProps = {
   setUnMutedIndex: Function;
   resetComments?: Function;
   refresh?: Function;
+  isFromProfile?: Function;
 };
 
 const Blog = ({
@@ -76,7 +83,9 @@ const Blog = ({
   setUnMutedIndex,
   resetComments,
   refresh,
+  isFromProfile,
 }: BlogProps) => {
+  const {t} = useTranslation();
   const navigation = useNavigation();
   const scale = useSharedValue(1);
   const {createBlogActivities, updateBlog, followOrUnFollowBlogger} =
@@ -168,7 +177,7 @@ const Blog = ({
       type: REPOST_TYPE,
       blog_id: blogItem?.msg_id,
       callback: () => {
-        setAppModalMessage('Successfully re-posted');
+        setAppModalMessage(t('successfully_reposted'));
         setAppMessageModalVisibility(true);
       },
     });
@@ -197,7 +206,7 @@ const Blog = ({
       type: HIDE_TYPE,
       blog_id: blogItem?.msg_id,
       callback: () => {
-        setAppModalMessage('Post has been hidden');
+        setAppModalMessage(t('post_has_been_hidden'));
         setAppMessageModalVisibility(true);
         removeBlogFromList();
       },
@@ -206,8 +215,8 @@ const Blog = ({
 
   const hideBlog = () => {
     setConfirmationModal({
-      title: 'Hide Blog',
-      message: 'Are you sure to hide this content?',
+      title: t('hide_blog'),
+      message: `${t('are_you_sure_to_hide_this_content')}?`,
       callback: hideBlogContent,
     });
     setConfirmationModalVisibility(true);
@@ -217,7 +226,7 @@ const Blog = ({
       type: DELETE_TYPE,
       blog_id: blogItem?.msg_id,
       callback: () => {
-        setAppModalMessage('Post has been deleted');
+        setAppModalMessage(t('post_has_been_deleted'));
         setAppMessageModalVisibility(true);
         removeBlogFromList();
       },
@@ -225,8 +234,8 @@ const Blog = ({
   };
   const deleteBlog = () => {
     setConfirmationModal({
-      title: 'Delete Blog',
-      message: 'Are you sure want to delete the content?',
+      title: t('delete_blog'),
+      message: `${t('are_you_sure_want_to_delete_the_content')}?`,
       callback: deleteBlogContent,
     });
     setConfirmationModalVisibility(true);
@@ -240,7 +249,7 @@ const Blog = ({
   const navigateToCelebProfile = async () => {
     setUnMutedIndex('');
     await updateBlog(blogItem);
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogItem,
       blogger_id: blogItem.blogger_id ?? blogItem.from_blogger_id,
@@ -248,16 +257,16 @@ const Blog = ({
   };
   const repostBlog = () => {
     setConfirmationModal({
-      title: 'Re-post Blog',
-      message: 'Are you sure want to re-post the content?',
+      title: t('re_post_blog'),
+      message: `${t('are_you_sure_want_to_re_post_the_content')}?`,
       callback: shareBlog,
     });
     setConfirmationModalVisibility(true);
   };
   const reportBlog = () => {
     setConfirmationModal({
-      title: 'Report Blog',
-      message: 'Are you sure to report this content?',
+      title: t('report_blog'),
+      message: `${t('are_you_sure_to_report_this_content')}?`,
       callback: reportBlogContent,
     });
     setConfirmationModalVisibility(true);
@@ -308,13 +317,13 @@ const Blog = ({
 
   const getLikesCount = () => {
     let c = blogItem?.recent_likers?.length - 1;
-    if (c > 0) return `& ${c} others`;
+    if (c > 0) return `& ${c} ${t('others')}`;
     return ``;
   };
   const getUserName = () => {
     let name = blogItem?.recent_likers?.[0]?.display_name;
     let id = blogItem?.recent_likers?.[0]?.blogger_id;
-    return id == iv_user_id ? 'You' : name;
+    return id == iv_user_id ? t('you') : name;
   };
   const setPlayingBlog = async (reset?: boolean) => {
     let bItem = {...blogItem};
@@ -369,7 +378,14 @@ const Blog = ({
   let progressInMinutes = convertSecondsToMinutes(progress);
   let durationInMinutes = convertSecondsToMinutes(blogItem?.duration);
   return (
-    <View style={[styles.container, containerStyle]}>
+    <View
+      style={[
+        styles.container,
+        containerStyle,
+        {
+          // marginTop: isFromProfile ? pixelRatioLayoutSize(12) : 0,
+        },
+      ]}>
       {blogItem?.msg_content_type == IMAGE_TYPE &&
       jsonContent?.img?.[0]?.url ? (
         <BlurImageLoader
@@ -457,6 +473,7 @@ const Blog = ({
         ]}>
         <View style={[STYLES.flexRowStart, styles.mainContainer]}>
           <TouchableOpacity
+            activeOpacity={0.9}
             onPress={navigateToCelebProfile}
             style={styles.profileDetailsSubContainer}>
             {profile_pic ? (
@@ -491,6 +508,7 @@ const Blog = ({
                           ? COLORS[900]
                           : COLORS[50],
                     },
+                    isFromProfile && {...FONTS.Poppins_500_16},
                   ]}>
                   {blogItem?.by_blogger_display_name
                     ? blogItem?.by_blogger_display_name
@@ -498,7 +516,7 @@ const Blog = ({
                 </Text>
                 {blogItem?.is_shared && (
                   <View style={styles.repostedLabelContainer}>
-                    <Text style={styles.repostedLabel}>Reposted</Text>
+                    <Text style={styles.repostedLabel}>{t('reposted')}</Text>
                   </View>
                 )}
               </View>
@@ -520,7 +538,7 @@ const Blog = ({
                       progress > 0 && progressInMinutes <= durationInMinutes
                         ? progressInMinutes + '/'
                         : ''
-                    }${durationInMinutes} Mins`}
+                    }${durationInMinutes} ${t('mins')}`}
                   </Text>
                 )}
             </View>
@@ -566,7 +584,7 @@ const Blog = ({
                 />
               ) : (
                 <Likes
-                  height={pixelRatioLayoutSize(18)}
+                  height={pixelRatioLayoutSize(20)}
                   width={pixelRatioLayoutSize(20)}
                 />
               )}
@@ -641,7 +659,7 @@ const Blog = ({
                 );
               })}
               <Text style={[styles.likes, styles.likedGroupCount]}>
-                {`Liked by ${getUserName()} ${getLikesCount()}`}
+                {`${t('liked_by')} ${getUserName()} ${getLikesCount()}`}
               </Text>
             </TouchableOpacity>
           )}
@@ -654,7 +672,7 @@ const Blog = ({
                 onPress={() => {
                   navigateToComments();
                 }}>
-                {`View ${blogItem?.comment_cnt} Comments`}
+                {`${t('view')} ${blogItem?.comment_cnt} ${t('comments')}`}
               </Text>
             )}
         </View>
@@ -673,7 +691,9 @@ const Blog = ({
                   setCaptionVisibility();
                 }}
                 style={[styles.more]}>
-                {blogItem?.isCaptionExpanded ? ' ...Less' : '...More'}
+                {blogItem?.isCaptionExpanded
+                  ? ` ...${t('less')}`
+                  : ` ...${t('more')}`}
               </Text>
             )}
           </Text>
@@ -693,7 +713,7 @@ const Blog = ({
               onPress={() => {
                 navigateToComments();
               }}>
-              {`View ${blogItem?.comment_cnt} Comments`}
+              {`${t('view')} ${blogItem?.comment_cnt} ${t('comments')}`}
             </Text>
           )}
       </View>

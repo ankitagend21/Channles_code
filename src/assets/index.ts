@@ -13,7 +13,8 @@ export {default as Comments} from '../assets/icons/blog/comments.svg';
 export {default as Repost} from '../assets/icons/blog/repost.svg';
 export {default as Mute} from '../assets/icons/blog/mute.svg';
 export {default as UnMute} from '../assets/icons/blog/unmute.svg';
-export {default as Camera} from '../assets/icons/blog/camera.svg';
+export {default as Camera2} from '../assets/icons/blog/camera.svg';
+export {default as Video1} from '../assets/icons/blog/video.svg';
 export {default as Gallery} from '../assets/icons/blog/gallery.svg';
 export {default as Microphone} from '../assets/icons/comments/microphone.svg';
 export {default as Play} from '../assets/icons/comments/play.svg';
@@ -66,6 +67,9 @@ export {default as IntroBg} from '../assets/img/intro_bg.svg';
 export {default as Gallery1} from '../assets/icons/blog/gallery_1.svg';
 export {default as Camera1} from '../assets/icons/blog/camera_1.svg';
 export {default as Microphone1} from '../assets/icons/blog/microphone_1.svg';
+export {default as LanguageSettings } from '../assets/icons/drawer/language.svg';
+export {default as CelebICon } from '../assets/icons/profile/celeb.svg';
+export {default as Filter } from '../assets/icons/filter.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

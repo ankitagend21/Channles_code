@@ -22,27 +22,7 @@ import {
   CountryPicker,
   CountryList,
 } from 'react-native-country-codes-picker';
-
-const ListHeaderComponent = ({countries, lang, onPress}) => {
-  return (
-    <View
-      style={{
-        paddingBottom: 20,
-      }}>
-      <Text>Popular countries</Text>
-      {countries?.map((country, index) => {
-        return (
-          <CountryButton
-            key={index}
-            item={country}
-            name={country?.name?.[lang || 'en']}
-            onPress={() => onPress(country)}
-          />
-        );
-      })}
-    </View>
-  );
-};
+import {useTranslation} from 'react-i18next';
 
 type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
@@ -79,7 +59,7 @@ const index: React.FC<indexProps> = ({
   ...props
 }) => {
   const [show, setShow] = useState(false);
-
+  const {t} = useTranslation();
   return (
     <View style={[inputFieldContainerStyle]}>
       {!!title && (
@@ -112,7 +92,7 @@ const index: React.FC<indexProps> = ({
           <View style={[styles.inputContainer1]}>
             <TextInput
               value={value}
-              // maxLength={10}
+              maxLength={10}
               keyboardType="number-pad"
               onChangeText={onChangeText}
               style={[
@@ -128,7 +108,7 @@ const index: React.FC<indexProps> = ({
                     },
               ]}
               returnKeyType="go"
-              placeholder="Phone Number"
+              placeholder={t('phone_number')}
               placeholderTextColor={COLORS[400]}
               onSubmitEditing={onSubmitEditing}
               {...props}
@@ -137,7 +117,7 @@ const index: React.FC<indexProps> = ({
         </View>
       ) : !!isValidationCode ? (
         <View style={{marginTop: -40}}>
-           <OTPTextInput
+          <OTPTextInput
             ref={ref}
             defaultValue={value}
             inputCount={4}
@@ -164,6 +144,30 @@ const index: React.FC<indexProps> = ({
       <CountryPicker
         show={show}
         lang={'en'}
+        excludedCountries={[
+          'AS',
+          'AI',
+          'AG',
+          'BS',
+          'BB',
+          'BM',
+          'DM',
+          'DO',
+          'GD',
+          'GU',
+          'JM',
+          'MS',
+          'MP',
+          'PR',
+          'KN',
+          'LC',
+          'SX',
+          'VC',
+          'TT',
+          'TC',
+          'VG',
+          'VI',
+        ]}
         onRequestClose={() => setShow(false)}
         onBackdropPress={() => setShow(false)}
         style={{
@@ -201,7 +205,7 @@ const index: React.FC<indexProps> = ({
         }}
         pickerButtonOnPress={item => {
           let cc = item.dial_code.slice(1);
-          onChangeCountryCode?.(cc);
+          cc?.length <= 3 && onChangeCountryCode?.(cc);
           setShow(false);
         }}
       />

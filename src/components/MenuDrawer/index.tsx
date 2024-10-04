@@ -17,6 +17,7 @@ import {
   Bell,
   Close,
   Gear,
+  LanguageSettings,
   Patents,
   PNG,
   Privacy,
@@ -33,6 +34,7 @@ import {
   PATENTS_URL,
 } from '../../../utils/constants.json';
 import {SlideInLeft} from 'react-native-reanimated';
+import {useTranslation} from 'react-i18next';
 
 type MenuDrawerProps = {
   toggleDrawer?: () => void;
@@ -40,11 +42,12 @@ type MenuDrawerProps = {
   signOut?: () => void;
 };
 const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
+  const {t} = useTranslation();
   const navigation = useNavigation();
   const [drawerItems, setDrawerItems] = useState([
     {
       id: 0,
-      name: 'Terms & Conditions',
+      name: t('T&C'),
       icon: Terms,
       onPress: () => {
         toggleDrawer?.();
@@ -53,7 +56,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
     },
     {
       id: 1,
-      name: 'Settings',
+      name: t('settings'),
       icon: Gear,
       onPress: () => {
         setSettingsExpanded();
@@ -62,7 +65,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
       subItems: [
         {
           id: 0,
-          name: 'Account Setting',
+          name: t('account_setting'),
           icon: Account,
           onPress: () => {
             toggleDrawer?.();
@@ -71,7 +74,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
         },
         {
           id: 1,
-          name: 'Social Sharing',
+          name: t('social_Sharing'),
           icon: Share,
           onPress: () => {
             toggleDrawer?.();
@@ -80,7 +83,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
         },
         {
           id: 2,
-          name: 'Push Notifications',
+          name: t('push_notifications'),
           icon: Bell,
           onPress: () => {
             toggleDrawer?.();
@@ -88,8 +91,17 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
           },
         },
         {
+          id: 2,
+          name: t('language_settings'),
+          icon: LanguageSettings,
+          onPress: () => {
+            toggleDrawer?.();
+            navigation.navigate('LanguageSettings');
+          },
+        },
+        {
           id: 3,
-          name: 'Sign Out',
+          name: t('sign_out'),
           icon: SignOut,
           onPress: () => {
             toggleDrawer?.();
@@ -100,7 +112,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
     },
     {
       id: 2,
-      name: 'Privacy Policy',
+      name: t('privacy_policy'),
       icon: Privacy,
       onPress: () => {
         toggleDrawer?.();
@@ -109,7 +121,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
     },
     {
       id: 3,
-      name: 'Patents',
+      name: t('patents'),
       icon: Patents,
       onPress: () => {
         toggleDrawer?.();

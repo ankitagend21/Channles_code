@@ -20,6 +20,7 @@ import {
   View,
   ViewStyle,
   PermissionsAndroid,
+  NativeModules,
 } from 'react-native';
 import {
   getHash,
@@ -51,12 +52,14 @@ import {LoginContext} from '../../../contexts';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import SimCardsManager from 'react-native-sim-cards-manager';
 import OTPTextView from 'react-native-otp-textinput';
+import {useTranslation} from 'react-i18next';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
+  const {t} = useTranslation();
   const navigation = useNavigation();
   const otpRef = useRef<OTPTextView>();
-
+  const {HashKeyModule} = NativeModules;
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
@@ -100,17 +103,18 @@ function Login(): React.JSX.Element {
   }, [otp]);
   useEffect(() => {
     if (code?.length == 4) {
-      // setIsloading(true);
-      // verifyOTP();
+      setIsloading(true);
+      verifyOTP();
     }
   }, [code]);
-  
 
   useEffect(() => {
-    const startTime = new Date();
-    const timerEndTime = new Date(startTime.getTime() + 59000);
-    setEndTime(timerEndTime);
-    setIsResendEnabled(false);
+    if (isOTPSent) {
+      const startTime = new Date();
+      const timerEndTime = new Date(startTime.getTime() + 59000);
+      setEndTime(timerEndTime);
+      setIsResendEnabled(false);
+    }
   }, [isOTPSent]);
   useEffect(() => {
     if (endTime) {
@@ -189,7 +193,10 @@ function Login(): React.JSX.Element {
     setIsloading(false);
     setModalData({
       isVisible: true,
-      message: res,
+      message:
+        res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
+          ? `${t('you_have_reached_maximum_limit')}.`
+          : res,
     });
   };
   const handleResendOTP = () => {
@@ -222,12 +229,14 @@ function Login(): React.JSX.Element {
         setHashFromMethod(res);
       })
       .catch(console.log);
-    // requestHint()
-    //   .then(res => {
-    //     setPhone(res);
-    //     setHint(res);
-    //   })
-    //   .catch(console.log);
+
+    HashKeyModule.getHashKeyEvent((error, hashKey) => {
+      if (error) {
+        console.log('Error retrieving hash key:', error);
+      } else {
+        console.log('Hash key retrieved:', hashKey);
+      }
+    });
     return () => {
       keyboardDidShowListener.remove();
       keyboardDidHideListener.remove();
@@ -364,7 +373,7 @@ function Login(): React.JSX.Element {
     } else {
       setModalData({
         isVisible: true,
-        message: 'Enter a valid phone number',
+        message: t('enter_a_valid_phone_number'),
       });
     }
   };
@@ -373,8 +382,7 @@ function Login(): React.JSX.Element {
     setRegSecureKey(res.reg_secure_key);
     setIsOTPSent(true);
     startOtpListener(setOtpFromMethod);
-    // setListening(true);
-    setListening(false);
+    setListening(true);
     setTimeout(() => {
       removeListener();
       setListening(false);
@@ -386,7 +394,7 @@ function Login(): React.JSX.Element {
       isVisible: true,
       message:
         res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
-          ? "You have reached today's maximum limit."
+          ? `${t('you_have_reached_maximum_limit')}.`
           : res,
     });
   };
@@ -399,7 +407,7 @@ function Login(): React.JSX.Element {
   };
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
-    : !phone || phone?.length < 10;
+    : !phone || phone?.length < 4;
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
@@ -421,34 +429,37 @@ function Login(): React.JSX.Element {
           style={{flex: 1}}>
           <Text style={styles.signInTitle}>
             {isResentOTPSent
-              ? 'Verify OTP'
+              ? t('verify_otp')
               : isOTPSent
-              ? 'Enter OTP'
-              : 'Enter your mobile number'}
+              ? t('enter_otp')
+              : t('enter_your_mobile_number')}
           </Text>
           {isResentOTPSent ? (
             <Text style={styles.resentScreenDesc}>
-              {`OTP Send to ${phone}   `}
+              {`${t('otp_send_to')} ${phone}   `}
               <Text
                 onPress={reset}
                 disabled={isLoading}
                 style={styles.editNumberLabel}>
-                Edit
+                {t('edit')}
               </Text>
             </Text>
           ) : isOTPSent ? (
             <Text style={styles.signInDesc}>
               {isListening
-                ? `Wait for OTP..."${String(
-                    timeoutError,
-                  )}+ ${otp} + ${message} +' +${hash}`
-                : `An OTP has been sent to ${phone} for verification   `}
+                ? `${t('wait_for_otp')}...`
+                : // "${String(
+                  //     timeoutError,
+                  //   )}+ ${otp} + ${message} +' +${hash}
+                  `${t('an_otp_has_been_sent_to')} ${phone} ${t(
+                    'for_verification',
+                  )}   `}
               {!isListening && (
                 <Text
                   onPress={reset}
                   disabled={isLoading}
                   style={styles.editNumberLabel}>
-                  Relogin
+                  {t('relogin')}
                 </Text>
               )}
             </Text>
@@ -476,7 +487,7 @@ function Login(): React.JSX.Element {
                 onSubmitEditing={checkValidation}
                 value={phone}
                 onChangeText={setPhone}
-                // maxLength={10}
+                maxLength={10}
                 onChangeCountryCode={setCC}
                 title=""
                 countryCode={cc}
@@ -495,7 +506,7 @@ function Login(): React.JSX.Element {
                   styles.resend,
                   {color: isResendEnabled ? COLORS.KPrimary : COLORS[400]},
                 ]}>
-                Resend OTP
+                {t('resend_otp')}
               </Text>
             </View>
           )}
@@ -506,7 +517,7 @@ function Login(): React.JSX.Element {
           isLoading={isLoading}
           disabled={isButtonDisabled}
           onPress={isOTPSent ? verifyOTP : checkValidation}
-          title={!isOTPSent ? 'Get OTP' : 'Verify OTP'}
+          title={!isOTPSent ? t('get_otp') : t('verify_otp')}
           buttonContainerStyle={{
             backgroundColor: isButtonDisabled ? COLORS[300] : COLORS.KPrimary,
             width: pixelRatioLayoutSize(256),

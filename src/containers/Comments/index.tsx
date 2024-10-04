@@ -67,11 +67,13 @@ import AudioRecorderPlayer, {
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
 import RNFetchBlob from 'rn-fetch-blob';
-import {BlogContext} from '../../../contexts';
+import {BlogContext, LoginContext} from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
 import TrackPlayer, {isPlaying} from 'react-native-track-player';
+import {useTranslation} from 'react-i18next';
 
 const Comments = ({route}) => {
+  const {fetchMediaConfigInfo} = useContext(LoginContext);
   const {profileData, getProfileInfo} = useContext(UserContext);
   const {fetchBlogActivities, createBlogActivities, updateBlog, updatedBlog} =
     useContext(BlogContext);
@@ -82,6 +84,7 @@ const Comments = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
+  const {t} = useTranslation();
   const {blogIndex} = route.params;
 
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
@@ -106,6 +109,7 @@ const Comments = ({route}) => {
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [playingIndex, setPlayingIndex] = useState(blogIndex);
   const [unMutedIndex, setUnMutedIndex] = useState(blogIndex);
+  const [replyTextLength, setReplyTextLength] = useState(50);
 
   useEffect(() => {
     const backAction = () => {
@@ -122,12 +126,23 @@ const Comments = ({route}) => {
     setCommets([]);
     !profileData && getProfileInfo?.();
     fetchComments(1);
+    fetchMediaConfigs();
     return async () => {
       await TrackPlayer.reset();
 
       backHandler.remove();
     };
   }, []);
+  const fetchMediaConfigs = () => {
+    fetchMediaConfigInfo({
+      callback: fetchMediaConfigInfoCallback,
+      errorCallback: fetchMediaConfigInfoErrorCallback,
+    });
+  };
+  const fetchMediaConfigInfoCallback = res => {
+    setReplyTextLength(res?.text?.text_content);
+  };
+  const fetchMediaConfigInfoErrorCallback = error => {};
   useEffect(() => {
     if (pageNo > 0) {
       fetchComments(pageNo);
@@ -170,7 +185,8 @@ const Comments = ({route}) => {
       item.recent_comment_type = recent_comment.comments_type;
       item.recent_comment_audio = recent_comment.blog_comment_vbc_uri;
       item.recent_commenter_blogger_id = recent_comment.blogger_id;
-      item.recent_commenter_profile_pic = recent_comment.profile_picture_thumbnail_URI;
+      item.recent_commenter_profile_pic =
+        recent_comment.profile_picture_thumbnail_URI;
       updateBlog(item);
     }
     setBeforeActivityId(before_activity_id);
@@ -252,9 +268,9 @@ const Comments = ({route}) => {
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
-        <Text style={styles.emptyViewTitle}>No comments Yet</Text>
+        <Text style={styles.emptyViewTitle}>{t('no_comments_yet')}</Text>
         <Text style={{...styles.emptyViewDesc}}>
-          Be the first to leave a comment on this post
+          {t('comments_placeholder_desc')}
         </Text>
       </View>
     );
@@ -344,7 +360,7 @@ const Comments = ({route}) => {
         />
         <View style={styles.divider} />
         <View style={styles.commentsSectionContainer}>
-          <Text style={[styles.commentsSectionTitle]}>{'Comments'}</Text>
+          <Text style={[styles.commentsSectionTitle]}>{t('comments')}</Text>
           {/* Filter buttons and other UI elements */}
         </View>
       </>
@@ -358,12 +374,17 @@ const Comments = ({route}) => {
     playingIndex,
     updatedBlog,
   ]);
-
+  const navigateToCelebProfile = (blogger_id: any) => {
+    navigation.push('CelebProfile', {
+      isCelebrity: true,
+      blogger_id: blogger_id,
+    });
+  };
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Comments'}
+        title={t('comments')}
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -412,13 +433,16 @@ const Comments = ({route}) => {
             },
           ]}>
           {profileData?.profile_pic_uri ? (
-            <Image
-              source={{uri: profileData?.profile_pic_uri}}
-              resizeMode="cover"
-              style={styles.replyProfileImageStyle}
-            />
+            <TouchableOpacity onPress={() => navigateToCelebProfile(null)}>
+              <Image
+                source={{uri: profileData?.profile_pic_uri}}
+                resizeMode="cover"
+                style={styles.replyProfileImageStyle}
+              />
+            </TouchableOpacity>
           ) : (
-            <View
+            <TouchableOpacity
+              onPress={() => navigateToCelebProfile(null)}
               style={[
                 styles.replyProfileImageStyle,
                 styles.profileImagePlaceholder,
@@ -427,14 +451,15 @@ const Comments = ({route}) => {
                 height={pixelRatioLayoutSize(37)}
                 width={pixelRatioLayoutSize(37)}
               />
-            </View>
+            </TouchableOpacity>
           )}
           {!audioFile && (
             <View style={styles.inputContainer}>
               <TextInput
                 editable={!isCreatingComment}
                 value={reply}
-                placeholder="Add a comment"
+                maxLength={replyTextLength}
+                placeholder={t('add_a_comment')}
                 placeholderTextColor={COLORS[700]}
                 onChangeText={value => {
                   setReply(value);

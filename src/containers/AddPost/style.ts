@@ -11,8 +11,8 @@ const styles = StyleSheet.create({
   buttonContainer: {
     ...STYLES.alignCenterBoth,
     backgroundColor: COLORS.KPrimary10,
-    height: SIZES.width * 0.25,
-    width: SIZES.width * 0.25,
+    height: SIZES.width * 0.19,
+    width: SIZES.width * 0.19,
     borderRadius: 18,
     borderWidth: 1,
     borderColor: COLORS[100],
@@ -70,7 +70,18 @@ const styles = StyleSheet.create({
     borderColor: COLORS[100],
     marginBottom: pixelRatioLayoutSize(15),
   },
-  captionStyle: {flex: 1, color: COLORS[900], ...FONTS.Poppins_300_18},
+  captionStyle: {
+    flex: 1,
+    color: COLORS[900],
+    ...FONTS.Poppins_300_18,
+    maxHeight: SIZES.height * 0.58,
+  },
+  charLengthStyle: {
+    alignSelf: 'flex-end',
+    color: COLORS[900],
+    ...FONTS.Poppins_300_10,
+    marginRight: pixelRatioLayoutSize(25),
+  },
   mediaCaptionContainer: {
     minHeight: pixelRatioLayoutSize(224),
     marginHorizontal: pixelRatioLayoutSize(10),

@@ -153,17 +153,21 @@ export const getImageFileName = iv_user_id => {
    */
   return `img_${iv_user_id}_${Math.floor(Date.now() / 1000)}.png`;
 };
-export const getVideoFileName = iv_user_id => {
+export const getVideoFileName = (iv_user_id, format) => {
   /**
    * vid_ivuserid_timestamp
    */
-  return `vid_${iv_user_id}_${Math.floor(Date.now() / 1000)}.mp4`;
+  return `vid_${iv_user_id}_${Math.floor(Date.now() / 1000)}.${
+    !!format ? format : 'mp4'
+  }`;
 };
-export const getAudioFileName = iv_user_id => {
+export const getAudioFileName = (iv_user_id, format) => {
   /**
    * aud_ivuserid_timestamp
    */
-  return `aud_${iv_user_id}_${Math.floor(Date.now() / 1000)}.iv`;
+  return `aud_${iv_user_id}_${Math.floor(Date.now() / 1000)}.${
+    !!format ? format : 'iv'
+  }`;
 };
 export const getDeviceResolution = async () => {
   const {width, height} = Dimensions.get('window');

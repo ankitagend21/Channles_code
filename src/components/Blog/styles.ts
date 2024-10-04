@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     marginRight: pixelRatioLayoutSize(7),
     shadowColor: COLORS.Black,
-    elevation: 10,
+    elevation: 6,
     shadowOffset: {
       width: 0,
       height: 4,
@@ -248,7 +248,8 @@ const styles = StyleSheet.create({
   },
   name: {
     color: COLORS[50],
-    ...FONTS.Poppins_600_12,
+    ...FONTS.Poppins_600_13,
+    // ...FONTS.Poppins_600_14,
   },
   commentsSectionTitle: {
     marginTop: pixelRatioLayoutSize(8),

@@ -16,11 +16,13 @@ import {ArrowBack, FBLogo, TwitterLogo} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {UserContext} from '../../../contexts';
+import {useTranslation} from 'react-i18next';
 
 const SocialSharing = ({route}) => {
   const {updateProfileInfo, state} = useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const {t} = useTranslation();
   useEffect(() => {
     const backAction = () => {
       navigation.goBack();
@@ -38,7 +40,7 @@ const SocialSharing = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={'Social Sharing'}
+        title={t('social_sharing')}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -57,7 +59,7 @@ const SocialSharing = ({route}) => {
               }}>
               <FBLogo />
               <Text style={{...styles.socialBtnText}}>
-                Connect with Facebook
+                {t('connect_with_facebook')}
               </Text>
             </TouchableOpacity>
 
@@ -68,15 +70,12 @@ const SocialSharing = ({route}) => {
               }}>
               <TwitterLogo height={30} width={30} />
               <Text style={{...styles.socialBtnText}}>
-                Connect with Twitter
+                {t('connect_with_twitter')}
               </Text>
             </TouchableOpacity>
 
             <View style={styles.descContainer}>
-              <Text style={{...styles.titleText}}>
-                Your posts will be automatically shared to social media when
-                accounts are connected
-              </Text>
+              <Text style={{...styles.titleText}}>{t('share_desc')}</Text>
             </View>
           </View>
         </ScrollView>

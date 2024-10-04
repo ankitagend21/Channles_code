@@ -28,19 +28,23 @@ import RNFetchBlob from 'rn-fetch-blob';
 import {getAudioFileName} from '../../../utils';
 import {LoginContext} from '../../../contexts';
 import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
+import {useTranslation} from 'react-i18next';
 
 type RecorderProps = {
   recordModalVisible: boolean;
   onCloseModal: Function;
   setAudioFile: Function;
   setTime?: Function;
+  mediaFormat?: Function;
 };
 const Index = ({
   recordModalVisible,
   onCloseModal,
   setAudioFile,
   setTime,
+  mediaFormat,
 }: RecorderProps) => {
+  const {t} = useTranslation();
   const audioRecorderPlayer = useRef(new AudioRecorderPlayer()).current; //new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
@@ -78,8 +82,10 @@ const Index = ({
 
     const path =
       Platform.OS === 'android'
-        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.iv`
-        : `/voice${Date.now()}.iv`;
+        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.${
+            !!mediaFormat ? mediaFormat : 'iv'
+          }`
+        : `/voice${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'}`;
 
     const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
     audioRecorderPlayer.addRecordBackListener(e => {
@@ -90,7 +96,6 @@ const Index = ({
       let seconds = convertTimeToSeconds(time);
       setTime?.(seconds);
       if (time == '05:00') {
-        alert("5 ")
         onStopRecord();
       }
     });
@@ -101,9 +106,9 @@ const Index = ({
   }
   const showPermissionDeniedAlert = () => {
     Alert.alert(
-      'Audio Recording Access Denied',
-      'It looks like you have denied access to record audio. To use the audio recording feature, please enable microphone permissions in your device settings.',
-      [{text: 'OK'}],
+      t('audio_permission_alert_title'),
+      t('audio_permission_alert_desc'),
+      [{text: t('ok')}],
       {cancelable: false},
     );
   };
@@ -148,7 +153,7 @@ const Index = ({
     const result = await audioRecorderPlayer.stopRecorder();
     audioRecorderPlayer.removeRecordBackListener();
 
-    var filename = getAudioFileName(iv_user_id);
+    var filename = getAudioFileName(iv_user_id, mediaFormat);
     // result.substring(result.lastIndexOf('/') + 1, result.length);
     const file = {
       uri: result,
@@ -196,7 +201,7 @@ const Index = ({
             onPress={async () => {
               const result = await audioRecorderPlayer.stopRecorder();
               audioRecorderPlayer.removeRecordBackListener();
-              setTime?.(0);
+              // setTime?.(0);
               recordTime == '00:00' && setAudioFile(null);
               setRecordTime('00:00');
               onCloseModal();
@@ -248,10 +253,10 @@ const Index = ({
             style={{...styles.stopBtn}}>
             <Text style={{...styles.stopBtnTxt}}>
               {recordingPaused || recording
-                ? 'Stop Recording'
+                ? t('stop_recording')
                 : recordTime != '00:00'
-                ? 'Record Again'
-                : 'Start Recording'}
+                ? t('record_again')
+                : t('start_recording')}
             </Text>
           </TouchableOpacity>
         </View>

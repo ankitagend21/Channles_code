@@ -15,6 +15,7 @@ import {
   GENERATE_VERI_CODE,
   SET_DEVICE_INFO,
   SIGN_OUT,
+  MEDIA_CONFIG_INFO
 } from '../utils/commands.json';
 
 import {appReducer, initialState} from '../reducers/LoginReducer';
@@ -99,6 +100,30 @@ export const LoginProvider = ({children}: any) => {
           return storeData;
         } catch (e) {
           console.error('Error saving data to AsyncStorage', e);
+        }
+      },
+      fetchMediaConfigInfo: async (data: any) => {
+        let callback = data?.callback ?? null;
+        delete data.callback;
+        let errorCallback = data?.errorCallback ?? null;
+        delete data.errorCallback;
+        try {
+          const res = await Api(
+            {
+              cmd: MEDIA_CONFIG_INFO,
+              // iv_user_id: iv_user_id,
+              // user_secure_key: user_secure_key,
+            },
+            {
+              emoji: true,
+            },
+          );
+          if (!!res) {
+            callback?.(res);
+          }
+        } catch (error) {
+          errorCallback?.(error);
+          logError('fetchMediaConfigInfo error' + error);
         }
       },
       setUserData: async (data?: any) => {

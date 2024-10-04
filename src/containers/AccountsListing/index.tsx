@@ -7,6 +7,7 @@ import {
   Image,
   Alert,
   BackHandler,
+  TouchableOpacity,
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 import styles from './styles';
@@ -26,6 +27,7 @@ import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
 import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
 import {LoginContext, UserContext} from '../../../contexts';
+import {useTranslation} from 'react-i18next';
 
 const Accounts = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
@@ -37,12 +39,13 @@ const Accounts = ({route}) => {
     fetchFollowingList,
     getProfileInfo,
   } = useContext(UserContext);
+  const {t} = useTranslation();
   const {iv_user_id} = useContext(LoginContext);
   const {title, bloggerId, bloggerName} = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(true);
   const [followLoading, setFollowLoading] = useState(false);
   const [selectedBlogger, setSelectedBlogger] = useState(null);
-  const [pageNo, setPageNo] = useState(1);
+  const [pageNo, setPageNo] = useState(0);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const [accounts, setAccounts] = useState([]);
@@ -51,7 +54,7 @@ const Accounts = ({route}) => {
     resetAccountsList();
     // setAccounts([]);
     setTimeout(() => {
-      fetchAccounts(1);
+      setPageNo(1);
     }, 800);
     const backAction = () => {
       navigation.goBack();
@@ -65,7 +68,11 @@ const Accounts = ({route}) => {
 
     return () => backHandler.remove();
   }, []);
-
+  useEffect(() => {
+    if (pageNo > 0) {
+      fetchAccounts(pageNo);
+    }
+  }, [pageNo]);
   const fetchAccountsCallback = (no_more_record: any, res: any) => {
     setIsNoMoreRecord(no_more_record);
 
@@ -78,18 +85,21 @@ const Accounts = ({route}) => {
   };
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
-    fetchAccounts(pageNo + 1);
+    // fetchAccounts(pageNo + 1);
   };
 
   const handleRefresh = () => {
+    setPageNo(0);
     setRefreshing(true);
-    setPageNo(1);
-    fetchAccounts(1);
-    setRefreshing(false);
+    setTimeout(() => {
+      setPageNo(1);
+      // fetchAccounts(1);
+      setRefreshing(false);
+    }, 800);
   };
   const fetchAccounts = async (page = pageNo) => {
     setAccountsLoader(true);
-    title?.toLowerCase() == 'followers'
+    title?.toLowerCase() == t('followers').toLowerCase()
       ? fetchFollowerList?.({
           page: page,
           blogger_id: !!bloggerId ? bloggerId : iv_user_id,
@@ -109,29 +119,44 @@ const Accounts = ({route}) => {
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder />
         <Text style={styles.emptyViewTitle}>
-          {title?.toLowerCase() == 'followers'
+          {title?.toLowerCase() == t('followers').toLowerCase()
             ? bloggerId == iv_user_id
-              ? "You'll see all the people who follow you here"
-              : `${bloggerName} doesn’t have any followers yet`
+              ? t('followers_placeholder_1')
+              : `${bloggerName} ${t('followers_placeholder_2')}`
             : bloggerId == iv_user_id
-            ? "Once you follow people, you'll see them here"
-            : `When ${bloggerName} follow people, you’ll see them here`}
+            ? t('following_placeholder_1')
+            : `${t('when')} ${bloggerName} ${t('following_placeholder_2')}`}
         </Text>
       </View>
     );
   };
   const successCallback = () => {
+    setPageNo(0);
     setFollowLoading(false);
     route.params.handleRefresh?.();
-    fetchAccounts(1);
+    // fetchAccounts(1);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 800);
     getProfileInfo();
   };
   const errorCallback = () => {
     setFollowLoading(false);
   };
+  const navigateToCelebProfile = (blogger_id: any) => {
+    navigation.push('CelebProfile', {
+      isCelebrity: true,
+      blogger_id: blogger_id,
+    });
+  };
   const renderAccountItem = ({item, index}) => {
     return (
-      <View style={styles.profileDetailsContainer}>
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={() => {
+          navigateToCelebProfile(item.blogger_id);
+        }}
+        style={styles.profileDetailsContainer}>
         {item.profile_picture_thumbnail_URI ? (
           <Image
             source={{uri: item.profile_picture_thumbnail_URI}}
@@ -170,7 +195,7 @@ const Accounts = ({route}) => {
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Subscribe'}
+            title={t('subscribe')}
           />
         ) : (
           <SecondaryOutlinedButton
@@ -186,10 +211,10 @@ const Accounts = ({route}) => {
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={'Unsubscribe'}
+            title={t('unsubscribe')}
           />
         )}
-      </View>
+      </TouchableOpacity>
     );
   };
   const keyExtractor = item => item?.id;
@@ -198,7 +223,7 @@ const Accounts = ({route}) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={title ?? 'Follower'}
+        title={title ?? t('follower')}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}

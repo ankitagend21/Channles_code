@@ -16,19 +16,9 @@ import {
   Image,
   Animated,
   BackHandler,
-  Alert,
 } from 'react-native';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
-import {
-  UPDATE_COMMENT_COUNT,
-  UPDATE_LIKE_COUNT,
-  UPDATE_REPOST_COUNT,
-  REMOVE,
-  REPORT,
-  HIDE,
-  UPDATE_COUNT,
-  UPDATE_PLAYING_STATUS,
-} from '../../../utils/blogActionContants.json';
+import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
 import {FOLLOW, UNFOLLOW} from '../../../utils/constants.json';
 import {useColorScheme} from 'react-native';
 import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
@@ -40,6 +30,7 @@ import {
   AppLoader,
   SecondaryOutlinedButton,
   SecondaryFilledButton,
+  CategoryFilter,
 } from '../../components';
 import {PNG, ProfilePlaceholder} from '../../assets';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
@@ -53,15 +44,24 @@ import {
 import {getDeviceUniqueId, setUpdatedBlogItem} from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
+import {useTranslation} from 'react-i18next';
 const Home = ({route}) => {
   const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
     useContext(BlogContext);
-  const {getProfileInfo, followOrUnFollowBlogger} = useContext(UserContext);
+  const {t} = useTranslation();
+  const {
+    getProfileInfo,
+    followOrUnFollowBlogger,
+    fetchCategories,
+    categoriesList,
+  } = useContext(UserContext);
   const {fetchExploreList} = useContext(SearchContext);
   const {refreshKey} = useContext(NetworkContext);
   const {state} = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
+  const [activeCategoryId, setActiveCategoryId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [nextBlogId, setNextBlogId] = useState('');
@@ -80,6 +80,7 @@ const Home = ({route}) => {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
 
   useEffect(() => {
+    fetchCategories({});
     getProfileInfo?.();
     setPageNo(1);
     // reloadBlogs(1);
@@ -187,6 +188,7 @@ const Home = ({route}) => {
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
+      category_id: !!activeCategoryId ? activeCategoryId : 1,
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
       errorCallback: blogFetchErrorCallback,
@@ -212,7 +214,7 @@ const Home = ({route}) => {
   };
   const keyExtractor = (item: LikeInterface) => item.id;
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.navigate('CelebProfile', {
+    navigation.push('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });
@@ -243,6 +245,7 @@ const Home = ({route}) => {
     setIsLoading(true);
 
     fetchExploreList({
+      category_id: !!activeCategoryId ? activeCategoryId : 1,
       callback: fetchExploreListSuccess,
       errorCallback: fetchExploreListError,
     });
@@ -304,7 +307,7 @@ const Home = ({route}) => {
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
             disabled={followLoader}
-            title={'Subscribe'}
+            title={t('subscribe')}
           />
         ) : (
           <SecondaryOutlinedButton
@@ -316,7 +319,7 @@ const Home = ({route}) => {
             }}
             buttonContainerStyle={styles.followingButtonStyle}
             disabled={followLoader}
-            title={'Unsubscribe'}
+            title={t('unsubscribe')}
           />
         )}
       </TouchableOpacity>
@@ -325,7 +328,7 @@ const Home = ({route}) => {
   const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
-        <Text style={styles.followLabel}>Subscribe</Text>
+        <Text style={styles.followLabel}>{t('subscribe')}</Text>
         <FlatList
           onScroll={() => {
             setScrolling(true);
@@ -373,27 +376,22 @@ const Home = ({route}) => {
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
   };
+  const onChangeCategory = (index, categoryId) => {
+    setActiveCategoryId(categoryId);
+    setPageNo(0);
+    setBlogLoader(true);
+    setBlogs([]);
+    setActiveCategoryIndex(index);
+    setTimeout(() => {
+      setMoreCatList([]);
+      setPageNo(1);
+    }, 300);
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header isAppHeader={true} />
-      {/* <View
-        style={{
-          width: SIZES.width * 0.8,
-           borderWidth: 2,
-          alignSelf: 'center',
-        }}>
-        <Waveform
-          mode="static"
-          ref={audioref}
-          path={'https://samplelib.com/lib/preview/mp3/sample-15s.mp3'}
-          candleSpace={1}
-          candleWidth={2}
-          scrubColor={COLORS.KPrimary}
-          onPlayerStateChange={playerState => console.log(playerState)}
-          onPanStateChange={isMoving => console.log(isMoving)}
-        />
-      </View> */}
+
       <FlatList
         onScroll={() => {
           setScrolling(true);
@@ -418,6 +416,15 @@ const Home = ({route}) => {
         viewabilityConfig={{
           itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
         }}
+        ListHeaderComponent={
+          <CategoryFilter
+            onChange={(index, categoryId) =>
+              onChangeCategory(index, categoryId)
+            }
+            activeItem={activeCategoryIndex}
+            array={categoriesList}
+          />
+        }
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }
@@ -427,20 +434,33 @@ const Home = ({route}) => {
       {!isScrolling && (
         <TouchableOpacity
           onPress={goToAddNewPost}
-          style={[styles.buttonContainer]}>
+          style={[
+            styles.buttonContainer,
+            t('post')?.length > 4 && {
+              width: pixelRatioLayoutSize(60),
+              left: -14,
+            },
+          ]}>
           <Text
+            allowFontScaling={false}
             onPress={goToAddNewPost}
             style={{
               ...styles.addButtonText,
             }}>
-            Add
+            {t('post')}
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}
             resizeMode="contain"
             style={{
-              height: pixelRatioLayoutSize(200),
-              width: pixelRatioLayoutSize(120),
+              height:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(300)
+                  : pixelRatioLayoutSize(200),
+              width:
+                t('post')?.length > 4
+                  ? pixelRatioLayoutSize(150)
+                  : pixelRatioLayoutSize(120),
               position: 'absolute',
               opacity: 0.9,
             }}
