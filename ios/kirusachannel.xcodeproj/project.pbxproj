@@ -599,7 +599,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.kirusa.ivchannels;
 				PRODUCT_NAME = kirusachannel;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Channels App Production";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Channels App Ad hoc";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -633,7 +633,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.kirusa.ivchannels;
 				PRODUCT_NAME = kirusachannel;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Channels App Production";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Channels App Ad hoc";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
