@@ -32,6 +32,7 @@ import {
 import styles from './style';
 import {
   AppLoader,
+  CategoryFilter,
   FilterModal,
   Header,
   SecondaryFilledButton,
@@ -63,11 +64,11 @@ function SearchScreen(): React.JSX.Element {
   const [isScrolling, setScrolling] = useState(false);
   const [searchKey, setSearchKey] = useState('');
   const [pageNo, setPageNo] = useState(0);
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
+  const [activeCategoryId, setActiveCategoryId] = useState('');
   const [searchResult, setSearchResult] = useState([]);
   const [moreCatList, setMoreCatList] = useState([]);
   const [filterModalVisible, setFilterModalVisible] = useState(false);
-  const [selectedCategoryValue, setSelectedCategoryValue] = useState('');
-  const [selectedCategoryId, setSelectedCategoryId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [followLoader, setFollowLoader] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
@@ -135,7 +136,7 @@ function SearchScreen(): React.JSX.Element {
     setIsLoading(true);
     searchKey?.length > 0
       ? searchBlogger({
-          category_id: selectedCategoryId ? selectedCategoryId : undefined,
+          category_id: activeCategoryId ? activeCategoryId : undefined,
           searchKey,
           page_no: page,
           callback: fetchExploreListSuccess,
@@ -143,7 +144,7 @@ function SearchScreen(): React.JSX.Element {
         })
       : fetchExploreList({
           searchKey,
-          category_id: selectedCategoryId ? selectedCategoryId : undefined,
+          category_id: activeCategoryId ? activeCategoryId : undefined,
           callback: fetchExploreListSuccess,
           errorCallback: fetchExploreListError,
         });
@@ -354,10 +355,34 @@ function SearchScreen(): React.JSX.Element {
           refreshing={refreshing}
           onRefresh={handleRefresh}
           style={styles.followListSubContainer}
+          ListEmptyComponent={
+            !isLoading &&
+            !refreshing && (
+              <View style={STYLES.alignCenterBoth}>
+                <Image
+                  source={PNG.SearchPlaceHolder}
+                  style={styles.placeholderStyle}
+                />
+                <Text style={styles.placeholderTitleStyle}>
+                  {t('no_user_found')}
+                </Text>
+              </View>
+            )
+          }
         />
         {isLoading && <AppLoader />}
       </View>
     );
+  };
+  const onChangeCategory = (index, categoryId) => {
+    setPageNo(0);
+    setIsLoading(true);
+    setActiveCategoryId(categoryId);
+    setActiveCategoryIndex(index);
+    setTimeout(() => {
+      setMoreCatList([]);
+      setPageNo(1);
+    }, 300);
   };
   return (
     <SafeAreaView style={styles.container}>
@@ -385,13 +410,13 @@ function SearchScreen(): React.JSX.Element {
             </TouchableOpacity>
           )}
         </View>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           onPress={() => {
             setFilterModalVisible(true);
           }}
           style={styles.filterContainer}>
           <Filter />
-          {!!selectedCategoryId && (
+          {!!activeCategoryId && (
             <View
               style={{
                 position: 'absolute',
@@ -405,8 +430,20 @@ function SearchScreen(): React.JSX.Element {
               }}
             />
           )}
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </View>
+      {searchKey?.length == 0 && (
+        <CategoryFilter
+          onChange={(index, categoryId) => onChangeCategory(index, categoryId)}
+          activeItem={activeCategoryIndex}
+          array={categoriesList}
+          containerStyle={{
+            marginTop:
+              categoriesList?.length > 0 ? pixelRatioLayoutSize(16) : 0,
+          }}
+        />
+      )}
+
       {searchKey?.length > 1 ? (
         <View style={styles.searchListContainer}>
           <Animated.FlatList
@@ -480,7 +517,7 @@ function SearchScreen(): React.JSX.Element {
                   : pixelRatioLayoutSize(200),
               width:
                 t('post')?.length > 4
-                  ? pixelRatioLayoutSize(150)
+                  ? pixelRatioLayoutSize(135)
                   : pixelRatioLayoutSize(120),
               position: 'absolute',
               opacity: 0.9,
@@ -488,33 +525,6 @@ function SearchScreen(): React.JSX.Element {
           />
         </TouchableOpacity>
       )}
-      <FilterModal
-        data={categoriesList}
-        isModalVisible={filterModalVisible}
-        selectedValue={selectedCategoryValue}
-        filterAccounts={() => {
-          setMoreCatList([]);
-          setIsLoading(true);
-          setPageNo(0);
-          setTimeout(() => {
-            setPageNo(1);
-          }, 800);
-
-          setFilterModalVisible(false);
-        }}
-        onChangeValue={(value, index) => {
-          if (value == t('select')) {
-            setSelectedCategoryValue('');
-            setSelectedCategoryId('');
-          } else {
-            setSelectedCategoryValue(value);
-            setSelectedCategoryId(categoriesList[index - 1].categoryId);
-          }
-        }}
-        dismissModal={() => {
-          setFilterModalVisible(false);
-        }}
-      />
     </SafeAreaView>
   );
 }

@@ -1,6 +1,8 @@
 {
   "welcome": "Welcome",
-  "greeting": "Hello",
+  "hi": "Hi",
+  "hello": "Hello",
+  "congratulations": "Congratulations",
   "no": "No",
   "yes": "Yes",
   "stop_recording": "Stop Recording",

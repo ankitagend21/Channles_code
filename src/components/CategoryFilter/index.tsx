@@ -1,4 +1,4 @@
-import {View, FlatList, Text} from 'react-native';
+import {View, FlatList, Text, ViewStyle} from 'react-native';
 import React from 'react';
 import {SecondaryOutlinedButton} from '..';
 import styles from './styles';
@@ -7,10 +7,12 @@ type CategoryFilterProps = {
   array: any;
   onChange?: Function;
   activeItem?: number;
+  containerStyle?: ViewStyle;
 };
 const CategoryFilter = ({
   array,
   activeItem = 0,
+  containerStyle,
   onChange,
 }: CategoryFilterProps) => {
   return (
@@ -24,6 +26,7 @@ const CategoryFilter = ({
               : pixelRatioLayoutSize(0),
           backgroundColor: array?.length > 0 ? COLORS[200] : '',
         },
+        containerStyle,
       ]}>
       <FlatList
         data={array}

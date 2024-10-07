@@ -459,7 +459,7 @@ const Home = ({route}) => {
                   : pixelRatioLayoutSize(200),
               width:
                 t('post')?.length > 4
-                  ? pixelRatioLayoutSize(150)
+                  ? pixelRatioLayoutSize(135)
                   : pixelRatioLayoutSize(120),
               position: 'absolute',
               opacity: 0.9,
