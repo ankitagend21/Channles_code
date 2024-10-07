@@ -97,10 +97,10 @@ const Comments = ({route}) => {
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState(1);
   const [replies, setReplies] = useState([
-    {message: 'Hi'},
-    {message: 'Hello'},
-    {message: 'Congratulations'},
-    {message: 'Welcome'},
+    {message: 'hi'},
+    {message: 'hello'},
+    {message: 'congratulations'},
+    {message: 'welcome'},
   ]);
   const [audioFile, setAudioFile] = useState('');
   const [reply, setReply] = useState('');
@@ -256,7 +256,7 @@ const Comments = ({route}) => {
           setReply(item.message);
         }}
         style={styles.replyMessageStyleContainer}>
-        <Text style={styles.replyMessageStyle}>{item.message}</Text>
+        <Text style={styles.replyMessageStyle}>{t(item.message)}</Text>
       </TouchableOpacity>
     );
   };

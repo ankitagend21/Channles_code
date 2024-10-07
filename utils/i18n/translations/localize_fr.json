@@ -1,6 +1,8 @@
 {
   "welcome": "Bienvenue",
-  "greeting": "Bonjour",
+  "hi": "Salut",
+  "hello": "Bonjour",
+  "congratulations": "Félicitations",
   "language_settings": "Paramètres de langue",
   "no": "Non",
   "yes": "Oui",
