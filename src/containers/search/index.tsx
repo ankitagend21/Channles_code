@@ -284,7 +284,11 @@ function SearchScreen(): React.JSX.Element {
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
-            title={t('subscribe')}
+            title={
+              !item.category_desc || item.category_desc == 'General'
+                ? t('follow')
+                : t('subscribe')
+            }
           />
         ) : (
           <SecondaryOutlinedButton
@@ -295,7 +299,11 @@ function SearchScreen(): React.JSX.Element {
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
             buttonContainerStyle={styles.followingButtonStyle}
-            title={t('unsubscribe')}
+            title={
+              !item.category_desc || item.category_desc == 'General'
+                ? t('following')
+                : t('unsubscribe')
+            }
           />
         )}
       </TouchableOpacity>
@@ -332,7 +340,9 @@ function SearchScreen(): React.JSX.Element {
   const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
-        <Text style={styles.followLabel}>{t('subscribe')}</Text>
+        {moreCatList?.length > 0 && (
+          <Text style={styles.followLabel}>{t('subscribe')}</Text>
+        )}
         <FlatList
           onScroll={() => {
             setScrolling(true);

@@ -195,7 +195,11 @@ const Accounts = ({route}) => {
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={t('subscribe')}
+            title={
+              !item.category_desc || item.category_desc == 'General'
+                ? t('follow')
+                : t('subscribe')
+            }
           />
         ) : (
           <SecondaryOutlinedButton
@@ -211,9 +215,14 @@ const Accounts = ({route}) => {
               });
             }}
             buttonContainerStyle={styles.followButtonStyle}
-            title={t('unsubscribe')}
+            title={
+              !item.category_desc || item.category_desc == 'General'
+                ? t('following')
+                : t('unsubscribe')
+            }
           />
         )}
+        {console.log(item.category_desc)}
       </TouchableOpacity>
     );
   };
