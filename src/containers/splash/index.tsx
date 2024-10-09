@@ -99,7 +99,7 @@ function Splash(props: any) {
           }),
         );
         // navigation.navigate('Login');
-      }, IS_IOS ? 10000 : 2000);
+      }, IS_IOS ? 15000 : 2000);
     }
   };
   return (

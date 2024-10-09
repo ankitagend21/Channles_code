@@ -223,14 +223,15 @@ function Login(): React.JSX.Element {
         setKeyboardStatus(false);
       },
     );
-    getHash()
+
+    if (Platform.OS == 'android') {
+      getHash()
       .then(res => {
         console.log(JSON.stringify(res));
         setHashFromMethod(res);
       })
       .catch(console.log);
-
-    if (Platform.OS == 'android') {
+      
       HashKeyModule.getHashKeyEvent((error, hashKey) => {
         if (error) {
           console.log('Error retrieving hash key:', error);
