@@ -154,7 +154,11 @@ const Likes = ({route}) => {
                 followBlogger(FOLLOW, item.blogger_id);
               }}
               buttonContainerStyle={styles.followButtonTitleStyle}
-              title={t('subscribe')}
+              title={
+                !item.category_desc || item.category_desc == 'General'
+                  ? t('follow')
+                  : t('subscribe')
+              }
             />
           ) : (
             <SecondaryOutlinedButton
@@ -164,7 +168,11 @@ const Likes = ({route}) => {
                 followBlogger(UNFOLLOW, item.blogger_id);
               }}
               buttonContainerStyle={styles.followButtonStyle}
-              title={t('unsubscribe')}
+              title={
+                !item.category_desc || item.category_desc == 'General'
+                  ? t('following')
+                  : t('unsubscribe')
+              }
             />
           ))}
       </TouchableOpacity>

@@ -133,5 +133,6 @@
   "reset": "Reset",
   "apply": "Apply",
   "filter": "Filter",
-  "select": "Select"
+  "select": "Select",
+  "follow": "Follow"
 }

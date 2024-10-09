@@ -173,7 +173,7 @@ function Profile({route}): React.JSX.Element {
       'hardwareBackPress',
       backAction,
     );
-    
+
     return () => backHandler.remove();
   }, []);
   useEffect(() => {
@@ -657,7 +657,12 @@ function Profile({route}): React.JSX.Element {
         )}
         {profileInfo.follow_status == UNFOLLOW ? (
           <SecondaryOutlinedButton
-            title={t('subscribed')}
+            title={
+              !profileInfo.blog_category ||
+              profileInfo.blog_category == 'General'
+                ? t('following')
+                : t('subscribed')
+            }
             onPress={() => {
               setFollowLoader(true);
               followBlogger();
@@ -668,7 +673,12 @@ function Profile({route}): React.JSX.Element {
           />
         ) : (
           <SecondaryFilledButton
-            title={t('subscribe')}
+            title={
+              !profileInfo.blog_category ||
+              profileInfo.blog_category == 'General'
+                ? t('follow')
+                : t('subscribe')
+            }
             onPress={() => {
               setFollowLoader(true);
               followBlogger();

@@ -307,7 +307,11 @@ const Home = ({route}) => {
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
             disabled={followLoader}
-            title={t('subscribe')}
+            title={
+              !item.category_desc || item.category_desc == 'General'
+                ? t('follow')
+                : t('subscribe')
+            }
           />
         ) : (
           <SecondaryOutlinedButton
@@ -319,7 +323,11 @@ const Home = ({route}) => {
             }}
             buttonContainerStyle={styles.followingButtonStyle}
             disabled={followLoader}
-            title={t('unsubscribe')}
+            title={
+              !item.category_desc || item.category_desc == 'General'
+                ? t('following')
+                : t('unsubscribe')
+            }
           />
         )}
       </TouchableOpacity>
