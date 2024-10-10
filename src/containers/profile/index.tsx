@@ -150,15 +150,15 @@ function Profile({route}): React.JSX.Element {
   const fetchCategoriesCallback = res => {};
   const fetchCategoriesErrCallback = err => {};
   useEffect(() => {
+    setBlogLoader(true);
     setPageNo(0);
+    resetBlogs?.();
+    setBlogs([]);
 
     fetchCategories({
       callback: fetchCategoriesCallback,
       errorCallback: fetchCategoriesErrCallback,
     });
-    setBlogLoader(true);
-    resetBlogs?.();
-    setBlogs([]);
     // setUserId(iv_user_id);
     getProfile();
     setTimeout(() => {

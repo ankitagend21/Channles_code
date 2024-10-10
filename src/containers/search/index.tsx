@@ -368,7 +368,7 @@ function SearchScreen(): React.JSX.Element {
           ListEmptyComponent={
             !isLoading &&
             !refreshing && (
-              <View style={STYLES.alignCenterBoth}>
+              <View style={[styles.emptyViewContainer]}>
                 <Image
                   source={PNG.SearchPlaceHolder}
                   style={styles.placeholderStyle}

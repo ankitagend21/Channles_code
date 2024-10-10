@@ -8,6 +8,23 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  emptyViewContainer: {
+    height: SIZES.height * 0.45,
+    elevation: 4,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    marginHorizontal: pixelRatioLayoutSize(16),
+    backgroundColor: COLORS[25],
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: COLORS[50],
+    alignItems: 'center',
+    paddingTop: pixelRatioLayoutSize(50),
+  },
   followingButtonTitleStyle: {
     ...FONTS.Poppins_500_10,
     color: COLORS.KPrimary,
@@ -48,7 +65,6 @@ const styles = StyleSheet.create({
   placeholderStyle: {
     height: pixelRatioLayoutSize(130),
     width: pixelRatioLayoutSize(130),
-    marginTop: pixelRatioLayoutSize(25),
   },
   placeholderTitleStyle: {
     ...FONTS.Poppins_600_18,

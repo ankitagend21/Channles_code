@@ -65,7 +65,15 @@ function Login(): React.JSX.Element {
   const [hint, setHint] = useState<string>();
 
   const [keyboardStatus, setKeyboardStatus] = useState(false);
-  const [simInfo, setSimInfo] = useState(null);
+  const [simInfo, setSimInfo] = useState({
+    opr_info_edited: false,
+    sim_opr_mcc_mnc: 'na',
+    sim_country_iso: '',
+    sim_network_opr_mcc_mnc: '40466',
+    sim_network_opr_nm: '',
+    sim_opr_nm: '',
+    sim_serial_num: '-1',
+  });
   const [isOTPSent, setIsOTPSent] = useState(false);
   const [isResentOTPSent, setIsResentOTPSent] = useState(false);
   const [isLoading, setIsloading] = useState(false);
