@@ -1,5 +1,5 @@
 import {useContext, useEffect, useState} from 'react';
-import {Alert, BackHandler, Keyboard, Text, View} from 'react-native';
+import {Alert, BackHandler, Keyboard, Platform, Text, View} from 'react-native';
 import {NavigationContainer, useNavigation} from '@react-navigation/native';
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
@@ -269,7 +269,7 @@ const BottomTabs = () => {
                   <ProfileIcon />
                   <ActiveTabBorder
                     style={{
-                      marginTop: pixelRatioLayoutSize(7),
+                      marginTop: Platform.OS === 'ios' ? pixelRatioLayoutSize(14) : pixelRatioLayoutSize(7),
                       marginRight: -50,
                     }}
                   />

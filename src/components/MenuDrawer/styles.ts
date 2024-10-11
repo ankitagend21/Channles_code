@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(27),
     paddingStart: pixelRatioLayoutSize(15),
     paddingEnd: pixelRatioLayoutSize(25),
+    paddingTop: Platform.OS === 'ios' ? pixelRatioLayoutSize(35) : 0,
   },
   headerContainer1: {
     ...STYLES.flexRow,
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
 
     paddingTop: pixelRatioLayoutSize(10),
     paddingBottom: pixelRatioLayoutSize(20),
-    width: pixelRatioLayoutSize(262),
+    width: Platform.OS === "ios" ? pixelRatioLayoutSize(282) : pixelRatioLayoutSize(262),
   },
 });
 export default styles;
