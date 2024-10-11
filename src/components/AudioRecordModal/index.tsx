@@ -116,9 +116,14 @@ const Index = ({
     setAudioFile?.(null);
     setTime?.(0);
     try {
-      const result = await check(PERMISSIONS.ANDROID.RECORD_AUDIO);
+      const permission =
+        Platform.OS === 'ios'
+          ? PERMISSIONS.IOS.MICROPHONE
+          : PERMISSIONS.ANDROID.RECORD_AUDIO;
+
+      const result = await check(permission);
       if (result === RESULTS.DENIED) {
-        const requestResult = await request(PERMISSIONS.ANDROID.RECORD_AUDIO);
+        const requestResult = await request(permission);
         if (requestResult === RESULTS.GRANTED) {
           console.log('Microphone permission granted');
           startRecord();

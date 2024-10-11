@@ -21,6 +21,8 @@ import {
   ViewStyle,
   PermissionsAndroid,
   NativeModules,
+  Linking,
+  Alert,
 } from 'react-native';
 import {
   getHash,
@@ -239,13 +241,13 @@ function Login(): React.JSX.Element {
       .catch(console.log);
 
     if (Platform.OS == 'android') {
-      HashKeyModule.getHashKeyEvent((error, hashKey) => {
-        if (error) {
-          console.log('Error retrieving hash key:', error);
-        } else {
-          console.log('Hash key retrieved:', hashKey);
-        }
-      });
+      // HashKeyModule.getHashKeyEvent((error, hashKey) => {
+      //   if (error) {
+      //     console.log('Error retrieving hash key:', error);
+      //   } else {
+      //     console.log('Hash key retrieved:', hashKey);
+      //   }
+      // });
     }
     return () => {
       keyboardDidShowListener.remove();
@@ -294,42 +296,67 @@ function Login(): React.JSX.Element {
 
     // Determine the permission type based on the platform
     if (Platform.OS === 'ios') {
-      permission = PERMISSIONS.IOS.NOTIFICATIONS;
+      await requestUserPermissionForiOS();
     } else if (Platform.OS === 'android') {
       permission = PERMISSIONS.ANDROID.POST_NOTIFICATIONS;
-    }
 
-    // Check the current status of the permission
-    const status = await check(permission);
+      // Check the current status of the permission
+      const status = await check(permission);
 
-    // Handle different permission statuses
-    switch (status) {
-      case RESULTS.UNAVAILABLE:
-        console.log(
-          'This feature is not available (on this device / in this context)',
-        );
-        break;
-      case RESULTS.DENIED:
-        console.log(
-          'The permission has not been requested / is denied but requestable',
-        );
-        const result = await request(permission);
-        if (result === RESULTS.GRANTED) {
-          console.log('Notification permission granted');
+      // Handle different permission statuses
+      switch (status) {
+        case RESULTS.UNAVAILABLE:
+          console.log(
+            'This feature is not available (on this device / in this context)',
+          );
+          break;
+        case RESULTS.DENIED:
+          console.log(
+            'The permission has not been requested / is denied but requestable',
+          );
+          const result = await request(permission);
+          if (result === RESULTS.GRANTED) {
+            console.log('Notification permission granted');
+            await requestUserPermission();
+          } else {
+            console.log('Notification permission denied');
+          }
+          break;
+        case RESULTS.GRANTED:
+          console.log('The permission is granted');
           await requestUserPermission();
-        } else {
-          console.log('Notification permission denied');
-        }
-        break;
-      case RESULTS.GRANTED:
-        console.log('The permission is granted');
-        await requestUserPermission();
-        break;
-      case RESULTS.BLOCKED:
-        console.log('The permission is denied and not requestable anymore');
-        break;
+          break;
+        case RESULTS.BLOCKED:
+          console.log('The permission is denied and not requestable anymore');
+          break;
+      }
     }
   };
+  const requestUserPermissionForiOS = async () => {
+    const authStatus = await messaging().requestPermission();
+    if (
+      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authStatus === messaging.AuthorizationStatus.PROVISIONAL
+    ) {
+      console.log('iOS notification permission granted');
+      getToken(); // After permission is granted, get the FCM token
+    } else {
+      console.log('iOS notification permission denied');
+      Alert.alert(
+        'Permission Required',
+        'Please enable notifications in settings to receive updates.',
+        [
+          {
+            text: 'Open Settings',
+            onPress: () => Linking.openSettings(),
+          },
+          {text: 'Cancel', style: 'cancel'},
+        ],
+        {cancelable: false},
+      );
+    }
+  };
+
   const otpSuccessCallback = async res => {
     const token = await getToken();
     await setUserData({

@@ -332,9 +332,9 @@ function Profile({route}): React.JSX.Element {
     );
   };
   const setTabSelected = (index: string) => {
-    setBlogs([]);
-    setPageNo(0);
     setBlogLoader(true);
+    setPageNo(0);
+    setBlogs([]);
     let tabs = [...tabItems];
     tabs.map(item => {
       item.isSelected = false;

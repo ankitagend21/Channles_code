@@ -28,7 +28,6 @@ import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {LoginContext, UserContext} from '../../../contexts';
 import messaging from '@react-native-firebase/messaging';
-import {checkNotifications} from 'react-native-permissions';
 import {useTranslation} from 'react-i18next';
 
 const PushNotifications = ({route}) => {

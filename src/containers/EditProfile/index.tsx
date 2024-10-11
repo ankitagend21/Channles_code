@@ -226,14 +226,20 @@ const EditProfile = ({route}) => {
   const LoaderView = ({style}: any) => {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
-  const checkCameraPermission = async () => {
+
+  const checkCameraPermission = async type => {
     try {
-      const result = await check(PERMISSIONS.ANDROID.CAMERA);
+      let cameraPermission =
+        Platform.OS === 'ios'
+          ? PERMISSIONS.IOS.CAMERA
+          : PERMISSIONS.ANDROID.CAMERA;
+
+      const result = await check(cameraPermission);
       if (result === RESULTS.DENIED) {
-        const requestResult = await request(PERMISSIONS.ANDROID.CAMERA);
+        const requestResult = await request(cameraPermission);
         if (requestResult === RESULTS.GRANTED) {
           console.log('Camera permission granted');
-          onClickCamera();
+          onClickCamera(type);
         } else {
           Alert.alert(
             t('camera_permission_alert_title'),
@@ -246,7 +252,7 @@ const EditProfile = ({route}) => {
         }
       } else if (result === RESULTS.GRANTED) {
         console.log('Camera permission granted');
-        onClickCamera();
+        onClickCamera(type);
       }
     } catch (error) {
       console.error('Error checking or requesting camera permission:', error);
@@ -265,8 +271,10 @@ const EditProfile = ({route}) => {
         if (Platform.Version >= 33) {
           permission = PERMISSIONS.ANDROID.READ_MEDIA_IMAGES; // Example, use the one you need
         }
+      } else {
+        // iOS permission for accessing the photo library
+        permission = PERMISSIONS.IOS.PHOTO_LIBRARY;
       }
-
       const status = await check(permission);
 
       if (status === RESULTS.DENIED) {
