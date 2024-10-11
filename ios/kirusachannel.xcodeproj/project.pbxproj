@@ -27,6 +27,7 @@
 		9244141483704DABBF9C9756 /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2D44193E6F74F03BA896963 /* Poppins-Italic.ttf */; };
 		A92E487C7FE140A4920E7442 /* Poppins-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BFF5B29E33DD4B2E9BC8D6B3 /* Poppins-BoldItalic.ttf */; };
 		AC6230A3A83C4756B66CEC2C /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9874C0BFAFDC4E7CA78032D4 /* README.txt */; };
+		AC98029F2CB91CFF00A5501A /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AC98029E2CB91CFF00A5501A /* GoogleService-Info.plist */; };
 		C708A1EEFF2C365759A980A9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 44DB14EBA2E4239710AEA46B /* PrivacyInfo.xcprivacy */; };
 		C788BAABBD30428996931429 /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C582CD8618274849926A3E28 /* Poppins-Thin.ttf */; };
 		CCF0FF52FE554A759E815E52 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B93089EA7DAA4C9DA1995F69 /* Poppins-Regular.ttf */; };
@@ -81,6 +82,7 @@
 		8CF075B3021E4691A3E9FF17 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		9874C0BFAFDC4E7CA78032D4 /* README.txt */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = README.txt; path = ../assets/fonts/README.txt; sourceTree = "<group>"; };
 		A2D44193E6F74F03BA896963 /* Poppins-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Italic.ttf"; path = "../assets/fonts/Poppins-Italic.ttf"; sourceTree = "<group>"; };
+		AC98029E2CB91CFF00A5501A /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		AF6B098AF9B84F038D564549 /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraLight.ttf"; path = "../assets/fonts/Poppins-ExtraLight.ttf"; sourceTree = "<group>"; };
 		B93089EA7DAA4C9DA1995F69 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		BFF5B29E33DD4B2E9BC8D6B3 /* Poppins-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-BoldItalic.ttf"; path = "../assets/fonts/Poppins-BoldItalic.ttf"; sourceTree = "<group>"; };
@@ -131,6 +133,7 @@
 		13B07FAE1A68108700A75B9A /* kirusachannel */ = {
 			isa = PBXGroup;
 			children = (
+				AC98029E2CB91CFF00A5501A /* GoogleService-Info.plist */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -320,6 +323,7 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				AC98029F2CB91CFF00A5501A /* GoogleService-Info.plist in Resources */,
 				C708A1EEFF2C365759A980A9 /* PrivacyInfo.xcprivacy in Resources */,
 				15BF9BFFDFC24F499D85D55A /* Inter-SemiBold.ttf in Resources */,
 				D3B1F5EC571646FFB8FBE024 /* Poppins-Black.ttf in Resources */,
@@ -525,6 +529,8 @@
 			baseConfigurationReference = 5B7EB9410499542E8C5724F5 /* Pods-kirusachannel-kirusachannelTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = "";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -543,6 +549,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kirusachannel.app/kirusachannel";
 			};
 			name = Debug;
@@ -552,7 +559,9 @@
 			baseConfigurationReference = 89C6BE57DB24E9ADA2F236DE /* Pods-kirusachannel-kirusachannelTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = kirusachannelTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -567,6 +576,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kirusachannel.app/kirusachannel";
 			};
 			name = Release;
@@ -578,9 +588,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = DWSYH823M3;
 				ENABLE_BITCODE = NO;
@@ -599,7 +609,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.kirusa.ivchannels;
 				PRODUCT_NAME = kirusachannel;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Channels App Production";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Channels App Development";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -613,9 +623,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = DWSYH823M3;
 				INFOPLIST_FILE = kirusachannel/Info.plist;
@@ -633,7 +643,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.kirusa.ivchannels;
 				PRODUCT_NAME = kirusachannel;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Channels App Production";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Channels App Development";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -712,11 +722,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-Wl",
-					"-ld_classic",
-				);
+				OTHER_LDFLAGS = "$(inherited)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -788,11 +794,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-Wl",
-					"-ld_classic",
-				);
+				OTHER_LDFLAGS = "$(inherited)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

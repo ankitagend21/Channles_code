@@ -233,6 +233,7 @@ function Login(): React.JSX.Element {
         setKeyboardStatus(false);
       },
     );
+    
 
     if (Platform.OS == 'android') {
       getHash()
@@ -241,8 +242,6 @@ function Login(): React.JSX.Element {
         setHashFromMethod(res);
       })
       .catch(console.log);
-
-    if (Platform.OS == 'android') {
       // HashKeyModule.getHashKeyEvent((error, hashKey) => {
       //   if (error) {
       //     console.log('Error retrieving hash key:', error);
@@ -278,7 +277,7 @@ function Login(): React.JSX.Element {
       console.log(token);
       return token;
     } catch (error) {
-      console.log(error);
+      console.log('getToken err:-', error);
     }
   };
   const requestUserPermission = async () => {
