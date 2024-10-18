@@ -196,7 +196,7 @@ function Profile({route}): React.JSX.Element {
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-    setBlogs(updatedBlogs);
+    !!updatedBlogs && setBlogs(updatedBlogs);
   };
   const getProfile = async () => {
     setProfileLoader(true);
@@ -234,7 +234,6 @@ function Profile({route}): React.JSX.Element {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
 
     setBlogLoader(true);
-
     fetchBlogs?.({
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
@@ -418,7 +417,12 @@ function Profile({route}): React.JSX.Element {
   };
   const followBlogger = () => {
     followOrUnFollowBlogger({
-      type: profileInfo?.follow_status == FOLLOW ? FOLLOW : UNFOLLOW,
+      type:
+        profileInfo?.follow_status == FOLLOW
+          ? FOLLOW
+          : profileInfo?.follow_status == PENDING
+          ? PENDING
+          : UNFOLLOW,
       blogger_id: bloggerId,
       callback: followSuccessCallback,
     });
@@ -655,11 +659,15 @@ function Profile({route}): React.JSX.Element {
             {profileInfo?.about_me ?? t('about_not_provided')}
           </Text>
         )}
-        {profileInfo.follow_status == UNFOLLOW ? (
+
+        {profileInfo.follow_status == UNFOLLOW ||
+        profileInfo.follow_status == PENDING ? (
           <SecondaryOutlinedButton
             title={
-              !profileInfo.blog_category ||
-              profileInfo.blog_category == 'General'
+              profileInfo.follow_status == PENDING
+                ? t('pending')
+                : !profileInfo.blog_category ||
+                  profileInfo.blog_category == 'General'
                 ? t('following')
                 : t('subscribed')
             }

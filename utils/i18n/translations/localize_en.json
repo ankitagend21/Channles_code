@@ -135,5 +135,6 @@
   "apply": "Apply",
   "filter": "Filter",
   "select": "Select",
-  "follow": "Follow"
+  "follow": "Follow",
+  "pending": "Pending"
 }

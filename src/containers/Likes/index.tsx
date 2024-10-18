@@ -22,7 +22,12 @@ import {ArrowBack, PNG, ProfilePlaceholder} from '../../assets';
 import {useNavigation} from '@react-navigation/native';
 import {styles} from './styles';
 import {BlogContext, LoginContext, UserContext} from '../../../contexts';
-import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
+import {
+  LIKE_TYPE,
+  UNFOLLOW,
+  FOLLOW,
+  PENDING,
+} from '../../../utils/constants.json';
 import {useTranslation} from 'react-i18next';
 
 const Likes = ({route}) => {
@@ -163,13 +168,16 @@ const Likes = ({route}) => {
           ) : (
             <SecondaryOutlinedButton
               isLoading={selectedBlogger == item.blogger_id && followLoader}
+              disabled={item.follow_status == PENDING}
               onPress={() => {
                 setSelectedBlogger(item.blogger_id);
                 followBlogger(UNFOLLOW, item.blogger_id);
               }}
               buttonContainerStyle={styles.followButtonStyle}
               title={
-                !item.category_desc || item.category_desc == 'General'
+                item.follow_status == PENDING
+                  ? t('pending')
+                  : !item.category_desc || item.category_desc == 'General'
                   ? t('following')
                   : t('unsubscribe')
               }

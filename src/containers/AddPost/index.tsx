@@ -12,7 +12,7 @@ import React, {
   useEffect,
   useCallback,
 } from 'react';
-import type {PropsWithChildren} from 'react';
+
 import {
   Image,
   SafeAreaView,

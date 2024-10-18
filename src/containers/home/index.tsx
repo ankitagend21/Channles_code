@@ -19,7 +19,7 @@ import {
 } from 'react-native';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
-import {FOLLOW, UNFOLLOW} from '../../../utils/constants.json';
+import {FOLLOW, UNFOLLOW, PENDING} from '../../../utils/constants.json';
 import {useColorScheme} from 'react-native';
 import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 import styles from './style';
@@ -222,7 +222,11 @@ const Home = ({route}) => {
   const toggleBlogger = (index: number) => {
     let list = [...moreCatList];
     list[index].follow_status =
-      list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
+      list[index].follow_status == FOLLOW
+        ? UNFOLLOW
+        : list[index].follow_status == PENDING
+        ? PENDING
+        : FOLLOW;
     setMoreCatList(list);
   };
   const followSuccessCallback = async () => {
