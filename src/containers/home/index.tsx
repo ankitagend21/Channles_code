@@ -17,11 +17,11 @@ import {
   Animated,
   BackHandler,
 } from 'react-native';
-import {PanGestureHandler, State} from 'react-native-gesture-handler';
-import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
-import {FOLLOW, UNFOLLOW, PENDING} from '../../../utils/constants.json';
-import {useColorScheme} from 'react-native';
-import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
+import { PanGestureHandler, State } from 'react-native-gesture-handler';
+import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
+import { FOLLOW, UNFOLLOW, PENDING } from '../../../utils/constants.json';
+import { useColorScheme } from 'react-native';
+import { COLORS, pixelRatioLayoutSize, SIZES } from '../../../utils/theme';
 import styles from './style';
 import {
   Menu,
@@ -32,8 +32,8 @@ import {
   SecondaryFilledButton,
   CategoryFilter,
 } from '../../components';
-import {PNG, ProfilePlaceholder} from '../../assets';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import { PNG, ProfilePlaceholder } from '../../assets';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import {
   BlogContext,
   LoginContext,
@@ -41,23 +41,23 @@ import {
   SearchContext,
   UserContext,
 } from '../../../contexts';
-import {getDeviceUniqueId, setUpdatedBlogItem} from '../../../utils';
+import { getDeviceUniqueId, setUpdatedBlogItem } from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
-import {useTranslation} from 'react-i18next';
-const Home = ({route}) => {
-  const {fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome} =
+import { useTranslation } from 'react-i18next';
+const Home = ({ route }) => {
+  const { fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome } =
     useContext(BlogContext);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const {
     getProfileInfo,
     followOrUnFollowBlogger,
     fetchCategories,
     categoriesList,
   } = useContext(UserContext);
-  const {fetchExploreList} = useContext(SearchContext);
-  const {refreshKey} = useContext(NetworkContext);
-  const {state} = useContext(LoginContext);
+  const { fetchExploreList } = useContext(SearchContext);
+  const { refreshKey } = useContext(NetworkContext);
+  const { state } = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
@@ -123,10 +123,10 @@ const Home = ({route}) => {
     }
   }, [pageNo]);
 
-  const onViewableItemsChanged = useRef(({viewableItems}) => {
+  const onViewableItemsChanged = useRef(({ viewableItems }) => {
     if (viewableItems.length > 0) {
       viewableItems.forEach(viewableItem => {
-        const {index, isViewable} = viewableItem;
+        const { index, isViewable } = viewableItem;
 
         if (isViewable) {
           setPlayingIndex(index);
@@ -196,7 +196,7 @@ const Home = ({route}) => {
     });
   };
 
-  const renderBlogs = ({item, index}) => (
+  const renderBlogs = ({ item, index }) => (
     <Blog
       blogItem={item}
       blogIndex={index}
@@ -225,8 +225,8 @@ const Home = ({route}) => {
       list[index].follow_status == FOLLOW
         ? UNFOLLOW
         : list[index].follow_status == PENDING
-        ? PENDING
-        : FOLLOW;
+          ? PENDING
+          : FOLLOW;
     setMoreCatList(list);
   };
   const followSuccessCallback = async () => {
@@ -254,7 +254,7 @@ const Home = ({route}) => {
       errorCallback: fetchExploreListError,
     });
   };
-  const fetchExploreListError = res => {};
+  const fetchExploreListError = res => { };
   const fetchExploreListSuccess = (no_more_record, array) => {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsNoMoreRecord(no_more_record);
@@ -284,7 +284,7 @@ const Home = ({route}) => {
         style={styles.profileDetailsContainer}>
         {item?.profile_picture_thumbnail_URI ? (
           <Image
-            source={{uri: item?.profile_picture_thumbnail_URI}}
+            source={{ uri: item?.profile_picture_thumbnail_URI }}
             resizeMode="cover"
             defaultSource={PNG.ProfilePlaceholder}
             fadeDuration={300}
@@ -326,11 +326,13 @@ const Home = ({route}) => {
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
             buttonContainerStyle={styles.followingButtonStyle}
-            disabled={followLoader}
+            disabled={followLoader || item.follow_status == PENGING}
             title={
               !item.category_desc || item.category_desc == 'General'
                 ? t('following')
-                : t('unsubscribe')
+                : item.follow_status == PENDING
+                  ? t('pending')
+                  : t('subscribed')
             }
           />
         )}
@@ -352,7 +354,7 @@ const Home = ({route}) => {
           keyExtractor={keyExtractor}
           overScrollMode="never"
           ListFooterComponent={
-            <View style={{height: pixelRatioLayoutSize(90), width: '100%'}} />
+            <View style={{ height: pixelRatioLayoutSize(90), width: '100%' }} />
           }
           removeClippedSubviews
           maxToRenderPerBatch={10}

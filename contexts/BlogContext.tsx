@@ -131,6 +131,7 @@ export const BlogProvider = ({children}: any) => {
             dt_sort_order: data?.dt_sort_order,
             image_base64: false,
             fetch_blog_deleted: false,
+            fetch_blog_hidden: false,
 
             ...data,
           });

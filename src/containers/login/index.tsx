@@ -54,6 +54,7 @@ import { LoginContext } from '../../../contexts';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import OTPTextView from 'react-native-otp-textinput';
 import { useTranslation } from 'react-i18next';
+import SimCardsManager from 'react-native-sim-cards-manager';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -169,8 +170,7 @@ function Login(): React.JSX.Element {
     } catch (error) { }
   };
   const getSimcards = async (value?: number) => {
-    const info = [];
-    // await SimCardsManager.getSimCardsNative();
+    const info = await SimCardsManager.getSimCardsNative();
     const sim =
       !value || info?.length == 0
         ? {

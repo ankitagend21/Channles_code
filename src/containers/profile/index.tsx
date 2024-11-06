@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useContext, useEffect, useRef, useState} from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Dimensions,
@@ -53,8 +53,8 @@ import {
   PNG,
   ProfilePlaceholder,
 } from '../../assets';
-import {CommonActions, useNavigation} from '@react-navigation/native';
-import {BlogContext, LoginContext, UserContext} from '../../../contexts';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import { BlogContext, LoginContext, UserContext } from '../../../contexts';
 import {
   FOLLOW,
   UNFOLLOW,
@@ -63,10 +63,10 @@ import {
   CELEBRITY_USER_TYPE,
   GENERAL_USER_TYPE,
 } from '../../../utils/constants.json';
-import {reFormatNumberToShort, setUpdatedBlogItem} from '../../../utils';
-import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
-import {useTranslation} from 'react-i18next';
-function Profile({route}): React.JSX.Element {
+import { reFormatNumberToShort, setUpdatedBlogItem } from '../../../utils';
+import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
+import { useTranslation } from 'react-i18next';
+function Profile({ route }): React.JSX.Element {
   const {
     getProfileInfo,
     fetchCategories,
@@ -76,10 +76,10 @@ function Profile({route}): React.JSX.Element {
     profileData,
     categoriesList,
   } = useContext(UserContext);
-  const {resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog} =
+  const { resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog } =
     useContext(BlogContext);
-  const {t} = useTranslation();
-  const {iv_user_id, removeStoreData} = useContext(LoginContext);
+  const { t } = useTranslation();
+  const { iv_user_id, removeStoreData } = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
@@ -147,8 +147,8 @@ function Profile({route}): React.JSX.Element {
       console.log(categories);
     }
   }, [categoriesList]);
-  const fetchCategoriesCallback = res => {};
-  const fetchCategoriesErrCallback = err => {};
+  const fetchCategoriesCallback = res => { };
+  const fetchCategoriesErrCallback = err => { };
   useEffect(() => {
     setBlogLoader(true);
     setPageNo(0);
@@ -200,6 +200,7 @@ function Profile({route}): React.JSX.Element {
   };
   const getProfile = async () => {
     setProfileLoader(true);
+    console.log("BHIVA")
     getProfileInfo?.({
       blogger_id: bloggerId,
       errorCallback: profileFetchErrorCallback,
@@ -295,10 +296,10 @@ function Profile({route}): React.JSX.Element {
       setRefreshing(false);
     }, 300);
   };
-  const onViewableItemsChanged = useRef(({viewableItems}) => {
+  const onViewableItemsChanged = useRef(({ viewableItems }) => {
     if (viewableItems.length > 0) {
       viewableItems.forEach(viewableItem => {
-        const {index, isViewable} = viewableItem;
+        const { index, isViewable } = viewableItem;
 
         if (isViewable) {
           setPlayingIndex(index);
@@ -323,7 +324,7 @@ function Profile({route}): React.JSX.Element {
         {iv_user_id == profileInfo?.user_id && (
           <Text
             onPress={goToAddNewPost}
-            style={{...styles.emptyViewButton, paddingBottom: 10}}>
+            style={{ ...styles.emptyViewButton, paddingBottom: 10 }}>
             {t('create_your_first_post')}
           </Text>
         )}
@@ -352,7 +353,7 @@ function Profile({route}): React.JSX.Element {
     }
   }, [pageNo]);
 
-  const renderTabItems = ({item, index}) => {
+  const renderTabItems = ({ item, index }) => {
     const w = (SIZES.width - 20) * 0.33;
     return (
       // profileInfo?.user_id == iv_user_id ? (
@@ -392,8 +393,8 @@ function Profile({route}): React.JSX.Element {
                 index == 0
                   ? 'flex-start'
                   : index == tabItems?.length - 1
-                  ? 'flex-end'
-                  : 'center',
+                    ? 'flex-end'
+                    : 'center',
             },
           ]}>
           <Text style={styles.tabTitle}>{t(item.title)}</Text>
@@ -421,14 +422,14 @@ function Profile({route}): React.JSX.Element {
         profileInfo?.follow_status == FOLLOW
           ? FOLLOW
           : profileInfo?.follow_status == PENDING
-          ? PENDING
-          : UNFOLLOW,
+            ? PENDING
+            : UNFOLLOW,
       blogger_id: bloggerId,
       callback: followSuccessCallback,
     });
   };
 
-  const renderBlogs = ({item, index}) => {
+  const renderBlogs = ({ item, index }) => {
     // console.log(unMutedIndex + ' ' + playingIndex);
     return (
       <Blog
@@ -498,8 +499,8 @@ function Profile({route}): React.JSX.Element {
             backgroundColor: isCelebrity
               ? COLORS.White
               : data?.length > 0
-              ? COLORS.White
-              : COLORS[100],
+                ? COLORS.White
+                : COLORS[100],
           }}
           ListEmptyComponent={!blogLoader && <EmptyView />}
           ListHeaderComponent={getListingHeader()}
@@ -538,7 +539,7 @@ function Profile({route}): React.JSX.Element {
     navigation.dispatch(
       CommonActions.reset({
         index: 1,
-        routes: [{name: 'Login'}],
+        routes: [{ name: 'Login' }],
       }),
     );
   };
@@ -561,7 +562,7 @@ function Profile({route}): React.JSX.Element {
         <View style={styles.profileImageContainer2}>
           {!!profileInfo?.profile_pic_uri ? (
             <Image
-              source={{uri: profileInfo?.profile_pic_uri}}
+              source={{ uri: profileInfo?.profile_pic_uri }}
               style={styles.profileImage2}
               resizeMode="cover"
             />
@@ -631,7 +632,7 @@ function Profile({route}): React.JSX.Element {
         <View style={styles.profileImageContainer2}>
           {!!profileInfo?.profile_pic_uri ? (
             <Image
-              source={{uri: profileInfo?.profile_pic_uri}}
+              source={{ uri: profileInfo?.profile_pic_uri }}
               style={styles.profileImage2}
               resizeMode="cover"
             />
@@ -659,31 +660,31 @@ function Profile({route}): React.JSX.Element {
             {profileInfo?.about_me ?? t('about_not_provided')}
           </Text>
         )}
-
         {profileInfo.follow_status == UNFOLLOW ||
-        profileInfo.follow_status == PENDING ? (
+          profileInfo.follow_status == PENDING ? (
           <SecondaryOutlinedButton
             title={
               profileInfo.follow_status == PENDING
                 ? t('pending')
                 : !profileInfo.blog_category ||
                   profileInfo.blog_category == 'General'
-                ? t('following')
-                : t('subscribed')
+                  ? t('following')
+                  : t('subscribed')
             }
             onPress={() => {
               setFollowLoader(true);
               followBlogger();
             }}
+            disabled={profileInfo.follow_status == PENDING}
             isLoading={followLoader}
             buttonContainerStyle={styles.followingButtonStyle}
-            // buttonTextStyle={styles.followButtonTitleStyle}
+          // buttonTextStyle={styles.followButtonTitleStyle}
           />
         ) : (
           <SecondaryFilledButton
             title={
               !profileInfo.blog_category ||
-              profileInfo.blog_category == 'General'
+                profileInfo.blog_category == 'General'
                 ? t('follow')
                 : t('subscribe')
             }
@@ -730,10 +731,10 @@ function Profile({route}): React.JSX.Element {
       </View>
     );
   };
-  const LoaderView = ({style}) => {
+  const LoaderView = ({ style }) => {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
-  const handleScroll = ({nativeEvent}) => {
+  const handleScroll = ({ nativeEvent }) => {
     if (isCloseToBottom(nativeEvent)) {
       setBlogLoader(true);
       if (!blogLoader && !isNoMoreRecord) {
@@ -741,7 +742,7 @@ function Profile({route}): React.JSX.Element {
       }
     }
   };
-  const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+  const isCloseToBottom = ({ layoutMeasurement, contentOffset, contentSize }) => {
     const paddingToBottom = 20;
     return (
       layoutMeasurement.height + contentOffset.y >=
@@ -761,7 +762,7 @@ function Profile({route}): React.JSX.Element {
       ]}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       {!profileInfo && !!profileLoader ? (
-        <LoaderView style={{flex: 1}} />
+        <LoaderView style={{ flex: 1 }} />
       ) : (
         <>
           <Header
@@ -775,7 +776,7 @@ function Profile({route}): React.JSX.Element {
             LeftIcon={
               isCelebrity
                 ? //&&  profileInfo?.user_id != iv_user_id
-                  ArrowBack
+                ArrowBack
                 : Menu
             }
             containerStyle={styles.headerContainerStyle}
@@ -797,14 +798,14 @@ function Profile({route}): React.JSX.Element {
           isDrawerOpen={isDrawerOpen}
           toggleDrawer={toggleDrawer}
           signOut={userSignOut}
-          // animationStyles={{transform: [{translateX}]}}
+        // animationStyles={{transform: [{translateX}]}}
         />
       )}
       {!!appModalData.isVisible && (
         <AppMessageModal
           message={appModalData?.message}
           isModalVisible={appModalData.isVisible}
-          dismissModal={() => setAppModalData({isVisible: false, message: ''})}
+          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
 
