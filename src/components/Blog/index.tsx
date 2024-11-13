@@ -540,27 +540,28 @@ const Blog = ({
                       },
                     ]}>
                     {`${progress > 0 && progressInMinutes <= durationInMinutes
-                        ? progressInMinutes + '/'
-                        : ''
+                      ? progressInMinutes + '/'
+                      : ''
                       }${durationInMinutes} ${t('mins')}`}
                   </Text>
                 )}
             </View>
           </TouchableOpacity>
         </View>
-        <Menu
-          icons={
-            blogItem?.from_blogger_id == iv_user_id
-              ? ['delete']
-              : ['hide', 'report']
-          }
-          type={blogItem?.msg_content_type}
-          follow={followBlogger}
-          unFollow={unFollowBlogger}
-          report={reportBlog}
-          deleteBlog={deleteBlog}
-          hide={hideBlog}
-        />
+        {blogItem?.from_blogger_id == iv_user_id
+          && <Menu
+            icons={
+              blogItem?.from_blogger_id == iv_user_id
+                ? ['delete']
+                : ['hide', 'report']
+            }
+            type={blogItem?.msg_content_type}
+            follow={followBlogger}
+            unFollow={unFollowBlogger}
+            report={reportBlog}
+            deleteBlog={deleteBlog}
+            hide={hideBlog}
+          />}
       </View>
 
       {blogItem?.msg_content_type == VIDEO_TYPE && (

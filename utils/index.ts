@@ -91,6 +91,11 @@ export const getDeviceUniqueId = async () => {
     return `${sanitizedUniqueId(deviceId)}`;
   }
 };
+
+export const getClientAppVersion = async () => {
+  const deviceId = DeviceInfo.getVersion();
+  return `vb${deviceId}`;
+};
 export const reFormatNumberToShort = (num: any) => {
   if (num >= 1000000) {
     return (num / 1000000).toFixed(1) + 'M';
@@ -214,6 +219,7 @@ export const Api = (
         ...headers,
       },
     };
+    let appVersion = await getClientAppVersion();
     let apiBody = {};
     let formData = new FormData();
     if (body) {
@@ -221,7 +227,7 @@ export const Api = (
         app_secure_key: APP_SECURE_KEY,
         client_os: Platform.OS == 'android' ? ANDROID : IOS,
         client_os_ver: Platform.Version, //CLIENT_OS_VERSION,
-        client_app_ver: CLIENT_APP_VERSION,
+        client_app_ver: appVersion,
         api_ver: API_VERSION,
         device_model: DeviceInfo.getModel(),
         device_mac_addr: await DeviceInfo.getMacAddress(),
