@@ -14,6 +14,7 @@ type indexProps = {
   title: string;
   onPress: () => void;
   isLoading?: boolean;
+  disabled?: boolean;
 };
 
 const index: React.FC<indexProps> = ({
@@ -22,11 +23,13 @@ const index: React.FC<indexProps> = ({
   title,
   onPress,
   isLoading,
+  disabled,
   ...props
 }) => {
   return (
     <TouchableOpacity
       onPress={() => onPress?.()}
+      disabled={disabled}
       style={[styles.button, buttonContainerStyle]}
       {...props}>
       {isLoading ? (

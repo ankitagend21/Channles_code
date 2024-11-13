@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useContext, useEffect, useRef, useState} from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
   Image,
   Keyboard,
@@ -47,21 +47,21 @@ import {
   TextInputComponent,
   AppErrorMessage,
 } from '../../components';
-import {PNG} from '../../assets';
-import {phoneValadation} from '../../../utils/validation';
-import {useNavigation} from '@react-navigation/native';
-import {LoginContext} from '../../../contexts';
-import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
-import SimCardsManager from 'react-native-sim-cards-manager';
+import { PNG } from '../../assets';
+import { phoneValadation } from '../../../utils/validation';
+import { useNavigation } from '@react-navigation/native';
+import { LoginContext } from '../../../contexts';
+import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import OTPTextView from 'react-native-otp-textinput';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
+import SimCardsManager from 'react-native-sim-cards-manager';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const otpRef = useRef<OTPTextView>();
-  const {HashKeyModule} = NativeModules;
+  const { HashKeyModule } = NativeModules;
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
@@ -100,8 +100,8 @@ function Login(): React.JSX.Element {
   } = useContext(LoginContext);
   const [endTime, setEndTime] = useState<Date | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(59);
-  const {hash, otp, message, timeoutError, stopListener, startListener} =
-    useOtpVerify({numberOfDigits: 4});
+  const { hash, otp, message, timeoutError, stopListener, startListener } =
+    useOtpVerify({ numberOfDigits: 4 });
   const [isListening, setListening] = useState(false);
   useEffect(() => {
     if (!!otp) {
@@ -156,9 +156,9 @@ function Login(): React.JSX.Element {
 
         if (
           granted['android.permission.READ_PHONE_STATE'] ===
-            PermissionsAndroid.RESULTS.GRANTED &&
+          PermissionsAndroid.RESULTS.GRANTED &&
           granted['android.permission.READ_PHONE_NUMBERS'] ===
-            PermissionsAndroid.RESULTS.GRANTED
+          PermissionsAndroid.RESULTS.GRANTED
         ) {
           console.log('Both phone state and phone numbers permissions granted');
           getSimcards(1);
@@ -167,33 +167,32 @@ function Login(): React.JSX.Element {
           getSimcards(0);
         }
       }
-    } catch (error) {}
+    } catch (error) { }
   };
   const getSimcards = async (value?: number) => {
     const info = await SimCardsManager.getSimCardsNative();
-    console.log(info, info[1]?.phoneNumber, cc + phone);
     const sim =
       !value || info?.length == 0
         ? {
-            opr_info_edited: false,
-            sim_opr_mcc_mnc: 'na',
-            sim_country_iso: '',
-            sim_network_opr_mcc_mnc: '40466',
-            sim_network_opr_nm: '',
-            sim_opr_nm: '',
-            sim_serial_num: '-1',
-          }
+          opr_info_edited: false,
+          sim_opr_mcc_mnc: 'na',
+          sim_country_iso: '',
+          sim_network_opr_mcc_mnc: '40466',
+          sim_network_opr_nm: '',
+          sim_opr_nm: '',
+          sim_serial_num: '-1',
+        }
         : {
-            opr_info_edited: false,
-            sim_opr_mcc_mnc: 'na',
-            sim_country_iso: info?.[1]?.isoCountryCode,
-            sim_network_opr_mcc_mnc: '40466',
-            sim_network_opr_nm: info?.[0]?.carrierName,
-            sim_opr_nm: info?.[0]?.carrierName,
-            sim_serial_num: !!info?.[0]?.simSerialNumber
-              ? info?.[0]?.simSerialNumber
-              : '-1',
-          };
+          opr_info_edited: false,
+          sim_opr_mcc_mnc: 'na',
+          sim_country_iso: info?.[1]?.isoCountryCode,
+          sim_network_opr_mcc_mnc: '40466',
+          sim_network_opr_nm: info?.[0]?.carrierName,
+          sim_opr_nm: info?.[0]?.carrierName,
+          sim_serial_num: !!info?.[0]?.simSerialNumber
+            ? info?.[0]?.simSerialNumber
+            : '-1',
+        };
     setSimInfo(sim);
   };
   const resendSuccessCallback = () => {
@@ -351,9 +350,9 @@ function Login(): React.JSX.Element {
             text: 'Open Settings',
             onPress: () => Linking.openSettings(),
           },
-          {text: 'Cancel', style: 'cancel'},
+          { text: 'Cancel', style: 'cancel' },
         ],
-        {cancelable: false},
+        { cancelable: false },
       );
     }
   };
@@ -464,13 +463,13 @@ function Login(): React.JSX.Element {
           keyboardShouldPersistTaps="handled"
           overScrollMode="never"
           scrollEnabled={true}
-          style={{flex: 1}}>
+          style={{ flex: 1 }}>
           <Text style={styles.signInTitle}>
             {isResentOTPSent
               ? t('verify_otp')
               : isOTPSent
-              ? t('enter_otp')
-              : t('enter_your_mobile_number')}
+                ? t('enter_otp')
+                : t('enter_your_mobile_number')}
           </Text>
           {isResentOTPSent ? (
             <Text style={styles.resentScreenDesc}>
@@ -487,11 +486,11 @@ function Login(): React.JSX.Element {
               {isListening
                 ? `${t('wait_for_otp')}...`
                 : // "${String(
-                  //     timeoutError,
-                  //   )}+ ${otp} + ${message} +' +${hash}
-                  `${t('an_otp_has_been_sent_to')} ${phone} ${t(
-                    'for_verification',
-                  )}   `}
+                //     timeoutError,
+                //   )}+ ${otp} + ${message} +' +${hash}
+                `${t('an_otp_has_been_sent_to')} ${phone} ${t(
+                  'for_verification',
+                )}   `}
               {!isListening && (
                 <Text
                   onPress={reset}
@@ -535,14 +534,13 @@ function Login(): React.JSX.Element {
           </View>
           {!!isOTPSent && (
             <View style={styles.timerContainer}>
-              <Text style={styles.timer}>{`00:${
-                timeLeft < 10 ? '0' : ''
-              }${timeLeft}`}</Text>
+              <Text style={styles.timer}>{`00:${timeLeft < 10 ? '0' : ''
+                }${timeLeft}`}</Text>
               <Text
                 onPress={() => isResendEnabled && handleResendOTP()}
                 style={[
                   styles.resend,
-                  {color: isResendEnabled ? COLORS.KPrimary : COLORS[400]},
+                  { color: isResendEnabled ? COLORS.KPrimary : COLORS[400] },
                 ]}>
                 {t('resend_otp')}
               </Text>
@@ -561,7 +559,7 @@ function Login(): React.JSX.Element {
             width: pixelRatioLayoutSize(256),
             height: pixelRatioLayoutSize(42),
           }}
-          buttonTextStyle={{color: COLORS[200]}}
+          buttonTextStyle={{ color: COLORS[200] }}
         />
       )}
       <AppErrorMessage

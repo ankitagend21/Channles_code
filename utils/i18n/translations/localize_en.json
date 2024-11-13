@@ -80,6 +80,7 @@
   "enter_a_valid_phone_number": "Enter a valid phone number",
   "successfully_reposted": "Successfully re-posted",
   "post_has_been_hidden": "Post has been hidden",
+  "post_has_been_reported": "Post has been reported",
   "post_has_been_deleted": "Post has been deleted",
   "account_settings": "Account Settings",
   "saving": "Saving",
@@ -135,5 +136,6 @@
   "apply": "Apply",
   "filter": "Filter",
   "select": "Select",
-  "follow": "Follow"
+  "follow": "Follow",
+  "pending": "Pending"
 }

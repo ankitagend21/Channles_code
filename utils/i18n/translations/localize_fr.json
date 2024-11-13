@@ -128,11 +128,12 @@
   "cancel": "Annuler",
   "app_language_changed": "La langue de l’application a été modifiée",
   "permission_required": "Autorisation requise",
-  "categories": "Categories",
-  "region": "Region",
-  "reset": "Reset",
-  "apply": "Apply",
-  "filter": "Filter",
-  "select": "Select",
-  "follow": "Follow"
+  "categories": "Catégories",
+  "region": "Région",
+  "reset": "Réinitialisation",
+  "apply": "Appliquer",
+  "filter": "Filtre",
+  "select": "Choisir",
+  "follow": "Suivre",
+  "pending": "En instance"
 }

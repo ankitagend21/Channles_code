@@ -25,7 +25,12 @@ import {
 } from '../../assets';
 import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
-import {LIKE_TYPE, UNFOLLOW, FOLLOW} from '../../../utils/constants.json';
+import {
+  LIKE_TYPE,
+  PENDING,
+  UNFOLLOW,
+  FOLLOW,
+} from '../../../utils/constants.json';
 import {LoginContext, UserContext} from '../../../contexts';
 import {useTranslation} from 'react-i18next';
 
@@ -204,11 +209,12 @@ const Accounts = ({route}) => {
         ) : (
           <SecondaryOutlinedButton
             isLoading={selectedBlogger == item.blogger_id && followLoading}
+            disabled={item.follow_status == PENDING}
             onPress={() => {
               setFollowLoading(true);
               setSelectedBlogger(item.blogger_id);
               followOrUnFollowBlogger({
-                type: UNFOLLOW,
+                type: item.follow_status == PENDING ? PENDING : UNFOLLOW,
                 blogger_id: item.blogger_id,
                 callback: successCallback,
                 errorCallback: errorCallback,
@@ -216,7 +222,9 @@ const Accounts = ({route}) => {
             }}
             buttonContainerStyle={styles.followButtonStyle}
             title={
-              !item.category_desc || item.category_desc == 'General'
+              item.follow_status == PENDING
+                ? t('pending')
+                : !item.category_desc || item.category_desc == 'General'
                 ? t('following')
                 : t('unsubscribe')
             }
