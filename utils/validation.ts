@@ -1,5 +1,5 @@
 var regexObject = {
-  phone: /^[0-9]{1,10}$/,
+  phone: /^[0-9]{7,10}$/,
   ios_unique_id: /[^a-zA-Z0-9]/g,
   email: /^[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*@[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*$/,
 };
@@ -8,6 +8,15 @@ export const sanitizedUniqueId = (uniqueId: string) =>
 
 export const phoneValadation = (phone: string) => {
   if (phone && !regexObject.phone.test(phone.replace(' ', ''))) {
+    return false;
+  } else {
+    return true;
+  }
+};
+export const phoneInputValidation = (phone: string) => {
+  const onlyNumbersRegex = /^[0-9]*$/; // Matches only numbers (no spaces or other characters)
+
+  if (phone && !onlyNumbersRegex.test(phone)) {
     return false;
   } else {
     return true;

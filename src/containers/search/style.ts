@@ -82,7 +82,8 @@ const styles = StyleSheet.create({
           shadowRadius: 0,
         }
       : {elevation: 0}),
-    borderWidth: 1,
+    borderWidth: 0,
+    // height:250,
     borderColor: COLORS[50],
   },
   container: {
@@ -139,20 +140,13 @@ const styles = StyleSheet.create({
     marginHorizontal: pixelRatioLayoutSize(16),
     backgroundColor: COLORS[25],
     borderRadius: 18,
-    paddingHorizontal: pixelRatioLayoutSize(18),
-    paddingVertical: pixelRatioLayoutSize(21),
+    paddingHorizontal: pixelRatioLayoutSize(6),
+    paddingTop: pixelRatioLayoutSize(21),
     marginTop: pixelRatioLayoutSize(15),
     marginBottom: pixelRatioLayoutSize(70),
-    maxHeight: SIZES.height * 0.7,
-    minHeight: pixelRatioLayoutSize(409),
-    elevation: 10,
-    shadowColor: COLORS[400],
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.4,
-    shadowRadius: 8,
+    maxHeight: SIZES.height * 0.735,
+    // minHeight: pixelRatioLayoutSize(409),
+   
   },
 
   profileImageStyle: {

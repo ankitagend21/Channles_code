@@ -31,6 +31,7 @@ import {
   SecondaryOutlinedButton,
   SecondaryFilledButton,
   CategoryFilter,
+  AppMessageModal,
 } from '../../components';
 import { PNG, ProfilePlaceholder } from '../../assets';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -61,13 +62,17 @@ const Home = ({ route }) => {
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
-  const [activeCategoryId, setActiveCategoryId] = useState('');
+  const [activeCategoryId, setActiveCategoryId] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [nextBlogId, setNextBlogId] = useState('');
   const [beforeBlogId, setBeforeBlogId] = useState('');
 
   const [followLoader, setFollowLoader] = useState(false);
+  const [appModalData, setAppModalData] = useState({
+    message: "",
+    isVisible: false
+  });
   const [selectedUser, setSelecteUSer] = useState(null);
   const [moreCatList, setMoreCatList] = useState([]);
   const [isScrolling, setScrolling] = useState(false);
@@ -184,11 +189,12 @@ const Home = ({ route }) => {
     setIsNoMoreRecord(true);
   };
   const reloadBlogs = async (page = pageNo) => {
+
     setBlogLoader(true);
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
-      category_id: !!activeCategoryId ? activeCategoryId : 1,
+      category_id: !!activeCategoryId ? activeCategoryId : 0,
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
       errorCallback: blogFetchErrorCallback,
@@ -240,6 +246,10 @@ const Home = ({ route }) => {
   };
   const followErrorCallback = () => {
     setFollowLoader(false);
+    setAppModalData({
+      isVisible: true,
+      message: t("subscribe_error_message")
+    })
   };
   const fetchMoreCat = (page = pageNo) => {
     /**
@@ -347,6 +357,7 @@ const Home = ({ route }) => {
           onScroll={() => {
             setScrolling(true);
           }}
+          showsVerticalScrollIndicator={false}
           onMomentumScrollEnd={() => setScrolling(false)}
           scrollEventThrottle={20}
           keyboardShouldPersistTaps="always"
@@ -391,11 +402,14 @@ const Home = ({ route }) => {
     setPageNo(pageNo + 1);
   };
   const onChangeCategory = (index, categoryId) => {
+
     setActiveCategoryId(categoryId);
+    // setActiveCategoryId(index == activeCategoryIndex ? "" : categoryId);
     setPageNo(0);
     setBlogLoader(true);
     setBlogs([]);
     setActiveCategoryIndex(index);
+    // setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
     setTimeout(() => {
       setMoreCatList([]);
       setPageNo(1);
@@ -410,6 +424,8 @@ const Home = ({ route }) => {
         onScroll={() => {
           setScrolling(true);
         }}
+        showsVerticalScrollIndicator={false}
+
         onMomentumScrollEnd={() => setScrolling(false)}
         scrollEventThrottle={20}
         nestedScrollEnabled
@@ -480,6 +496,13 @@ const Home = ({ route }) => {
             }}
           />
         </TouchableOpacity>
+      )}
+      {!!appModalData.isVisible && (
+        <AppMessageModal
+          message={appModalData?.message}
+          isModalVisible={appModalData.isVisible}
+          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
+        />
       )}
     </SafeAreaView>
   );

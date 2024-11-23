@@ -7,6 +7,7 @@
 
 import React, { useContext, useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
   BackHandler,
   FlatList,
   Image,
@@ -32,6 +33,7 @@ import {
 import styles from './style';
 import {
   AppLoader,
+  AppMessageModal,
   CategoryFilter,
   FilterModal,
   Header,
@@ -62,10 +64,14 @@ function SearchScreen(): React.JSX.Element {
   const navigation = useNavigation();
   const { t } = useTranslation();
   const [isScrolling, setScrolling] = useState(false);
+  const [appModalData, setAppModalData] = useState({
+    message: "",
+    isVisible: false
+  });
   const [searchKey, setSearchKey] = useState('');
   const [pageNo, setPageNo] = useState(0);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
-  const [activeCategoryId, setActiveCategoryId] = useState('');
+  const [activeCategoryId, setActiveCategoryId] = useState(1);
   const [searchResult, setSearchResult] = useState([]);
   const [moreCatList, setMoreCatList] = useState([]);
   const [filterModalVisible, setFilterModalVisible] = useState(false);
@@ -136,7 +142,7 @@ function SearchScreen(): React.JSX.Element {
     setIsLoading(true);
     searchKey?.length > 0
       ? searchBlogger({
-        category_id: activeCategoryId ? activeCategoryId : undefined,
+        category_id: activeCategoryId ? activeCategoryId : 0,
         searchKey,
         page_no: page,
         callback: fetchExploreListSuccess,
@@ -144,7 +150,7 @@ function SearchScreen(): React.JSX.Element {
       })
       : fetchExploreList({
         searchKey,
-        category_id: activeCategoryId ? activeCategoryId : undefined,
+        category_id: activeCategoryId ? activeCategoryId : 0,
         callback: fetchExploreListSuccess,
         errorCallback: fetchExploreListError,
       });
@@ -185,6 +191,7 @@ function SearchScreen(): React.JSX.Element {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsLoading(false);
     setIsNoMoreRecord(no_more_record);
+
   };
   const fetchExploreListError = res => { };
   const handleRefresh = () => {
@@ -221,19 +228,24 @@ function SearchScreen(): React.JSX.Element {
       blogger_id: blogger_id,
     });
   };
-  const followSuccessCallback = () => {
+  const followSuccessCallback = (index) => {
     setFollowLoader(false);
     getProfileInfo?.();
+    toggleBlogger(index);
   };
   const followErrorCallback = () => {
-    setFollowLoader(false);
-  };
-  const followBlogger = (status, blogger_id) => {
+    setFollowLoader(false)
+    setAppModalData({
+      isVisible: true,
+      message: t("subscribe_error_message")
+    })
+  }
+  const followBlogger = (status, blogger_id, index) => {
     setFollowLoader(true);
     followOrUnFollowBlogger({
       type: status,
       blogger_id: blogger_id,
-      callback: followSuccessCallback,
+      callback: () => followSuccessCallback(index),
       errorCallback: followErrorCallback,
     });
   };
@@ -279,8 +291,8 @@ function SearchScreen(): React.JSX.Element {
             isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
               setSelecteUSer(item.blogger_id);
-              toggleBlogger(index);
-              followBlogger(FOLLOW, item.blogger_id);
+              // toggleBlogger(index);
+              followBlogger(FOLLOW, item.blogger_id, index);
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
@@ -296,16 +308,16 @@ function SearchScreen(): React.JSX.Element {
             isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
               setSelecteUSer(item.blogger_id);
-              toggleBlogger(index);
+              // toggleBlogger(index);
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
             buttonContainerStyle={styles.followingButtonStyle}
-            title={
+            title={item.follow_status + ' ' +
               item.follow_status == PENDING
-                ? t('pending')
-                : !item.category_desc || item.category_desc == 'General'
-                  ? t('following')
-                  : t('unsubscribe')
+              ? t('pending')
+              : !item.category_desc || item.category_desc == 'General'
+                ? t('following')
+                : t('unsubscribe')
 
             }
           />
@@ -325,7 +337,10 @@ function SearchScreen(): React.JSX.Element {
         onPress={() => {
           navigateToCelebProfile(item.blogger_id);
         }}
-        style={styles.profileDetailsContainer}>
+        style={[styles.profileDetailsContainer, {
+          marginBottom: moreCatList?.length > 10 && index == moreCatList?.length - 1 ? pixelRatioLayoutSize(41) : pixelRatioLayoutSize(20),
+
+        }]}>
         <Image
           source={
             item.profile_picture_thumbnail_URI
@@ -348,6 +363,8 @@ function SearchScreen(): React.JSX.Element {
           <Text style={styles.followLabel}>{t('subscribe')}</Text>
         )}
         <FlatList
+          showsVerticalScrollIndicator={false}
+
           onScroll={() => {
             setScrolling(true);
           }}
@@ -393,6 +410,8 @@ function SearchScreen(): React.JSX.Element {
     setIsLoading(true);
     setActiveCategoryId(categoryId);
     setActiveCategoryIndex(index);
+    // setActiveCategoryId(index == activeCategoryIndex ? "" : categoryId);
+    // setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
     setTimeout(() => {
       setMoreCatList([]);
       setPageNo(1);
@@ -459,7 +478,17 @@ function SearchScreen(): React.JSX.Element {
       )}
 
       {searchKey?.length > 1 ? (
-        <View style={styles.searchListContainer}>
+        <View style={[styles.searchListContainer, moreCatList?.length > 0 && {
+          elevation: 10,
+          shadowColor: COLORS[400],
+          shadowOffset: {
+            width: 0,
+            height: 4,
+          },
+          shadowOpacity: 0.4,
+          shadowRadius: 8,
+        }]
+        }>
           <Animated.FlatList
             onScroll={() => {
               setScrolling(true);
@@ -486,8 +515,12 @@ function SearchScreen(): React.JSX.Element {
                 </View>
               )
             }
+            indicatorStyle="black"
             ListFooterComponent={
-              <View style={{ height: pixelRatioLayoutSize(70), width: '100%' }} />
+              <View style={{ height: pixelRatioLayoutSize(40), width: '100%', alignItems: 'center', paddingBottom: 12, justifyContent: 'center' }} >
+                {!!isLoading && <ActivityIndicator size={'large'} color={COLORS[200]} />}
+              </View>
+
             }
             renderItem={renderSearchResultItems}
             onEndReached={
@@ -498,48 +531,59 @@ function SearchScreen(): React.JSX.Element {
             refreshing={refreshing}
             onRefresh={handleRefresh}
           />
-          {isLoading && <AppLoader />}
-        </View>
+
+        </View >
       ) : (
         searchKey?.length == 0 && FollowList()
       )}
-      {!isScrolling && (
-        <TouchableOpacity
-          onPress={goToAddNewPost}
-          style={[
-            styles.buttonContainer,
-            t('post')?.length > 4 && {
-              width: pixelRatioLayoutSize(60),
-              left: -14,
-            },
-          ]}>
-          <Text
-            allowFontScaling={false}
+      {
+        !isScrolling && (
+          <TouchableOpacity
             onPress={goToAddNewPost}
-            style={{
-              ...styles.addButtonText,
-            }}>
-            {t('post')}
-          </Text>
-          <Image
-            source={require('../../assets/img/add_bg.png')}
-            resizeMode="contain"
-            style={{
-              height:
-                t('post')?.length > 4
-                  ? pixelRatioLayoutSize(300)
-                  : pixelRatioLayoutSize(200),
-              width:
-                t('post')?.length > 4
-                  ? pixelRatioLayoutSize(135)
-                  : pixelRatioLayoutSize(120),
-              position: 'absolute',
-              opacity: 0.9,
-            }}
+            style={[
+              styles.buttonContainer,
+              t('post')?.length > 4 && {
+                width: pixelRatioLayoutSize(60),
+                left: -14,
+              },
+            ]}>
+            <Text
+              allowFontScaling={false}
+              onPress={goToAddNewPost}
+              style={{
+                ...styles.addButtonText,
+              }}>
+              {t('post')}
+            </Text>
+            <Image
+              source={require('../../assets/img/add_bg.png')}
+              resizeMode="contain"
+              style={{
+                height:
+                  t('post')?.length > 4
+                    ? pixelRatioLayoutSize(300)
+                    : pixelRatioLayoutSize(200),
+                width:
+                  t('post')?.length > 4
+                    ? pixelRatioLayoutSize(135)
+                    : pixelRatioLayoutSize(120),
+                position: 'absolute',
+                opacity: 0.9,
+              }}
+            />
+          </TouchableOpacity>
+        )
+      }
+      {
+        !!appModalData.isVisible && (
+          <AppMessageModal
+            message={appModalData?.message}
+            isModalVisible={appModalData.isVisible}
+            dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
           />
-        </TouchableOpacity>
-      )}
-    </SafeAreaView>
+        )
+      }
+    </SafeAreaView >
   );
 }
 

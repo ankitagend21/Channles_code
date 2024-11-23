@@ -9,8 +9,8 @@ import {
   Image,
   BackHandler,
 } from 'react-native';
-import React, {useContext, useEffect, useState} from 'react';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import React, { useContext, useEffect, useState } from 'react';
+import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 import {
   AppLoader,
   Blog,
@@ -18,25 +18,29 @@ import {
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
-import {ArrowBack, PNG, ProfilePlaceholder} from '../../assets';
-import {useNavigation} from '@react-navigation/native';
-import {styles} from './styles';
-import {BlogContext, LoginContext, UserContext} from '../../../contexts';
+import { ArrowBack, PNG, ProfilePlaceholder } from '../../assets';
+import { useNavigation } from '@react-navigation/native';
+import { styles } from './styles';
+import { BlogContext, LoginContext, UserContext } from '../../../contexts';
 import {
   LIKE_TYPE,
   UNFOLLOW,
   FOLLOW,
   PENDING,
 } from '../../../utils/constants.json';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
-const Likes = ({route}) => {
-  const {t} = useTranslation();
-  const {fetchBlogActivities, updatedBlog} = useContext(BlogContext);
-  const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
-  const {iv_user_id} = useContext(LoginContext);
+const Likes = ({ route }) => {
+  const { t } = useTranslation();
+  const { fetchBlogActivities, updatedBlog } = useContext(BlogContext);
+  const { followOrUnFollowBlogger, getProfileInfo } = useContext(UserContext);
+  const { iv_user_id } = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
+  const [appModalData, setAppModalData] = useState({
+    message: "",
+    isVisible: false
+  });
   const [likesLoader, setLikesLoader] = useState(false);
   const [followLoader, setFollowLoader] = useState(false);
   const [likes, setLikes] = useState([]);
@@ -103,6 +107,10 @@ const Likes = ({route}) => {
   };
   const followErrorCallback = () => {
     setFollowLoader(false);
+    setAppModalData({
+      isVisible: true,
+      message: t("subscribe_error_message")
+    })
   };
   const keyExtractor = (item: LikeInterface) => item?.id;
   const followBlogger = (type, blogger_id) => {
@@ -120,7 +128,7 @@ const Likes = ({route}) => {
       blogger_id: blogger_id,
     });
   };
-  const renderLikes = ({item, index}) => {
+  const renderLikes = ({ item, index }) => {
     return (
       <TouchableOpacity
         activeOpacity={0.9}
@@ -128,7 +136,7 @@ const Likes = ({route}) => {
         style={styles.profileDetailsContainer}>
         {item.profile_picture_thumbnail_URI ? (
           <Image
-            source={{uri: item.profile_picture_thumbnail_URI}}
+            source={{ uri: item.profile_picture_thumbnail_URI }}
             resizeMode="cover"
             style={styles.likeProfileImageStyle}
           />
@@ -178,8 +186,8 @@ const Likes = ({route}) => {
                 item.follow_status == PENDING
                   ? t('pending')
                   : !item.category_desc || item.category_desc == 'General'
-                  ? t('following')
-                  : t('unsubscribe')
+                    ? t('following')
+                    : t('unsubscribe')
               }
             />
           ))}
@@ -211,12 +219,13 @@ const Likes = ({route}) => {
         data={likes}
         keyExtractor={keyExtractor}
         renderItem={renderLikes}
+        showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <>
             <Blog
               blogItem={blogItem}
               blogIndex={blogIndex}
-              setBlogItem={() => {}}
+              setBlogItem={() => { }}
               refresh={goback}
               unMutedIndex={unMutedIndex}
               playingIndex={playingIndex}
@@ -236,6 +245,13 @@ const Likes = ({route}) => {
         refreshing={refreshing}
         onRefresh={handleRefresh}
       />
+      {!!appModalData.isVisible && (
+        <AppMessageModal
+          message={appModalData?.message}
+          isModalVisible={appModalData.isVisible}
+          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
+        />
+      )}
     </View>
   );
 };

@@ -13,9 +13,9 @@ import {
   Linking,
   FlatList,
 } from 'react-native';
-import React, {useState, useContext, useEffect} from 'react';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
-import {AppLoader, Header} from '../../components';
+import React, { useState, useContext, useEffect } from 'react';
+import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
+import { AppLoader, Header } from '../../components';
 import {
   ArrowBack,
   FBLogo,
@@ -24,22 +24,22 @@ import {
   ProfilePlaceholder,
   TwitterLogo,
 } from '../../assets';
-import {useNavigation} from '@react-navigation/native';
-import {styles} from './styles';
-import {LoginContext, UserContext} from '../../../contexts';
+import { useNavigation } from '@react-navigation/native';
+import { styles } from './styles';
+import { LoginContext, UserContext } from '../../../contexts';
 import messaging from '@react-native-firebase/messaging';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
-const PushNotifications = ({route}) => {
+const PushNotifications = ({ route }) => {
   const isDarkMode = useColorScheme() === 'dark';
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const [granted, setGranted] = useState(false);
   const [loader, setLoader] = useState(false);
   const [followers, setFollowers] = useState([]);
   const [accountsLoader, setAccountsLoader] = useState(true);
-  const {iv_user_id} = useContext(LoginContext);
-  const {updatePushNotificationInfo, fetchFollowingList} =
+  const { iv_user_id } = useContext(LoginContext);
+  const { updatePushNotificationInfo, fetchFollowingList } =
     useContext(UserContext);
   const [pageNo, setPageNo] = useState(0);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
@@ -210,7 +210,7 @@ const PushNotifications = ({route}) => {
       blogger_id: blogger_id,
     });
   };
-  const renderAccountItem = ({item, index}) => {
+  const renderAccountItem = ({ item, index }) => {
     return (
       <TouchableOpacity
         activeOpacity={0.9}
@@ -220,7 +220,7 @@ const PushNotifications = ({route}) => {
         style={styles.profileDetailsContainer}>
         {item.profile_picture_thumbnail_URI ? (
           <Image
-            source={{uri: item.profile_picture_thumbnail_URI}}
+            source={{ uri: item.profile_picture_thumbnail_URI }}
             resizeMode="cover"
             defaultSource={PNG.ProfilePlaceholder}
             style={styles.likeProfileImageStyle}
@@ -239,7 +239,7 @@ const PushNotifications = ({route}) => {
         )}
         <Text style={[styles.name]}>{item.display_name}</Text>
         <Switch
-          trackColor={{false: COLORS[200], true: COLORS.KPrimary}}
+          trackColor={{ false: COLORS[200], true: COLORS.KPrimary }}
           thumbColor={item.pn_post_enabled ? COLORS.White : COLORS.KPrimary}
           ios_backgroundColor={COLORS.White}
           onValueChange={() =>
@@ -264,7 +264,7 @@ const PushNotifications = ({route}) => {
         <View style={styles.labelContainer}>
           <Text style={styles.label}>{t('allow_push_notification')}</Text>
           <Switch
-            trackColor={{false: COLORS[200], true: COLORS.KPrimary}}
+            trackColor={{ false: COLORS[200], true: COLORS.KPrimary }}
             thumbColor={granted ? COLORS.White : COLORS.KPrimary}
             ios_backgroundColor={COLORS.White}
             onValueChange={toggleSwitch}
@@ -272,6 +272,8 @@ const PushNotifications = ({route}) => {
           />
         </View>
         <FlatList
+          showsVerticalScrollIndicator={false}
+
           data={followers}
           overScrollMode="never"
           onEndReached={

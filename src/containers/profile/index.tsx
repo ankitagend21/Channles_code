@@ -426,6 +426,13 @@ function Profile({ route }): React.JSX.Element {
             : UNFOLLOW,
       blogger_id: bloggerId,
       callback: followSuccessCallback,
+      errorCallback: (error) => {
+        setFollowLoader(false)
+        setAppModalData({
+          isVisible: true,
+          message: t("subscribe_error_message")
+        })
+      },
     });
   };
 
@@ -502,6 +509,8 @@ function Profile({ route }): React.JSX.Element {
                 ? COLORS.White
                 : COLORS[100],
           }}
+ 
+          indicatorStyle="black"
           ListEmptyComponent={!blogLoader && <EmptyView />}
           ListHeaderComponent={getListingHeader()}
           ListFooterComponent={!!blogLoader && <LoaderView style={{}} />}
@@ -513,6 +522,7 @@ function Profile({ route }): React.JSX.Element {
             isNoMoreRecord != null &&
             (!isNoMoreRecord ? handleLoadMore : null)
           }
+          showsVerticalScrollIndicator={false}
           onEndReachedThreshold={2.5}
           refreshing={refreshing}
           onRefresh={handleRefresh}

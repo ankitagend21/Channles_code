@@ -54,9 +54,10 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import TrackPlayer from 'react-native-track-player';
-import FastImage from 'react-native-fast-image';
+import FastImage from "@d11/react-native-fast-image";
 import { reFormatNumberToShort } from '../../../utils';
 import { useTranslation } from 'react-i18next';
+import moment from 'moment';
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -294,13 +295,14 @@ const Blog = ({
     if (secondsPast < 604800) {
       return `${Math.round(secondsPast / 86400)}d ago`;
     }
-    if (secondsPast < 2592000) {
-      return `${Math.round(secondsPast / 604800)}w ago`;
-    }
-    if (secondsPast < 31536000) {
-      return `${Math.round(secondsPast / 2592000)}mo ago`;
-    }
-    return `${Math.round(secondsPast / 31536000)}y ago`;
+    // if (secondsPast < 2592000) {
+    //   return `${Math.round(secondsPast / 604800)}w ago`;
+    // }
+    return `${moment(timestamp).format("DD MMMM YYYY")}`
+    // if (secondsPast < 31536000) {
+    //   return `${Math.round(secondsPast / 2592000)}mo ago`;
+    // }
+    // return `${Math.round(secondsPast / 31536000)}y ago`;
   };
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
@@ -388,54 +390,28 @@ const Blog = ({
         styles.container,
         containerStyle,
         {
-          // marginTop: isFromProfile ? pixelRatioLayoutSize(12) : 0,
+          marginTop: pixelRatioLayoutSize(11),
         },
       ]}>
-      {blogItem?.msg_content_type == IMAGE_TYPE &&
-        jsonContent?.img?.[0]?.url ? (
-        <BlurImageLoader
-          defaultSource={jsonContent.img?.[0]?.thumb_url}
-          source={
-            jsonContent.img?.[0]?.url
-              ? {
-                uri: jsonContent.img?.[0]?.url,
-                headers: { Authorization: iv_user_id },
-                priority: FastImage.priority.high,
-                cache: FastImage.cacheControl.immutable,
-              }
-              : PNG.BlogPlaceHolder
-          }
-          style={styles.imageStyle}
-        />
-      ) : blogItem?.msg_content_type == TEXT_TYPE ? (
-        <View style={[styles.textBlogContainer]}>
-          <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
-        </View>
-      ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
-        playingIndex == blogIndex ? (
-          <Video
-            paused={playingIndex !== blogIndex}
-            source={{
-              uri: jsonContent.vid_p,
-              // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
-              // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
-            }}
-            muted={unMutedIndex != blogIndex}
-            resizeMode="cover"
-            style={styles.imageStyle}
-            // controls={true}
-            onProgress={e => {
-              setProgress(Math.floor(e.currentTime));
-            }}
-          />
-        ) : (
+      <View style={{
+        // marginTop: -1.4,
+        backgroundColor:
+          blogItem?.msg_content_type == TEXT_TYPE ? COLORS[25] :
+            COLORS.White,
+        borderRadius: blogItem?.msg_content_type == TEXT_TYPE ? 0 : pixelRatioLayoutSize(18),
+        overflow: blogItem?.msg_content_type == TEXT_TYPE ? null : "hidden",
+        marginHorizontal: isFromProfile ? blogItem?.msg_content_type == VIDEO_TYPE || blogItem?.msg_content_type == IMAGE_TYPE ? pixelRatioLayoutSize(12) : 0 : pixelRatioLayoutSize(12)
+      }}>
+
+        {blogItem?.msg_content_type == IMAGE_TYPE &&
+          jsonContent?.img?.[0]?.url ? (
           <BlurImageLoader
             defaultSource={jsonContent.img?.[0]?.thumb_url}
             source={
               jsonContent.img?.[0]?.url
                 ? {
                   uri: jsonContent.img?.[0]?.url,
-                  headers: { Authorization: 'someAuthToken' },
+                  headers: { Authorization: iv_user_id },
                   priority: FastImage.priority.high,
                   cache: FastImage.cacheControl.immutable,
                 }
@@ -443,27 +419,67 @@ const Blog = ({
             }
             style={styles.imageStyle}
           />
-        )
-      ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
-        <View style={styles.audioContainer}>
-          <AudioPlayer
-            key={blogIndex}
-            item={{
-              id: blogItem?.msg_id,
-              url: blogItem?.msg_content,
-              title: blogItem?.msg_id,
-            }}
-            type="blog"
-            onStartTrack={startTrack}
-            onPauseTrack={pauseTrack}
-          />
-        </View>
-      ) : null}
+        ) : blogItem?.msg_content_type == TEXT_TYPE ? (
+          <View style={[styles.textBlogContainer]}>
+            <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
+          </View>
+        ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
+          playingIndex == blogIndex ? (
+            <View style={{ borderRadius: pixelRatioLayoutSize(18), backgroundColor: 'red', overflow: 'hidden' }}>
+              <Video
+                paused={playingIndex !== blogIndex}
+                source={{
+                  uri: jsonContent.vid_p,
+                  // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
+                  // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
+                }}
+                muted={unMutedIndex != blogIndex}
+                resizeMode="cover"
+                style={styles.imageStyle}
+                // controls={true}
+                onProgress={e => {
+                  setProgress(Math.floor(e.currentTime));
+                }}
+              />
+            </View>
+          ) : (
+            <BlurImageLoader
+              defaultSource={jsonContent.img?.[0]?.thumb_url}
+              source={
+                jsonContent.img?.[0]?.url
+                  ? {
+                    uri: jsonContent.img?.[0]?.url,
+                    headers: { Authorization: 'someAuthToken' },
+                    priority: FastImage.priority.high,
+                    cache: FastImage.cacheControl.immutable,
+                  }
+                  : PNG.BlogPlaceHolder
+              }
+              style={styles.imageStyle}
+            />
+          )
+        ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
+          <View style={styles.audioContainer}>
+            <AudioPlayer
+              key={blogIndex}
+              item={{
+                id: blogItem?.msg_id,
+                url: blogItem?.msg_content,
+                title: blogItem?.msg_id,
+              }}
+              type="blog"
+              onStartTrack={startTrack}
+              onPauseTrack={pauseTrack}
+            />
+          </View>
+        ) : null}
+      </View>
 
       <View
         style={[
           styles.profileDetailsContainer,
           {
+            // marginTop: blogItem.msg_content_type == TEXT_TYPE ? pixelRatioLayoutSize(-8) : pixelRatioLayoutSize(9),
             paddingLeft:
               blogItem.msg_content_type == TEXT_TYPE ||
                 blogItem.msg_content_type == AUDIO_TYPE
@@ -727,6 +743,7 @@ const Blog = ({
         !!blogItem?.recent_comment &&
         !!blogItem?.recent_commenter && (
           <TouchableOpacity
+            activeOpacity={0.9}
             onPress={navigateToComments}
             style={styles.commentsContainer}>
             {!!blogItem?.recent_commenter_profile_pic ? (

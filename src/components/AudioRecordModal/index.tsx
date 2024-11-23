@@ -15,8 +15,8 @@ import React, {
 } from 'react';
 import Modal from 'react-native-modal';
 import styles from './styles';
-import {Pause, Play, Recording, Tick, Trash, Wave} from '../../assets';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import { Animation, Pause, Play, Recording, Tick, Trash, Wave } from '../../assets';
+import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 import AudioRecorderPlayer, {
   AVEncoderAudioQualityIOSType,
   AVEncodingOption,
@@ -25,10 +25,11 @@ import AudioRecorderPlayer, {
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
 import RNFetchBlob from 'rn-fetch-blob';
-import {getAudioFileName} from '../../../utils';
-import {LoginContext} from '../../../contexts';
-import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
-import {useTranslation} from 'react-i18next';
+import { getAudioFileName } from '../../../utils';
+import { LoginContext } from '../../../contexts';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { useTranslation } from 'react-i18next';
+import LottieView from 'lottie-react-native';
 
 type RecorderProps = {
   recordModalVisible: boolean;
@@ -44,11 +45,11 @@ const Index = ({
   setTime,
   mediaFormat,
 }: RecorderProps) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const audioRecorderPlayer = useRef(new AudioRecorderPlayer()).current; //new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
-  const {iv_user_id} = useContext(LoginContext);
+  const { iv_user_id } = useContext(LoginContext);
   const [recording, setRecording] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [recordTime, setRecordTime] = useState('00:00');
@@ -82,9 +83,8 @@ const Index = ({
 
     const path =
       Platform.OS === 'android'
-        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.${
-            !!mediaFormat ? mediaFormat : 'iv'
-          }`
+        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'
+        }`
         : `/voice${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'}`;
 
     const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
@@ -108,8 +108,8 @@ const Index = ({
     Alert.alert(
       t('audio_permission_alert_title'),
       t('audio_permission_alert_desc'),
-      [{text: t('ok')}],
-      {cancelable: false},
+      [{ text: t('ok') }],
+      { cancelable: false },
     );
   };
   const onStartRecord = React.useCallback(async () => {
@@ -181,12 +181,12 @@ const Index = ({
       backdropColor={'rgba(0,0,0,0.3)'}
       // backdropOpacity={0.8}
       avoidKeyboard={true}
-      style={{margin: 0, justifyContent: 'flex-end'}}
-      // onBackdropPress={onCloseModal}
-      // onBackButtonPress={onCloseModal}
+      style={{ margin: 0, justifyContent: 'flex-end' }}
+    // onBackdropPress={onCloseModal}
+    // onBackButtonPress={onCloseModal}
     >
       <View style={styles.modalContainer}>
-        <View style={{...styles.trashContainer}}>
+        <View style={{ ...styles.trashContainer }}>
           <TouchableOpacity
             onPress={async () => {
               const result = await audioRecorderPlayer.stopRecorder();
@@ -198,7 +198,7 @@ const Index = ({
               setRecordingPaused(false);
               onCloseModal();
             }}
-            style={{padding: 5}}>
+            style={{ padding: 5 }}>
             <Trash color={COLORS[900]} />
           </TouchableOpacity>
           <TouchableOpacity
@@ -218,8 +218,9 @@ const Index = ({
             <Tick color={COLORS[900]} />
           </TouchableOpacity>
         </View>
-        <View style={{...STYLES.alignCenterBoth, marginTop: -15}}>
+        <View style={{ ...STYLES.alignCenterBoth, marginTop: -15 }}>
           <Recording />
+          {/* <LottieView source={Animation.AudioListening} autoPlay loop style={{ height: 150, width: 100 }} /> */}
           <Text
             style={{
               ...styles.recordTimeTxt,
@@ -255,13 +256,13 @@ const Index = ({
             onPress={() => {
               recordingPaused || recording ? onStopRecord() : onStartRecord();
             }}
-            style={{...styles.stopBtn}}>
-            <Text style={{...styles.stopBtnTxt}}>
+            style={{ ...styles.stopBtn }}>
+            <Text style={{ ...styles.stopBtnTxt }}>
               {recordingPaused || recording
                 ? t('stop_recording')
                 : recordTime != '00:00'
-                ? t('record_again')
-                : t('start_recording')}
+                  ? t('record_again')
+                  : t('start_recording')}
             </Text>
           </TouchableOpacity>
         </View>

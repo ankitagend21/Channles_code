@@ -62,14 +62,15 @@ export {default as FBLogo} from '../assets/icons/drawer/ss_fb.svg';
 export {default as TwitterLogo} from '../assets/icons/drawer/ss_twitter.svg';
 export {default as PlayerPause} from '../assets/icons/comments/pause.svg';
 export {default as Alert} from '../assets/icons/alert.svg';
+export {default as Logout} from '../assets/icons/drawer/logout.svg';
 export {default as AddPlaceholder} from '../assets/img/add_placeholder.svg';
 export {default as IntroBg} from '../assets/img/intro_bg.svg';
 export {default as Gallery1} from '../assets/icons/blog/gallery_1.svg';
 export {default as Camera1} from '../assets/icons/blog/camera_1.svg';
 export {default as Microphone1} from '../assets/icons/blog/microphone_1.svg';
-export {default as LanguageSettings } from '../assets/icons/drawer/language.svg';
-export {default as CelebICon } from '../assets/icons/profile/celeb.svg';
-export {default as Filter } from '../assets/icons/filter.svg';
+export {default as LanguageSettings} from '../assets/icons/drawer/language.svg';
+export {default as CelebICon} from '../assets/icons/profile/celeb.svg';
+export {default as Filter} from '../assets/icons/filter.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),
@@ -87,4 +88,6 @@ export const PNG = {
 
 export const Animation = {
   AudioWave: require('../assets/animation/audio_wave.json'),
+  AnimatedLoader: require('../assets/animation/animated_loader.json'),
+  AudioListening: require('../assets/animation/aurio_recording.json'),
 };

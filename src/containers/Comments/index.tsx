@@ -21,7 +21,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 import {
   AppLoader,
   AudioPlayer,
@@ -43,9 +43,9 @@ import {
   Trash,
   Wave,
 } from '../../assets';
-import {useNavigation} from '@react-navigation/native';
-import {styles} from './styles';
-import {UserContext} from '../../../contexts/UserContext';
+import { useNavigation } from '@react-navigation/native';
+import { styles } from './styles';
+import { UserContext } from '../../../contexts/UserContext';
 import {
   COMMENT_TYPE,
   TEXT_TYPE,
@@ -67,15 +67,15 @@ import AudioRecorderPlayer, {
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
 import RNFetchBlob from 'rn-fetch-blob';
-import {BlogContext, LoginContext} from '../../../contexts';
+import { BlogContext, LoginContext } from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
-import TrackPlayer, {isPlaying} from 'react-native-track-player';
-import {useTranslation} from 'react-i18next';
+import TrackPlayer, { isPlaying } from 'react-native-track-player';
+import { useTranslation } from 'react-i18next';
 
-const Comments = ({route}) => {
-  const {fetchMediaConfigInfo} = useContext(LoginContext);
-  const {profileData, getProfileInfo} = useContext(UserContext);
-  const {fetchBlogActivities, createBlogActivities, updateBlog, updatedBlog} =
+const Comments = ({ route }) => {
+  const { fetchMediaConfigInfo } = useContext(LoginContext);
+  const { profileData, getProfileInfo } = useContext(UserContext);
+  const { fetchBlogActivities, createBlogActivities, updateBlog, updatedBlog } =
     useContext(BlogContext);
   const flatlistRef = useRef<FlatList>(null);
   const audioRecorderPlayer = new AudioRecorderPlayer();
@@ -84,8 +84,8 @@ const Comments = ({route}) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
-  const {t} = useTranslation();
-  const {blogIndex} = route.params;
+  const { t } = useTranslation();
+  const { blogIndex } = route.params;
 
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
 
@@ -97,10 +97,10 @@ const Comments = ({route}) => {
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState(1);
   const [replies, setReplies] = useState([
-    {message: 'hi'},
-    {message: 'hello'},
-    {message: 'congratulations'},
-    {message: 'welcome'},
+    { message: 'hi' },
+    { message: 'hello' },
+    { message: 'congratulations' },
+    { message: 'welcome' },
   ]);
   const [audioFile, setAudioFile] = useState('');
   const [reply, setReply] = useState('');
@@ -142,7 +142,7 @@ const Comments = ({route}) => {
   const fetchMediaConfigInfoCallback = res => {
     setReplyTextLength(res?.text?.text_content);
   };
-  const fetchMediaConfigInfoErrorCallback = error => {};
+  const fetchMediaConfigInfoErrorCallback = error => { };
   useEffect(() => {
     if (pageNo > 0) {
       fetchComments(pageNo);
@@ -173,12 +173,12 @@ const Comments = ({route}) => {
     res: any,
   ) => {
     res = res.map((item, index) => {
-      return {...item, isPlaying: index === 0 && pageNo === 1};
+      return { ...item, isPlaying: index === 0 && pageNo === 1 };
     });
     if (pageNo == 1) {
       console.log('COMMENTED_PER', JSON.stringify(res[0]));
       let recent_comment = res[0];
-      let item = {...blogItem};
+      let item = { ...blogItem };
       item.recent_comment = recent_comment.comments;
       item.recent_commenter = recent_comment.blogger_display_name;
       item.recent_comment_date = recent_comment.activity_age;
@@ -237,7 +237,7 @@ const Comments = ({route}) => {
     setReply('');
     setAudioFile('');
     // fetchComments(1);
-    let item = {...blogItem};
+    let item = { ...blogItem };
     item.comment_cnt = item.comment_cnt + 1;
 
     updateBlog(item);
@@ -249,11 +249,13 @@ const Comments = ({route}) => {
   const errorCallback = error => {
     setIsCreatingComment(false);
   };
-  const renderReplyItem = ({item}) => {
+  const renderReplyItem = ({ item }) => {
     return (
       <TouchableOpacity
         onPress={() => {
-          setReply(item.message);
+          setReply(t(item.message));
+          // setReply((prev) => prev +t(item.message)); // Append clicked text
+
         }}
         style={styles.replyMessageStyleContainer}>
         <Text style={styles.replyMessageStyle}>{t(item.message)}</Text>
@@ -269,7 +271,7 @@ const Comments = ({route}) => {
     return (
       <View style={[styles.emptyViewcontainer]}>
         <Text style={styles.emptyViewTitle}>{t('no_comments_yet')}</Text>
-        <Text style={{...styles.emptyViewDesc}}>
+        <Text style={{ ...styles.emptyViewDesc }}>
           {t('comments_placeholder_desc')}
         </Text>
       </View>
@@ -283,21 +285,21 @@ const Comments = ({route}) => {
   const setPlaying = (playingIndex: number) => {
     let updatedComments = comments.map((item, index) => {
       if (playingIndex === 0) {
-        return {...item, isPlaying: false};
+        return { ...item, isPlaying: false };
       } else {
-        return {...item, isPlaying: index === playingIndex};
+        return { ...item, isPlaying: index === playingIndex };
       }
     });
 
     setCommets(updatedComments);
 
     if (playingIndex !== 0) {
-      let bItem = {...blogItem, isPlaying: false};
+      let bItem = { ...blogItem, isPlaying: false };
       updateBlog(bItem);
     }
 
     setCommets(updatedComments);
-    audioFile && setAudioFile({...audioFile, isPlaying: false});
+    audioFile && setAudioFile({ ...audioFile, isPlaying: false });
   };
   const renderComments = ({
     item,
@@ -319,7 +321,7 @@ const Comments = ({route}) => {
     let c = [...comments];
     c.map((item, index) => (item.isPlaying = false));
     setCommets(c);
-    setAudioFile({...audioFile, isPlaying: true});
+    setAudioFile({ ...audioFile, isPlaying: true });
 
     await TrackPlayer.reset();
     try {
@@ -390,6 +392,7 @@ const Comments = ({route}) => {
         LeftIcon={ArrowBack}
       />
       <FlatList
+        showsVerticalScrollIndicator={false}
         overScrollMode="never"
         ref={flatlistRef}
         data={comments}
@@ -399,7 +402,7 @@ const Comments = ({route}) => {
         ListHeaderComponent={blogItem && headerComponent}
         ListFooterComponent={
           commentsLoader && (
-            <AppLoader containerStyle={{marginTop: pixelRatioLayoutSize(50)}} />
+            <AppLoader containerStyle={{ marginTop: pixelRatioLayoutSize(50) }} />
           )
         }
         onEndReached={
@@ -435,7 +438,7 @@ const Comments = ({route}) => {
           {profileData?.profile_pic_uri ? (
             <TouchableOpacity onPress={() => navigateToCelebProfile(null)}>
               <Image
-                source={{uri: profileData?.profile_pic_uri}}
+                source={{ uri: profileData?.profile_pic_uri }}
                 resizeMode="cover"
                 style={styles.replyProfileImageStyle}
               />
@@ -500,7 +503,7 @@ const Comments = ({route}) => {
             onPress={() => createComment()}
             style={[
               styles.sendButtonCotnainer,
-              {opacity: isCreatingComment || (!reply && !audioFile) ? 0.4 : 1},
+              { opacity: isCreatingComment || (!reply && !audioFile) ? 0.4 : 1 },
             ]}>
             <Send />
           </TouchableOpacity>

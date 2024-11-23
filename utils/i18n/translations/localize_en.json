@@ -16,6 +16,7 @@
   "less": "Less",
   "more": "More",
   "post": "Post",
+  "record_again": "Record Again",
   "no_connection": "No Connection",
   "no_connection_desc": "No internet connection. Check your internet connection or try again",
   "try_again": "Try Again",
@@ -137,5 +138,8 @@
   "filter": "Filter",
   "select": "Select",
   "follow": "Follow",
-  "pending": "Pending"
+  "pending": "Pending",
+  "subscribe_error_message": "An error occured while subscribing",
+  "exit_App": "Exit App",
+  "exit_app_message":"Are you sure you want to exit ?"
 }
