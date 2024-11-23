@@ -8,7 +8,7 @@ import {
   Linking,
   TouchableOpacity,
 } from 'react-native';
-import React, {useRef, useState} from 'react';
+import React, { useRef, useState } from 'react';
 import styles from './styles';
 import {
   Account,
@@ -18,6 +18,7 @@ import {
   Close,
   Gear,
   LanguageSettings,
+  Logout,
   Patents,
   PNG,
   Privacy,
@@ -26,23 +27,23 @@ import {
   Terms,
 } from '../../assets';
 import Modal from 'react-native-modal';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
-import {useNavigation} from '@react-navigation/native';
+import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
+import { useNavigation } from '@react-navigation/native';
 import {
   TERMS_AND_CONDITONS_URL,
   PRIVACY_POLICY_URL,
   PATENTS_URL,
 } from '../../../utils/constants.json';
-import {SlideInLeft} from 'react-native-reanimated';
-import {useTranslation} from 'react-i18next';
+import { SlideInLeft } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 
 type MenuDrawerProps = {
   toggleDrawer?: () => void;
   isDrawerOpen: boolean;
   signOut?: () => void;
 };
-const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
-  const {t} = useTranslation();
+const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) => {
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const [drawerItems, setDrawerItems] = useState([
     {
@@ -99,15 +100,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
             navigation.navigate('LanguageSettings');
           },
         },
-        {
-          id: 3,
-          name: t('sign_out'),
-          icon: SignOut,
-          onPress: () => {
-            toggleDrawer?.();
-            signOut?.();
-          },
-        },
+
       ],
     },
     {
@@ -128,6 +121,15 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
         Linking.openURL(PATENTS_URL);
       },
     },
+    {
+      id: 4,
+      name: t('sign_out'),
+      icon: Logout,
+      onPress: () => {
+        toggleDrawer?.();
+        signOut?.();
+      },
+    },
   ]);
   const setSettingsExpanded = () => {
     let array = [...drawerItems];
@@ -141,16 +143,20 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
     return (
       <FlatList
         data={drawerItems}
-        renderItem={({item, index}) => {
+        renderItem={({ item, index }) => {
           let Icon = item.icon;
           return (
             <>
-              <TouchableOpacity style={{zIndex: 1}} onPress={item?.onPress}>
+              <TouchableOpacity style={{ zIndex: 1 }} onPress={item?.onPress}>
                 <View style={styles.itemContainer}>
-                  <Icon style={styles.itemIconStyle} />
+                  <Icon style={[styles.itemIconStyle, {
+                    marginStart: index == 4 ? pixelRatioLayoutSize(4) : 0,
+                    marginEnd: index == 4 ? pixelRatioLayoutSize(10) : pixelRatioLayoutSize(12),
+
+                  }]} height={index == 4 ? 19 : 17} />
                   <Text style={styles.itemNameStyle}>{item.name}</Text>
                   {item.subItems?.length > 0 && (
-                    <View style={{alignSelf: 'flex-end'}}>
+                    <View style={{ alignSelf: 'flex-end' }}>
                       <ArrowDown
                         height={pixelRatioLayoutSize(24)}
                         width={pixelRatioLayoutSize(24)}
@@ -170,7 +176,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
               {item.isExpanded && (
                 <FlatList
                   data={item.subItems}
-                  renderItem={({item, index}) => {
+                  renderItem={({ item, index }) => {
                     let Icon = item.icon;
                     return (
                       <TouchableOpacity onPress={item.onPress}>
@@ -220,7 +226,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
       backdropOpacity={0.2}
       onBackButtonPress={toggleDrawer}
       onBackdropPress={toggleDrawer}
-      style={{margin: 0}}>
+      style={{ margin: 0 }}>
       <View style={[styles.container]}>
         <View style={[styles.headerContainer]}>
           <View style={[styles.headerContainer1]}>

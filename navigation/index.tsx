@@ -38,7 +38,7 @@ import {styles} from './styles';
 import NetInfo from '@react-native-community/netinfo';
 import {NoNetwork} from '../src/components';
 import {NetworkContext, UserContext} from '../contexts';
-import FastImage from 'react-native-fast-image';
+import FastImage from "@d11/react-native-fast-image";
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();

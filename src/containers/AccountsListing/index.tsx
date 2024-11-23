@@ -9,10 +9,11 @@ import {
   BackHandler,
   TouchableOpacity,
 } from 'react-native';
-import React, {useContext, useEffect, useState} from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import styles from './styles';
 import {
   AppLoader,
+  AppMessageModal,
   Header,
   SecondaryFilledButton,
   SecondaryOutlinedButton,
@@ -23,18 +24,18 @@ import {
   PNG,
   ProfilePlaceholder,
 } from '../../assets';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
-import {useNavigation} from '@react-navigation/native';
+import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
+import { useNavigation } from '@react-navigation/native';
 import {
   LIKE_TYPE,
   PENDING,
   UNFOLLOW,
   FOLLOW,
 } from '../../../utils/constants.json';
-import {LoginContext, UserContext} from '../../../contexts';
-import {useTranslation} from 'react-i18next';
+import { LoginContext, UserContext } from '../../../contexts';
+import { useTranslation } from 'react-i18next';
 
-const Accounts = ({route}) => {
+const Accounts = ({ route }) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const {
@@ -44,10 +45,13 @@ const Accounts = ({route}) => {
     fetchFollowingList,
     getProfileInfo,
   } = useContext(UserContext);
-  const {t} = useTranslation();
-  const {iv_user_id} = useContext(LoginContext);
-  const {title, bloggerId, bloggerName} = route?.params;
-  const [accountsLoader, setAccountsLoader] = useState(true);
+  const { t } = useTranslation();
+  const { iv_user_id } = useContext(LoginContext);
+  const { title, bloggerId, bloggerName } = route?.params;
+  const [accountsLoader, setAccountsLoader] = useState(true); const [appModalData, setAppModalData] = useState({
+    message: "",
+    isVisible: false
+  });
   const [followLoading, setFollowLoading] = useState(false);
   const [selectedBlogger, setSelectedBlogger] = useState(null);
   const [pageNo, setPageNo] = useState(0);
@@ -106,17 +110,17 @@ const Accounts = ({route}) => {
     setAccountsLoader(true);
     title?.toLowerCase() == t('followers').toLowerCase()
       ? fetchFollowerList?.({
-          page: page,
-          blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-          callback: fetchAccountsCallback,
-          errorCallback: fetchAccountsErrorCallback,
-        })
+        page: page,
+        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+        callback: fetchAccountsCallback,
+        errorCallback: fetchAccountsErrorCallback,
+      })
       : fetchFollowingList?.({
-          page: page,
-          blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-          callback: fetchAccountsCallback,
-          errorCallback: fetchAccountsErrorCallback,
-        });
+        page: page,
+        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+        callback: fetchAccountsCallback,
+        errorCallback: fetchAccountsErrorCallback,
+      });
   };
 
   const EmptyView = () => {
@@ -129,8 +133,8 @@ const Accounts = ({route}) => {
               ? t('followers_placeholder_1')
               : `${bloggerName} ${t('followers_placeholder_2')}`
             : bloggerId == iv_user_id
-            ? t('following_placeholder_1')
-            : `${t('when')} ${bloggerName} ${t('following_placeholder_2')}`}
+              ? t('following_placeholder_1')
+              : `${t('when')} ${bloggerName} ${t('following_placeholder_2')}`}
         </Text>
       </View>
     );
@@ -147,6 +151,10 @@ const Accounts = ({route}) => {
   };
   const errorCallback = () => {
     setFollowLoading(false);
+    setAppModalData({
+      isVisible: true,
+      message: t("subscribe_error_message")
+    })
   };
   const navigateToCelebProfile = (blogger_id: any) => {
     navigation.push('CelebProfile', {
@@ -154,84 +162,92 @@ const Accounts = ({route}) => {
       blogger_id: blogger_id,
     });
   };
-  const renderAccountItem = ({item, index}) => {
+  const renderAccountItem = ({ item, index }) => {
     return (
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={() => {
           navigateToCelebProfile(item.blogger_id);
         }}
-        style={styles.profileDetailsContainer}>
-        {item.profile_picture_thumbnail_URI ? (
-          <Image
-            source={{uri: item.profile_picture_thumbnail_URI}}
-            resizeMode="cover"
-            defaultSource={PNG.ProfilePlaceholder}
-            style={styles.likeProfileImageStyle}
-          />
-        ) : (
-          <View
-            style={[
-              styles.likeProfileImageStyle,
-              styles.profileImagePlaceholder,
-            ]}>
-            <ProfilePlaceholder
-              height={pixelRatioLayoutSize(41)}
-              width={pixelRatioLayoutSize(41)}
+        style={[styles.profileDetailsContainer, {
+          marginBottom: index == accounts?.length - 1 ? pixelRatioLayoutSize(20)
+            : pixelRatioLayoutSize(15)
+
+        }]}>
+        {
+          item.profile_picture_thumbnail_URI ? (
+            <Image
+              source={{ uri: item.profile_picture_thumbnail_URI }}
+              resizeMode="cover"
+              defaultSource={PNG.ProfilePlaceholder}
+              style={styles.likeProfileImageStyle}
             />
-          </View>
-        )}
-        <View style={styles.profileNameContainer}>
+          ) : (
+            <View
+              style={[
+                styles.likeProfileImageStyle,
+                styles.profileImagePlaceholder,
+              ]}>
+              <ProfilePlaceholder
+                height={pixelRatioLayoutSize(41)}
+                width={pixelRatioLayoutSize(41)}
+              />
+            </View>
+          )
+        }
+        < View style={styles.profileNameContainer} >
           <View style={[STYLES.flexRow]}>
             <Text style={[styles.name]}>{item.display_name}</Text>
           </View>
-        </View>
-        {item.follow_status == FOLLOW ? (
-          <SecondaryFilledButton
-            isLoading={selectedBlogger == item.blogger_id && followLoading}
-            onPress={() => {
-              setSelectedBlogger(item.blogger_id);
-              setFollowLoading(true);
-              followOrUnFollowBlogger({
-                type: FOLLOW,
-                blogger_id: item.blogger_id,
-                callback: successCallback,
-                errorCallback: errorCallback,
-              });
-            }}
-            buttonContainerStyle={styles.followButtonStyle}
-            title={
-              !item.category_desc || item.category_desc == 'General'
-                ? t('follow')
-                : t('subscribe')
-            }
-          />
-        ) : (
-          <SecondaryOutlinedButton
-            isLoading={selectedBlogger == item.blogger_id && followLoading}
-            disabled={item.follow_status == PENDING}
-            onPress={() => {
-              setFollowLoading(true);
-              setSelectedBlogger(item.blogger_id);
-              followOrUnFollowBlogger({
-                type: item.follow_status == PENDING ? PENDING : UNFOLLOW,
-                blogger_id: item.blogger_id,
-                callback: successCallback,
-                errorCallback: errorCallback,
-              });
-            }}
-            buttonContainerStyle={styles.followButtonStyle}
-            title={
-              item.follow_status == PENDING
-                ? t('pending')
-                : !item.category_desc || item.category_desc == 'General'
-                ? t('following')
-                : t('unsubscribe')
-            }
-          />
-        )}
+        </View >
+        {
+          item.follow_status == FOLLOW ? (
+            <SecondaryFilledButton
+              isLoading={selectedBlogger == item.blogger_id && followLoading}
+              onPress={() => {
+                setSelectedBlogger(item.blogger_id);
+                setFollowLoading(true);
+                followOrUnFollowBlogger({
+                  type: FOLLOW,
+                  blogger_id: item.blogger_id,
+                  callback: successCallback,
+                  errorCallback: errorCallback,
+                });
+              }}
+              buttonContainerStyle={styles.followButtonStyle}
+              title={
+                !item.category_desc || item.category_desc == 'General'
+                  ? t('follow')
+                  : t('subscribe')
+              }
+            />
+          ) : (
+            <SecondaryOutlinedButton
+              isLoading={selectedBlogger == item.blogger_id && followLoading}
+              disabled={item.follow_status == PENDING}
+              onPress={() => {
+                setFollowLoading(true);
+                setSelectedBlogger(item.blogger_id);
+                followOrUnFollowBlogger({
+                  type: item.follow_status == PENDING ? PENDING : UNFOLLOW,
+                  blogger_id: item.blogger_id,
+                  callback: successCallback,
+                  errorCallback: errorCallback,
+                });
+              }}
+              buttonContainerStyle={styles.followButtonStyle}
+              title={
+                item.follow_status == PENDING
+                  ? t('pending')
+                  : !item.category_desc || item.category_desc == 'General'
+                    ? t('following')
+                    : t('unsubscribe')
+              }
+            />
+          )
+        }
         {console.log(item.category_desc)}
-      </TouchableOpacity>
+      </TouchableOpacity >
     );
   };
   const keyExtractor = item => item?.id;
@@ -251,6 +267,7 @@ const Accounts = ({route}) => {
         onEndReached={
           isNoMoreRecord != null && (!isNoMoreRecord ? handleLoadMore : null)
         }
+        showsVerticalScrollIndicator={false}
         onEndReachedThreshold={0.001}
         refreshing={refreshing}
         onRefresh={handleRefresh}
@@ -260,6 +277,13 @@ const Accounts = ({route}) => {
         ListEmptyComponent={!accountsLoader && <EmptyView />}
         renderItem={renderAccountItem}
       />
+      {!!appModalData.isVisible && (
+        <AppMessageModal
+          message={appModalData?.message}
+          isModalVisible={appModalData.isVisible}
+          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
+        />
+      )}
     </View>
   );
 };

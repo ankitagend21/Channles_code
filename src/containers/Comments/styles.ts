@@ -55,10 +55,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(15),
     borderWidth: 0.0001,
     shadowColor: COLORS.Black,
-    elevation: 40,
+    elevation: 30,
     shadowOffset: {
       width: 0,
-      height: 4,
+      height: 2,
     },
     shadowOpacity: 0.18,
     shadowRadius: 40,
@@ -164,7 +164,7 @@ export const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(55),
     width: pixelRatioLayoutSize(50),
     alignSelf: 'flex-end',
-    elevation: 2,
+    // elevation: 2,
   },
   inputContainer: {
     ...STYLES.flexRow,

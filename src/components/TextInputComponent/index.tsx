@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   Image,
   Text,
@@ -8,7 +8,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import styles from './styles';
-import {ArrowDown, Eye} from '../../assets';
+import { ArrowDown, Eye } from '../../assets';
 import {
   COLORS,
   FONTS,
@@ -22,7 +22,7 @@ import {
   CountryPicker,
   CountryList,
 } from 'react-native-country-codes-picker';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
@@ -59,7 +59,7 @@ const index: React.FC<indexProps> = ({
   ...props
 }) => {
   const [show, setShow] = useState(false);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <View style={[inputFieldContainerStyle]}>
       {!!title && (
@@ -73,18 +73,19 @@ const index: React.FC<indexProps> = ({
             <TextInput
               editable={false}
               value={`+${countryCode}`}
-              onChangeText={value => {}}
+              onChangeText={value => { }}
               style={[
                 styles.countryCode,
-                !!value
-                  ? {
-                      ...FONTS.Poppins_600_16,
-                      color: COLORS[900],
-                    }
-                  : {
-                      ...FONTS.Poppins_500_14,
-                      color: COLORS[400],
-                    },
+                // !!value
+                // ? 
+                {
+                  ...FONTS.Poppins_600_16,
+                  color: COLORS[900],
+                }
+                // : {
+                //     ...FONTS.Poppins_500_14,
+                //     color: COLORS[400],
+                //   },
               ]}
             />
             {/* <ArrowDown style={styles.iconStyle} /> */}
@@ -93,19 +94,19 @@ const index: React.FC<indexProps> = ({
             <TextInput
               value={value}
               maxLength={10}
-              keyboardType="number-pad"
+              keyboardType="phone-pad"
               onChangeText={onChangeText}
               style={[
                 styles.input,
                 !!value
                   ? {
-                      ...FONTS.Poppins_600_16,
-                      color: COLORS[900],
-                    }
+                    ...FONTS.Poppins_600_16,
+                    color: COLORS[900],
+                  }
                   : {
-                      ...FONTS.Poppins_500_14,
-                      color: COLORS[400],
-                    },
+                    ...FONTS.Poppins_500_14,
+                    color: COLORS[400],
+                  },
               ]}
               returnKeyType="go"
               placeholder={t('phone_number')}
@@ -116,7 +117,7 @@ const index: React.FC<indexProps> = ({
           </View>
         </View>
       ) : !!isValidationCode ? (
-        <View style={{marginTop: -40}}>
+        <View style={{ marginTop: -40 }}>
           <OTPTextInput
             ref={ref}
             defaultValue={value}
@@ -126,8 +127,8 @@ const index: React.FC<indexProps> = ({
             containerStyle={styles.otpContainerStyle}
             textInputStyle={styles.otpTextStyle}
             handleTextChange={onChangeText}
-            keyboardType="number-pad"
-            // {...props}
+            keyboardType="numeric"
+          // {...props}
           />
         </View>
       ) : (
@@ -180,24 +181,24 @@ const index: React.FC<indexProps> = ({
           // Styles for modal backdrop [View]
           backdrop: {},
           // Styles for bottom input line [View]
-          line: {height: 0},
+          line: { height: 0 },
           // Styles for list of countries [FlatList]
           itemsList: {},
           // Styles for input [TextInput]
-          textInput: {...styles.input, marginHorizontal: 0},
+          textInput: { ...styles.input, marginHorizontal: 0 },
           // Styles for country button [TouchableOpacity]
           countryButtonStyles: {
             height: pixelRatioFontSize(50),
             backgroundColor: undefined,
           },
           // Styles for search message [Text]
-          searchMessageText: {color: COLORS.KPrimary},
+          searchMessageText: { color: COLORS.KPrimary },
           // Styles for search message container [View]
           countryMessageContainer: {},
           // Flag styles [Text]
           flag: {},
           // Dial code styles [Text]
-          dialCode: {color: COLORS.Black},
+          dialCode: { color: COLORS.Black },
           // Country name styles [Text]
           countryName: {
             color: COLORS.Black,

@@ -17,6 +17,7 @@
   "less": "Moins",
   "more": "Plus",
   "post": "Publier",
+  "record_again": "Enregistrez à nouveau",
   "no_connection": "Pas de connexion",
   "no_connection_desc": "Pas de connexion internet. Vérifiez votre connexion Internet ou réessayez",
   "try_again": "Réessayez",
@@ -135,5 +136,8 @@
   "filter": "Filtre",
   "select": "Choisir",
   "follow": "Suivre",
-  "pending": "En instance"
+  "pending": "En instance",
+  "subscribe_error_message": "Une erreur s’est produite lors de l’abonnement",
+  "exit_App": "Quitter l’application",
+  "exit_app_message": "Êtes-vous sûr de vouloir quitter ?"
 }

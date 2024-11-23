@@ -23,6 +23,7 @@ import {
   NativeModules,
   Linking,
   Alert,
+  BackHandler,
 } from 'react-native';
 import {
   getHash,
@@ -47,14 +48,15 @@ import {
   TextInputComponent,
   AppErrorMessage,
 } from '../../components';
-import { PNG } from '../../assets';
-import { phoneValadation } from '../../../utils/validation';
+import { Animation, PNG } from '../../assets';
+import { phoneInputValidation, phoneValadation } from '../../../utils/validation';
 import { useNavigation } from '@react-navigation/native';
 import { LoginContext } from '../../../contexts';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import OTPTextView from 'react-native-otp-textinput';
 import { useTranslation } from 'react-i18next';
 import SimCardsManager from 'react-native-sim-cards-manager';
+import LottieView from 'lottie-react-native';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
@@ -105,27 +107,30 @@ function Login(): React.JSX.Element {
   const [isListening, setListening] = useState(false);
   useEffect(() => {
     if (!!otp) {
-      setCode(otp.toString());
-      otpRef.current?.setValue(otp, true);
-      setListening(false);
+      if (isListening) {
+        setCode(otp.toString());
+        otpRef.current?.setValue(otp, true);
+        setListening(false);
+      }
     }
     console.log(otp);
   }, [otp]);
   useEffect(() => {
     if (code?.length == 4) {
       setIsloading(true);
+      setListening(false);
       verifyOTP();
     }
   }, [code]);
 
   useEffect(() => {
-    if (isOTPSent) {
+    if (isOTPSent || isResentOTPSent) {
       const startTime = new Date();
-      const timerEndTime = new Date(startTime.getTime() + 59000);
+      const timerEndTime = new Date(startTime.getTime() + 60000);
       setEndTime(timerEndTime);
       setIsResendEnabled(false);
     }
-  }, [isOTPSent]);
+  }, [isOTPSent, isResentOTPSent]);
   useEffect(() => {
     if (endTime) {
       const timerId = setInterval(() => {
@@ -219,6 +224,31 @@ function Login(): React.JSX.Element {
     }
   };
   useEffect(() => {
+    const handleBackPress = async () => {
+      if (isOTPSent || isResentOTPSent) {
+        await reset(); // Ensure reset logic works correctly.
+      } else {
+        Alert.alert(
+          t('exit_App'),//'Exit App',
+          t("exit_app_message"),// 'Are you sure you want to exit?',
+          [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Exit', onPress: () => BackHandler.exitApp() },
+          ],
+          { cancelable: false }
+        );
+      }
+      return true;
+    };
+
+    BackHandler.addEventListener('hardwareBackPress', handleBackPress);
+
+    return () => {
+      BackHandler.removeEventListener('hardwareBackPress', handleBackPress);
+    };
+  }, [isOTPSent, isResentOTPSent]);
+
+  useEffect(() => {
     requestPhonePermission();
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
@@ -249,6 +279,13 @@ function Login(): React.JSX.Element {
       //   }
       // });
     }
+
+    setTimeout(() => {
+      // setIsOTPSent(true)
+    }, (300));
+    // BackHandler.addEventListener('hardwareBackPress', handleBackPress);
+
+
     return () => {
       keyboardDidShowListener.remove();
       keyboardDidHideListener.remove();
@@ -435,7 +472,7 @@ function Login(): React.JSX.Element {
           : res,
     });
   };
-  const reset = () => {
+  const reset = async () => {
     setIsOTPSent(false);
     setIsResentOTPSent(false);
     setIsOTPError(false);
@@ -444,7 +481,7 @@ function Login(): React.JSX.Element {
   };
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
-    : !phone || phone?.length < 4;
+    : !phone || phone?.length < 7;
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
@@ -503,12 +540,17 @@ function Login(): React.JSX.Element {
           ) : (
             <Text style={styles.signInDesc}></Text>
           )}
+
           <View style={styles.inputFieldsContainer}>
             {!!isOTPSent ? (
-              !isListening && (
+              // !!isListening &&
+              (
                 <TextInputComponent
                   value={code}
-                  onChangeText={setCode}
+                  onChangeText={(value) => {
+                    if (phoneInputValidation(value))
+                      setCode(value)
+                  }}
                   isValidationCode
                   isOTPError={isOTPError}
                   title=""
@@ -523,7 +565,10 @@ function Login(): React.JSX.Element {
                 isMobile
                 onSubmitEditing={checkValidation}
                 value={phone}
-                onChangeText={setPhone}
+                onChangeText={(value) => {
+                  if (phoneInputValidation(value))
+                    setPhone(value)
+                }}
                 maxLength={10}
                 onChangeCountryCode={setCC}
                 title=""
@@ -532,6 +577,7 @@ function Login(): React.JSX.Element {
               />
             )}
           </View>
+
           {!!isOTPSent && (
             <View style={styles.timerContainer}>
               <Text style={styles.timer}>{`00:${timeLeft < 10 ? '0' : ''

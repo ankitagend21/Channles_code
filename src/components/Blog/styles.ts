@@ -127,10 +127,8 @@ const styles = StyleSheet.create({
   },
   imageStyle: {
     height: SIZES.width - pixelRatioLayoutSize(12),
-    // width: '100%',
-    overflow: 'hidden',
-    borderRadius: pixelRatioLayoutSize(18),
-    marginHorizontal: pixelRatioLayoutSize(6),
+    // overflow: 'hidden',
+    // borderRadius: pixelRatioLayoutSize(18),
   },
   textBlogContainer: {
     minHeight: pixelRatioLayoutSize(110),

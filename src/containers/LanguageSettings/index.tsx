@@ -5,18 +5,18 @@ import {
   StatusBar,
   BackHandler,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {ArrowBack, Tick} from '../../assets';
-import {AppMessageModal, Header} from '../../components';
-import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
-import {styles} from './styles';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState } from 'react';
+import { ArrowBack, Tick } from '../../assets';
+import { AppMessageModal, Header } from '../../components';
+import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
+import { styles } from './styles';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {getLocales} from 'react-native-localize';
+import { getLocales } from 'react-native-localize';
 
 const LanguageSettings = () => {
-  const {t, i18n} = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigation = useNavigation();
   const [messageData, setMessageData] = useState({
     isVisible: false,
@@ -25,13 +25,13 @@ const LanguageSettings = () => {
   const [languages, setLanguages] = useState([
     {
       id: 1,
-      name: 'english',
+      name: 'English',
       languageTag: 'en',
       isEnabled: false,
     },
     {
       id: 2,
-      name: 'french',
+      name: 'French',
       languageTag: 'fr',
       isEnabled: false,
     },
@@ -62,7 +62,7 @@ const LanguageSettings = () => {
       const deviceLanguage = getLocales()[0];
       const language =
         deviceLanguage.languageTag.includes('en') ||
-        deviceLanguage.languageTag.includes('fr')
+          deviceLanguage.languageTag.includes('fr')
           ? deviceLanguage.languageTag
           : 'en';
       setLangArray(language);
@@ -98,7 +98,7 @@ const LanguageSettings = () => {
                 changeLanguage(index);
               }}
               style={styles.langaugeItemContainer}>
-              <Text style={[styles.name]}>{t(item.name)}</Text>
+              <Text style={[styles.name]}>{item.name}</Text>
               {item.isEnabled && (
                 <Tick
                   color={COLORS[900]}
