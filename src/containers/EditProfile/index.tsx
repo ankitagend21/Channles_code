@@ -46,6 +46,7 @@ const EditProfile = ({route}) => {
   const [username, setUsername] = useState('');
   const [about, setAbout] = useState('');
   const [profileImgUrl, setProfileImgUrl] = useState('');
+  const [imageUploading, setImageUploading] = useState(false);
   const [profileImageData, setProfileImageData] = useState({});
   const [isMediaPickerVisible, setMediaPicker] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -90,6 +91,8 @@ const EditProfile = ({route}) => {
   };
 
   const onClickGallery = () => {
+    // alert("l")
+
     launchImageLibrary({
       mediaType: 'photo',
       quality: 0.9,
@@ -132,15 +135,19 @@ const EditProfile = ({route}) => {
         console.log('data-->', data);
         setProfileImgUrl(fileUri);
         setProfileImageData(data);
+        setImageUploading(true);
         uploadProfilePic(data);
       }
     } catch (error) {}
   };
 
   const getProfileImgCallback = (cbRes: any) => {
+    setImageUploading(false);
     if (cbRes !== undefined) {
       console.log('cbRes-->', cbRes);
       setProfileImgUrl(cbRes?.profile_pic_uri);
+      route.params.handleRefresh?.();
+      route.params.handleRefreshBlogs?.();
     }
   };
 
@@ -154,19 +161,31 @@ const EditProfile = ({route}) => {
     return (
       <View style={styles.profileCotaniner1}>
         <View>
-          {!!profileImgUrl && profileImgUrl !== '' ? (
-            <Image
-              source={{uri: profileImgUrl}}
-              style={styles.profileImage1}
-              resizeMode="cover"
-            />
-          ) : (
-            <Image
-              source={PNG.BlogPlaceHolder}
-              style={styles.profileImage1}
-              resizeMode="cover"
-            />
-          )}
+          <View>
+            {!!profileImgUrl && profileImgUrl !== '' ? (
+              <Image
+                source={{uri: profileImgUrl}}
+                style={styles.profileImage1}
+                resizeMode="cover"
+              />
+            ) : (
+              <Image
+                source={PNG.BlogPlaceHolder}
+                style={styles.profileImage1}
+                resizeMode="cover"
+              />
+            )}
+            {imageUploading && (
+              <AppLoader
+                containerStyle={{
+                  position: 'absolute',
+                  alignSelf: 'center',
+                  top: '35%',
+                }}
+              />
+            )}
+          </View>
+
           <TouchableOpacity
             onPress={openMediaPicker}
             style={styles.editContainer}>
@@ -207,7 +226,10 @@ const EditProfile = ({route}) => {
           <TextInput
             placeholder={t('about')}
             multiline={true}
-            onChangeText={abt => setAbout(abt)}
+            onChangeText={abt => {
+              abt?.length <= 255 && setAbout(abt);
+            }}
+            maxLength={255}
             textAlignVertical="top"
             defaultValue={about}
             style={{...styles.inputStyle, height: 140}}

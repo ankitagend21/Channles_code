@@ -35,7 +35,9 @@ const Index = ({
             style={styles.button}
             onPress={() => {
               onCloseModal();
-              openCamera?.();
+              setTimeout(() => {
+                openCamera?.();
+              }, 500);
             }}>
             <Camera2
               height={pixelRatioLayoutSize(29)}
@@ -45,7 +47,9 @@ const Index = ({
           <TouchableOpacity
             onPress={() => {
               onCloseModal();
-              openGallery?.();
+              setTimeout(() => {
+                openGallery?.();
+              }, 500);
             }}
             style={styles.button}>
             <Gallery

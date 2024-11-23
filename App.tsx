@@ -21,7 +21,9 @@ const App: React.FC = () => {
   }, []);
 
   const setupAudioPlayer = async () => {
-    await TrackPlayer.setupPlayer();
+    await TrackPlayer.setupPlayer({
+      waitForBuffer: true,
+    });
     await TrackPlayer.reset();
   };
   return (

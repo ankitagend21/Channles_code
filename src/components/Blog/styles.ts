@@ -24,9 +24,9 @@ const styles = StyleSheet.create({
     elevation: 4,
     shadowOffset: {
       width: 0,
-      height: 4,
+      height: 2,
     },
-    shadowOpacity: 0.5,
+    shadowOpacity: 0.3,
     shadowRadius: 40,
   },
   repostedLabel: {
@@ -127,6 +127,13 @@ const styles = StyleSheet.create({
   },
   imageStyle: {
     height: SIZES.width - pixelRatioLayoutSize(12),
+    // overflow: 'hidden',
+    // borderRadius: pixelRatioLayoutSize(18),
+  },
+  imagePlaceholderStyle: {
+    width: '100%',
+    height: '100%',
+    // opacity:0.6
     // overflow: 'hidden',
     // borderRadius: pixelRatioLayoutSize(18),
   },
