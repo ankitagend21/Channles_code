@@ -425,7 +425,7 @@ const Blog = ({
           </View>
         ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
           playingIndex == blogIndex ? (
-            <View style={{ borderRadius: pixelRatioLayoutSize(18), backgroundColor: 'red', overflow: 'hidden' }}>
+            <View style={{ borderRadius: pixelRatioLayoutSize(18), overflow: 'hidden' }}>
               <Video
                 paused={playingIndex !== blogIndex}
                 source={{
