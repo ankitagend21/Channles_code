@@ -47,6 +47,9 @@ import {
   PNG,
   ProfilePlaceholder,
   Search,
+  Search1,
+  PlusSquare,
+  NoResult,
 } from '../../assets';
 import { useNavigation } from '@react-navigation/native';
 import { SearchContext, UserContext } from '../../../contexts';
@@ -285,7 +288,10 @@ function SearchScreen(): React.JSX.Element {
             />
           </View>
         )}
-        <Text style={[styles.name]}>{item?.display_name}</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.name]}>{item?.display_name}</Text>
+          <Text style={[styles.followersCount]}>{item?.followers_cnt ?? 0} Followers</Text>
+        </View>
         {item.follow_status == FOLLOW ? (
           <SecondaryFilledButton
             isLoading={item.blogger_id == selectedUser && followLoader}
@@ -359,13 +365,12 @@ function SearchScreen(): React.JSX.Element {
   };
   const FollowList = () => {
     return (
-      <View style={styles.followListContainer}>
-        {moreCatList?.length > 0 && (
+      <View style={{...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5)}}>
+        {/* {moreCatList?.length > 0 && (
           <Text style={styles.followLabel}>{t('subscribe')}</Text>
-        )}
+        )} */}
         <FlatList
           showsVerticalScrollIndicator={false}
-
           onScroll={() => {
             setScrolling(true);
           }}
@@ -391,12 +396,16 @@ function SearchScreen(): React.JSX.Element {
             !isLoading &&
             !refreshing && (
               <View style={[styles.emptyViewContainer]}>
-                <Image
+                {/* <Image
                   source={PNG.SearchPlaceHolder}
                   style={styles.placeholderStyle}
-                />
+                /> */}
+                <NoResult style={{marginBottom: pixelRatioLayoutSize(15)}} />
                 <Text style={styles.placeholderTitleStyle}>
                   {t('no_user_found')}
+                </Text>
+                <Text style={{...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3)}}>
+                  {t('Try searching with similar words and choosing the right tag.')}
                 </Text>
               </View>
             )
@@ -421,33 +430,47 @@ function SearchScreen(): React.JSX.Element {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <Header
+      {/* <Header
         title={t('search')}
         isTitleCenterAligned={true}
         containerStyle={styles.headerContainerStyle}
-      />
+      /> */}
       <View style={{ ...STYLES.flexRow }}>
-        <View style={[styles.searchInputContainer, { flex: 1 }]}>
-          <Search color={COLORS[900]} />
-          <TextInput
-            onChangeText={setSearchKey}
-            value={searchKey}
-            placeholder=""
-            style={styles.searhcKeyStyle}
-          />
-          {searchKey?.length > 0 && (
-            <TouchableOpacity
-              onPress={() => {
-                setPageNo(0);
-                setSearchKey('');
-                setTimeout(() => {
-                  setPageNo(1);
-                }, 500)
-              }}>
-              <Clear color={COLORS[900]} height={24} width={24} />
-            </TouchableOpacity>
-          )}
+        <View style={{ ...styles.searchContainer }}>
+          <View style={[styles.searchInputContainer, { flex: 1 }]}>
+            <Search1 />
+            <TextInput
+              onChangeText={setSearchKey}
+              value={searchKey}
+              placeholder="Search"
+              placeholderTextColor={COLORS.grey}
+              style={styles.searhcKeyStyle}
+            />
+            {searchKey?.length > 0 && (
+              <TouchableOpacity
+                onPress={() => {
+                  setPageNo(0);
+                  setSearchKey('');
+                  setTimeout(() => {
+                    setPageNo(1);
+                  }, 500)
+                }}>
+                <Clear color={COLORS[900]} height={24} width={24} />
+              </TouchableOpacity>
+            )}
+          </View>
+          <TouchableOpacity
+            onPress={goToAddNewPost}
+            style={[
+              {
+                height: 26,
+                width: 26,
+              }
+            ]}>
+            <PlusSquare />
+          </TouchableOpacity>
         </View>
+
         {/* <TouchableOpacity
           onPress={() => {
             setFilterModalVisible(true);
@@ -510,13 +533,20 @@ function SearchScreen(): React.JSX.Element {
               !isLoading &&
               !refreshing && (
                 <View style={STYLES.alignCenterBoth}>
-                  <Image
+                  {/* <Image
                     source={PNG.SearchPlaceHolder}
                     style={styles.placeholderStyle}
-                  />
+                  /> */}
+                  <NoResult style={{ marginBottom: pixelRatioLayoutSize(15) }} />
                   <Text style={styles.placeholderTitleStyle}>
                     {t('no_user_found')}
                   </Text>
+                  <Text style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
+                    {t('Try searching with similar words and choosing the right tag.')}
+                  </Text>
+                  {/* <Text style={styles.placeholderTitleStyle}>
+                    {t('no_user_found')}
+                  </Text> */}
                 </View>
               )
             }
@@ -541,7 +571,8 @@ function SearchScreen(): React.JSX.Element {
       ) : (
         searchKey?.length == 0 && FollowList()
       )}
-      {
+
+      {/* {
         !isScrolling && (
           <TouchableOpacity
             onPress={goToAddNewPost}
@@ -578,7 +609,8 @@ function SearchScreen(): React.JSX.Element {
             />
           </TouchableOpacity>
         )
-      }
+      } */}
+
       {
         !!appModalData.isVisible && (
           <AppMessageModal
@@ -588,7 +620,7 @@ function SearchScreen(): React.JSX.Element {
           />
         )
       }
-    </SafeAreaView >
+    </SafeAreaView>
   );
 }
 

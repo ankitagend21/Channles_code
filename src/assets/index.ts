@@ -7,6 +7,7 @@ export {default as Oval} from '../assets/img/oval.svg';
 export {default as Eye} from '../assets/icons/eye.svg';
 export {default as ArrowDown} from '../assets/icons/arrow_down.svg';
 export {default as Search} from '../assets/icons/search.svg';
+export {default as Search1} from '../assets/icons/search_1.svg';
 export {default as Options} from '../assets/icons/blog/options.svg';
 export {default as Likes} from '../assets/icons/blog/like.svg';
 export {default as Comments} from '../assets/icons/blog/comments.svg';
@@ -74,6 +75,7 @@ export {default as Filter} from '../assets/icons/filter.svg';
 export {default as LoginBackAndroid} from '../assets/icons/login_back.svg';
 export {default as PlusSquare} from '../assets/icons/plus_square.svg';
 export {default as More} from '../assets/icons/more.svg';
+export {default as NoResult} from '../assets/icons/no_result.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

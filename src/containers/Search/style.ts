@@ -10,20 +10,21 @@ import {
 const styles = StyleSheet.create({
   emptyViewContainer: {
     height: SIZES.height * 0.45,
-    elevation: 4,
-    shadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    shadowOpacity: 0,
-    shadowRadius: 0,
+    // elevation: 4,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 0,
+    // },
+    // shadowOpacity: 0,
+    // shadowRadius: 0,
     marginHorizontal: pixelRatioLayoutSize(16),
-    backgroundColor: COLORS[25],
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: COLORS[50],
+    // backgroundColor: COLORS[25],
+    // borderRadius: 18,
+    // borderWidth: 1,
+    // borderColor: COLORS[50],
     alignItems: 'center',
-    paddingTop: pixelRatioLayoutSize(50),
+    justifyContent: 'center',
+    // paddingTop: pixelRatioLayoutSize(80),
   },
   followingButtonTitleStyle: {
     ...FONTS.Poppins_500_10,
@@ -67,8 +68,15 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(130),
   },
   placeholderTitleStyle: {
-    ...FONTS.Poppins_600_18,
-    color: COLORS[900],
+    ...FONTS.Roboto_600_16,
+    color: COLORS.Black1,
+    fontWeight: '600',
+    // ...FONTS.Poppins_600_18,
+    // color: COLORS[900],
+  },
+  placeholderSubTitleStyle: {
+    ...FONTS.Roboto_500_12,
+    color: COLORS.grey,
   },
   headerContainerStyle: {
     ...(Platform.OS == 'ios'
@@ -90,25 +98,32 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.White,
   },
+  searchContainer: {
+    flexDirection: 'row', 
+    paddingHorizontal: pixelRatioLayoutSize(18), 
+    alignItems: 'center', 
+    marginTop: pixelRatioLayoutSize(14)
+  },
   searchInputContainer: {
-    borderWidth: 1,
-    borderColor: COLORS[200],
-    marginTop: pixelRatioLayoutSize(14),
-    elevation: 4,
-    shadowColor: COLORS[400],
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.4,
-    shadowRadius: 8,
-    marginLeft: pixelRatioLayoutSize(16),
-    marginRight: pixelRatioLayoutSize(12),
+    borderWidth: 1.5,
+    borderColor: COLORS.WhiteSmoke3,
+    // borderColor: 'red',
+    // marginTop: pixelRatioLayoutSize(14),
+    // elevation: 4,
+    // shadowColor: COLORS[400],
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 4,
+    // },
+    // shadowOpacity: 0.4,
+    // shadowRadius: 8,
+    // marginLeft: pixelRatioLayoutSize(16),
+    marginRight: pixelRatioLayoutSize(15),
     // marginRight: pixelRatioLayoutSize(4),
-    backgroundColor: COLORS[25],
+    backgroundColor: COLORS.WhiteSmoke3,
     borderRadius: 18,
     paddingHorizontal: pixelRatioLayoutSize(14),
-    height: pixelRatioLayoutSize(52),
+    height: pixelRatioLayoutSize(47),
     ...STYLES.flexRow,
   },
   filterContainer: {
@@ -157,11 +172,14 @@ const styles = StyleSheet.create({
   },
   likesListContainer: {marginHorizontal: pixelRatioLayoutSize(0)},
   name: {
-    color: COLORS[700],
-    flex: 1,
-    ...FONTS.Poppins_400_14,
+    color: COLORS.Black1,
+    // flex: 1,
+    ...FONTS.Roboto_500_12,
   },
-
+  followersCount: {
+    color: COLORS.grey,
+    ...FONTS.Roboto_500_8,
+  },
   profileDetailsContainer: {
     ...STYLES.flexRow,
     paddingRight: pixelRatioLayoutSize(18),
