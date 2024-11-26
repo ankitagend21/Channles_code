@@ -16,7 +16,8 @@ import {
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-import OTPTextInput from 'react-native-otp-textinput';
+// import OTPTextInput from 'react-native-otp-textinput';
+import OTPTextInput from '../OTPInput';
 import {
   CountryButton,
   CountryPicker,
@@ -28,6 +29,7 @@ type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
   inputAreaTitleStyle?: ViewStyle;
   isMobile?: boolean;
+  isCountryCode?: boolean;
   ref?: string;
   maxLength?: number;
   isValidationCode?: boolean;
@@ -35,16 +37,21 @@ type indexProps = {
   onChangeText: any;
   autoFocus?: boolean;
   isOTPError?: boolean;
+  flag?: string;
+  cname?: string;
   onChangeCountryCode?: Function;
   value: string;
   countryCode?: string;
+  editable?: boolean;
   onSubmitEditing?: any;
+  onSubmitEditingOTP?: any;
 };
 
 const index: React.FC<indexProps> = ({
   inputFieldContainerStyle,
   inputAreaTitleStyle,
   isMobile = false,
+  isCountryCode = false,
   isValidationCode = false,
   title = '',
   value = '',
@@ -53,9 +60,13 @@ const index: React.FC<indexProps> = ({
   ref,
   autoFocus,
   isOTPError,
+  flag,
+  cname,
   onChangeCountryCode,
+  editable,
   countryCode,
   onSubmitEditing,
+  onSubmitEditingOTP,
   ...props
 }) => {
   const [show, setShow] = useState(false);
@@ -65,31 +76,25 @@ const index: React.FC<indexProps> = ({
       {!!title && (
         <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
       )}
-      {!!isMobile ? (
-        <View style={[STYLES.flexRow]}>
-          <TouchableOpacity
-            onPress={() => setShow(true)}
-            style={[styles.countryCodeContainer, STYLES.flexRow]}>
-            <TextInput
-              editable={false}
-              value={`+${countryCode}`}
-              onChangeText={value => { }}
-              style={[
-                styles.countryCode,
-                // !!value
-                // ? 
-                {
-                  ...FONTS.Poppins_600_16,
-                  color: COLORS[900],
-                }
-                // : {
-                //     ...FONTS.Poppins_500_14,
-                //     color: COLORS[400],
-                //   },
-              ]}
-            />
-            {/* <ArrowDown style={styles.iconStyle} /> */}
-          </TouchableOpacity>
+      {!!isCountryCode ? <TouchableOpacity
+        onPress={() => setShow(true)}
+        style={[styles.inputContainer1, STYLES.flexRow]}>
+
+        <Text
+          style={[
+            styles.countryCode,
+
+            {
+              ...FONTS.Poppins_600_12,
+              color: COLORS[900],
+              flex: 1
+            }
+          ]}
+        >{flag}  {cname}</Text>
+        <ArrowDown style={styles.iconStyle} />
+      </TouchableOpacity> :
+        !!isMobile ? (
+
           <View style={[styles.inputContainer1]}>
             <TextInput
               value={value}
@@ -109,39 +114,47 @@ const index: React.FC<indexProps> = ({
                   },
               ]}
               returnKeyType="go"
-              placeholder={t('phone_number')}
+              placeholder={t('enter_mobile_number')}
               placeholderTextColor={COLORS[400]}
               onSubmitEditing={onSubmitEditing}
               {...props}
             />
           </View>
-        </View>
-      ) : !!isValidationCode ? (
-        <View style={{ marginTop: -40 }}>
-          <OTPTextInput
-            ref={ref}
-            defaultValue={value}
-            inputCount={4}
-            offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
-            tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
-            containerStyle={styles.otpContainerStyle}
-            textInputStyle={styles.otpTextStyle}
-            handleTextChange={onChangeText}
-            keyboardType="numeric"
-          // {...props}
-          />
-        </View>
-      ) : (
-        <View style={[styles.inputContainer, STYLES.flexRow]}>
-          <TextInput
-            value="******"
-            secureTextEntry={true}
-            onChangeText={onChangeText}
-            style={styles.input}
-          />
-          <Eye />
-        </View>
-      )}
+        ) : !!isValidationCode ? (
+          <View style={{ marginTop: -40 }}>
+            <OTPTextInput
+              ref={ref}
+              editable={editable}
+              defaultValue={value}
+              inputCount={4}
+              isOTPError={isOTPError}
+              offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+              tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+              containerStyle={styles.otpContainerStyle}
+              textInputStyle={styles.otpTextStyle}
+              handleTextChange={onChangeText}
+              onSubmitEditing={(isValid, otp) => {
+                if (isValid) {
+                  onChangeText(otp)
+                } else {
+                  console.error('Invalid OTP');
+                }
+              }}
+              keyboardType="numeric"
+            // {...props}
+            />
+          </View>
+        ) : (
+          <View style={[styles.inputContainer, STYLES.flexRow]}>
+            <TextInput
+              value="******"
+              secureTextEntry={true}
+              onChangeText={onChangeText}
+              style={styles.input}
+            />
+            <Eye />
+          </View>
+        )}
       <CountryPicker
         show={show}
         lang={'en'}
@@ -206,7 +219,9 @@ const index: React.FC<indexProps> = ({
         }}
         pickerButtonOnPress={item => {
           let cc = item.dial_code.slice(1);
-          cc?.length <= 3 && onChangeCountryCode?.(cc);
+          let cf = item.flag
+          let cname = item.name.en
+          cc?.length <= 3 && onChangeCountryCode?.(cc, cf, cname);
           setShow(false);
         }}
       />

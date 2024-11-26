@@ -3,6 +3,7 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 
@@ -16,10 +17,10 @@ export const styles = StyleSheet.create({
     paddingRight: pixelRatioLayoutSize(27),
     paddingVertical: pixelRatioLayoutSize(15),
     borderRadius: 6,
-    width: pixelRatioLayoutSize(258),
+    maxWidth: SIZES.width * 0.8,
     alignSelf: 'center',
     ...STYLES.flexRow,
-    marginBottom: pixelRatioLayoutSize(161),
+    marginBottom: pixelRatioLayoutSize(32),
     ...(Platform.OS == 'ios'
       ? {
           shadowColor: 'rgba(12, 12, 13, 0.05)',

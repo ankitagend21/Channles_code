@@ -8849,6 +8849,7 @@ __metadata:
     react-native-localize: ^3.2.1
     react-native-media-console: ^2.2.4
     react-native-modal: ^13.0.1
+    react-native-otp-entry: ^1.7.3
     react-native-otp-textinput: ^1.1.6
     react-native-otp-verify: ^1.1.8
     react-native-pager-view: ^6.3.4
@@ -8865,6 +8866,7 @@ __metadata:
     react-native-track-player: ^4.1.1
     react-native-vector-icons: ^10.1.0
     react-native-video: ^6.4.3
+    react-native-video-cache: ^2.7.4
     react-native-video-controls: ^2.8.1
     react-native-webview: ^13.10.5
     react-test-renderer: 18.2.0
@@ -10982,6 +10984,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-otp-entry@npm:^1.7.3":
+  version: 1.7.3
+  resolution: "react-native-otp-entry@npm:1.7.3"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 561bd593c6a2281b769051c38c240cc3c4d2a99be84cd20e5d9c9395003a423ff862d675285128dbfc1e2d8e9a52b52917944b06a0c4960f0a6d9e0a4a54902a
+  languageName: node
+  linkType: hard
+
 "react-native-otp-textinput@npm:^1.1.6":
   version: 1.1.6
   resolution: "react-native-otp-textinput@npm:1.1.6"
@@ -11178,6 +11190,16 @@ __metadata:
     fa6-upgrade: bin/fa6-upgrade.sh
     generate-icon: bin/generate-icon.js
   checksum: c1e1d7c7ccc110e99caaed4d57324d5331dfa91817183350d2fd4df16d2302e7363da1f7a2b87011da3936b77aac3a7bf8ee11844dd8786b8b7dbc6553494866
+  languageName: node
+  linkType: hard
+
+"react-native-video-cache@npm:^2.7.4":
+  version: 2.7.4
+  resolution: "react-native-video-cache@npm:2.7.4"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 9e737f12ea68de156f45f0d7eecfa9b68bacb8a6131c9d21a5a7289faf01e3ae8dd61e6e2aa3a5f0d02894c40253c6d86aa2c5523f7fa6736a7d819497be7be1
   languageName: node
   linkType: hard
 

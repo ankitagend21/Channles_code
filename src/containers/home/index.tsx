@@ -424,6 +424,7 @@ const Home = ({ route }) => {
         onScroll={() => {
           setScrolling(true);
         }}
+        
         showsVerticalScrollIndicator={false}
 
         onMomentumScrollEnd={() => setScrolling(false)}
@@ -447,13 +448,13 @@ const Home = ({ route }) => {
           itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
         }}
         ListHeaderComponent={
-          <CategoryFilter
+          categoriesList?.length != 0 ? <CategoryFilter
             onChange={(index, categoryId) =>
               onChangeCategory(index, categoryId)
             }
             activeItem={activeCategoryIndex}
             array={categoriesList}
-          />
+          /> : null
         }
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />

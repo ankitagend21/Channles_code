@@ -24,10 +24,10 @@ import {
   PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
   IMAGE_TYPE,
 } from '../utils/constants.json';
-import {appReducer, initialState} from '../reducers/UserReducer';
+import { appReducer, initialState } from '../reducers/UserReducer';
 import types from '../actions/ActionTypes';
-import {Api, getDeviceUniqueId, logError} from '../utils';
-import {LoginContext} from './LoginContext';
+import { Api, getDeviceUniqueId, logError } from '../utils';
+import { LoginContext } from './LoginContext';
 
 /**
  * Creating the Context with Type Safety
@@ -48,9 +48,9 @@ export const UserContext = createContext<UserContextValue | null>(null);
 /**
  * Creating the Provider with Improved Structure
  */
-export const UserProvider = ({children}: any) => {
+export const UserProvider = ({ children }: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
-  const {iv_user_id, iv_user_device_id, user_secure_key} =
+  const { iv_user_id, iv_user_device_id, user_secure_key } =
     useContext(LoginContext);
 
   const myContext = useMemo(() => {
@@ -334,7 +334,7 @@ export const UserProvider = ({children}: any) => {
   }, [state]);
 
   return (
-    <UserContext.Provider value={{...myContext, ...state}}>
+    <UserContext.Provider value={{ ...myContext, ...state }}>
       {children}
     </UserContext.Provider>
   );

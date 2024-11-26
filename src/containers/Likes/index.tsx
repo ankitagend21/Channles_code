@@ -166,7 +166,7 @@ const Likes = ({ route }) => {
                 setSelectedBlogger(item.blogger_id);
                 followBlogger(FOLLOW, item.blogger_id);
               }}
-              buttonContainerStyle={styles.followButtonTitleStyle}
+              buttonContainerStyle={styles.followButtonStyle}
               title={
                 !item.category_desc || item.category_desc == 'General'
                   ? t('follow')

@@ -170,7 +170,7 @@ const Accounts = ({ route }) => {
           navigateToCelebProfile(item.blogger_id);
         }}
         style={[styles.profileDetailsContainer, {
-          marginBottom: index == accounts?.length - 1 ? pixelRatioLayoutSize(20)
+          marginBottom: index == accounts?.length - 1 ? pixelRatioLayoutSize(30)
             : pixelRatioLayoutSize(15)
 
         }]}>
@@ -251,7 +251,6 @@ const Accounts = ({ route }) => {
     );
   };
   const keyExtractor = item => item?.id;
-
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />

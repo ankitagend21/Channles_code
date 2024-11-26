@@ -1,4 +1,4 @@
-import React, {memo, useContext, useEffect, useState} from 'react';
+import React, { memo, useContext, useEffect, useState } from 'react';
 import {
   Image,
   StyleSheet,
@@ -29,8 +29,8 @@ import {
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-import {useNavigation} from '@react-navigation/native';
-import {AudioPlayer, BlurImageLoader, Menu} from '..';
+import { useNavigation } from '@react-navigation/native';
+import { AudioPlayer, BlurImageLoader, Menu } from '..';
 import {
   IMAGE_TYPE,
   FOLLOW,
@@ -44,21 +44,22 @@ import {
   LIKE_TYPE,
   REPOST_TYPE,
 } from '../../../utils/constants.json';
-import {AppConfirmationModal, AppMessageModal} from '..';
+import { AppConfirmationModal, AppMessageModal } from '..';
 import Video from 'react-native-video';
-import {BlogContext, LoginContext, UserContext} from '../../../contexts';
+import { BlogContext, LoginContext, UserContext } from '../../../contexts';
 import Animated, {
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-import TrackPlayer from 'react-native-track-player';
+import TrackPlayer, { useActiveTrack } from 'react-native-track-player';
 import FastImage from '@d11/react-native-fast-image';
-import {reFormatNumberToShort} from '../../../utils';
-import {useTranslation} from 'react-i18next';
+import { reFormatNumberToShort } from '../../../utils';
+import { useTranslation } from 'react-i18next';
 import moment from 'moment';
-import {ActivityIndicator} from 'react-native-paper';
+import { ActivityIndicator } from 'react-native-paper';
+import convertToCache from "react-native-video-cache";
 
 type BlogProps = {
   containerStyle?: ViewStyle;
@@ -87,20 +88,22 @@ const Blog = ({
   refresh,
   isFromProfile,
 }: BlogProps) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const scale = useSharedValue(1);
-  const {createBlogActivities, updateBlog, followOrUnFollowBlogger} =
+  const activeTrack = useActiveTrack();
+
+  const { createBlogActivities, updateBlog, followOrUnFollowBlogger } =
     useContext(BlogContext);
-  const {iv_user_id} = useContext(LoginContext);
-  const {getProfileInfo} = useContext(UserContext);
+  const { iv_user_id } = useContext(LoginContext);
+  const { getProfileInfo, profileData } = useContext(UserContext);
   const [isVideoLoading, setVideoLoading] = useState(true);
   const [confirmationModalVisibility, setConfirmationModalVisibility] =
     useState(false);
   const [confirmationModal, setConfirmationModal] = useState({
     title: '',
     message: '',
-    callback: () => {},
+    callback: () => { },
   });
 
   const [progress, setProgress] = useState(0);
@@ -111,7 +114,7 @@ const Blog = ({
     useState(false);
 
   const setCaptionVisibility = () => {
-    let item = {...blogItem};
+    let item = { ...blogItem };
     item.isCaptionExpanded = !item.isCaptionExpanded;
     updateBlog(item);
   };
@@ -131,6 +134,7 @@ const Blog = ({
     });
   };
   const navigateToLikes = async () => {
+    console.log(JSON.stringify(blogItem))
     setUnMutedIndex('');
     await updateBlog(blogItem);
     navigation.navigate('Likes', {
@@ -141,14 +145,29 @@ const Blog = ({
   };
   const animatedStyle = useAnimatedStyle(() => {
     return {
-      transform: [{scale: scale?.value}],
+      transform: [{ scale: scale?.value }],
     };
   });
   const handlePress = () => {
-    let newBlogItem = {...blogItem};
-    newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
-    newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
+    let newBlogItem = { ...blogItem };
 
+    newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
+    newBlogItem.like_cnt += newBlogItem.is_self_liked ? 1 : -1;
+
+    if (newBlogItem.is_self_liked) {
+      newBlogItem.recent_likers = [
+        {
+          blogger_id: profileData?.user_id,
+          display_name: profileData?.screen_name,
+          profile_uri: profileData?.profile_pic_uri,
+        },
+        ...(blogItem?.recent_likers || []),
+      ];
+    } else {
+      newBlogItem.recent_likers = (blogItem?.recent_likers || []).filter(
+        (liker) => liker.blogger_id !== profileData?.user_id
+      );
+    }
     updateBlog(newBlogItem);
     scale.value = withSpring(
       1.5,
@@ -174,7 +193,7 @@ const Blog = ({
     });
   };
 
-  const successCallback = () => {};
+  const successCallback = () => { };
   const shareBlog = () => {
     createBlogActivities({
       type: REPOST_TYPE,
@@ -184,7 +203,7 @@ const Blog = ({
         setAppMessageModalVisibility(true);
       },
     });
-    let newBlogItem = {...blogItem};
+    let newBlogItem = { ...blogItem };
     newBlogItem.shares_cnt++;
     updateBlog(newBlogItem);
   };
@@ -307,25 +326,32 @@ const Blog = ({
     // return `${Math.round(secondsPast / 31536000)}y ago`;
   };
   const convertSecondsToMinutes = (seconds: number) => {
+    console.log(seconds)
     if (seconds < 0) {
-      throw new Error('Seconds cannot be negative');
+      console.log('Seconds cannot be negative');
+      return "00:00"
+    }
+    else if (seconds == 0) {
+      return `00:00`
     }
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
+    console.log('remainingSeconds', remainingSeconds, seconds);
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds
       .toString()
       .padStart(2, '0')}`;
   };
 
   const resetLike = async () => {
-    let newBlogItem = {...blogItem};
+    let newBlogItem = { ...blogItem };
     newBlogItem.is_self_liked = !newBlogItem.is_self_liked;
     newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
     updateBlog(newBlogItem);
   };
 
   const getLikesCount = () => {
-    let c = blogItem?.recent_likers?.length - 1;
+    // console.log("bloggggggg ", JSON.stringify(blogItem))
+    let c = blogItem?.like_cnt - 1;
     if (c > 0) return `& ${c} ${t('others')}`;
     return ``;
   };
@@ -335,7 +361,7 @@ const Blog = ({
     return id == iv_user_id ? t('you') : name;
   };
   const setPlayingBlog = async (reset?: boolean) => {
-    let bItem = {...blogItem};
+    let bItem = { ...blogItem };
     bItem.isPlaying = true;
     updateBlog(bItem);
     resetComments?.(null);
@@ -356,7 +382,7 @@ const Blog = ({
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) {}
+    } catch (error) { }
   };
   const startTrackRecentComment = async () => {
     await setPlayingBlog?.(true);
@@ -371,7 +397,7 @@ const Blog = ({
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) {}
+    } catch (error) { }
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();
@@ -382,10 +408,16 @@ const Blog = ({
   const handleVideoLoad = () => {
     setVideoLoading(false);
   };
+  const setProgressValue = (position) => {
+
+    if (activeTrack?.id == blogItem?.msg_id)
+      setProgress(Math.floor(position))
+    console.log("POS", Math.floor(position))
+  };
 
   let jsonContent =
     blogItem?.msg_content_type == VIDEO_TYPE ||
-    blogItem?.msg_content_type == IMAGE_TYPE
+      blogItem?.msg_content_type == IMAGE_TYPE
       ? JSON.parse(blogItem?.msg_content)
       : null;
   let profile_pic = blogItem?.is_shared
@@ -421,17 +453,17 @@ const Blog = ({
             : pixelRatioLayoutSize(12),
         }}>
         {blogItem?.msg_content_type == IMAGE_TYPE &&
-        jsonContent?.img?.[0]?.url ? (
+          jsonContent?.img?.[0]?.url ? (
           <BlurImageLoader
             defaultSource={jsonContent.img?.[0]?.thumb_url}
             source={
               jsonContent.img?.[0]?.url
                 ? {
-                    uri: jsonContent.img?.[0]?.url,
-                    headers: {Authorization: iv_user_id},
-                    priority: FastImage.priority.high,
-                    cache: FastImage.cacheControl.immutable,
-                  }
+                  uri: jsonContent.img?.[0]?.url,
+                  headers: { Authorization: iv_user_id },
+                  priority: FastImage.priority.high,
+                  cache: FastImage.cacheControl.immutable,
+                }
                 : PNG.BlogPlaceHolder
             }
             style={styles.imageStyle}
@@ -450,7 +482,7 @@ const Blog = ({
               <Video
                 paused={playingIndex !== blogIndex}
                 source={{
-                  uri: jsonContent.vid_p,
+                  uri: convertToCache(jsonContent.vid_p),
                   // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
                   // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
                 }}
@@ -460,6 +492,17 @@ const Blog = ({
                 // controls={true}
                 onProgress={e => {
                   setProgress(Math.floor(e.currentTime));
+                }}
+                onEnd={() => {
+                  setProgress(0)
+                }}
+                onBuffer={() => {
+                  return <ActivityIndicator
+                    size={"large"}
+                    color={COLORS.KPrimary}
+                    style={{ position: 'absolute', alignSelf: 'center', }}
+
+                  />
                 }}
                 onLoadStart={handleVideoLoadStart}
                 onLoad={handleVideoLoad}
@@ -479,11 +522,11 @@ const Blog = ({
                     source={
                       jsonContent.img?.[0]?.url
                         ? {
-                            uri: jsonContent.img?.[0]?.url,
-                            headers: {Authorization: 'someAuthToken'},
-                            priority: FastImage.priority.high,
-                            cache: FastImage.cacheControl.immutable,
-                          }
+                          uri: jsonContent.img?.[0]?.url,
+                          headers: { Authorization: 'someAuthToken' },
+                          priority: FastImage.priority.high,
+                          cache: FastImage.cacheControl.immutable,
+                        }
                         : PNG.BlogPlaceHolder
                     }
                     style={styles.imagePlaceholderStyle}
@@ -503,11 +546,11 @@ const Blog = ({
               source={
                 jsonContent.img?.[0]?.url
                   ? {
-                      uri: jsonContent.img?.[0]?.url,
-                      headers: {Authorization: 'someAuthToken'},
-                      priority: FastImage.priority.high,
-                      cache: FastImage.cacheControl.immutable,
-                    }
+                    uri: jsonContent.img?.[0]?.url,
+                    headers: { Authorization: 'someAuthToken' },
+                    priority: FastImage.priority.high,
+                    cache: FastImage.cacheControl.immutable,
+                  }
                   : PNG.BlogPlaceHolder
               }
               style={styles.imageStyle}
@@ -516,6 +559,9 @@ const Blog = ({
         ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
           <View style={styles.audioContainer}>
             <AudioPlayer
+              onPositionChange={(position) => {
+                setProgressValue(position)
+              }}
               key={blogIndex}
               item={{
                 id: blogItem?.msg_id,
@@ -537,12 +583,12 @@ const Blog = ({
             // marginTop: blogItem.msg_content_type == TEXT_TYPE ? pixelRatioLayoutSize(-8) : pixelRatioLayoutSize(9),
             paddingLeft:
               blogItem.msg_content_type == TEXT_TYPE ||
-              blogItem.msg_content_type == AUDIO_TYPE
+                blogItem.msg_content_type == AUDIO_TYPE
                 ? pixelRatioLayoutSize(12)
                 : pixelRatioLayoutSize(22),
             paddingRight:
               blogItem.msg_content_type == TEXT_TYPE ||
-              blogItem.msg_content_type == AUDIO_TYPE
+                blogItem.msg_content_type == AUDIO_TYPE
                 ? pixelRatioLayoutSize(12)
                 : pixelRatioLayoutSize(24),
           },
@@ -580,11 +626,11 @@ const Blog = ({
                     {
                       color:
                         blogItem.msg_content_type == TEXT_TYPE ||
-                        blogItem.msg_content_type == AUDIO_TYPE
+                          blogItem.msg_content_type == AUDIO_TYPE
                           ? COLORS[900]
                           : COLORS[50],
                     },
-                    isFromProfile && {...FONTS.Poppins_500_16},
+                    isFromProfile && { ...FONTS.Poppins_500_16 },
                   ]}>
                   {blogItem?.by_blogger_display_name
                     ? blogItem?.by_blogger_display_name
@@ -605,16 +651,17 @@ const Blog = ({
                       {
                         color:
                           blogItem.msg_content_type == TEXT_TYPE ||
-                          blogItem.msg_content_type == AUDIO_TYPE
+                            blogItem.msg_content_type == AUDIO_TYPE
                             ? COLORS[900]
                             : COLORS[50],
                       },
                     ]}>
-                    {`${
-                      progress > 0 && progressInMinutes <= durationInMinutes
-                        ? progressInMinutes + '/'
-                        : ''
-                    }${durationInMinutes} ${t('mins')}`}
+                    {`${(blogItem.msg_content_type == AUDIO_TYPE && activeTrack?.id == blogItem?.msg_id) ||
+                      (blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
+                      (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
+                      ? progressInMinutes + '/'
+                      : ''
+                      }${durationInMinutes} ${t('mins')}`}
                   </Text>
                 )}
             </View>
@@ -647,7 +694,7 @@ const Blog = ({
         </TouchableOpacity>
       )}
       <View style={[STYLES.flexRow, styles.likesContainer]}>
-        <View style={[STYLES.flexRow, {flex: 1}]}>
+        <View style={[STYLES.flexRow, { flex: 1 }]}>
           <TouchableOpacity
             onPress={() => {
               handlePress();
@@ -708,16 +755,17 @@ const Blog = ({
               onPress={navigateToLikes}
               style={styles.likesGroupContainer}>
               {blogItem?.recent_likers?.map((item, index) => {
-                return item?.profile_uri ? (
+
+                return index > 2 ? null : item?.profile_uri ? (
                   <FastImage
                     source={{
                       uri: item?.profile_uri,
-                      headers: {Authorization: 'someAuthToken'},
+                      headers: { Authorization: 'someAuthToken' },
                       priority: FastImage.priority.normal,
                     }}
                     style={[
                       styles.likesGroupImageStyle,
-                      {marginLeft: index == 0 ? 0 : -13},
+                      { marginLeft: index == 0 ? 0 : -13 },
                     ]}
                   />
                 ) : (
@@ -760,7 +808,7 @@ const Blog = ({
           <Text
             style={[
               styles.caption,
-              {marginTop: blogItem.like_cnt > 0 ? pixelRatioLayoutSize(11) : 0},
+              { marginTop: blogItem.like_cnt > 0 ? pixelRatioLayoutSize(11) : 0 },
             ]}>
             {blogItem?.isCaptionExpanded
               ? blogItem?.annotation
@@ -861,7 +909,7 @@ const Blog = ({
       {confirmationModalVisibility && (
         <AppConfirmationModal
           dismissModal={() => setConfirmationModalVisibility(false)}
-          onPressNo={() => {}}
+          onPressNo={() => { }}
           onPressYes={() => {
             confirmationModal.callback?.();
           }}

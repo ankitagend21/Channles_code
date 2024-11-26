@@ -1,9 +1,9 @@
-import {View, Text, TouchableOpacity, Platform} from 'react-native';
-import React, {useContext, useEffect, useState} from 'react';
-import {Pause, Play, PlayerPause, Wave} from '../../assets';
+import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import React, { useContext, useEffect, useState } from 'react';
+import { Pause, Play, PlayerPause, Wave } from '../../assets';
 import styles from './styles';
 import AudioRecorderPlayer from 'react-native-audio-recorder-player';
-import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
+import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
 import TrackPlayer, {
   State,
   Event,
@@ -12,9 +12,9 @@ import TrackPlayer, {
   useProgress,
   useActiveTrack,
 } from 'react-native-track-player';
-import {ActivityIndicator} from 'react-native-paper';
-import {BlogContext} from '../../../contexts';
-import Animated, {useAnimatedStyle, withTiming} from 'react-native-reanimated';
+import { ActivityIndicator } from 'react-native-paper';
+import { BlogContext } from '../../../contexts';
+import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
 const url = 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3';
 const url2 = 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3';
@@ -25,6 +25,7 @@ type AudioPlayerProps = {
   item: any;
   type: string;
   key?: any;
+  onPositionChange?: Function
 };
 const AudioPlayer = ({
   item,
@@ -32,10 +33,11 @@ const AudioPlayer = ({
   onStartTrack,
   onPauseTrack,
   type,
+  onPositionChange
 }: AudioPlayerProps) => {
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
-  const {position, duration} = useProgress();
+  const { position, duration } = useProgress();
   const [rate, setRate] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [metering, setMetering] = useState([
@@ -82,7 +84,11 @@ const AudioPlayer = ({
     setRate(newRate);
     await TrackPlayer.setRate(newRate);
   };
-
+  useEffect(() => {
+    if (position >= 0) {
+      onPositionChange?.(position)
+    }
+  }, [position])
   const playbackState = usePlaybackState()?.state;
   const progress = isNaN(position / duration) ? 0 : position / duration;
   const activeTrack = useActiveTrack();
@@ -92,7 +98,7 @@ const AudioPlayer = ({
     left:
       !isPlaying || !position || !duration
         ? 0
-        : withTiming(`${progress * 100}%`, {duration: 300}),
+        : withTiming(`${progress * 100}%`, { duration: 300 }),
   }));
 
   return (
@@ -127,9 +133,9 @@ const AudioPlayer = ({
             styles.wave,
             type == 'blog'
               ? {
-                  gap: pixelRatioLayoutSize(4.5),
-                }
-              : {gap: pixelRatioLayoutSize(3)},
+                gap: pixelRatioLayoutSize(4.5),
+              }
+              : { gap: pixelRatioLayoutSize(3) },
           ]}>
           {metering.map((db, index) => (
             <View
@@ -146,8 +152,8 @@ const AudioPlayer = ({
                     isPlaying && progress > index / metering?.length
                       ? COLORS.KPrimary
                       : type == 'comment'
-                      ? COLORS[300]
-                      : COLORS[500],
+                        ? COLORS[300]
+                        : COLORS[500],
                 },
               ]}
             />

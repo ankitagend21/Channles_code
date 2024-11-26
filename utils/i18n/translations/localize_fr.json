@@ -139,5 +139,18 @@
   "pending": "En instance",
   "subscribe_error_message": "Une erreur s’est produite lors de l’abonnement",
   "exit_App": "Quitter l’application",
-  "exit_app_message": "Êtes-vous sûr de vouloir quitter ?"
+  "exit_app_message": "Êtes-vous sûr de vouloir quitter ?",
+  "welcome_to_kirusa": "Bienvenue à Kirusa",
+  "login_desc": "Inscrivez-vous maintenant et faites partie de notre communauté en entrant votre numéro de portable",
+  "verification_desc": "Entrez le code de vérification que nous avons envoyé à votre numéro de téléphone portable",
+  "verify": "Vérifier",
+  "you_agree": "En vérifiant, vous acceptez notre",
+  "and": "et",
+  "terms_of_service": "Conditions d’utilisation",
+  "mobile_number": "Numéro de portable",
+  "country_code": "Code du pays",
+  "enter_mobile_number": "Entrez le numéro de portable",
+  "resend_otp_desc": "Vous ne l’avez pas reçu ? Renvoyer le code dans",
+  "otp_verification": "Vérification OTP",
+
 }

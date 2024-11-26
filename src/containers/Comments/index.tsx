@@ -140,7 +140,7 @@ const Comments = ({route}) => {
     });
   };
   const fetchMediaConfigInfoCallback = res => {
-    setReplyTextLength(res?.text?.text_content);
+    setReplyTextLength(res?.text?.text_content_annotation);
   };
   const fetchMediaConfigInfoErrorCallback = error => {};
   useEffect(() => {

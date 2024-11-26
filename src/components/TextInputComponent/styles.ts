@@ -15,15 +15,16 @@ const styles = StyleSheet.create({
   otpContainerStyle: {
     width: '100%',
     marginTop: pixelRatioLayoutSize(29),
-    marginLeft: -4,
+    // marginLeft: -4,
   },
   otpTextStyle: {
-    borderWidth: 1.5,
-    borderBottomWidth: 1,
+    // borderWidth: 1.5,
+    backgroundColor: COLORS.WhiteSmoke3,
+    // borderBottomWidth: 1,
     borderRadius: 10,
-    height: SIZES.width * 0.21,//pixelRatioLayoutSize(50),
+    height: SIZES.width * 0.21, //pixelRatioLayoutSize(50),
     width: SIZES.width * 0.21,
-    marginRight: pixelRatioLayoutSize(2.8),
+    // marginRight: pixelRatioLayoutSize(2.8),
     ...FONTS.Poppins_600_16,
     color: COLORS[900],
   },
@@ -37,9 +38,8 @@ const styles = StyleSheet.create({
   },
   inputContainer1: {
     flex: 1,
-    borderWidth: 1.5,
-    borderColor: COLORS[200],
-    backgroundColor: COLORS.White,
+    borderWidth: 0,
+    backgroundColor: COLORS.WhiteSmoke3,
     borderRadius: 10,
     justifyContent: 'center',
     height: pixelRatioLayoutSize(50),
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(54),
     ...STYLES.alignCenterBoth,
   },
-  iconStyle: {marginLeft: -8},
+  iconStyle: {marginLeft: -10},
   input: {
     marginHorizontal: pixelRatioLayoutSize(8),
     color: COLORS[900],
@@ -72,8 +72,9 @@ const styles = StyleSheet.create({
   },
   title: {
     color: COLORS.Black,
-    ...FONTS.Poppins_400_14,
-    marginBottom: pixelRatioLayoutSize(18),
+    ...FONTS.Inter_600_14,
+    // ...FONTS.Poppins_400_14,
+    marginBottom: pixelRatioLayoutSize(12),
   },
 });
 export default styles;

@@ -7,7 +7,6 @@
 
 import React, { useContext, useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
   BackHandler,
   FlatList,
   Image,
@@ -54,6 +53,7 @@ import { SearchContext, UserContext } from '../../../contexts';
 import { PanGestureHandler, State } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
+import { ActivityIndicator } from 'react-native-paper';
 
 function SearchScreen(): React.JSX.Element {
   const { bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList } =
@@ -437,7 +437,11 @@ function SearchScreen(): React.JSX.Element {
           {searchKey?.length > 0 && (
             <TouchableOpacity
               onPress={() => {
+                setPageNo(0);
                 setSearchKey('');
+                setTimeout(() => {
+                  setPageNo(1);
+                }, 500)
               }}>
               <Clear color={COLORS[900]} height={24} width={24} />
             </TouchableOpacity>
@@ -516,11 +520,11 @@ function SearchScreen(): React.JSX.Element {
               )
             }
             indicatorStyle="black"
-            ListFooterComponent={
-              <View style={{ height: pixelRatioLayoutSize(40), width: '100%', alignItems: 'center', paddingBottom: 12, justifyContent: 'center' }} >
-                {!!isLoading && <ActivityIndicator size={'large'} color={COLORS[200]} />}
-              </View>
-
+            ListFooterComponent=
+            {!!isLoading ? <View style={{ width: '100%', alignItems: 'center', paddingBottom: 12, justifyContent: 'center' }} >
+              <ActivityIndicator size={'large'} color={COLORS[200]} />
+            </View>
+              : null
             }
             renderItem={renderSearchResultItems}
             onEndReached={

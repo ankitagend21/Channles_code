@@ -7,8 +7,30 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
-  timer: {...FONTS.Poppins_600_16, color: COLORS[900]},
+  verifyButton: {
+    height: pixelRatioLayoutSize(42),
+    position: undefined,
+    bottom: pixelRatioLayoutSize(0),
+    marginTop: pixelRatioLayoutSize(32),
+    borderRadius: 12,
+  },
+  appNameStyle: {marginLeft: pixelRatioLayoutSize(4)},
+  logoStyle: {
+    height: pixelRatioLayoutSize(56),
+    width: pixelRatioLayoutSize(56),
+    marginLeft: -pixelRatioLayoutSize(20),
+  },
+  timer: {...FONTS.Poppins_500_12, color: COLORS.grey, textAlign: 'center'},
   resend: {...FONTS.Poppins_400_16},
+  terms: {
+    ...FONTS.Poppins_600_10,
+    position: 'absolute',
+    bottom: 26,
+    alignSelf: 'center',
+    textAlign: 'center',
+    paddingHorizontal: 20,
+    marginHorizontal: 50,
+  },
   resentScreenDesc: {
     ...FONTS.Inter_600_14,
     color: COLORS[900],
@@ -20,14 +42,14 @@ const styles = StyleSheet.create({
   },
   timerContainer: {
     ...STYLES.flexRow,
-    justifyContent: 'space-between',
-    marginTop: pixelRatioLayoutSize(20),
+    justifyContent: 'center',
+    marginTop: pixelRatioLayoutSize(24),
   },
   titleContainer: {
     alignSelf: 'center',
   },
   gradient: {height: '80%', position: 'absolute', top: 0, right: 0, left: 0},
-  inputFieldsContainer: {marginTop: pixelRatioLayoutSize(29)},
+  inputFieldsContainer: {marginTop: pixelRatioLayoutSize(12)},
   validationContainer: {
     paddingHorizontal: 0,
     marginTop: pixelRatioLayoutSize(30),
@@ -35,14 +57,14 @@ const styles = StyleSheet.create({
   mobileContainer: {paddingHorizontal: 0},
   signInTitle: {
     color: COLORS[900],
-    ...FONTS.Inter_600_22,
+    ...FONTS.Poppins_600_16,
     textAlign: 'left',
   },
   signInDesc: {
     textAlign: 'left',
-    color: COLORS[600],
-    ...FONTS.Poppins_300_14,
-    marginTop: pixelRatioLayoutSize(13),
+    color: COLORS.grey,
+    ...FONTS.Poppins_500_12,
+    marginTop: pixelRatioLayoutSize(8),
     marginRight: pixelRatioLayoutSize(12),
   },
   hello: {
@@ -74,22 +96,24 @@ const styles = StyleSheet.create({
     maxWidth: '70%',
   },
   headerContainer: {
-    height: '30%',
-    paddingHorizontal: pixelRatioLayoutSize(24),
+    // height: '30%',
+    paddingHorizontal: pixelRatioLayoutSize(12),
+    marginBottom: pixelRatioLayoutSize(24),
+    marginTop: -10,
     ...STYLES.flexRow,
   },
 
   resultView: {
     margin: 10,
-    color:'red'
+    color: 'red',
   },
   resultHeader: {
-    color:'red',
+    color: 'red',
     fontSize: 18,
     marginBottom: 5,
   },
   box: {
-    color:'red',
+    color: 'red',
     width: 60,
     height: 60,
     marginVertical: 20,

@@ -141,5 +141,17 @@
   "pending": "Pending",
   "subscribe_error_message": "An error occured while subscribing",
   "exit_App": "Exit App",
-  "exit_app_message":"Are you sure you want to exit ?"
+  "exit_app_message": "Are you sure you want to exit ?",
+  "welcome_to_kirusa": "Welcome To Kirusa",
+  "login_desc": "Sign up now and become a part of our community by enering your mobile number",
+  "verification_desc": "Enter the verification code we sent to your mobile",
+  "verify": "Verify",
+  "you_agree": "By verifying, you agree to our",
+  "and": "and",
+  "terms_of_service": "Terms of service",
+  "mobile_number": "Mobile Number",
+  "country_code": "Country Code",
+  "enter_mobile_number": "Enter Mobile Number",
+  "resend_otp_desc": "Didn't receive it ? Resend code in",
+  "otp_verification": "OTP Verification",
 }

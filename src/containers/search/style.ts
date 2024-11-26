@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     marginHorizontal: pixelRatioLayoutSize(16),
     backgroundColor: COLORS[25],
     borderRadius: 18,
-    paddingHorizontal: pixelRatioLayoutSize(6),
+    paddingHorizontal: pixelRatioLayoutSize(4),
     paddingTop: pixelRatioLayoutSize(21),
     marginTop: pixelRatioLayoutSize(15),
     marginBottom: pixelRatioLayoutSize(70),

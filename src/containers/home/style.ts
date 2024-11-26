@@ -93,8 +93,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.KPrimary,
     opacity: 0.07,
     // backgroundColor: COLORS[200],
-    marginTop: pixelRatioLayoutSize(16),
-    marginBottom: pixelRatioLayoutSize(6),
+    marginTop: pixelRatioLayoutSize(10),
+    marginBottom: pixelRatioLayoutSize(3),
   },
   sectionTitle: {
     fontSize: 24,

@@ -24,6 +24,7 @@ import {
   Linking,
   Alert,
   BackHandler,
+  TouchableOpacity,
 } from 'react-native';
 import {
   getHash,
@@ -38,6 +39,7 @@ import {
   FONTS,
   pixelRatioLayoutSize,
   scale,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
@@ -48,7 +50,7 @@ import {
   TextInputComponent,
   AppErrorMessage,
 } from '../../components';
-import { Animation, PNG } from '../../assets';
+import { Animation, AppName, ArrowBack, PNG } from '../../assets';
 import { phoneInputValidation, phoneValadation } from '../../../utils/validation';
 import { useNavigation } from '@react-navigation/native';
 import { LoginContext } from '../../../contexts';
@@ -91,6 +93,8 @@ function Login(): React.JSX.Element {
   });
   const [code, setCode] = useState('');
   const [cc, setCC] = useState('91');
+  const [cf, setCF] = useState('🇮🇳');
+  const [cname, setCName] = useState('India');
   const {
     signIn,
     state,
@@ -110,17 +114,22 @@ function Login(): React.JSX.Element {
       if (isListening) {
         setCode(otp.toString());
         otpRef.current?.setValue(otp, true);
-        setListening(false);
       }
     }
     console.log(otp);
   }, [otp]);
+
   useEffect(() => {
     if (code?.length == 4) {
       setIsloading(true);
-      setListening(false);
+      // setListening(false);
       verifyOTP();
     }
+    else if (code?.length > 0) {
+      setIsOTPError(false);
+
+    }
+
   }, [code]);
 
   useEffect(() => {
@@ -216,6 +225,7 @@ function Login(): React.JSX.Element {
   const handleResendOTP = () => {
     if (isResendEnabled) {
       setIsResentOTPSent(true);
+      setCode("")
       regenerateCode?.({
         reg_secure_key: regSecureKey,
         callback: resendSuccessCallback,
@@ -226,7 +236,7 @@ function Login(): React.JSX.Element {
   useEffect(() => {
     const handleBackPress = async () => {
       if (isOTPSent || isResentOTPSent) {
-        await reset(); // Ensure reset logic works correctly.
+        await reset();
       } else {
         Alert.alert(
           t('exit_App'),//'Exit App',
@@ -262,15 +272,15 @@ function Login(): React.JSX.Element {
         setKeyboardStatus(false);
       },
     );
-    
+
 
     if (Platform.OS == 'android') {
       getHash()
-      .then(res => {
-        console.log(JSON.stringify(res));
-        setHashFromMethod(res);
-      })
-      .catch(console.log);
+        .then(res => {
+          console.log(JSON.stringify(res));
+          setHashFromMethod(res);
+        })
+        .catch(console.log);
       // HashKeyModule.getHashKeyEvent((error, hashKey) => {
       //   if (error) {
       //     console.log('Error retrieving hash key:', error);
@@ -280,13 +290,16 @@ function Login(): React.JSX.Element {
       // });
     }
 
-    setTimeout(() => {
-      // setIsOTPSent(true)
-    }, (300));
+
     // BackHandler.addEventListener('hardwareBackPress', handleBackPress);
 
+    setTimeout(() => {
+      otpRef.current?.setValue("5567", true);
 
+    }, (3000));
     return () => {
+      setListening(false);
+
       keyboardDidShowListener.remove();
       keyboardDidHideListener.remove();
     };
@@ -295,6 +308,7 @@ function Login(): React.JSX.Element {
     await requestSimPermission();
   };
   const verifyOTP = () => {
+    Keyboard.dismiss()
     let data = {
       pin: code,
       reg_secure_key: regSecureKey,
@@ -428,6 +442,7 @@ function Login(): React.JSX.Element {
   const otpErrorCallback = error => {
     setIsloading(false);
     setIsOTPError(true);
+
     setModalData({
       isVisible: true,
       message: error,
@@ -435,6 +450,7 @@ function Login(): React.JSX.Element {
   };
   const checkValidation = () => {
     if (phoneValadation(phone)) {
+      Keyboard.dismiss()
       setIsloading(true);
       joinUser?.({
         login_id: cc + phone,
@@ -453,6 +469,7 @@ function Login(): React.JSX.Element {
   };
   const joinSuccessCallback = async (res: any) => {
     setIsloading(false);
+    setCode("")
     setRegSecureKey(res.reg_secure_key);
     setIsOTPSent(true);
     startOtpListener(setOtpFromMethod);
@@ -478,7 +495,9 @@ function Login(): React.JSX.Element {
     setIsOTPError(false);
     setIsResendEnabled(false);
     setIsloading(false);
+    setListening(false);
   };
+  console.log(JSON.stringify(cf))
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
     : !phone || phone?.length < 7;
@@ -486,7 +505,7 @@ function Login(): React.JSX.Element {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
 
-      <KeyboardAvoidingView style={styles.subContainer1}>
+      <KeyboardAvoidingView style={styles.subContainer1} behavior='height'>
         {/* <View style={styles.resultView}>
           <Text style={styles.resultHeader}>Using Hook</Text>
           <Text style={{color: 'red'}}>Your Hash is: {hash}</Text>
@@ -501,22 +520,44 @@ function Login(): React.JSX.Element {
           overScrollMode="never"
           scrollEnabled={true}
           style={{ flex: 1 }}>
+          {(!isOTPSent && !isResentOTPSent) ?
+            <View
+              style={[
+                styles.headerContainer,
+
+              ]}>
+              <Image
+                source={PNG.AppLogo}
+                style={styles.logoStyle}
+                resizeMode="contain"
+              />
+              <AppName style={styles.appNameStyle} />
+            </View>
+            : (
+              <TouchableOpacity
+                onPress={() => {
+                  reset()
+                }}
+                style={{ marginBottom: pixelRatioLayoutSize(24), paddingRight: 6 }}>
+                <ArrowBack />
+              </TouchableOpacity>
+            )
+          }
           <Text style={styles.signInTitle}>
             {isResentOTPSent
-              ? t('verify_otp')
+              ? t('otp_verification')
               : isOTPSent
-                ? t('enter_otp')
-                : t('enter_your_mobile_number')}
+                ? t('otp_verification')
+                : t('welcome_to_kirusa')}
           </Text>
+          {!(isResentOTPSent
+            || isOTPSent) && <Text style={styles.signInDesc}>
+              {t('login_desc')}
+            </Text>}
           {isResentOTPSent ? (
             <Text style={styles.resentScreenDesc}>
-              {`${t('otp_send_to')} ${phone}   `}
-              <Text
-                onPress={reset}
-                disabled={isLoading}
-                style={styles.editNumberLabel}>
-                {t('edit')}
-              </Text>
+              {/* {`${t('otp_send_to')} ${phone}   `} */}
+              {`${t('verification_desc')}`}
             </Text>
           ) : isOTPSent ? (
             <Text style={styles.signInDesc}>
@@ -525,17 +566,19 @@ function Login(): React.JSX.Element {
                 : // "${String(
                 //     timeoutError,
                 //   )}+ ${otp} + ${message} +' +${hash}
-                `${t('an_otp_has_been_sent_to')} ${phone} ${t(
-                  'for_verification',
-                )}   `}
-              {!isListening && (
+                `${t('verification_desc')}`
+                // `${t('an_otp_has_been_sent_to')} ${phone} ${t(
+                //   'for_verification',
+                // )}   `
+              }
+              {/* {!isListening && (
                 <Text
                   onPress={reset}
                   disabled={isLoading}
                   style={styles.editNumberLabel}>
                   {t('relogin')}
                 </Text>
-              )}
+              )} */}
             </Text>
           ) : (
             <Text style={styles.signInDesc}></Text>
@@ -556,58 +599,102 @@ function Login(): React.JSX.Element {
                   title=""
                   ref={otpRef}
                   phone={phone}
-                  editable={!isListening}
+                  editable={!isLoading}
                   inputFieldContainerStyle={styles.validationContainer}
                 />
               )
             ) : (
-              <TextInputComponent
-                isMobile
-                onSubmitEditing={checkValidation}
-                value={phone}
-                onChangeText={(value) => {
-                  if (phoneInputValidation(value))
-                    setPhone(value)
-                }}
-                maxLength={10}
-                onChangeCountryCode={setCC}
-                title=""
-                countryCode={cc}
-                inputFieldContainerStyle={styles.mobileContainer}
-              />
+              <View>
+                <TextInputComponent
+                  isCountryCode
+                  onSubmitEditing={checkValidation}
+                  value={phone}
+                  onChangeText={(value) => {
+                    if (phoneInputValidation(value))
+                      setPhone(value)
+                  }}
+                  maxLength={10}
+                  onChangeCountryCode={(cCode, cFlag, cName) => {
+                    setCC(cCode)
+                    setCF(cFlag)
+                    setCName(cName)
+                  }
+                  }
+                  title={t("country_code")}
+                  countryCode={cc}
+                  flag={cf}
+                  cname={cname}
+                  inputFieldContainerStyle={styles.mobileContainer}
+                />
+                <TextInputComponent
+                  title={t("mobile_number")}
+                  isMobile
+                  onSubmitEditing={checkValidation}
+                  value={phone}
+                  onChangeText={(value) => {
+                    if (phoneInputValidation(value))
+                      setPhone(value)
+                  }}
+                  maxLength={10}
+                  onChangeCountryCode={setCC}
+                  countryCode={cc}
+                  inputFieldContainerStyle={[styles.mobileContainer, { marginTop: pixelRatioLayoutSize(32) }]}
+                />
+              </View>
             )}
           </View>
 
+
+          {(
+            <PrimaryButton
+              isLoading={isLoading}
+              disabled={isButtonDisabled}
+              onPress={isOTPSent ? verifyOTP : checkValidation}
+              title={!isOTPSent ? t('verify') : t('verify_otp')}
+              buttonContainerStyle={[styles.verifyButton, {
+                backgroundColor: isButtonDisabled ? COLORS[300] : COLORS.KPrimary,
+                width: SIZES.width * 0.924,
+                height: pixelRatioLayoutSize(50),
+              }]}
+              buttonTextStyle={{ color: COLORS[200] }}
+            />)}
           {!!isOTPSent && (
             <View style={styles.timerContainer}>
-              <Text style={styles.timer}>{`00:${timeLeft < 10 ? '0' : ''
-                }${timeLeft}`}</Text>
-              <Text
+
+              {timeLeft == 0 ? <Text
                 onPress={() => isResendEnabled && handleResendOTP()}
                 style={[
                   styles.resend,
-                  { color: isResendEnabled ? COLORS.KPrimary : COLORS[400] },
+                  { color: isResendEnabled ? COLORS.KPrimary : COLORS[400], textAlign: 'center', alignSelf: 'center' },
                 ]}>
                 {t('resend_otp')}
-              </Text>
+              </Text> : <Text style={styles.timer}>{t("resend_otp_desc")} <Text style={{ color: COLORS.KPrimary }}>{`00:${timeLeft < 10 ? '0' : ''
+                }${timeLeft}`}</Text>
+              </Text>}
             </View>
           )}
         </ScrollView>
       </KeyboardAvoidingView>
-      {!keyboardStatus && (
-        <PrimaryButton
-          isLoading={isLoading}
-          disabled={isButtonDisabled}
-          onPress={isOTPSent ? verifyOTP : checkValidation}
-          title={!isOTPSent ? t('get_otp') : t('verify_otp')}
-          buttonContainerStyle={{
-            backgroundColor: isButtonDisabled ? COLORS[300] : COLORS.KPrimary,
-            width: pixelRatioLayoutSize(256),
-            height: pixelRatioLayoutSize(42),
-          }}
-          buttonTextStyle={{ color: COLORS[200] }}
-        />
-      )}
+      {!keyboardStatus && (!isOTPSent && !isResentOTPSent) && <Text
+        onPress={() => isResendEnabled && handleResendOTP()}
+        style={[
+          styles.terms,
+          { color: COLORS.Black },
+        ]}>
+        {t('you_agree')} <Text
+          onPress={() => { }}
+          style={[
+            { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+          ]}
+        >
+          {t('privacy_policy')}</Text> {t("and")} <Text
+            onPress={() => { }}
+            style={[
+              { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+            ]}
+          >
+          {t('terms_of_service')}</Text>
+      </Text>}
       <AppErrorMessage
         message={modalData.message}
         dismissModal={onCloseModal}

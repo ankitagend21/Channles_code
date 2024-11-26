@@ -16,7 +16,7 @@ export default StyleSheet.create({
   },
   accountsListContainer: {
     paddingVertical: pixelRatioLayoutSize(19),
-    marginBottom: pixelRatioLayoutSize(20),
+    paddingBottom: pixelRatioLayoutSize(20),
   },
 
   emptyViewContainer: {

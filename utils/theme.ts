@@ -26,6 +26,8 @@ export const COLORS = {
   WhiteSmoke: '#f8f8f8',
   WhiteSmoke1: '#eeeeee',
   WhiteSmoke2: '#efefef',
+  WhiteSmoke3: '#fbfbfb',
+  grey: '#929292',
   '25': '#fcfcfd',
   '50': '#F9FAFB',
   '100': '#f2f4f7',
@@ -70,6 +72,11 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(26.6),
   },
+  Inter_600_20: {
+    fontSize: pixelRatioFontSize(20),
+    fontFamily: FONTFAMILY.Inter_600,
+    lineHeight: pixelRatioFontSize(25),
+  },
   Inter_600_16: {
     fontSize: pixelRatioFontSize(16),
     fontFamily: FONTFAMILY.Inter_600,
@@ -79,6 +86,11 @@ export const FONTS = {
     fontSize: pixelRatioFontSize(14),
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(21),
+  },
+  Inter_600_10: {
+    fontSize: pixelRatioFontSize(10),
+    fontFamily: FONTFAMILY.Inter_600,
+    lineHeight: pixelRatioFontSize(16),
   },
   Poppins_600_36: {
     fontSize: pixelRatioFontSize(36),
