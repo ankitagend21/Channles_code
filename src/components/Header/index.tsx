@@ -61,12 +61,13 @@ const index = ({
         style={styles.logoStyle}
         resizeMode="contain"
       />
-      <AppName style={styles.appNameStyle} />
+      <Text style={styles.appName}>{"Kirusa Channels"}</Text>
+      {/* <AppName style={styles.appNameStyle} /> */}
     </View>
   ) : (
     <View style={[styles.headerContainer, containerStyle]}>
       {isLeftIconEnabled ? (
-        <TouchableOpacity style={{ paddingVertical: 10, width: 25, alignItems:'center',}}
+        <TouchableOpacity style={{ paddingVertical: 10, width: 25, alignItems: 'center', }}
           onPress={() => {
             leftButtonPress
               ? leftButtonPress()

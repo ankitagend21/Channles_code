@@ -27,6 +27,12 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import {
+  TERMS_AND_CONDITONS_URL,
+  PRIVACY_POLICY_URL,
+  PATENTS_URL,
+} from '../../../utils/constants.json';
+
+import {
   getHash,
   removeListener,
   requestHint,
@@ -503,9 +509,12 @@ function Login(): React.JSX.Element {
     : !phone || phone?.length < 7;
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
 
-      <KeyboardAvoidingView style={styles.subContainer1} behavior='height'>
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      <KeyboardAvoidingView style={styles.subContainer1}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0} 
+      >
         {/* <View style={styles.resultView}>
           <Text style={styles.resultHeader}>Using Hook</Text>
           <Text style={{color: 'red'}}>Your Hash is: {hash}</Text>
@@ -518,13 +527,13 @@ function Login(): React.JSX.Element {
         <ScrollView
           keyboardShouldPersistTaps="handled"
           overScrollMode="never"
-          scrollEnabled={true}
-          style={{ flex: 1 }}>
+          bounces={false}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ flexGrow: 1 }}>
           {(!isOTPSent && !isResentOTPSent) ?
             <View
               style={[
                 styles.headerContainer,
-
               ]}>
               <Image
                 source={PNG.AppLogo}
@@ -652,9 +661,10 @@ function Login(): React.JSX.Element {
               onPress={isOTPSent ? verifyOTP : checkValidation}
               title={!isOTPSent ? t('verify') : t('verify_otp')}
               buttonContainerStyle={[styles.verifyButton, {
-                backgroundColor: isButtonDisabled ? COLORS[300] : COLORS.KPrimary,
+                backgroundColor: isButtonDisabled ? COLORS.grey : COLORS.KPrimary,
                 width: SIZES.width * 0.924,
                 height: pixelRatioLayoutSize(50),
+                marginTop:50
               }]}
               buttonTextStyle={{ color: COLORS[200] }}
             />)}
@@ -675,26 +685,40 @@ function Login(): React.JSX.Element {
           )}
         </ScrollView>
       </KeyboardAvoidingView>
-      {!keyboardStatus && (!isOTPSent && !isResentOTPSent) && <Text
-        onPress={() => isResendEnabled && handleResendOTP()}
-        style={[
-          styles.terms,
-          { color: COLORS.Black },
-        ]}>
-        {t('you_agree')} <Text
-          onPress={() => { }}
-          style={[
-            { color: COLORS.KPrimary, textDecorationLine: 'underline' },
-          ]}
-        >
-          {t('privacy_policy')}</Text> {t("and")} <Text
-            onPress={() => { }}
-            style={[
-              { color: COLORS.KPrimary, textDecorationLine: 'underline' },
-            ]}
-          >
-          {t('terms_of_service')}</Text>
-      </Text>}
+      {!keyboardStatus && (!isOTPSent && !isResentOTPSent) &&
+        <View style={{ ...styles.bottomContainer, ...STYLES.alignCenterBoth }}>
+          <View style={{ ...STYLES.flexRow, }}>
+            <Text
+              style={[
+                styles.terms,
+              ]}>{t('you_agree')}</Text>
+            <TouchableOpacity onPress={() => {
+              Linking.openURL(PRIVACY_POLICY_URL);
+            }}
+              style={{ ...styles.textButton }} activeOpacity={1}>
+              <Text
+                style={[
+                  styles.terms, { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+                ]}
+              >
+                {t('privacy_policy')}</Text>
+            </TouchableOpacity>
+            <Text style={[styles.terms]}> {t("and")}</Text>
+
+          </View>
+          <TouchableOpacity onPress={() => {
+            Linking.openURL(TERMS_AND_CONDITONS_URL);
+          }}
+            style={{ ...styles.textButton }} activeOpacity={1}>
+            <Text
+              style={[
+                styles.terms, { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+              ]}
+            >
+              {t('terms_of_service')}</Text>
+          </TouchableOpacity>
+        </View>
+      }
       <AppErrorMessage
         message={modalData.message}
         dismissModal={onCloseModal}

@@ -7,6 +7,7 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  
   container: {
     width: '100%',
     height: pixelRatioLayoutSize(50),
@@ -25,7 +26,7 @@ const styles = StyleSheet.create({
     height: SIZES.width * 0.21, //pixelRatioLayoutSize(50),
     width: SIZES.width * 0.21,
     // marginRight: pixelRatioLayoutSize(2.8),
-    ...FONTS.Poppins_600_16,
+    ...FONTS.Roboto_600_16,
     color: COLORS[900],
   },
   inputContainer: {
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     justifyContent: 'center',
     height: pixelRatioLayoutSize(50),
-    paddingHorizontal: pixelRatioLayoutSize(11),
+    paddingHorizontal: pixelRatioLayoutSize(13),
   },
   countryCodeContainer: {
     marginRight: pixelRatioLayoutSize(7),
@@ -58,23 +59,23 @@ const styles = StyleSheet.create({
   },
   iconStyle: {marginLeft: -10},
   input: {
-    marginHorizontal: pixelRatioLayoutSize(8),
+    // marginHorizontal: pixelRatioLayoutSize(8),
     color: COLORS[900],
-    ...FONTS.Poppins_500_14,
+    ...FONTS.Roboto_500_14,
     marginTop: 4,
     height: pixelRatioLayoutSize(50),
   },
   countryCode: {
     color: COLORS[900],
-    ...FONTS.Poppins_500_14,
+    ...FONTS.Roboto_500_14,
     // height: pixelRatioLayoutSize(50),
     // width: pixelRatioLayoutSize(54),
   },
   title: {
     color: COLORS.Black,
-    ...FONTS.Inter_600_14,
-    // ...FONTS.Poppins_400_14,
-    marginBottom: pixelRatioLayoutSize(12),
+    ...FONTS.Roboto_500_12,
+    // ...FONTS.Roboto_400_14,
+    marginBottom: pixelRatioLayoutSize(8),
   },
 });
 export default styles;

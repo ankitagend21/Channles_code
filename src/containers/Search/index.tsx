@@ -334,6 +334,7 @@ function SearchScreen(): React.JSX.Element {
   }) => {
     return (
       <TouchableOpacity
+      activeOpacity={1}
         onPress={() => {
           navigateToCelebProfile(item.blogger_id);
         }}

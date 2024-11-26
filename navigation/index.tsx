@@ -178,10 +178,10 @@ const BottomTabs = () => {
   return (
     <View
       style={{
-        backgroundColor: 'white',
-        height: 75,
+        // backgroundColor: COLORS.bottomBarBg,
+        // height: 70,
         flex: 1,
-        marginBottom: !keyboardVisible ? 0 : -150,
+        // marginBottom: !keyboardVisible ? 0 : -150,
         padding: 0,
       }}>
       <Tab.Navigator
@@ -206,9 +206,9 @@ const BottomTabs = () => {
               focused ? (
                 <View style={{...STYLES.alignCenterBoth, marginLeft: -50}}>
                   <HomeActiveTabIcon />
-                  <ActiveTabBorder
+                  {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
-                  />
+                  /> */}
                 </View>
               ) : (
                 <HomeTabIcon color={COLORS.White} style={{marginLeft: -50}} />
@@ -225,9 +225,9 @@ const BottomTabs = () => {
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <SearchActiveTabIcon />
-                  <ActiveTabBorder
+                  {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
-                  />
+                  /> */}
                 </View>
               ) : (
                 <SearchTabIcon color={COLORS.White} />
@@ -267,12 +267,12 @@ const BottomTabs = () => {
               return focused ? (
                 <View style={{...STYLES.alignCenterBoth}}>
                   <ProfileIcon />
-                  <ActiveTabBorder
+                  {/* <ActiveTabBorder
                     style={{
                       marginTop: Platform.OS === 'ios' ? pixelRatioLayoutSize(14) : pixelRatioLayoutSize(7),
                       marginRight: -50,
                     }}
-                  />
+                  /> */}
                 </View>
               ) : (
                 <ProfileIcon height={28} width={28} />

@@ -154,4 +154,7 @@
   "enter_mobile_number": "Enter Mobile Number",
   "resend_otp_desc": "Didn't receive it ? Resend code in",
   "otp_verification": "OTP Verification",
+  
+  
+  "search_country_code": "Search Country Code",
 }

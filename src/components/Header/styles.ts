@@ -7,6 +7,11 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  appName: {
+    ...FONTS.Roboto_500_14,
+    color: COLORS.KPrimary,
+    marginStart: pixelRatioLayoutSize(8),
+  },
   rightIconContainer: {paddingLeft: 15, paddingVertical: 5},
   editIconContainer: {
     height: pixelRatioLayoutSize(41),

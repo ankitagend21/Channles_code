@@ -8,7 +8,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import styles from './styles';
-import { ArrowDown, Eye } from '../../assets';
+import { ArrowDown, Eye, Tick } from '../../assets';
 import {
   COLORS,
   FONTS,
@@ -85,12 +85,12 @@ const index: React.FC<indexProps> = ({
             styles.countryCode,
 
             {
-              ...FONTS.Poppins_600_12,
+              ...FONTS.Roboto_600_12,
               color: COLORS[900],
               flex: 1
             }
           ]}
-        >{flag}  {cname}</Text>
+        >{flag}      {cname}</Text>
         <ArrowDown style={styles.iconStyle} />
       </TouchableOpacity> :
         !!isMobile ? (
@@ -99,23 +99,19 @@ const index: React.FC<indexProps> = ({
             <TextInput
               value={value}
               maxLength={10}
-              keyboardType="phone-pad"
+              keyboardType="numeric"
               onChangeText={onChangeText}
               style={[
                 styles.input,
-                !!value
-                  ? {
-                    ...FONTS.Poppins_600_16,
-                    color: COLORS[900],
-                  }
-                  : {
-                    ...FONTS.Poppins_500_14,
-                    color: COLORS[400],
-                  },
+                {
+                  ...FONTS.Roboto_500_12,
+                  color: COLORS[900],
+                }
+
               ]}
               returnKeyType="go"
               placeholder={t('enter_mobile_number')}
-              placeholderTextColor={COLORS[400]}
+              placeholderTextColor={COLORS.grey}
               onSubmitEditing={onSubmitEditing}
               {...props}
             />
@@ -155,9 +151,12 @@ const index: React.FC<indexProps> = ({
             <Eye />
           </View>
         )}
+        
       <CountryPicker
         show={show}
         lang={'en'}
+        inputPlaceholder={t("search_country_code")}
+        inputPlaceholderTextColor={COLORS.grey}
         excludedCountries={[
           'AS',
           'AI',
@@ -184,6 +183,30 @@ const index: React.FC<indexProps> = ({
         ]}
         onRequestClose={() => setShow(false)}
         onBackdropPress={() => setShow(false)}
+        itemTemplate={({ item }) => {
+          console.log(JSON.stringify(props))
+          return <TouchableOpacity
+            onPress={() => {
+              let cc = item.dial_code.slice(1);
+              let cf = item.flag
+              let cname = item.name.en
+              cc?.length <= 3 && onChangeCountryCode?.(cc, cf, cname);
+              setShow(false);
+            }}
+            style={{
+              height: pixelRatioFontSize(50),
+              backgroundColor: COLORS.White,
+              borderTopWidth: 1.2,
+              borderColor: COLORS.WhiteSmoke3,
+              ...STYLES.flexRow
+            }} >
+            <View style={[STYLES.flexRow, { flex: 1 }]}>
+              <Text style={{ color: COLORS.Black, ...FONTS.Roboto_500_12, }}>{item.flag}</Text>
+              <Text style={{ color: COLORS.Black, ...FONTS.Roboto_500_12, marginStart: pixelRatioLayoutSize(12) }}>{item.name.en}</Text>
+            </View>
+            {cname == item.name.en && <Tick color={COLORS.KPrimary} height={16} width={16} />}
+          </TouchableOpacity>
+        }}
         style={{
           // Styles for whole modal [View]
           modal: {
@@ -202,19 +225,24 @@ const index: React.FC<indexProps> = ({
           // Styles for country button [TouchableOpacity]
           countryButtonStyles: {
             height: pixelRatioFontSize(50),
-            backgroundColor: undefined,
+            backgroundColor: COLORS.White,
+            borderTopWidth: 1.2,
+            borderColor: COLORS.WhiteSmoke3
           },
           // Styles for search message [Text]
           searchMessageText: { color: COLORS.KPrimary },
           // Styles for search message container [View]
           countryMessageContainer: {},
           // Flag styles [Text]
-          flag: {},
+          flag: {
+            borderRadius: 100
+          },
           // Dial code styles [Text]
-          dialCode: { color: COLORS.Black },
+          // dialCode: { color: COLORS.Black },
           // Country name styles [Text]
           countryName: {
             color: COLORS.Black,
+            marginLeft: 0
           },
         }}
         pickerButtonOnPress={item => {

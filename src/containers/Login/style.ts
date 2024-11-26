@@ -7,12 +7,15 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  textButton: {
+    marginHorizontal: 4,
+  },
   verifyButton: {
     height: pixelRatioLayoutSize(42),
     position: undefined,
     bottom: pixelRatioLayoutSize(0),
     marginTop: pixelRatioLayoutSize(32),
-    borderRadius: 12,
+    borderRadius: 8,
   },
   appNameStyle: {marginLeft: pixelRatioLayoutSize(4)},
   logoStyle: {
@@ -20,16 +23,21 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(56),
     marginLeft: -pixelRatioLayoutSize(20),
   },
-  timer: {...FONTS.Poppins_500_12, color: COLORS.grey, textAlign: 'center'},
-  resend: {...FONTS.Poppins_400_16},
+  timer: {...FONTS.Roboto_500_12, color: COLORS.grey, textAlign: 'center'},
+  resend: {...FONTS.Roboto_400_16},
   terms: {
-    ...FONTS.Poppins_600_10,
+    color: COLORS.Black,
+    ...FONTS.Roboto_600_10,
+
+    textAlign: 'center',
+  },
+  bottomContainer: {
     position: 'absolute',
     bottom: 26,
     alignSelf: 'center',
-    textAlign: 'center',
-    paddingHorizontal: 20,
-    marginHorizontal: 50,
+    // paddingHorizontal: 32,
+    right: 50,
+    left: 50,
   },
   resentScreenDesc: {
     ...FONTS.Inter_600_14,
@@ -57,22 +65,23 @@ const styles = StyleSheet.create({
   mobileContainer: {paddingHorizontal: 0},
   signInTitle: {
     color: COLORS[900],
-    ...FONTS.Poppins_600_16,
+    ...FONTS.Roboto_600_16,
     textAlign: 'left',
   },
   signInDesc: {
     textAlign: 'left',
     color: COLORS.grey,
-    ...FONTS.Poppins_500_12,
+    ...FONTS.Roboto_500_12,
     marginTop: pixelRatioLayoutSize(8),
     marginRight: pixelRatioLayoutSize(12),
   },
   hello: {
     color: COLORS[25],
-    ...FONTS.Poppins_600_36,
+    ...FONTS.Roboto_600_36,
   },
   subContainer1: {
-    flex: 1,
+    // flex: 1,
+    flexGrow:1,height:'100%'
   },
   placeholderImage: {
     height: pixelRatioLayoutSize(250),
@@ -83,7 +92,7 @@ const styles = StyleSheet.create({
   },
   subText: {
     color: COLORS.White,
-    ...FONTS.Poppins_400_18,
+    ...FONTS.Roboto_400_18,
   },
   container: {
     flex: 1,

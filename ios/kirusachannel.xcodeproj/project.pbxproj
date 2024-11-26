@@ -22,7 +22,6 @@
 		6F2F6FD7F3C04CE4ACC14E66 /* Poppins-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 49DA557FCD7F4A309EA120D2 /* Poppins-SemiBoldItalic.ttf */; };
 		7699B88040F8A987B510C191 /* libPods-kirusachannel-kirusachannelTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-kirusachannel-kirusachannelTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		86835D3EF64E42978682A6E8 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5B2DC244792E419485BB7264 /* OFL.txt */; };
 		8EA59F6151C44057A8765C19 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EF02EEDE20AC4E5EB973E540 /* Poppins-Light.ttf */; };
 		9244141483704DABBF9C9756 /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2D44193E6F74F03BA896963 /* Poppins-Italic.ttf */; };
 		A92E487C7FE140A4920E7442 /* Poppins-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BFF5B29E33DD4B2E9BC8D6B3 /* Poppins-BoldItalic.ttf */; };
@@ -37,6 +36,19 @@
 		F7EC8C45B5744BC1805DC7B4 /* Poppins-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8561E6C829754E10BC528E48 /* Poppins-BlackItalic.ttf */; };
 		FB363848F8D143A2910171E8 /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 44DDBB12EA0D4D2BA466E837 /* Poppins-LightItalic.ttf */; };
 		FE3DF5FB016743F680E27CF7 /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 185093DD4B2540E0B2D48888 /* Poppins-SemiBold.ttf */; };
+		63FADC5267A645229C945404 /* Roboto-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 71C4EE0BFEDD483FBDDE55AF /* Roboto-Black.ttf */; };
+		B19076D1C6B749CDA4D04DAD /* Roboto-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B6CF8C206B8A4430A12C0834 /* Roboto-BlackItalic.ttf */; };
+		0CDB211813CD4ACAB04411EB /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8C8A9D8ADFC249F39281B1C4 /* Roboto-Bold.ttf */; };
+		EEA30CBD217B491E98110E20 /* Roboto-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E9FA4EA7A54F4FE1946580B7 /* Roboto-BoldItalic.ttf */; };
+		6043E33DDB0E404580740E73 /* Roboto-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 022C43D070A3447E915CECB9 /* Roboto-Italic.ttf */; };
+		5A2A9A351C60443DB810A7F2 /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7273DFC69B3845DFA63B6D9C /* Roboto-Light.ttf */; };
+		8695FA0437164CDC8A3A624B /* Roboto-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1DA1E97099FF4A62A8514828 /* Roboto-LightItalic.ttf */; };
+		8F1BDD8B409A421EB4A6AAED /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6752E20AD8124389A147BBAF /* Roboto-Medium.ttf */; };
+		A47F9A1554F44AD2AD0F2EDF /* Roboto-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C98CB0260BFC49DC808A9ECA /* Roboto-MediumItalic.ttf */; };
+		4C24B5C7C9884DB5B72F4ACB /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 83F8E77AE41C45F097AFBC3B /* Roboto-Regular.ttf */; };
+		A19AFFF42A684F6B91ED7A0B /* Roboto-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D77EEE3AE8E94CE79B6874C8 /* Roboto-Thin.ttf */; };
+		470095DE00BA4694AF8E6A9E /* Roboto-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B1214B79E003481585566AEB /* Roboto-ThinItalic.ttf */; };
+		7BF55449FB9B4ACFBC089ADB /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 6141048ECDFF4721A2532745 /* OFL.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,7 +81,6 @@
 		44DDBB12EA0D4D2BA466E837 /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-LightItalic.ttf"; path = "../assets/fonts/Poppins-LightItalic.ttf"; sourceTree = "<group>"; };
 		49DA557FCD7F4A309EA120D2 /* Poppins-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-SemiBoldItalic.ttf"; path = "../assets/fonts/Poppins-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-kirusachannel.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-kirusachannel.release.xcconfig"; path = "Target Support Files/Pods-kirusachannel/Pods-kirusachannel.release.xcconfig"; sourceTree = "<group>"; };
-		5B2DC244792E419485BB7264 /* OFL.txt */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = OFL.txt; path = ../assets/fonts/OFL.txt; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-kirusachannel-kirusachannelTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-kirusachannel-kirusachannelTests.debug.xcconfig"; path = "Target Support Files/Pods-kirusachannel-kirusachannelTests/Pods-kirusachannel-kirusachannelTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-kirusachannel.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-kirusachannel.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6A994E5949FC4A0A96F20B5D /* Poppins-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraBoldItalic.ttf"; path = "../assets/fonts/Poppins-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
@@ -91,6 +102,19 @@
 		DFBDC479CFBB4CC69FB35005 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Medium.ttf"; path = "../assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		EF02EEDE20AC4E5EB973E540 /* Poppins-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; };
+		71C4EE0BFEDD483FBDDE55AF /* Roboto-Black.ttf */ = {isa = PBXFileReference; name = "Roboto-Black.ttf"; path = "../assets/fonts/Roboto-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B6CF8C206B8A4430A12C0834 /* Roboto-BlackItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-BlackItalic.ttf"; path = "../assets/fonts/Roboto-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		8C8A9D8ADFC249F39281B1C4 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; name = "Roboto-Bold.ttf"; path = "../assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E9FA4EA7A54F4FE1946580B7 /* Roboto-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-BoldItalic.ttf"; path = "../assets/fonts/Roboto-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		022C43D070A3447E915CECB9 /* Roboto-Italic.ttf */ = {isa = PBXFileReference; name = "Roboto-Italic.ttf"; path = "../assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		7273DFC69B3845DFA63B6D9C /* Roboto-Light.ttf */ = {isa = PBXFileReference; name = "Roboto-Light.ttf"; path = "../assets/fonts/Roboto-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		1DA1E97099FF4A62A8514828 /* Roboto-LightItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-LightItalic.ttf"; path = "../assets/fonts/Roboto-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		6752E20AD8124389A147BBAF /* Roboto-Medium.ttf */ = {isa = PBXFileReference; name = "Roboto-Medium.ttf"; path = "../assets/fonts/Roboto-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		C98CB0260BFC49DC808A9ECA /* Roboto-MediumItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-MediumItalic.ttf"; path = "../assets/fonts/Roboto-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		83F8E77AE41C45F097AFBC3B /* Roboto-Regular.ttf */ = {isa = PBXFileReference; name = "Roboto-Regular.ttf"; path = "../assets/fonts/Roboto-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D77EEE3AE8E94CE79B6874C8 /* Roboto-Thin.ttf */ = {isa = PBXFileReference; name = "Roboto-Thin.ttf"; path = "../assets/fonts/Roboto-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B1214B79E003481585566AEB /* Roboto-ThinItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-ThinItalic.ttf"; path = "../assets/fonts/Roboto-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		6141048ECDFF4721A2532745 /* OFL.txt */ = {isa = PBXFileReference; name = "OFL.txt"; path = "../assets/fonts/OFL.txt"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -221,8 +245,20 @@
 				49DA557FCD7F4A309EA120D2 /* Poppins-SemiBoldItalic.ttf */,
 				C582CD8618274849926A3E28 /* Poppins-Thin.ttf */,
 				C1EA94F4694144CAAAD8D250 /* Poppins-ThinItalic.ttf */,
-				5B2DC244792E419485BB7264 /* OFL.txt */,
 				9874C0BFAFDC4E7CA78032D4 /* README.txt */,
+				71C4EE0BFEDD483FBDDE55AF /* Roboto-Black.ttf */,
+				B6CF8C206B8A4430A12C0834 /* Roboto-BlackItalic.ttf */,
+				8C8A9D8ADFC249F39281B1C4 /* Roboto-Bold.ttf */,
+				E9FA4EA7A54F4FE1946580B7 /* Roboto-BoldItalic.ttf */,
+				022C43D070A3447E915CECB9 /* Roboto-Italic.ttf */,
+				7273DFC69B3845DFA63B6D9C /* Roboto-Light.ttf */,
+				1DA1E97099FF4A62A8514828 /* Roboto-LightItalic.ttf */,
+				6752E20AD8124389A147BBAF /* Roboto-Medium.ttf */,
+				C98CB0260BFC49DC808A9ECA /* Roboto-MediumItalic.ttf */,
+				83F8E77AE41C45F097AFBC3B /* Roboto-Regular.ttf */,
+				D77EEE3AE8E94CE79B6874C8 /* Roboto-Thin.ttf */,
+				B1214B79E003481585566AEB /* Roboto-ThinItalic.ttf */,
+				6141048ECDFF4721A2532745 /* OFL.txt */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -344,8 +380,20 @@
 				6F2F6FD7F3C04CE4ACC14E66 /* Poppins-SemiBoldItalic.ttf in Resources */,
 				C788BAABBD30428996931429 /* Poppins-Thin.ttf in Resources */,
 				1FC7258D6A754DE58589589C /* Poppins-ThinItalic.ttf in Resources */,
-				86835D3EF64E42978682A6E8 /* OFL.txt in Resources */,
 				AC6230A3A83C4756B66CEC2C /* README.txt in Resources */,
+				63FADC5267A645229C945404 /* Roboto-Black.ttf in Resources */,
+				B19076D1C6B749CDA4D04DAD /* Roboto-BlackItalic.ttf in Resources */,
+				0CDB211813CD4ACAB04411EB /* Roboto-Bold.ttf in Resources */,
+				EEA30CBD217B491E98110E20 /* Roboto-BoldItalic.ttf in Resources */,
+				6043E33DDB0E404580740E73 /* Roboto-Italic.ttf in Resources */,
+				5A2A9A351C60443DB810A7F2 /* Roboto-Light.ttf in Resources */,
+				8695FA0437164CDC8A3A624B /* Roboto-LightItalic.ttf in Resources */,
+				8F1BDD8B409A421EB4A6AAED /* Roboto-Medium.ttf in Resources */,
+				A47F9A1554F44AD2AD0F2EDF /* Roboto-MediumItalic.ttf in Resources */,
+				4C24B5C7C9884DB5B72F4ACB /* Roboto-Regular.ttf in Resources */,
+				A19AFFF42A684F6B91ED7A0B /* Roboto-Thin.ttf in Resources */,
+				470095DE00BA4694AF8E6A9E /* Roboto-ThinItalic.ttf in Resources */,
+				7BF55449FB9B4ACFBC089ADB /* OFL.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -27,6 +27,7 @@ export const COLORS = {
   WhiteSmoke1: '#eeeeee',
   WhiteSmoke2: '#efefef',
   WhiteSmoke3: '#fbfbfb',
+  bottomBarBg: '#242424',
   grey: '#929292',
   '25': '#fcfcfd',
   '50': '#F9FAFB',
@@ -49,6 +50,7 @@ export const COLORS = {
 };
 
 export const FONTFAMILY = {
+  //Poppins
   Poppins_900: 'Poppins-Black', //900
   Poppins_800: 'Poppins-ExtraBold', //800
   Poppins_700: 'Poppins-Bold', //700
@@ -58,7 +60,18 @@ export const FONTFAMILY = {
   Poppins_300: 'Poppins-Light', //300
   Poppins_200: 'Poppins-ExtraLight', //200
   Poppins_100: 'Poppins-Thin', //100
+  //Inter
   Inter_600: 'Inter-SemiBold', //600
+  //Roboto
+  Roboto_900: 'Roboto-Black', //900
+  Roboto_800: 'Roboto-Black', //800
+  Roboto_700: 'Roboto-Bold', //700
+  Roboto_600: 'Roboto-Bold', //600
+  Roboto_500: 'Roboto-Medium', //500
+  Roboto_400: 'Roboto-Regular', //400
+  Roboto_300: 'Roboto-Light', //300
+  Roboto_200: 'Roboto-Light', //200
+  Roboto_100: 'Roboto-Thin', //100
 };
 export const FONTS = {
   // H
@@ -211,6 +224,128 @@ export const FONTS = {
   Poppins_300_10: {
     fontSize: pixelRatioFontSize(10),
     fontFamily: FONTFAMILY.Poppins_300,
+    lineHeight: pixelRatioFontSize(15),
+  },
+  
+  Roboto_600_36: {
+    fontSize: pixelRatioFontSize(36),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(54),
+  },
+  Roboto_600_32: {
+    fontSize: pixelRatioFontSize(32),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(48),
+  },
+  Roboto_600_22: {
+    fontSize: pixelRatioFontSize(22),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(33),
+  },
+  Roboto_600_20: {
+    fontSize: pixelRatioFontSize(20),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(30),
+  },
+  Roboto_600_18: {
+    fontSize: pixelRatioFontSize(18),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(27),
+  },
+  Roboto_600_16: {
+    fontSize: pixelRatioFontSize(16),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(24),
+  },
+  Roboto_600_14: {
+    fontSize: pixelRatioFontSize(14),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(21),
+  },
+  Roboto_600_13: {
+    fontSize: pixelRatioFontSize(13),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(20),
+  },
+  Roboto_600_12: {
+    fontSize: pixelRatioFontSize(12),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(18),
+  },
+  Roboto_600_10: {
+    fontSize: pixelRatioFontSize(10),
+    fontFamily: FONTFAMILY.Roboto_600,
+    lineHeight: pixelRatioFontSize(16),
+  },
+  Roboto_500_18: {
+    fontSize: pixelRatioFontSize(18),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(27),
+  },
+  Roboto_500_16: {
+    fontSize: pixelRatioFontSize(16),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(24),
+  },
+  Roboto_500_14: {
+    fontSize: pixelRatioFontSize(14),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(21),
+  },
+  Roboto_500_12: {
+    fontSize: pixelRatioFontSize(12),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(18),
+  },
+  Roboto_500_10: {
+    fontSize: pixelRatioFontSize(10),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(15),
+  },
+  //B
+  Roboto_400_18: {
+    fontSize: pixelRatioFontSize(18),
+    fontFamily: FONTFAMILY.Roboto_400,
+    lineHeight: pixelRatioFontSize(27),
+  },
+  Roboto_400_16: {
+    fontSize: pixelRatioFontSize(16),
+    fontFamily: FONTFAMILY.Roboto_400,
+    lineHeight: pixelRatioFontSize(24),
+  },
+  Roboto_400_14: {
+    fontSize: pixelRatioFontSize(14),
+    fontFamily: FONTFAMILY.Roboto_400,
+    lineHeight: pixelRatioFontSize(21),
+  },
+  Roboto_400_12: {
+    fontSize: pixelRatioFontSize(12),
+    fontFamily: FONTFAMILY.Roboto_400,
+    lineHeight: pixelRatioFontSize(18),
+  },
+  Roboto_400_10: {
+    fontSize: pixelRatioFontSize(10),
+    fontFamily: FONTFAMILY.Roboto_400,
+    lineHeight: pixelRatioFontSize(15),
+  },
+  Roboto_300_18: {
+    fontSize: pixelRatioFontSize(18),
+    fontFamily: FONTFAMILY.Roboto_300,
+    lineHeight: pixelRatioFontSize(27),
+  },
+  Roboto_300_14: {
+    fontSize: pixelRatioFontSize(14),
+    fontFamily: FONTFAMILY.Roboto_300,
+    lineHeight: pixelRatioFontSize(21),
+  },
+  Roboto_300_13: {
+    fontSize: pixelRatioFontSize(13),
+    fontFamily: FONTFAMILY.Roboto_300,
+    lineHeight: pixelRatioFontSize(19.5),
+  },
+  Roboto_300_10: {
+    fontSize: pixelRatioFontSize(10),
+    fontFamily: FONTFAMILY.Roboto_300,
     lineHeight: pixelRatioFontSize(15),
   },
 };
