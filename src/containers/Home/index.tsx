@@ -418,7 +418,7 @@ const Home = ({ route }) => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <Header isAppHeader={true} />
+      <Header isAppHeader={true} goToAddNewPost={goToAddNewPost}/>
 
       <FlatList
         onScroll={() => {
@@ -462,7 +462,7 @@ const Home = ({ route }) => {
         ListEmptyComponent={EmptyView()}
       />
 
-      {!isScrolling && (
+      {/* {!isScrolling && (
         <TouchableOpacity
           onPress={goToAddNewPost}
           style={[
@@ -497,7 +497,7 @@ const Home = ({ route }) => {
             }}
           />
         </TouchableOpacity>
-      )}
+      )} */}
       {!!appModalData.isVisible && (
         <AppMessageModal
           message={appModalData?.message}

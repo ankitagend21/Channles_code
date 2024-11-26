@@ -1,6 +1,6 @@
 import { View, Image, Text, ViewStyle } from 'react-native';
 import React, { useContext } from 'react';
-import { AppLogo, AppLogo1, AppName, Close, PNG } from '../../assets';
+import { AppLogo, AppLogo1, AppName, Close, PlusSquare, PNG } from '../../assets';
 import styles from './styles';
 import {
   FONTS,
@@ -24,6 +24,7 @@ type indexProps = {
   primaryButtonTitle?: string;
   PrimaryButtonIcon?: any;
   containerStyle?: ViewStyle;
+  goToAddNewPost?: Function;
   fromProfile?: boolean;
 };
 const index = ({
@@ -35,6 +36,7 @@ const index = ({
   disablePrimaryButton = false,
   isAppHeader = false,
   containerStyle,
+  goToAddNewPost,
   fromProfile,
   isTitleCenterAligned = false,
   LeftIcon,
@@ -46,14 +48,15 @@ const index = ({
   const { t } = useTranslation();
 
   const navigation = useNavigation();
+
   return isAppHeader ? (
     <View
       style={[
         styles.headerContainer,
         containerStyle,
         {
-          paddingLeft: pixelRatioLayoutSize(12),
-          paddingRight: pixelRatioLayoutSize(12),
+          paddingLeft: pixelRatioLayoutSize(20),
+          paddingRight: pixelRatioLayoutSize(14),
         },
       ]}>
       <Image
@@ -62,6 +65,16 @@ const index = ({
         resizeMode="contain"
       />
       <Text style={styles.appName}>{"Kirusa Channels"}</Text>
+      <TouchableOpacity
+        onPress={() => goToAddNewPost?.()}
+        style={[
+          {
+            height: 26,
+            width: 26,
+          }
+        ]}>
+        <PlusSquare />
+      </TouchableOpacity>
       {/* <AppName style={styles.appNameStyle} /> */}
     </View>
   ) : (

@@ -72,6 +72,7 @@ export {default as LanguageSettings} from '../assets/icons/drawer/language.svg';
 export {default as CelebICon} from '../assets/icons/profile/celeb.svg';
 export {default as Filter} from '../assets/icons/filter.svg';
 export {default as LoginBackAndroid} from '../assets/icons/login_back.svg';
+export {default as PlusSquare} from '../assets/icons/plus_square.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),
