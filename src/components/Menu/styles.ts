@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.White,
     marginTop: pixelRatioLayoutSize(8),
     alignContent: 'center',
-    // width: pixelRatioLayoutSize(172),
+    width: pixelRatioLayoutSize(172),
   },
   titleStyle: {
     // marginLeft: pixelRatioLayoutSize(),
@@ -23,10 +23,10 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   },
   optonsIconStyle: {
-    marginRight: pixelRatioLayoutSize(12),
-    marginTop: pixelRatioLayoutSize(9),
-    alignItems: 'flex-end',
-    alignSelf: 'flex-end',
+    // marginRight: pixelRatioLayoutSize(12),
+    // marginTop: pixelRatioLayoutSize(9),
+    // alignItems: 'flex-end',
+    // alignSelf: 'flex-end',
     width: pixelRatioLayoutSize(172),
   },
 });

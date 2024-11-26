@@ -43,7 +43,10 @@ const styles = StyleSheet.create({
   menuButton: {
     ...STYLES.alignCenterBoth,
   },
-  blogContainerStyle: {marginTop: 0, marginHorizontal: 12},
+  blogContainerStyle: {
+    // marginTop: 0,
+    //  marginHorizontal: 12
+    },
   verticalDivider: {
     height: '100%',
     width: 1,
@@ -243,7 +246,7 @@ const styles = StyleSheet.create({
   },
   blogListViewContainer: {
     backgroundColor: COLORS.White,
-    marginHorizontal: pixelRatioLayoutSize(12),
+    // marginHorizontal: pixelRatioLayoutSize(12),
     // borderWidth:1,
     // marginHorizontal:4,
     marginBottom: pixelRatioLayoutSize(12),

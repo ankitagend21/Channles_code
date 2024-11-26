@@ -203,7 +203,7 @@ const Home = ({ route }) => {
   };
 
   const renderBlogs = ({ item, index }) => (
-    <Blog
+    <Blog 
       blogItem={item}
       blogIndex={index}
       setBlogItem={setUpdatedBlogs}
@@ -440,7 +440,7 @@ const Home = ({ route }) => {
         refreshing={refreshing}
         onRefresh={handleRefresh}
         renderItem={renderBlogs}
-        ItemSeparatorComponent={<View style={styles.divider} />}
+        // ItemSeparatorComponent={<View style={styles.divider} />}
         style={[styles.listContainerStyle]}
         keyExtractor={(item, index) => index.toString()}
         onViewableItemsChanged={onViewableItemsChanged.current}

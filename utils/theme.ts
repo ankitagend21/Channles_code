@@ -27,6 +27,7 @@ export const COLORS = {
   WhiteSmoke1: '#eeeeee',
   WhiteSmoke2: '#efefef',
   WhiteSmoke3: '#fbfbfb',
+  WhiteSmoke4: '#F2F2F2',
   bottomBarBg: '#242424',
   grey: '#929292',
   '25': '#fcfcfd',
@@ -45,6 +46,7 @@ export const COLORS = {
   KPrimary: '#F63955', //'#DE4858',
   KPrimary10: '#F639551A',
   Black: '#000000',
+  Black1: '#131313',
   Shadow: '#ededed',
   Gradient: '#f5f5f5',
 };
@@ -301,6 +303,16 @@ export const FONTS = {
     fontSize: pixelRatioFontSize(10),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(15),
+  },
+  Roboto_500_9: {
+    fontSize: pixelRatioFontSize(9),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(13),
+  },
+  Roboto_500_8: {
+    fontSize: pixelRatioFontSize(8),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(13),
   },
   //B
   Roboto_400_18: {

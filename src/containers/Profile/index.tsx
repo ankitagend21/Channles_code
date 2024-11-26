@@ -446,7 +446,7 @@ function Profile({route}): React.JSX.Element {
         blogItem={item}
         blogIndex={index}
         setBlogItem={setUpdatedBlogs}
-        containerStyle={styles.blogContainerStyle}
+        // containerStyle={styles.blogContainerStyle}
         unMutedIndex={unMutedIndex}
         playingIndex={playingIndex}
         setUnMutedIndex={setUnMutedIndex}
@@ -528,7 +528,7 @@ function Profile({route}): React.JSX.Element {
           refreshing={refreshing}
           onRefresh={handleRefresh}
           renderItem={renderBlogs}
-          ItemSeparatorComponent={<View style={styles.divider} />}
+          // ItemSeparatorComponent={<View style={styles.divider} />}
           keyExtractor={(item, index) => index.toString()}
           onViewableItemsChanged={onViewableItemsChanged.current}
           viewabilityConfig={{

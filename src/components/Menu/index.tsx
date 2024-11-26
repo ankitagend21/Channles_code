@@ -1,11 +1,11 @@
 import * as React from 'react';
-import {TouchableOpacity, View} from 'react-native';
-import {Button, Menu, Divider, PaperProvider} from 'react-native-paper';
-import {Bin, Hide, Options, Report, UnFollow} from '../../assets';
+import { TouchableOpacity, View } from 'react-native';
+import { Button, Menu, Divider, PaperProvider } from 'react-native-paper';
+import { Bin, Hide, More, Options, Report, UnFollow } from '../../assets';
 import styles from './styles';
-import {COLORS} from '../../../utils/theme';
-import {TEXT_TYPE, AUDIO_TYPE} from '../../../utils/constants.json';
-import {useTranslation} from 'react-i18next';
+import { COLORS } from '../../../utils/theme';
+import { TEXT_TYPE, AUDIO_TYPE } from '../../../utils/constants.json';
+import { useTranslation } from 'react-i18next';
 type MenuProps = {
   icons: any;
   follow?: () => void;
@@ -24,7 +24,7 @@ const MenuComponent = ({
   deleteBlog,
   type = '',
 }: MenuProps) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [visible, setVisible] = React.useState(false);
 
   const openMenu = () => {
@@ -50,13 +50,9 @@ const MenuComponent = ({
             onPress={() => {
               openMenu();
             }}>
-            <Options
-              style={styles.optonsIconStyle}
-              color={
-                type == TEXT_TYPE || type == AUDIO_TYPE
-                  ? COLORS[900]
-                  : COLORS.White
-              }
+            <More
+              // style={styles.optonsIconStyle}
+              color={COLORS.Black1}
             />
           </TouchableOpacity>
         }>

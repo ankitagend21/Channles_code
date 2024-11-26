@@ -69,6 +69,13 @@ const AudioPlayer = ({
     pixelRatioLayoutSize(26),
     pixelRatioLayoutSize(34),
     pixelRatioLayoutSize(34),
+    pixelRatioLayoutSize(26),
+    pixelRatioLayoutSize(34),
+    pixelRatioLayoutSize(40),
+    pixelRatioLayoutSize(26),
+    pixelRatioLayoutSize(36),
+    pixelRatioLayoutSize(34),
+    pixelRatioLayoutSize(34),
   ]);
   const [currentDurationSec, setCurrentDurationSec] = useState(0);
   const [currentPositionSec, setCurrentPositionSec] = useState(0);
@@ -153,7 +160,7 @@ const AudioPlayer = ({
                       ? COLORS.KPrimary
                       : type == 'comment'
                         ? COLORS[300]
-                        : COLORS[500],
+                        : COLORS[300],
                 },
               ]}
             />

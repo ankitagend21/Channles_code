@@ -134,7 +134,6 @@ const Blog = ({
     });
   };
   const navigateToLikes = async () => {
-    console.log(JSON.stringify(blogItem))
     setUnMutedIndex('');
     await updateBlog(blogItem);
     navigation.navigate('Likes', {
@@ -326,7 +325,6 @@ const Blog = ({
     // return `${Math.round(secondsPast / 31536000)}y ago`;
   };
   const convertSecondsToMinutes = (seconds: number) => {
-    console.log(seconds)
     if (seconds < 0) {
       console.log('Seconds cannot be negative');
       return "00:00"
@@ -336,7 +334,6 @@ const Blog = ({
     }
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
-    console.log('remainingSeconds', remainingSeconds, seconds);
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds
       .toString()
       .padStart(2, '0')}`;
@@ -412,7 +409,6 @@ const Blog = ({
 
     if (activeTrack?.id == blogItem?.msg_id)
       setProgress(Math.floor(position))
-    console.log("POS", Math.floor(position))
   };
 
   let jsonContent =
@@ -431,26 +427,106 @@ const Blog = ({
       style={[
         styles.container,
         containerStyle,
-        {
-          marginTop: pixelRatioLayoutSize(11),
-        },
       ]}>
       <View
+        style={[
+          styles.profileDetailsContainer,
+
+        ]}>
+        <TouchableOpacity
+          activeOpacity={0.9}
+          onPress={navigateToCelebProfile}
+          style={[styles.profileDetailsSubContainer, { flex: 1 }]}>
+          {profile_pic ? (
+            <View style={[styles.profileMainContainer, {
+              borderWidth: 1.4,
+              borderColor: COLORS.KPrimary,
+            }]}>
+              <FastImage
+                source={{
+                  uri: profile_pic,
+                }}
+                resizeMode="cover"
+                style={styles.profileImageStyle}
+              />
+            </View>
+          ) : (
+            <View
+              style={[
+                styles.profileImagePlaceholder,
+                {
+                  borderWidth: 1.4,
+                  borderColor: COLORS.WhiteSmoke3,
+                }
+              ]}>
+              <ProfilePlaceholder
+                height={pixelRatioLayoutSize(38)}
+                width={pixelRatioLayoutSize(38)}
+              />
+            </View>
+          )}
+          <View style={[styles.profileNameContainer, STYLES.flexRow]}>
+            <Text
+              style={[
+                styles.name,
+              ]}>
+              {blogItem?.by_blogger_display_name
+                ? blogItem?.by_blogger_display_name
+                : blogItem?.blogger_display_name}
+            </Text>
+            {blogItem?.is_shared && (
+              <Text style={styles.repostedLabel}>{t('reposted')}</Text>
+            )}
+          </View>
+        </TouchableOpacity>
+
+
+        {/* {blogItem.msg_content_type != TEXT_TYPE &&
+              blogItem.msg_content_type != IMAGE_TYPE &&
+              !!blogItem?.duration && (
+                <Text
+                  style={[
+                    styles.duration,
+                    {
+                      color:
+                        blogItem.msg_content_type == TEXT_TYPE ||
+                          blogItem.msg_content_type == AUDIO_TYPE
+                          ? COLORS[900]
+                          : COLORS[50],
+                    },
+                  ]}>
+                  {`${(blogItem.msg_content_type == AUDIO_TYPE && activeTrack?.id == blogItem?.msg_id) ||
+                    (blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
+                    (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
+                    ? progressInMinutes + '/'
+                    : ''
+                    }${durationInMinutes} ${t('mins')}`}
+                </Text>
+              )} */}
+        {
+          blogItem?.from_blogger_id == iv_user_id && (
+            <Menu
+              icons={
+                blogItem?.from_blogger_id == iv_user_id
+                  ? ['delete']
+                  : ['hide', 'report']
+              }
+              type={blogItem?.msg_content_type}
+              follow={followBlogger}
+              unFollow={unFollowBlogger}
+              report={reportBlog}
+              deleteBlog={deleteBlog}
+              hide={hideBlog}
+            />
+          )
+        }
+      </View>
+      <View
         style={{
-          // marginTop: -1.4,
-          backgroundColor:
-            blogItem?.msg_content_type == TEXT_TYPE ? COLORS[25] : COLORS.White,
           borderRadius:
-            blogItem?.msg_content_type == TEXT_TYPE
-              ? 0
-              : pixelRatioLayoutSize(18),
-          overflow: blogItem?.msg_content_type == TEXT_TYPE ? null : 'hidden',
-          marginHorizontal: isFromProfile
-            ? blogItem?.msg_content_type == VIDEO_TYPE ||
-              blogItem?.msg_content_type == IMAGE_TYPE
-              ? pixelRatioLayoutSize(12)
-              : 0
-            : pixelRatioLayoutSize(12),
+            pixelRatioLayoutSize(12),
+          overflow: 'hidden',
+          marginBottom: pixelRatioLayoutSize(15)
         }}>
         {blogItem?.msg_content_type == IMAGE_TYPE &&
           jsonContent?.img?.[0]?.url ? (
@@ -476,7 +552,7 @@ const Blog = ({
           playingIndex == blogIndex ? (
             <View
               style={{
-                borderRadius: pixelRatioLayoutSize(18),
+                borderRadius: pixelRatioLayoutSize(8),
                 overflow: 'hidden',
               }}>
               <Video
@@ -574,181 +650,75 @@ const Blog = ({
             />
           </View>
         ) : null}
+        {
+          blogItem?.msg_content_type == VIDEO_TYPE && (
+            <TouchableOpacity
+              style={styles.muteIconStyle}
+              onPress={() => {
+                setUnMutedIndex(unMutedIndex === blogIndex ? null : blogIndex);
+              }}>
+              {unMutedIndex == blogIndex ? <UnMute /> : <Mute />}
+            </TouchableOpacity>
+          )
+        }
       </View>
 
-      <View
-        style={[
-          styles.profileDetailsContainer,
-          {
-            // marginTop: blogItem.msg_content_type == TEXT_TYPE ? pixelRatioLayoutSize(-8) : pixelRatioLayoutSize(9),
-            paddingLeft:
-              blogItem.msg_content_type == TEXT_TYPE ||
-                blogItem.msg_content_type == AUDIO_TYPE
-                ? pixelRatioLayoutSize(12)
-                : pixelRatioLayoutSize(22),
-            paddingRight:
-              blogItem.msg_content_type == TEXT_TYPE ||
-                blogItem.msg_content_type == AUDIO_TYPE
-                ? pixelRatioLayoutSize(12)
-                : pixelRatioLayoutSize(24),
-          },
-        ]}>
-        <View style={[STYLES.flexRowStart, styles.mainContainer]}>
-          <TouchableOpacity
-            activeOpacity={0.9}
-            onPress={navigateToCelebProfile}
-            style={styles.profileDetailsSubContainer}>
-            {profile_pic ? (
-              <FastImage
-                source={{
-                  uri: profile_pic,
-                }}
-                resizeMode="cover"
-                style={styles.profileImageStyle}
+
+      <View style={[STYLES.flexRow, styles.likesContainer]}>
+        <TouchableOpacity
+          onPress={() => {
+            handlePress();
+          }}
+          style={styles.likesCountContainer}>
+          <Animated.View style={[styles.heartContainer, animatedStyle]}>
+            {!!blogItem?.is_self_liked ? (
+              <Liked
+                height={pixelRatioLayoutSize(18)}
+                width={pixelRatioLayoutSize(18)}
+                color={COLORS.KPrimary}
               />
             ) : (
-              <View
-                style={[
-                  styles.profileImageStyle,
-                  styles.profileImagePlaceholder,
-                ]}>
-                <ProfilePlaceholder
-                  height={pixelRatioLayoutSize(39)}
-                  width={pixelRatioLayoutSize(39)}
-                />
-              </View>
+              <Likes
+                height={pixelRatioLayoutSize(18)}
+                width={pixelRatioLayoutSize(18)}
+              />
             )}
-            <View style={styles.profileNameContainer}>
-              <View style={STYLES.flexRow}>
-                <Text
-                  style={[
-                    styles.name,
-                    {
-                      color:
-                        blogItem.msg_content_type == TEXT_TYPE ||
-                          blogItem.msg_content_type == AUDIO_TYPE
-                          ? COLORS[900]
-                          : COLORS[50],
-                    },
-                    isFromProfile && { ...FONTS.Poppins_500_16 },
-                  ]}>
-                  {blogItem?.by_blogger_display_name
-                    ? blogItem?.by_blogger_display_name
-                    : blogItem?.blogger_display_name}
-                </Text>
-                {blogItem?.is_shared && (
-                  <View style={styles.repostedLabelContainer}>
-                    <Text style={styles.repostedLabel}>{t('reposted')}</Text>
-                  </View>
-                )}
-              </View>
-              {blogItem.msg_content_type != TEXT_TYPE &&
-                blogItem.msg_content_type != IMAGE_TYPE &&
-                !!blogItem?.duration && (
-                  <Text
-                    style={[
-                      styles.duration,
-                      {
-                        color:
-                          blogItem.msg_content_type == TEXT_TYPE ||
-                            blogItem.msg_content_type == AUDIO_TYPE
-                            ? COLORS[900]
-                            : COLORS[50],
-                      },
-                    ]}>
-                    {`${(blogItem.msg_content_type == AUDIO_TYPE && activeTrack?.id == blogItem?.msg_id) ||
-                      (blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
-                      (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
-                      ? progressInMinutes + '/'
-                      : ''
-                      }${durationInMinutes} ${t('mins')}`}
-                  </Text>
-                )}
-            </View>
-          </TouchableOpacity>
-        </View>
-        {blogItem?.from_blogger_id == iv_user_id && (
-          <Menu
-            icons={
-              blogItem?.from_blogger_id == iv_user_id
-                ? ['delete']
-                : ['hide', 'report']
-            }
-            type={blogItem?.msg_content_type}
-            follow={followBlogger}
-            unFollow={unFollowBlogger}
-            report={reportBlog}
-            deleteBlog={deleteBlog}
-            hide={hideBlog}
-          />
-        )}
-      </View>
+          </Animated.View>
 
-      {blogItem?.msg_content_type == VIDEO_TYPE && (
-        <TouchableOpacity
-          style={styles.muteIconStyle}
-          onPress={() => {
-            setUnMutedIndex(unMutedIndex === blogIndex ? null : blogIndex);
-          }}>
-          {unMutedIndex == blogIndex ? <UnMute /> : <Mute />}
+          <Text style={[styles.likes]}>
+            {reFormatNumberToShort(blogItem?.like_cnt)}
+          </Text>
         </TouchableOpacity>
-      )}
-      <View style={[STYLES.flexRow, styles.likesContainer]}>
-        <View style={[STYLES.flexRow, { flex: 1 }]}>
-          <TouchableOpacity
-            onPress={() => {
-              handlePress();
-            }}
-            style={styles.likesCountContainer}>
-            <Animated.View style={[styles.heartContainer, animatedStyle]}>
-              {!!blogItem?.is_self_liked ? (
-                <Liked
-                  height={pixelRatioLayoutSize(20)}
-                  width={pixelRatioLayoutSize(20)}
-                  color={COLORS.KPrimary}
-                />
-              ) : (
-                <Likes
-                  height={pixelRatioLayoutSize(20)}
-                  width={pixelRatioLayoutSize(20)}
-                />
-              )}
-            </Animated.View>
-
-            <Text style={[styles.likes]}>
-              {reFormatNumberToShort(blogItem?.like_cnt)}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={navigateToComments}
-            style={styles.likesCountContainer}>
-            <Comments
-              height={pixelRatioLayoutSize(20)}
-              width={pixelRatioLayoutSize(20)}
-            />
-            <Text style={[styles.likes]}>
-              {reFormatNumberToShort(blogItem?.comment_cnt)}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={repostBlog}
-            style={styles.likesCountContainer}>
-            <Repost
-              height={pixelRatioLayoutSize(20)}
-              width={pixelRatioLayoutSize(20)}
-            />
-            <Text style={[styles.likes]}>
-              {reFormatNumberToShort(blogItem?.shares_cnt)}
-            </Text>
-          </TouchableOpacity>
-        </View>
-
+        <TouchableOpacity
+          onPress={navigateToComments}
+          style={styles.likesCountContainer}>
+          <Comments
+            height={pixelRatioLayoutSize(18)}
+            width={pixelRatioLayoutSize(18)}
+          />
+          <Text style={[styles.likes]}>
+            {reFormatNumberToShort(blogItem?.comment_cnt)}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={repostBlog}
+          style={[styles.likesCountContainer]}>
+          <Repost
+            height={pixelRatioLayoutSize(18)}
+            width={pixelRatioLayoutSize(18)}
+          />
+          <Text style={[styles.likes]}>
+            {reFormatNumberToShort(blogItem?.shares_cnt)}
+          </Text>
+        </TouchableOpacity>
         <Text style={[styles.time]}>{timeSince(blogItem?.msg_dt)}</Text>
       </View>
       <View style={styles.detailsContainer}>
         <View
           style={{
             ...STYLES.flexRow,
+            marginBottom: pixelRatioLayoutSize(12)
+
           }}>
           {blogItem?.recent_likers?.length > 0 && (
             <TouchableOpacity
@@ -757,23 +727,35 @@ const Blog = ({
               {blogItem?.recent_likers?.map((item, index) => {
 
                 return index > 2 ? null : item?.profile_uri ? (
-                  <FastImage
-                    source={{
-                      uri: item?.profile_uri,
-                      headers: { Authorization: 'someAuthToken' },
-                      priority: FastImage.priority.normal,
-                    }}
-                    style={[
-                      styles.likesGroupImageStyle,
-                      { marginLeft: index == 0 ? 0 : -13 },
-                    ]}
-                  />
+                  <View style={[{
+                    height: pixelRatioLayoutSize(20),
+                    width: pixelRatioLayoutSize(20),
+                    borderRadius: 15,
+                    backgroundColor: COLORS.White,
+                    ...STYLES.alignCenterBoth,
+                    borderWidth: 1.4,
+                    borderColor: COLORS.KPrimary,
+                    marginLeft: index == 0 ? 0 : -13,
+                  }]}>
+                    <FastImage
+                      source={{
+                        uri: item?.profile_uri,
+                        headers: { Authorization: 'someAuthToken' },
+                        priority: FastImage.priority.normal,
+                      }}
+                      style={[
+                        styles.likesGroupImageStyle,
+                      ]}
+                    />
+                  </View>
                 ) : (
                   <View
                     style={[
                       styles.likersPlaceHolderImage,
                       {
                         marginLeft: index == 0 ? 0 : -13,
+                        borderWidth: 1.4,
+                        borderColor: COLORS.WhiteSmoke3,
                       },
                     ]}>
                     <ProfilePlaceholder
@@ -789,7 +771,7 @@ const Blog = ({
               </Text>
             </TouchableOpacity>
           )}
-          {(blogItem.msg_content_type == VIDEO_TYPE ||
+          {/* {(blogItem.msg_content_type == VIDEO_TYPE ||
             blogItem.msg_content_type == IMAGE_TYPE) &&
             blogItem?.comment_cnt > 0 &&
             !disableComment && (
@@ -802,13 +784,13 @@ const Blog = ({
                   {`${t('view')} ${blogItem?.comment_cnt} ${t('comments')}`}
                 </Text>
               </TouchableOpacity>
-            )}
+            )} */}
         </View>
         {!!blogItem?.annotation && (
           <Text
             style={[
               styles.caption,
-              { marginTop: blogItem.like_cnt > 0 ? pixelRatioLayoutSize(11) : 0 },
+              { marginBottom: pixelRatioLayoutSize(12) },
             ]}>
             {blogItem?.isCaptionExpanded
               ? blogItem?.annotation
@@ -826,7 +808,7 @@ const Blog = ({
             )}
           </Text>
         )}
-        {(blogItem.msg_content_type == AUDIO_TYPE ||
+        {/* {(blogItem.msg_content_type == AUDIO_TYPE ||
           blogItem.msg_content_type == TEXT_TYPE) &&
           blogItem?.comment_cnt > 0 &&
           !disableComment && (
@@ -846,29 +828,50 @@ const Blog = ({
                 {`${t('view')} ${blogItem?.comment_cnt} ${t('comments')}`}
               </Text>
             </TouchableOpacity>
-          )}
+          )} */}
       </View>
 
-      {!disableComment &&
+      {
+        !disableComment &&
         !!blogItem?.recent_comment &&
         !!blogItem?.recent_commenter && (
           <TouchableOpacity
             activeOpacity={0.9}
             onPress={navigateToComments}
-            style={styles.commentsContainer}>
+            style={[styles.commentsContainer, blogItem?.recent_comment_type == AUDIO_TYPE && {
+              ...STYLES.flexRowStart
+            }]}>
             {!!blogItem?.recent_commenter_profile_pic ? (
-              <Image
-                source={{
-                  uri: blogItem?.recent_commenter_profile_pic,
-                }}
-                resizeMode="cover"
-                style={styles.commentProfileImageStyle}
-              />
+              <View style={[{
+                height: pixelRatioLayoutSize(24),
+                width: pixelRatioLayoutSize(24),
+                borderRadius: 15,
+                backgroundColor: COLORS.White,
+                ...STYLES.alignCenterBoth,
+                borderWidth: 1.4,
+                borderColor: COLORS.KPrimary,
+              }]}>
+                <Image
+                  source={{
+                    uri: blogItem?.recent_commenter_profile_pic,
+                  }}
+                  resizeMode="cover"
+                  style={styles.commentProfileImageStyle}
+                />
+              </View>
             ) : (
               <View
                 style={[
                   styles.commentProfileImageStyle,
-                  styles.profileImagePlaceholder,
+                  {
+                    height: pixelRatioLayoutSize(24),
+                    width: pixelRatioLayoutSize(24),
+                    borderRadius: 15,
+                    backgroundColor: COLORS.White,
+                    ...STYLES.alignCenterBoth,
+                    borderWidth: 1.4,
+                    borderColor: COLORS.KPrimary,
+                  }
                 ]}>
                 <ProfilePlaceholder
                   height={pixelRatioLayoutSize(22)}
@@ -878,9 +881,14 @@ const Blog = ({
               </View>
             )}
             <View style={styles.commentProfileNameContainer}>
-              <Text style={[styles.commentName]}>
-                {blogItem?.recent_commenter}
-              </Text>
+              <View style={STYLES.flexRow}>
+                <Text style={[styles.commentName]}>
+                  {blogItem?.recent_commenter}
+                </Text>
+                <Text style={[styles.commentPostedTime]}>
+                  {timeSince(blogItem?.recent_comment_date)}
+                </Text>
+              </View>
               {blogItem?.recent_comment_type == TEXT_TYPE ? (
                 <Text style={[styles.commentValue]}>
                   {blogItem?.recent_comment}
@@ -901,32 +909,36 @@ const Blog = ({
                 </View>
               )}
             </View>
-            <Text style={[styles.commentPostedTime]}>
-              {timeSince(blogItem?.recent_comment_date)}
-            </Text>
+
           </TouchableOpacity>
-        )}
-      {confirmationModalVisibility && (
-        <AppConfirmationModal
-          dismissModal={() => setConfirmationModalVisibility(false)}
-          onPressNo={() => { }}
-          onPressYes={() => {
-            confirmationModal.callback?.();
-          }}
-          isModalVisible={confirmationModalVisibility}
-          message={confirmationModal.message}
-          title={confirmationModal.title}
-        />
-      )}
-      {messageModalVisibility && (
-        <AppMessageModal
-          isIconVisible
-          dismissModal={() => setAppMessageModalVisibility(false)}
-          isModalVisible={messageModalVisibility}
-          message={appModalMessage}
-        />
-      )}
-    </View>
+        )
+      }
+
+      {
+        confirmationModalVisibility && (
+          <AppConfirmationModal
+            dismissModal={() => setConfirmationModalVisibility(false)}
+            onPressNo={() => { }}
+            onPressYes={() => {
+              confirmationModal.callback?.();
+            }}
+            isModalVisible={confirmationModalVisibility}
+            message={confirmationModal.message}
+            title={confirmationModal.title}
+          />
+        )
+      }
+      {
+        messageModalVisibility && (
+          <AppMessageModal
+            isIconVisible
+            dismissModal={() => setAppMessageModalVisibility(false)}
+            isModalVisible={messageModalVisibility}
+            message={appModalMessage}
+          />
+        )
+      }
+    </View >
   );
 };
 
