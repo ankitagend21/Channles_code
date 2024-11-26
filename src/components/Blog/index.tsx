@@ -66,6 +66,7 @@ type BlogProps = {
   blogItem?: object;
   blogIndex?: number;
   disableComment?: boolean;
+  fromLikes?: boolean;
   setBlogItem: Function;
   unMutedIndex: any;
   playingIndex: any;
@@ -81,6 +82,7 @@ const Blog = ({
   setBlogItem,
   blogIndex,
   disableComment,
+  fromLikes,
   unMutedIndex,
   playingIndex,
   setUnMutedIndex,
@@ -664,7 +666,7 @@ const Blog = ({
       </View>
 
 
-      <View style={[STYLES.flexRow, styles.likesContainer]}>
+      {!fromLikes && <View style={[STYLES.flexRow, styles.likesContainer]}>
         <TouchableOpacity
           onPress={() => {
             handlePress();
@@ -712,7 +714,7 @@ const Blog = ({
           </Text>
         </TouchableOpacity>
         <Text style={[styles.time]}>{timeSince(blogItem?.msg_dt)}</Text>
-      </View>
+      </View>}
       <View style={styles.detailsContainer}>
         <View
           style={{

@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     width: SIZES.width,
     backgroundColor: COLORS.White,
     padding: pixelRatioLayoutSize(20),
-    marginTop: pixelRatioLayoutSize(12),
+    marginTop: pixelRatioLayoutSize(0),
   },
   profileDetailsContainer: {
     ...STYLES.flexRow,

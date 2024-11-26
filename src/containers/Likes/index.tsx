@@ -135,20 +135,39 @@ const Likes = ({ route }) => {
         onPress={() => navigateToCelebProfile(item.blogger_id)}
         style={styles.profileDetailsContainer}>
         {item.profile_picture_thumbnail_URI ? (
-          <Image
-            source={{ uri: item.profile_picture_thumbnail_URI }}
-            resizeMode="cover"
-            style={styles.likeProfileImageStyle}
-          />
+          <View style={[{
+            height: pixelRatioLayoutSize(40),
+            width: pixelRatioLayoutSize(40),
+            borderRadius: 20,
+            backgroundColor: COLORS.White,
+            ...STYLES.alignCenterBoth,
+            borderWidth: 1.4,
+            borderColor: COLORS.KPrimary,
+          }]}>
+            <Image
+              source={{ uri: item.profile_picture_thumbnail_URI }}
+              resizeMode="cover"
+              style={styles.likeProfileImageStyle}
+            />
+          </View>
         ) : (
           <View
             style={[
               styles.likeProfileImageStyle,
               styles.profileImagePlaceholder,
+              {
+                height: pixelRatioLayoutSize(40),
+                width: pixelRatioLayoutSize(40),
+                borderRadius: 20,
+                backgroundColor: COLORS.White,
+                ...STYLES.alignCenterBoth,
+                borderWidth: 1.4,
+                borderColor: COLORS.KPrimary,
+              }
             ]}>
             <ProfilePlaceholder
-              height={pixelRatioLayoutSize(28)}
-              width={pixelRatioLayoutSize(28)}
+              height={pixelRatioLayoutSize(38)}
+              width={pixelRatioLayoutSize(38)}
               color={COLORS[400]}
             />
           </View>
@@ -231,13 +250,12 @@ const Likes = ({ route }) => {
               playingIndex={playingIndex}
               setUnMutedIndex={setUnMutedIndex}
             />
-            <View style={styles.divider} />
+            {/* <View style={styles.divider} /> */}
             <View style={styles.likesSectionContainer}>
               <Text style={[styles.likesSectionTitle]}>{t('likes')}</Text>
             </View>
           </>
         }
-        style={styles.likesListContainer}
         ListFooterComponent={!!likesLoader && <AppLoader />}
         overScrollMode="never"
         onEndReached={!isNoMoreRecord ? handleLoadMore : null}

@@ -10,11 +10,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     borderColor: COLORS.KPrimary,
-    borderWidth: 1,
+    borderWidth: 1.5,
   },
   buttonText: {
     color: COLORS[25],
-    ...FONTS.Poppins_500_10,
+    ...FONTS.Roboto_500_10,
   },
 });
 export default styles;

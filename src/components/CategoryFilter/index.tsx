@@ -24,7 +24,7 @@ const CategoryFilter = ({
             array?.length > 0
               ? pixelRatioLayoutSize(14)
               : pixelRatioLayoutSize(0),
-          backgroundColor: array?.length > 0 ? COLORS[200] : '',
+          backgroundColor: array?.length > 0 ? COLORS.White: '',
         },
         containerStyle,
       ]}>
@@ -39,7 +39,7 @@ const CategoryFilter = ({
               buttonContainerStyle={[
                 {
                   borderColor:
-                    index == activeItem ? COLORS.KPrimary : COLORS.White,
+                    index == activeItem ? COLORS.KPrimary : COLORS.WhiteSmoke3,
                 },
                 styles.buttonContainer,
               ]}
