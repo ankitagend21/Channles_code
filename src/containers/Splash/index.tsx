@@ -33,6 +33,8 @@ import {PNG} from '../../assets';
 import {CommonActions, useNavigation} from '@react-navigation/native';
 import {LoginContext, UserContext} from '../../../contexts';
 import LottieView from 'lottie-react-native';
+import messaging from '@react-native-firebase/messaging';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const IS_IOS = Platform.OS === 'ios';
 
@@ -47,8 +49,9 @@ function Splash(props: any) {
     setUserData,
   } = useContext(LoginContext)!;
   const {getProfileInfo} = useContext(UserContext);
+  
   useEffect(() => {
-    setData();
+    if (!IS_IOS) setData();
   }, []);
 
   useEffect(() => {
@@ -56,6 +59,7 @@ function Splash(props: any) {
       gotoMain();
     }
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
+  
   const gotoMain = async () => {
     getProfileInfo?.();
     setTimeout(async () => {
@@ -68,20 +72,38 @@ function Splash(props: any) {
       // navigation.navigate('Main');
     }, 2000);
   };
+
+  const getToken = async () => {
+    try {
+      const token = await messaging().getToken();
+      console.log('getToken success-->', token);
+      return token;
+    } catch (error) {
+      console.log('getToken err:-', error);
+    }
+  };
+
   const setData = async () => {
     let storeData = await getStoreData();
+    console.log('splash_storeData--> ', storeData);
     let iv_user_id = storeData[0][1];
     let user_secure_key = storeData[1][1];
     let iv_user_device_id = storeData[2][1];
     let isLoggedIn = storeData[3][1];
-    let fcmToken = storeData[4][1];
+    let fcmToken = storeData?.[4]?.[1] ?? '';
+
+    if (fcmToken == '') {
+      console.log('empty fcmToken');
+      fcmToken = await getToken();
+      if (!!fcmToken) await AsyncStorage.setItem('@fcmToken', fcmToken);
+    }
 
     if (
       isLoggedIn == 1 &&
       !!iv_user_id &&
       !!user_secure_key &&
-      !!iv_user_device_id &&
-      !!fcmToken
+      !!iv_user_device_id 
+      // && !!fcmToken
     ) {
       console.log('fcmToken', fcmToken);
       await setUserData({
@@ -99,19 +121,32 @@ function Splash(props: any) {
           }),
         );
         // navigation.navigate('Login');
-      }, IS_IOS ? 15000 : 2000);
+      }, IS_IOS ? 2000 : 2000);
     }
   };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <LottieView
-        style={{height: '250%', width: '250%', backgroundColor: COLORS.White}}
-        source={require('../../assets/animation/animation.json')}
-        autoPlay
-        loop={false}
-        duration={IS_IOS ? 7000 : 2000}
-      />
+      {IS_IOS ?
+        <LottieView
+          style={{ height: '250%', width: '250%', backgroundColor: COLORS.White }}
+          source={require('../../assets/animation/animation.json')}
+          autoPlay
+          loop={false}
+          onAnimationFinish={() => {
+            console.log('animation complete');
+            setData();
+          }}
+        />
+        :
+        <LottieView
+          style={{ height: '250%', width: '250%', backgroundColor: COLORS.White }}
+          source={require('../../assets/animation/animation.json')}
+          autoPlay
+          loop={false}
+          duration={2000}
+        />
+      }
     </SafeAreaView>
   );
 }

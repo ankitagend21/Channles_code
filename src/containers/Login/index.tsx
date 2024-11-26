@@ -60,6 +60,8 @@ import { useTranslation } from 'react-i18next';
 import SimCardsManager from 'react-native-sim-cards-manager';
 import LottieView from 'lottie-react-native';
 
+const IS_IOS = Platform.OS === 'ios';
+
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const { t } = useTranslation();
@@ -109,6 +111,7 @@ function Login(): React.JSX.Element {
   const { hash, otp, message, timeoutError, stopListener, startListener } =
     useOtpVerify({ numberOfDigits: 4 });
   const [isListening, setListening] = useState(false);
+  
   useEffect(() => {
     if (!!otp) {
       if (isListening) {
@@ -324,7 +327,7 @@ function Login(): React.JSX.Element {
     try {
       await messaging().registerDeviceForRemoteMessages();
       const token = await messaging().getToken();
-      console.log(token);
+      console.log('getToken success-->', token);
       return token;
     } catch (error) {
       console.log('getToken err:-', error);
@@ -346,7 +349,7 @@ function Login(): React.JSX.Element {
     let permission;
 
     // Determine the permission type based on the platform
-    if (Platform.OS === 'ios') {
+    if (IS_IOS) {
       await requestUserPermissionForiOS();
     } else if (Platform.OS === 'android') {
       permission = PERMISSIONS.ANDROID.POST_NOTIFICATIONS;
@@ -383,6 +386,32 @@ function Login(): React.JSX.Element {
       }
     }
   };
+
+  const onGotoHome = async (successData: any) => {
+    const token = await getToken();
+    await setUserData({
+      user_secure_key: successData?.user_secure_key,
+      iv_user_id: successData?.iv_user_id,
+      iv_user_device_id: successData?.iv_user_device_id,
+      token: token ?? '',
+    });
+    await storeData({
+      isLoggedIn: '1',
+      user_secure_key: successData?.user_secure_key,
+      iv_user_id: successData?.iv_user_id,
+      iv_user_device_id: successData?.iv_user_device_id,
+      token: token ?? '',
+    });
+    setIsloading(false);
+    setDeviceInfo?.({
+      fcmToken: token ?? '',
+      user_secure_key: successData?.user_secure_key,
+      iv_user_id: successData?.iv_user_id,
+      iv_user_device_id: successData?.iv_user_device_id,
+    });
+    navigation.navigate('Main');
+  };
+
   const requestUserPermissionForiOS = async () => {
     const authStatus = await messaging().requestPermission();
     if (
@@ -390,7 +419,7 @@ function Login(): React.JSX.Element {
       authStatus === messaging.AuthorizationStatus.PROVISIONAL
     ) {
       console.log('iOS notification permission granted');
-      getToken(); // After permission is granted, get the FCM token
+      // getToken(); // After permission is granted, get the FCM token
     } else {
       console.log('iOS notification permission denied');
       Alert.alert(
@@ -408,31 +437,18 @@ function Login(): React.JSX.Element {
     }
   };
 
-  const otpSuccessCallback = async res => {
-    const token = await getToken();
-    await setUserData({
-      user_secure_key: res.user_secure_key,
-      iv_user_id: res.iv_user_id,
-      iv_user_device_id: res.iv_user_device_id,
-      token: token,
-    });
-    await storeData({
-      isLoggedIn: '1',
-      user_secure_key: res.user_secure_key,
-      iv_user_id: res.iv_user_id,
-      iv_user_device_id: res.iv_user_device_id,
-      token: token,
-    });
-    setIsloading(false);
-    setDeviceInfo?.({
-      fcmToken: token,
-      user_secure_key: res.user_secure_key,
-      iv_user_id: res.iv_user_id,
-      iv_user_device_id: res.iv_user_device_id,
-    });
-    await requestNotificationPermission();
-    navigation.navigate('Main');
+  const otpSuccessCallback = async (res: any) => {
+    if (IS_IOS) {
+      setIsloading(false);
+      await requestUserPermissionForiOS();
+      await onGotoHome(res);
+    } else {
+      setIsloading(false);
+      await requestNotificationPermission();
+      await onGotoHome(res);
+    }    
   };
+
   const onCloseModal = () => {
     setModalData({
       isVisible: false,
