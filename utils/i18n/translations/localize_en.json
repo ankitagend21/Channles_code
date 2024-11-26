@@ -33,7 +33,6 @@
   "following_placeholder_2": "follow people, you’ll see them here",
   "when": "When",
   "no_comments_yet": "No comments Yet",
-  "comments_placeholder_desc": "Be the first to leave a comment on this post",
   "about": "About",
   "save": "Save",
   "phone_number": "Phone Number",
@@ -157,4 +156,6 @@
   
   
   "search_country_code": "Search Country Code",
+  "comments_placeholder_desc": "Be the first to share your thoughts or start a conversation!",
+
 }

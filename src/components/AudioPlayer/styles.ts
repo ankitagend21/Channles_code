@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1.7,
     borderColor: COLORS.WhiteSmoke4,
-    marginTop: pixelRatioLayoutSize(16),
+    // marginTop: pixelRatioLayoutSize(16),
     paddingLeft: pixelRatioLayoutSize(13),
     paddingRight: pixelRatioLayoutSize(11),
   },

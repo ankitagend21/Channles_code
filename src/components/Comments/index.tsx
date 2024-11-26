@@ -1,4 +1,4 @@
-import React, {useContext, useRef, useState} from 'react';
+import React, { useContext, useRef, useState } from 'react';
 import {
   Image,
   StyleSheet,
@@ -21,7 +21,7 @@ import {
   Repost,
   Send,
 } from '../../assets';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 import {
   IMAGE_TYPE,
   VIDEO_TYPE,
@@ -32,11 +32,11 @@ import {
   Waveform,
   type IWaveformRef,
 } from '@simform_solutions/react-native-audio-waveform';
-import {Play} from '../../assets';
-import {AudioPlayer} from '..';
-import {BlogContext} from '../../../contexts';
-import TrackPlayer, {State, usePlaybackState} from 'react-native-track-player';
-import {useNavigation} from '@react-navigation/native';
+import { Play } from '../../assets';
+import { AudioPlayer } from '..';
+import { BlogContext } from '../../../contexts';
+import TrackPlayer, { State, usePlaybackState } from 'react-native-track-player';
+import { useNavigation } from '@react-navigation/native';
 type indexProps = {
   comment?: object;
   index?: number;
@@ -44,7 +44,7 @@ type indexProps = {
   blogItem?: object;
 };
 
-const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
+const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
   const audioRef = useRef<IWaveformRef>(null);
   const navigation = useNavigation();
   const startTrack = async () => {
@@ -81,7 +81,7 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
           styles.profileDetailsContainer,
           {
             marginTop:
-              index == 0 ? pixelRatioLayoutSize(19) : pixelRatioLayoutSize(19),
+              index == 0 ? pixelRatioLayoutSize(0) : pixelRatioLayoutSize(0),
           },
         ]}>
         {!comment.profile_picture_thumbnail_URI ? (
@@ -93,10 +93,21 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
             style={[
               styles.commentProfileImageStyle,
               styles.profileImagePlaceholder,
+              {
+                height: pixelRatioLayoutSize(32),
+                width: pixelRatioLayoutSize(32),
+                borderRadius: 16,
+                backgroundColor: COLORS.White,
+                ...STYLES.alignCenterBoth,
+                borderWidth: 1.4,
+                borderColor: COLORS.KPrimary,
+                marginRight: pixelRatioLayoutSize(12),
+
+              }
             ]}>
             <ProfilePlaceholder
-              height={pixelRatioLayoutSize(22)}
-              width={pixelRatioLayoutSize(22)}
+              height={pixelRatioLayoutSize(30)}
+              width={pixelRatioLayoutSize(30)}
               color={COLORS[400]}
             />
           </TouchableOpacity>
@@ -106,19 +117,30 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
             onPress={() => {
               navigateToCelebProfile(comment.blogger_id);
             }}>
-            <Image
-              source={{uri: comment.profile_picture_thumbnail_URI}}
-              resizeMode="cover"
-              style={styles.commentProfileImageStyle}
-            />
+            <View style={{
+              height: pixelRatioLayoutSize(32),
+              width: pixelRatioLayoutSize(32),
+              borderRadius: 16,
+              backgroundColor: COLORS.White,
+              ...STYLES.alignCenterBoth,
+              borderWidth: 1.4,
+              borderColor: COLORS.KPrimary,
+              marginRight: pixelRatioLayoutSize(12),
+
+            }}>
+
+              <Image
+                source={{ uri: comment.profile_picture_thumbnail_URI }}
+                resizeMode="cover"
+                style={styles.commentProfileImageStyle}
+              />
+            </View>
           </TouchableOpacity>
         )}
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
             <Text style={[styles.name]}>{comment.blogger_display_name}</Text>
-            <Text style={[styles.commentPostedTime]}>
-              {comment.activity_age}
-            </Text>
+
           </View>
 
           {comment.comments_type == TEXT_TYPE ? (
@@ -138,6 +160,9 @@ const index: React.FC<indexProps> = ({comment, setPlaying, index}) => {
               />
             )
           )}
+          <Text style={[styles.commentPostedTime]}>
+            {comment.activity_age}
+          </Text>
         </View>
         {/* <TouchableOpacity style={styles.likesCountContainer}>
           <Likes

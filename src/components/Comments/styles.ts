@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
   },
   likes: {
     color: COLORS[500],
-    ...FONTS.Poppins_400_10,
+    ...FONTS.Roboto_400_10,
     marginTop: pixelRatioLayoutSize(3),
   },
   sendButtonCotnainer: {
@@ -43,10 +43,9 @@ const styles = StyleSheet.create({
     marginRight: pixelRatioLayoutSize(7),
   },
   commentProfileImageStyle: {
-    height: pixelRatioLayoutSize(33),
-    width: pixelRatioLayoutSize(33),
+    height: pixelRatioLayoutSize(30),
+    width: pixelRatioLayoutSize(30),
     borderRadius: 40,
-    marginRight: pixelRatioLayoutSize(7),
   },
 
   profileDetailsContainer: {
@@ -58,18 +57,20 @@ const styles = StyleSheet.create({
 
   name: {
     color: COLORS[900],
-    ...FONTS.Poppins_600_12,
+    ...FONTS.Roboto_500_12,
   },
   comment: {
     color: COLORS[900],
-    ...FONTS.Poppins_400_12,
-    marginTop: pixelRatioLayoutSize(2),
+    ...FONTS.Roboto_500_10,
+    marginTop: pixelRatioLayoutSize(4),
   },
 
   commentPostedTime: {
-    color: COLORS[700],
-    ...FONTS.Poppins_400_10,
-    marginLeft: pixelRatioLayoutSize(8),
+    color: COLORS.grey,
+    ...FONTS.Roboto_500_8,
+    marginTop: pixelRatioLayoutSize(12),
+    alignSelf: 'flex-end',
+    textAlign: 'right',
   },
 });
 export default styles;

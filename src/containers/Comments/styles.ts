@@ -25,8 +25,8 @@ export const styles = StyleSheet.create({
     paddingRight: pixelRatioLayoutSize(8),
   },
   recordTimeTxt: {
-    color: COLORS[900],
-    ...FONTS.Poppins_600_14,
+    color: COLORS.Black1,
+    ...FONTS.Roboto_600_14,
   },
   stopBtn: {
     backgroundColor: COLORS.KPrimary,
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
   },
   stopBtnTxt: {
     color: COLORS[25],
-    ...FONTS.Poppins_500_14,
+    ...FONTS.Roboto_500_14,
     textAlign: 'center',
   },
   profileImagePlaceholder: {
@@ -70,13 +70,13 @@ export const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(36),
   },
   emptyViewTitle: {
-    ...FONTS.Poppins_600_16,
-    color: COLORS[900],
-    marginBottom: pixelRatioLayoutSize(9),
+    ...FONTS.Roboto_600_12,
+    color: COLORS.Black1,
+    marginBottom: pixelRatioLayoutSize(6),
   },
   emptyViewDesc: {
-    ...FONTS.Poppins_400_14,
-    color: COLORS[900],
+    ...FONTS.Roboto_500_12,
+    color: COLORS.grey,
     textAlign: 'center',
     width: pixelRatioLayoutSize(275),
     alignSelf: 'center',
@@ -95,7 +95,7 @@ export const styles = StyleSheet.create({
     height: 30,
   },
   replyMessageStyle: {
-    ...FONTS.Poppins_400_14,
+    ...FONTS.Roboto_400_14,
     color: COLORS[800],
   },
   buttonsContainer: {
@@ -104,16 +104,15 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   },
   commentsSectionTitle: {
-    marginTop: pixelRatioLayoutSize(8),
     color: COLORS[800],
-    paddingHorizontal: pixelRatioLayoutSize(15),
-    ...FONTS.Poppins_600_14,
+    paddingHorizontal: pixelRatioLayoutSize(20),
+    ...FONTS.Roboto_600_14,
   },
   activeButtonTitle: {
-    ...FONTS.Poppins_600_12,
+    ...FONTS.Roboto_600_12,
     color: COLORS.KPrimary,
   },
-  inactiveButtonTitle: {...FONTS.Poppins_600_12, color: COLORS[800]},
+  inactiveButtonTitle: {...FONTS.Roboto_600_12, color: COLORS[800]},
   activeButtonContainer: {
     ...STYLES.alignCenterBoth,
     backgroundColor: COLORS[25],
@@ -157,9 +156,9 @@ export const styles = StyleSheet.create({
   inputContainer: {
     ...STYLES.flexRow,
     flex: 1,
-    backgroundColor: COLORS[50],
-    borderWidth: 1,
-    borderColor: COLORS[100],
+    backgroundColor: COLORS.WhiteSmoke3,
+    borderWidth: 1.5,
+    borderColor: COLORS.WhiteSmoke3,
     borderRadius: 20,
     marginLeft: pixelRatioLayoutSize(3),
     marginRight: pixelRatioLayoutSize(5),
@@ -170,12 +169,11 @@ export const styles = StyleSheet.create({
     ...STYLES.flexRow,
     flex: 1,
     color: COLORS[700],
-    ...FONTS.Poppins_400_14,
+    ...FONTS.Roboto_400_14,
   },
   profileDetailsContainer1: {
-    paddingHorizontal: pixelRatioLayoutSize(10),
-    ...STYLES.flexRow,
-    padding: pixelRatioLayoutSize(6),
+     ...STYLES.flexRow,
+    padding: pixelRatioLayoutSize(20),
     paddingTop: pixelRatioLayoutSize(9),
   },
   container: {
@@ -186,6 +184,5 @@ export const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(37),
     width: pixelRatioLayoutSize(37),
     borderRadius: 40,
-    marginRight: pixelRatioLayoutSize(7),
   },
 });
