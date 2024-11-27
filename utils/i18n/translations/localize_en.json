@@ -25,7 +25,7 @@
   "nick_name": "Nick Name",
   "email": "Email",
   "follower": "Follower",
-  "followers": "followers",
+  "followers": "Followers",
   "following": "Following",
   "followers_placeholder_1": "You'll see all the people who follow you here",
   "followers_placeholder_2": "doesn’t have any followers yet",
@@ -158,5 +158,12 @@
   "search_country_code": "Search Country Code",
   "comments_placeholder_desc": "Be the first to share your thoughts or start a conversation!",
   "view_all_comments": "View all Comments",
+"posts":"Posts",
+"empty_des":"Start by updating your profile today! Add a profile picture and bio to make this yours.",
+"create_now": "Create Now",
+"add_now": "Add Now",
+"add_brief_intro":"Add a brief bio to personalize your page.",
+"see_all":"See all",
+
 
 }

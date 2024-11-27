@@ -109,6 +109,7 @@ const MenuComponent = ({
             }}
             title={t('delete')}
             titleStyle={styles.titleStyle}
+            
           />
         )}
       </Menu>

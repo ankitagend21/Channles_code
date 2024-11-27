@@ -40,9 +40,11 @@ const styles = StyleSheet.create({
     left: 50,
   },
   resentScreenDesc: {
-    ...FONTS.Inter_600_14,
-    color: COLORS[900],
-    marginTop: pixelRatioLayoutSize(16),
+    textAlign: 'left',
+    color: COLORS.grey,
+    ...FONTS.Roboto_500_12,
+    marginTop: pixelRatioLayoutSize(8),
+    marginRight: pixelRatioLayoutSize(12),
   },
   editNumberLabel: {
     ...FONTS.Inter_600_14,

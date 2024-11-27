@@ -6,6 +6,7 @@ import {
   FONTS,
   pixelRatioFontSize,
   pixelRatioLayoutSize,
+  STYLES,
 } from '../../../utils/theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -20,6 +21,8 @@ type indexProps = {
   isTitleCenterAligned?: boolean;
   LeftIcon?: any;
   primaryButtonPress?: Function;
+  profileprimaryButtonPress?: Function;
+  PrimaryProfileButtonIcon?: any;
   leftButtonPress?: Function;
   primaryButtonTitle?: string;
   PrimaryButtonIcon?: any;
@@ -31,6 +34,8 @@ const index = ({
   title,
   primaryButtonTitle = '',
   primaryButtonPress,
+  profileprimaryButtonPress,
+  PrimaryProfileButtonIcon,
   leftButtonPress,
   isLeftIconEnabled = false,
   disablePrimaryButton = false,
@@ -115,15 +120,29 @@ const index = ({
           </Text>
         ) : (
           !!PrimaryButtonIcon && (
+            <View style={STYLES.flexRow}>
+
             <TouchableOpacity
               onPress={primaryButtonPress}
               style={[
                 profileData?.user_id == iv_user_id
-                  ? styles.editIconContainer
-                  : styles.rightIconContainer,
+                ? styles.editIconContainer
+                : styles.rightIconContainer,
               ]}>
               <PrimaryButtonIcon />
             </TouchableOpacity>
+           {PrimaryProfileButtonIcon&& 
+           <TouchableOpacity
+              onPress={profileprimaryButtonPress}
+              style={[
+                profileData?.user_id == iv_user_id
+                ? styles.editIconContainer
+                : styles.rightIconContainer,
+              ]}>
+              <PrimaryProfileButtonIcon />
+            </TouchableOpacity>
+            }
+                </View>
           )
         ))}
     </View>

@@ -202,7 +202,7 @@ const Accounts = ({ route }) => {
         </View >
         {
           item.follow_status == FOLLOW ? (
-            <SecondaryFilledButton
+            <SecondaryOutlinedButton
               isLoading={selectedBlogger == item.blogger_id && followLoading}
               onPress={() => {
                 setSelectedBlogger(item.blogger_id);
@@ -256,7 +256,7 @@ const Accounts = ({ route }) => {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
         title={title ?? t('follower')}
-        isTitleCenterAligned={true}
+        isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
       />

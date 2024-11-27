@@ -10,27 +10,28 @@ import {
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: COLORS.White,
-    paddingHorizontal: pixelRatioLayoutSize(20),
-    paddingVertical: pixelRatioLayoutSize(19),
-    borderRadius: 6,
-    width: SIZES.width * 0.8,
+    paddingHorizontal: pixelRatioLayoutSize(14),
+    paddingVertical: pixelRatioLayoutSize(16),
+    borderRadius: 4,
+    maxWidth: SIZES.width * 0.8,
     alignSelf: 'center',
+    alignItems:'center'
   },
-  buttonTitle: {...FONTS.Poppins_500_16, color: COLORS[600]},
+  buttonTitle: {...FONTS.Roboto_500_10, color: COLORS.grey},
   noButtonStyle: {marginRight: pixelRatioLayoutSize(42)},
   buttonContainer: {
     ...STYLES.flexRow,
-    alignSelf: 'flex-end',
-    marginTop: pixelRatioLayoutSize(12),
+    alignSelf: 'center',
+    marginTop: pixelRatioLayoutSize(16),
   },
   messageStyle: {
-    ...FONTS.Poppins_400_14,
+    ...FONTS.Roboto_500_12,
     color: COLORS[900],
-    textAlign: 'left',
+    textAlign: 'center',
     marginTop: pixelRatioLayoutSize(5),
   },
   titleStyle: {
-    ...FONTS.Poppins_600_16,
+    ...FONTS.Roboto_600_16,
     color: COLORS[900],
     textAlign: 'left',
   },

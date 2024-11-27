@@ -9,7 +9,7 @@ import {
 export default StyleSheet.create({
   emptyViewTitle: {
     marginTop: pixelRatioLayoutSize(21),
-    ...FONTS.Poppins_500_14,
+    ...FONTS.Roboto_500_12,
     textAlign: 'center',
     color: COLORS[500],
     marginHorizontal: pixelRatioLayoutSize(20),
@@ -26,14 +26,14 @@ export default StyleSheet.create({
   },
   container: {flex: 1, backgroundColor: COLORS.White},
   followButtonStyle: {
-    height: pixelRatioLayoutSize(29),
-    width: pixelRatioLayoutSize(82),
+    height: pixelRatioLayoutSize(20),
+    width: pixelRatioLayoutSize(65),
   },
   profileNameContainer: {flex: 1},
   name: {
     color: COLORS[900],
     flex: 1,
-    ...FONTS.Poppins_600_12,
+    ...FONTS.Roboto_600_12,
   },
   likeProfileImageStyle: {
     height: pixelRatioLayoutSize(41),

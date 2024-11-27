@@ -7,7 +7,32 @@ import {
   STYLES,
 } from '../../../utils/theme';
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create({emptyViewContainer: {
+   marginTop: pixelRatioLayoutSize(20),
+   paddingHorizontal:20,
+  ...STYLES.alignCenterBoth,
+},
+  profileNameContainer: {flex: 1},
+  name: {
+    color: COLORS[900],
+    flex: 1,
+    ...FONTS.Roboto_600_12,
+  },
+  profileImagePlaceholder: {
+    backgroundColor: COLORS.White,
+    overflow: 'hidden',
+    borderRadius: 20,
+  }, profileDetailsContainer: {
+  ...STYLES.flexRow,
+  paddingHorizontal: pixelRatioLayoutSize(15),
+  marginBottom: pixelRatioLayoutSize(15),
+  paddingLeft: pixelRatioLayoutSize(18),
+}, likeProfileImageStyle: {
+  height: pixelRatioLayoutSize(41),
+  width: pixelRatioLayoutSize(41),
+  borderRadius: 40,
+  marginRight: pixelRatioLayoutSize(13),
+},
   buttonContainer: {
     height: pixelRatioLayoutSize(80),
     width: pixelRatioLayoutSize(34),
@@ -22,7 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addButtonText: {
-    ...FONTS.Poppins_500_14,
+    ...FONTS.Roboto_500_14,
     color: COLORS[25],
     marginBottom: 12,
     transform: [{rotate: '270deg'}],
@@ -30,7 +55,7 @@ const styles = StyleSheet.create({
     opacity: 1,
   },
   tabTitle: {
-    ...FONTS.Poppins_600_14,
+    ...FONTS.Roboto_600_14,
     color: COLORS[900],
   },
   activeBorder: {
@@ -62,25 +87,17 @@ const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(3),
   },
   followButtonStyle: {
-    height: pixelRatioLayoutSize(29),
-    width: pixelRatioLayoutSize(100),
-    backgroundColor: COLORS.KPrimary,
-    borderRadius: 3,
-    alignSelf: 'flex-start',
-    borderWidth: 2,
-    ...STYLES.alignCenterBoth,
+    height: pixelRatioLayoutSize(20),
+    width: pixelRatioLayoutSize(65),
   },
   followingButtonStyle: {
     height: pixelRatioLayoutSize(29),
     width: pixelRatioLayoutSize(100),
     alignSelf: 'flex-start',
-    // bo: COLORS.KPrimary,
-    // borderRadius: 3,
-    // borderWidth:2,
-    // ...STYLES.alignCenterBoth,
+  
   },
   followButtonTitleStyle: {
-    ...FONTS.Poppins_500_10,
+    ...FONTS.Roboto_500_10,
     color: COLORS[25],
   },
   headerContainerStyle: {
@@ -95,9 +112,11 @@ const styles = StyleSheet.create({
           shadowRadius: 0,
         }
       : {elevation: 0}),
+      borderBottomWidth:2,
+      borderColor:COLORS.WhiteSmoke3
   },
-  primaryButtonText: {...FONTS.Poppins_600_12, color: COLORS[800]},
-  secondaryButtonText: {...FONTS.Poppins_600_12, color: COLORS.KPrimary},
+  primaryButtonText: {...FONTS.Roboto_600_12, color: COLORS[800]},
+  secondaryButtonText: {...FONTS.Roboto_600_12, color: COLORS.KPrimary},
   menuButtonStyle1: {
     backgroundColor: COLORS.White,
     marginRight: pixelRatioLayoutSize(6),
@@ -105,15 +124,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(18),
   },
   profileImageContainer2: {
-    height: pixelRatioLayoutSize(98),
-    width: pixelRatioLayoutSize(98),
-    backgroundColor: COLORS[50],
-    borderWidth: 1,
-    borderColor: COLORS[100],
-    ...STYLES.alignCenterBoth,
-    borderRadius: 50,
-    overflow: 'hidden',
-    marginBottom: pixelRatioLayoutSize(4),
+    
   },
   menuButtonStyle2: {
     backgroundColor: COLORS.White,
@@ -134,40 +145,50 @@ const styles = StyleSheet.create({
   },
   emptyViewcontainer: {
     ...STYLES.alignCenterBoth,
-    marginTop: pixelRatioLayoutSize(83),
-    marginHorizontal: pixelRatioLayoutSize(69),
-  },
+    marginTop:'40%'
+   },
   itemContainer: {
-    ...STYLES.alignCenterBoth,
-    height: pixelRatioLayoutSize(64),
-    width: pixelRatioLayoutSize(87),
-    marginHorizontal: pixelRatioLayoutSize(8),
-  },
+    ...STYLES.flexRow,
+    alignSelf:'center',
+    justifyContent:'center',
+     flex:1,
+     paddingVertical:pixelRatioLayoutSize(19)
+   },
   userName: {
-    ...FONTS.Poppins_500_16,
+    ...FONTS.Roboto_500_16,
     color: COLORS[900],
   },
   userName2: {
-    ...FONTS.Poppins_500_16,
+    ...FONTS.Roboto_500_14,
     color: COLORS[900],
+    marginBottom:pixelRatioLayoutSize(12)
   },
   emptyViewTitle: {
-    ...FONTS.Poppins_500_18,
-    color: COLORS[500],
-    marginBottom: pixelRatioLayoutSize(10),
+    ...FONTS.Roboto_500_12,
+    color: COLORS.Black1,
+     textAlign:'center',
+   },
+  emptyViewDesc: {
+    ...FONTS.Roboto_500_12,
+    color: COLORS.grey,
+    marginBottom: pixelRatioLayoutSize(8),
+    textAlign:'center'
   },
   emptyViewButton: {
-    ...FONTS.Poppins_500_12,
+    ...FONTS.Roboto_500_12,
+    color: COLORS.KPrimary,
+  },
+  seeAll: {
+    ...FONTS.Roboto_500_12,
     color: COLORS.KPrimary,
   },
   title: {
-    ...FONTS.Poppins_600_16,
-    color: COLORS[900],
-    marginBottom: pixelRatioLayoutSize(1),
+    ...FONTS.Roboto_500_12,
+    color: COLORS.Black1,
   },
-  value: {
-    ...FONTS.Poppins_300_13,
-    color: COLORS[500],
+  inactive: {
+    ...FONTS.Roboto_500_12,
+    color: COLORS.grey,
   },
   profileDetailsContainer1: {
     ...STYLES.flexRow,
@@ -179,35 +200,38 @@ const styles = StyleSheet.create({
   profileDetailsContainer2: {
     ...STYLES.flexRow,
     justifyContent: 'space-between',
-    width: SIZES.width - 30,
-    marginBottom: pixelRatioLayoutSize(16),
-    marginTop: pixelRatioLayoutSize(20),
-    paddingTop: pixelRatioLayoutSize(18),
-    paddingBottom: pixelRatioLayoutSize(12),
-    backgroundColor: COLORS[50],
-    borderRadius: 18,
-    alignSelf: 'center',
-  },
+    width: SIZES.width,
+borderTopWidth:1,
+borderBottomWidth:1,
+borderColor:COLORS.WhiteSmoke3,
+   },
   desc2: {
-    ...FONTS.Poppins_400_14,
-    // ...FONTS.Poppins_300_14,
-    textAlign: 'left',
-    color: COLORS[700],
-    marginBottom: pixelRatioLayoutSize(13),
-  },
+    ...FONTS.Roboto_500_10,
+     textAlign: 'left',
+    color: COLORS.Black1,
+   },
+  desc3: {
+    ...FONTS.Roboto_500_12,
+     textAlign: 'left',
+    color: COLORS.grey,
+   },
+  desc4: {
+    ...FONTS.Roboto_500_12,
+     textAlign: 'left',
+    color: COLORS.KPrimary,
+    marginTop:2
+   },
   desc1: {
-    ...FONTS.Poppins_300_10,
+    ...FONTS.Roboto_300_10,
     textAlign: 'center',
     color: COLORS[700],
     marginHorizontal: pixelRatioLayoutSize(28),
     marginBottom: pixelRatioLayoutSize(15),
   },
   profileCotaniner2: {
-    // marginHorizontal: pixelRatioLayoutSize(7),
-    backgroundColor: COLORS.White,
-    marginTop: pixelRatioLayoutSize(19),
-
-    // paddingHorizontal: pixelRatioLayoutSize(16),
+     backgroundColor: COLORS.White,
+     marginTop:pixelRatioLayoutSize(20),
+     
   },
   profileCotaniner1: {
     ...STYLES.alignCenterBoth,
@@ -226,30 +250,26 @@ const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(7),
   },
   profileImage2: {
-    height: '100%',
-    width: '100%',
+    height: pixelRatioLayoutSize(61),
+    width: pixelRatioLayoutSize(61),
+    borderRadius: 50,
+
   },
   container: {
     flex: 1,
   },
   subContainer1: {
-    height: pixelRatioLayoutSize(117),
-    width: '100%',
+     width: '100%',
     position: 'absolute',
     top: 0,
-    backgroundColor: COLORS.White,
+    backgroundColor: COLORS.KPrimary,
   },
   subContainer2: {
-    width: '100%',
+    // width: '100%',
     backgroundColor: COLORS.White,
-    // marginHorizontal: 6,
   },
   blogListViewContainer: {
-    backgroundColor: COLORS.White,
-    // marginHorizontal: pixelRatioLayoutSize(12),
-    // borderWidth:1,
-    // marginHorizontal:4,
-    marginBottom: pixelRatioLayoutSize(12),
+    paddingBottom: pixelRatioLayoutSize(12),
   },
   subContainer3: {
     width: '100%',

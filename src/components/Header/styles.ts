@@ -35,41 +35,41 @@ const styles = StyleSheet.create({
   logoStyle: {
     height: pixelRatioLayoutSize(56),
     width: pixelRatioLayoutSize(56),
-    marginLeft: -pixelRatioLayoutSize(15),
+    marginLeft: -pixelRatioLayoutSize(8),
   },
   headerContainer: {
     // paddingVertical: pixelRatioLayoutSize(22),
     height: pixelRatioLayoutSize(75),
-    paddingLeft: pixelRatioLayoutSize(12),
-    paddingRight: pixelRatioLayoutSize(12),
+    paddingLeft: pixelRatioLayoutSize(20),
+    paddingRight: pixelRatioLayoutSize(20),
     backgroundColor: COLORS.White,
     zIndex: 500,
-    ...(Platform.OS == 'ios'
-      ? {
-          shadowColor: 'rgba(0,0,0, .3)',
-          shadowOffset: {
-            width: 0,
-            height: 2,
-          },
-          shadowOpacity: 0.25,
-          shadowRadius: 3.84,
-        }
-      : {elevation: 2}),
+    // ...(Platform.OS == 'ios'
+    //   ? {
+    //       shadowColor: 'rgba(0,0,0, .3)',
+    //       shadowOffset: {
+    //         width: 0,
+    //         height: 2,
+    //       },
+    //       shadowOpacity: 0.25,
+    //       shadowRadius: 3.84,
+    //     }
+    //   : {elevation: 2}),
     ...STYLES.flexRow,
   },
   headerTitle: {
-    marginLeft: pixelRatioLayoutSize(24),
+    marginLeft: pixelRatioLayoutSize(12),
     flex: 1,
     color: COLORS[900],
-    ...FONTS.Poppins_600_18,
+    ...FONTS.Roboto_500_16,
   },
   headerTitleCenter: {
     flex: 1,
     width: '100%',
     color: COLORS[900],
-    ...FONTS.Poppins_600_18,
+    ...FONTS.Roboto_600_18,
     textAlign: 'center',
   },
-  postButtonTitle: {color: COLORS.KPrimary, ...FONTS.Poppins_600_18},
+  postButtonTitle: {color: COLORS.KPrimary, ...FONTS.Roboto_600_18},
 });
 export default styles;

@@ -15,8 +15,8 @@ const styles = StyleSheet.create({
   },
   titleStyle: {
     // marginLeft: pixelRatioLayoutSize(),
-    color: COLORS[600],
-    ...FONTS.Poppins_500_12,
+    color: COLORS.Black1,
+    ...FONTS.Roboto_500_12,
   },
   menuContainer: {alignItems: 'flex-end'},
   menuAnchorContainer: {

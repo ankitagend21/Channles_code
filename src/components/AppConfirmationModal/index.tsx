@@ -32,14 +32,7 @@ const index = ({
         {/* <Text style={styles.titleStyle}>{title}</Text> */}
         <Text style={styles.messageStyle}>{message}</Text>
         <View style={[styles.buttonContainer]}>
-          <Text
-            onPress={() => {
-              onPressNo?.();
-              dismissModal?.();
-            }}
-            style={[styles.buttonTitle, styles.noButtonStyle]}>
-            {t('no')}
-          </Text>
+         
           <Text
             onPress={() => {
               onPressYes?.();
@@ -47,6 +40,14 @@ const index = ({
             }}
             style={[styles.buttonTitle]}>
             {t('yes')}
+          </Text>
+          <Text
+            onPress={() => {
+              onPressNo?.();
+              dismissModal?.();
+            }}
+            style={[styles.buttonTitle, styles.noButtonStyle]}>
+            {t('no')}
           </Text>
         </View>
       </View>

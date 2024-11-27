@@ -133,6 +133,7 @@ function Splash(props: any) {
           source={require('../../assets/animation/animation.json')}
           autoPlay
           loop={false}
+          duration={2000}
           onAnimationFinish={() => {
             console.log('animation complete');
             setData();
