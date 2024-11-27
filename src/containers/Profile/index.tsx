@@ -22,6 +22,9 @@ import {
   View,
   ViewStyle,
   BackHandler,
+  Alert,
+  Linking,
+  Platform,
 } from 'react-native';
 
 import {
@@ -39,6 +42,7 @@ import {
   Blog,
   BlurImageLoader,
   Header,
+  MediaPickerModal,
   MenuDrawer,
   PrimaryButton,
   ProfileIcon,
@@ -54,6 +58,7 @@ import {
   Pencil,
   PlusSquare,
   PNG,
+  ProfileEdit,
   ProfilePlaceholder,
 } from '../../assets';
 import { CommonActions, useNavigation } from '@react-navigation/native';
@@ -66,10 +71,13 @@ import {
   CELEBRITY_USER_TYPE,
   GENERAL_USER_TYPE,
 } from '../../../utils/constants.json';
-import { reFormatNumberToShort, setUpdatedBlogItem } from '../../../utils';
+import { getImageFileName, reFormatNumberToShort, setUpdatedBlogItem } from '../../../utils';
 import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
 import { useTranslation } from 'react-i18next';
 import FastImage from '@d11/react-native-fast-image';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { ActivityIndicator } from 'react-native-paper';
 function Profile({ route }): React.JSX.Element {
   const {
     getProfileInfo,
@@ -81,6 +89,7 @@ function Profile({ route }): React.JSX.Element {
     categoriesList,
     fetchFollowerList,
     fetchFollowingList,
+    uploadProfilePic
   } = useContext(UserContext);
   const { resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog } =
     useContext(BlogContext);
@@ -91,6 +100,8 @@ function Profile({ route }): React.JSX.Element {
   const [isCelebrity, setisCelebrity] = useState(
     route?.params?.isCelebrity ?? false,
   );
+  const [isMediaPickerVisible, setMediaPicker] = useState(false);
+
   const [followLoader, setFollowLoader] = useState(false);
   const [activeMainTab, setActiveMainTab] = useState("");
   const [profileInfo, setProfileInfo] = useState('');
@@ -142,6 +153,11 @@ function Profile({ route }): React.JSX.Element {
   const [followingLoader, setFollowingLoader] = useState(false);
   const [isScrolling, setScrolling] = useState(false);
   const [categories, setCategories] = useState([]);
+  const [profileImgUrl, setProfileImgUrl] = useState('');
+  const [imageUploading, setImageUploading] = useState(false);
+  const [profileImageData, setProfileImageData] = useState({});
+   const [isLoading, setIsLoading] = useState(false);
+
   useEffect(() => {
     if (refreshBlogsInHome) {
       setBlogs([]);
@@ -279,6 +295,9 @@ function Profile({ route }): React.JSX.Element {
       updatedBlogs.splice(j, 1);
     } else updatedBlogs.splice(j, 1, value);
     setBlogs(updatedBlogs);
+  };
+  const onCloseModal = () => {
+    setMediaPicker(false);
   };
   const toggleDrawer = () => {
     setIsDrawerOpen(!isDrawerOpen);
@@ -682,10 +701,180 @@ function Profile({ route }): React.JSX.Element {
       </TouchableOpacity >
     );
   };
+  const openMediaPicker = () => {
+    setMediaPicker(true);
+  };
+  const checkCameraPermission = async type => {
+    try {
+      let cameraPermission =
+        Platform.OS === 'ios'
+          ? PERMISSIONS.IOS.CAMERA
+          : PERMISSIONS.ANDROID.CAMERA;
+
+      const result = await check(cameraPermission);
+      if (result === RESULTS.DENIED) {
+        const requestResult = await request(cameraPermission);
+        if (requestResult === RESULTS.GRANTED) {
+          console.log('Camera permission granted');
+          onClickCamera(type);
+        } else {
+          Alert.alert(
+            t('camera_permission_alert_title'),
+            t('camera_permission_alert_desc'),
+            [{ text: t('ok') }],
+            { cancelable: false },
+          );
+
+          console.log('Camera permission denied');
+        }
+      } else if (result === RESULTS.GRANTED) {
+        console.log('Camera permission granted');
+        onClickCamera(type);
+      }
+    } catch (error) {
+      console.error('Error checking or requesting camera permission:', error);
+    }
+  };
+
+  const onClickGallery = () => {
+    // alert("l")
+
+    launchImageLibrary({
+      mediaType: 'photo',
+      quality: 0.9,
+    }).then(result => {
+      const fileSize = result?.assets[0].fileSize;
+      if (fileSize >= 20000000) {
+        alert(`Please select a media of size less than 20 MB `);
+      } else processImage(result);
+    });
+  };
+
+  const onClickCamera = () => {
+    launchCamera({
+      mediaType: 'photo',
+      quality: 0.9,
+    }).then(result => {
+      const fileSize = result?.assets[0].fileSize;
+      if (fileSize >= 20000000) {
+        alert(`Please select a media of size less than 20 MB `);
+      } else processImage(result);
+    });
+  };
+
+  const processImage = (response: any) => {
+    try {
+      if (response?.error) {
+        console.log('ImagePicker Error: ', response?.error);
+      } else {
+        let item = response.assets[0];
+        let fileUri = item?.uri;
+        let type = item?.type;
+        let fileName = getImageFileName(iv_user_id);
+        let data = {
+          uri: fileUri,
+          type: type,
+          fileName: fileName,
+          callback: getProfileImgCallback,
+        };
+
+        console.log('data-->', data);
+        setProfileImgUrl(fileUri);
+        setProfileImageData(data);
+        setImageUploading(true);
+        uploadProfilePic(data);
+      }
+    } catch (error) { }
+  };
+
+  const getProfileImgCallback = (cbRes: any) => {
+    setImageUploading(false);
+    setProfileImgUrl("")
+    if (cbRes !== undefined) {
+       console.log('cbRes-->', cbRes);
+      setProfileImgUrl(cbRes?.profile_pic_uri);
+      handleRefresh?.();
+     }
+  };
+
+  const checkGalleryPermission = async () => {
+    try {
+      let permission;
+
+      if (Platform.OS === 'android') {
+        // Use WRITE_EXTERNAL_STORAGE for general storage access
+        permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+
+        // For Android 13+, use READ_MEDIA_IMAGES/VIDEO/AUDIO or MANAGE_EXTERNAL_STORAGE as needed
+        if (Platform.Version >= 33) {
+          permission = PERMISSIONS.ANDROID.READ_MEDIA_IMAGES; // Example, use the one you need
+        }
+      } else {
+        // iOS permission for accessing the photo library
+        permission = PERMISSIONS.IOS.PHOTO_LIBRARY;
+      }
+      const status = await check(permission);
+
+      if (status === RESULTS.DENIED) {
+        const result = await request(permission);
+        if (result === RESULTS.GRANTED) {
+          console.log('Storage permission granted');
+          onClickGallery();
+        } else if (result === RESULTS.BLOCKED) {
+          console.log(
+            'Storage permission is denied and not requestable anymore',
+          );
+          Alert.alert(
+            t('permission_required'),
+            t('storage_permission_alert_desc'),
+            [
+              {
+                text: t('open_settings'),
+                onPress: () => Linking.openSettings(),
+              },
+              { text: t('cancel'), style: 'cancel' },
+            ],
+          );
+        } else {
+          console.log('Storage permission denied');
+          Alert.alert(
+            t('gallery_permission_alert_title'),
+            t('gallery_permission_alert_desc'),
+            [
+              {
+                text: t('open_settings'),
+                onPress: () => Linking.openSettings(),
+              },
+              { text: t('cancel'), style: 'cancel' },
+            ],
+            { cancelable: false },
+          );
+        }
+      } else if (status === RESULTS.GRANTED) {
+        console.log('Storage permission already granted');
+        onClickGallery();
+      } else if (status === RESULTS.BLOCKED) {
+        console.log('Storage permission is denied and not requestable anymore');
+        Alert.alert(
+          t('permission_required'),
+          t('storage_permission_alert_desc'),
+          [
+            {
+              text: t('open_settings'),
+              onPress: () => Linking.openSettings(),
+            },
+            { text: t('cancel'), style: 'cancel' },
+          ],
+        );
+      }
+    } catch (err) {
+      console.warn(err);
+    }
+  };
   const AccountsEmptyView = (title: string) => {
     return (
       <View style={styles.emptyViewContainer}>
-        <FollowerPlaceholder hieght={100} width={100} />
+        <FollowerPlaceholder height={100} width={100} />
         <Text style={styles.emptyViewTitle}>
           {title?.toLowerCase() == t('followers').toLowerCase()
             ? bloggerId == iv_user_id
@@ -792,9 +981,15 @@ function Profile({ route }): React.JSX.Element {
               width: pixelRatioLayoutSize(65),
               borderRadius: 50,
               borderWidth: 2,
-              borderColor: COLORS.KPrimary, ...STYLES.alignCenterBoth
-            }]}>
-              {!!profileInfo?.profile_pic_uri ? (
+              borderColor: COLORS.KPrimary, ...STYLES.alignCenterBoth,
+             }]}>
+              {!!profileImgUrl?
+               <Image
+               source={{ uri: profileImgUrl }}
+               style={styles.profileImage2}
+               resizeMode="cover"
+             />
+              :!!profileInfo?.profile_pic_uri ? (
                 <FastImage
                   fallback={true}
                   source={{
@@ -813,7 +1008,19 @@ function Profile({ route }): React.JSX.Element {
                   color={COLORS[400]}
                 />
               )}
+              {!!imageUploading&&
+              <ActivityIndicator size={"small"} color={COLORS.White}style={{
+                position: 'absolute',
+                alignSelf: 'center',
+               }}/>}
+              <TouchableOpacity
+            activeOpacity={1}
+            onPress={openMediaPicker}
+            style={styles.editContainer}>
+            <ProfileEdit />
+          </TouchableOpacity>
             </View>
+            
           </View>
 
 
@@ -1059,7 +1266,7 @@ function Profile({ route }): React.JSX.Element {
         },
       ]}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-     {!!profileInfo && !profileLoader&& <Header
+     {!!profileInfo && <Header
         title={t('profile')}
         // isCelebrity && profileInfo?.user_id != iv_user_id
         //   ? 'Celebrity Profile'
@@ -1125,6 +1332,12 @@ function Profile({ route }): React.JSX.Element {
           />
         )
       }
+       <MediaPickerModal
+        openCamera={checkCameraPermission}
+        openGallery={checkGalleryPermission}
+        isVisible={isMediaPickerVisible}
+        onCloseModal={onCloseModal}
+      />
     </SafeAreaView >
   );
 }

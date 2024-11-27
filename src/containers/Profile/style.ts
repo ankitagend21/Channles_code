@@ -7,7 +7,15 @@ import {
   STYLES,
 } from '../../../utils/theme';
 
-const styles = StyleSheet.create({emptyViewContainer: {
+const styles = StyleSheet.create({
+  editContainer: {
+    position: 'absolute',
+    bottom: -pixelRatioLayoutSize(10),
+    left: -pixelRatioLayoutSize(9),
+     borderRadius: 46,
+    padding: pixelRatioLayoutSize(8),
+   },
+  emptyViewContainer: {
    marginTop: pixelRatioLayoutSize(20),
    paddingHorizontal:20,
   ...STYLES.alignCenterBoth,
