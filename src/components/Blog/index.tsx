@@ -483,28 +483,7 @@ const Blog = ({
         </TouchableOpacity>
 
 
-        {/* {blogItem.msg_content_type != TEXT_TYPE &&
-              blogItem.msg_content_type != IMAGE_TYPE &&
-              !!blogItem?.duration && (
-                <Text
-                  style={[
-                    styles.duration,
-                    {
-                      color:
-                        blogItem.msg_content_type == TEXT_TYPE ||
-                          blogItem.msg_content_type == AUDIO_TYPE
-                          ? COLORS[900]
-                          : COLORS[50],
-                    },
-                  ]}>
-                  {`${(blogItem.msg_content_type == AUDIO_TYPE && activeTrack?.id == blogItem?.msg_id) ||
-                    (blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
-                    (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
-                    ? progressInMinutes + '/'
-                    : ''
-                    }${durationInMinutes} ${t('mins')}`}
-                </Text>
-              )} */}
+       
         {
           blogItem?.from_blogger_id == iv_user_id && (
             <Menu
@@ -652,6 +631,39 @@ const Blog = ({
             />
           </View>
         ) : null}
+         {blogItem.msg_content_type ==VIDEO_TYPE &&
+              !!blogItem?.duration && (
+                <View style={              
+                  {backgroundColor: "rgba(19, 19, 19, 0.4)",
+                  position: 'absolute',
+                  bottom: 12,
+                  left: pixelRatioLayoutSize(12),
+                  paddingHorizontal:pixelRatioLayoutSize(7.5),
+                  paddingVertical:pixelRatioLayoutSize(5.5),
+                  borderRadius:50
+                } 
+            }>
+                  
+                <Text
+                  style={[
+                    styles.duration,
+                    {
+                      color:
+                      blogItem.msg_content_type == TEXT_TYPE ||
+                      blogItem.msg_content_type == AUDIO_TYPE
+                      ? COLORS[900]
+                      : COLORS[50],
+                    },
+                  ]}>
+                  {`${(blogItem.msg_content_type == AUDIO_TYPE && activeTrack?.id == blogItem?.msg_id) ||
+                    (blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
+                    (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
+                    ? progressInMinutes + '/'
+                    : ''
+                  }${durationInMinutes} ${t('mins')}`}
+                </Text>
+                  </ View>
+              )}
         {
           blogItem?.msg_content_type == VIDEO_TYPE && (
             <TouchableOpacity
@@ -810,9 +822,7 @@ const Blog = ({
             )}
           </Text>
         )}
-        {/* {(blogItem.msg_content_type == AUDIO_TYPE ||
-          blogItem.msg_content_type == TEXT_TYPE) &&
-          blogItem?.comment_cnt > 0 &&
+        {
           !disableComment && (
             <TouchableOpacity
               activeOpacity={1}
@@ -822,15 +832,13 @@ const Blog = ({
               <Text
                 style={[
                   styles.viewComments,
-                  {
-                    marginTop: pixelRatioLayoutSize(7),
-                    marginLeft: pixelRatioLayoutSize(4),
-                  },
+                   
                 ]}>
-                {`${t('view')} ${blogItem?.comment_cnt} ${t('comments')}`}
+                {`${t('view_all_comments')}`}
+                {/* {`${t('view')} ${blogItem?.comment_cnt} ${t('comments')}`} */}
               </Text>
             </TouchableOpacity>
-          )} */}
+          )}
       </View>
 
       {
@@ -898,6 +906,8 @@ const Blog = ({
               ) : (
                 <View style={{}}>
                   <AudioPlayer
+                  duration={durationInMinutes}
+                  progress={progressInMinutes}
                     key={blogIndex}
                     item={{
                       id: blogItem?.recent_commenter_blogger_id,

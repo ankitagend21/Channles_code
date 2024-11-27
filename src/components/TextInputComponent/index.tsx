@@ -212,7 +212,7 @@ const index: React.FC<indexProps> = ({
           modal: {
             height: '70%',
             backgroundColor: COLORS.White,
-            paddingHorizontal: 20,
+            paddingHorizontal: 22,
           },
           // Styles for modal backdrop [View]
           backdrop: {},
@@ -221,7 +221,9 @@ const index: React.FC<indexProps> = ({
           // Styles for list of countries [FlatList]
           itemsList: {},
           // Styles for input [TextInput]
-          textInput: { ...styles.input, marginHorizontal: 0 },
+          textInput: { ...styles.input, 
+               marginHorizontal: 0,
+               paddingHorizontal:20,borderRadius:50,backgroundColor:COLORS.WhiteSmoke3 },
           // Styles for country button [TouchableOpacity]
           countryButtonStyles: {
             height: pixelRatioFontSize(50),

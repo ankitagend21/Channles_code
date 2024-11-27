@@ -11,6 +11,7 @@ import {PaperProvider} from 'react-native-paper';
 import {NetworkProvider} from './contexts/NetworkContext';
 import TrackPlayer from 'react-native-track-player';
 import * as Sentry from '@sentry/react-native';
+import { COLORS } from './utils/theme';
 
 Sentry.init({
   dsn: 'https://932da3a25c894cad9437772b70afbbf2@glitchtip.inovatrik.com/12',
@@ -34,7 +35,8 @@ const App: React.FC = () => {
             <BlogProvider>
               <CreateBlogProvider>
                 <PaperProvider>
-                  <SafeAreaView style={{flex: 1}}>
+                <SafeAreaView style={{ flex:0, backgroundColor: COLORS.White }} />
+                  <SafeAreaView style={{flex: 1,backgroundColor:COLORS.bottomBarBg}}>
                     <NavigationContainer>
                       <Navigation />
                     </NavigationContainer>

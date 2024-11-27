@@ -149,6 +149,7 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
             comment.comments_type == AUDIO_TYPE && (
               <AudioPlayer
                 type="comment"
+                fromCommentScreen={true}
                 key={comment?.blogger_activity_id}
                 item={{
                   id: comment.blogger_activity_id,

@@ -242,7 +242,13 @@ const BottomTabs = () => {
             tabBarLabel: '',
             tabBarIcon: ({color, focused}) => {
               const ProfileIcon = ({}) => (
-                <View style={{...styles.profileContainer, marginRight: -50}}>
+                <View style={{...styles.profileContainer, marginRight: -50,  height: pixelRatioLayoutSize(30),
+                  width: pixelRatioLayoutSize(30),
+                  borderRadius: 15,
+                  backgroundColor: COLORS.White,
+                  ...STYLES.alignCenterBoth,
+                  borderWidth: 1.2,
+                  borderColor: focused?COLORS.KPrimary:COLORS.White   }}>
                   {profileData && profileData?.profile_pic_uri ? (
                     <FastImage
                       source={{uri: profileData?.profile_pic_uri}}
@@ -265,16 +271,10 @@ const BottomTabs = () => {
                 </View>
               );
               return focused ? (
-                <View style={{...STYLES.alignCenterBoth}}>
+                
                   <ProfileIcon />
-                  {/* <ActiveTabBorder
-                    style={{
-                      marginTop: Platform.OS === 'ios' ? pixelRatioLayoutSize(14) : pixelRatioLayoutSize(7),
-                      marginRight: -50,
-                    }}
-                  /> */}
-                </View>
-              ) : (
+                   
+               ) : (
                 <ProfileIcon height={28} width={28} />
               );
             },

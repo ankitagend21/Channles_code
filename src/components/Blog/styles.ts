@@ -272,8 +272,8 @@ const styles = StyleSheet.create({
     ...FONTS.Roboto_400_10,
   },
   viewComments: {
-    color: COLORS.grey,
-    ...FONTS.Roboto_500_8,
+    color: COLORS.Black1,
+    ...FONTS.Roboto_500_10,
     // marginTop: pixelRatioLayoutSize(7),
   },
   time: {

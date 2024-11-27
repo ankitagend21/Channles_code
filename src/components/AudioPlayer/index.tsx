@@ -25,11 +25,15 @@ type AudioPlayerProps = {
   item: any;
   type: string;
   key?: any;
+  fromCommentScreen?: boolean;
+   
   onPositionChange?: Function
 };
 const AudioPlayer = ({
   item,
+  
   key,
+  fromCommentScreen=false,
   onStartTrack,
   onPauseTrack,
   type,
@@ -112,7 +116,7 @@ const AudioPlayer = ({
     <View
       key={key}
       style={
-        type == 'comment' ? styles.audioContainer : styles.audioContainer1
+        type == 'comment' ? [styles.audioContainer ,fromCommentScreen&&{width:'100%'}]: styles.audioContainer1
       }>
       <TouchableOpacity
         disabled={playbackState == State.Buffering}
@@ -129,6 +133,13 @@ const AudioPlayer = ({
         ) : (
           <Play />
         )}
+          {/* <Text
+                  style={[
+                    styles.duration,
+                    
+                  ]}>
+                    {duration}
+                  </Text> */}
       </TouchableOpacity>
       <View style={styles.playbackContainer}>
         {/* <View style={styles.playbackBackground} /> */}
