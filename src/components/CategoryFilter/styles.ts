@@ -2,15 +2,16 @@ import {StyleSheet} from 'react-native';
 import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
 const styles = StyleSheet.create({
   container: {
-    paddingVertical: pixelRatioLayoutSize(14),
-    backgroundColor: COLORS[200],
+    paddingVertical: pixelRatioLayoutSize(8),
+    backgroundColor: COLORS.White,
     paddingHorizontal: pixelRatioLayoutSize(9),
   },
   buttonContainer: {
-    borderRadius: 10,
+    borderRadius: 4,
     width: undefined,
-    paddingHorizontal: pixelRatioLayoutSize(8),
-    marginRight: pixelRatioLayoutSize(10),
+    paddingHorizontal: pixelRatioLayoutSize(13),
+paddingVertical: pixelRatioLayoutSize(7),
+    marginRight: pixelRatioLayoutSize(25),
   },
 });
 export default styles;

@@ -4,7 +4,7 @@ const styles = StyleSheet.create({
   button: {
     width: pixelRatioLayoutSize(82),
     height: pixelRatioLayoutSize(34),
-    borderRadius: pixelRatioLayoutSize(6),
+    borderRadius: pixelRatioLayoutSize(4),
     backgroundColor: COLORS[25],
     justifyContent: 'center',
     alignItems: 'center',

@@ -29,7 +29,6 @@ export const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(38),
     width: pixelRatioLayoutSize(38),
     borderRadius: 40,
-    marginRight: pixelRatioLayoutSize(12),
   },
   profileNameContainer: {flex: 1},
   // likesListContainer: {marginHorizontal: pixelRatioLayoutSize(0)},
@@ -40,7 +39,7 @@ export const styles = StyleSheet.create({
   },
   followButtonStyle: {
     height: pixelRatioLayoutSize(20),
-    width: pixelRatioLayoutSize(60),
+    width: pixelRatioLayoutSize(65),
   },
   followingButtonStyle: {
     height: pixelRatioLayoutSize(29),

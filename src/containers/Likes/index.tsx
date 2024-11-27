@@ -142,7 +142,8 @@ const Likes = ({ route }) => {
             backgroundColor: COLORS.White,
             ...STYLES.alignCenterBoth,
             borderWidth: 1.4,
-            borderColor: COLORS.KPrimary,
+            borderColor: COLORS.KPrimary,    marginRight: pixelRatioLayoutSize(12),
+
           }]}>
             <Image
               source={{ uri: item.profile_picture_thumbnail_URI }}
@@ -162,7 +163,8 @@ const Likes = ({ route }) => {
                 backgroundColor: COLORS.White,
                 ...STYLES.alignCenterBoth,
                 borderWidth: 1.4,
-                borderColor: COLORS.KPrimary,
+                borderColor: COLORS.KPrimary,    marginRight: pixelRatioLayoutSize(12),
+
               }
             ]}>
             <ProfilePlaceholder
@@ -179,7 +181,7 @@ const Likes = ({ route }) => {
         </View>
         {item.blogger_id != iv_user_id &&
           (item.follow_status == FOLLOW ? (
-            <SecondaryFilledButton
+            <SecondaryOutlinedButton
               isLoading={selectedBlogger == item.blogger_id && followLoader}
               onPress={() => {
                 setSelectedBlogger(item.blogger_id);

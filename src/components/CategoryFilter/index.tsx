@@ -40,11 +40,12 @@ const CategoryFilter = ({
                 {
                   borderColor:
                     index == activeItem ? COLORS.KPrimary : COLORS.WhiteSmoke3,
+                    marginLeft:index==0? pixelRatioLayoutSize(8):0,
                 },
                 styles.buttonContainer,
               ]}
               buttonTextStyle={{
-                ...FONTS.Poppins_600_10,
+                ...FONTS.Roboto_500_12,
                 color: index == activeItem ? COLORS.KPrimary : COLORS[900],
               }}
               title={item.categoryDesc}

@@ -30,15 +30,22 @@ const styles = StyleSheet.create({
     ...FONTS.Poppins_500_10,
     color: COLORS.KPrimary,
   },
+  followButtonTitleStyle: {
+    ...FONTS.Poppins_500_10,
+    color: COLORS.KPrimary,
+  },
   profileImagePlaceholder: {
     backgroundColor: COLORS.White,
     overflow: 'hidden',
     borderRadius: 20,
   },
   followButtonStyle: {
-    height: pixelRatioLayoutSize(29),
-    width: pixelRatioLayoutSize(82),
-    backgroundColor: COLORS.KPrimary,
+    height: pixelRatioLayoutSize(20),
+    width: pixelRatioLayoutSize(65),
+    borderColor: COLORS.KPrimary,
+    borderWidth:1.2,
+    backgroundColor:null,
+    borderRadius:4
   },
   followingButtonStyle: {
     height: pixelRatioLayoutSize(29),
