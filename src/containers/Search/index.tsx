@@ -27,6 +27,7 @@ import {
   FONTS,
   pixelRatioLayoutSize,
   scale,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
@@ -532,7 +533,7 @@ function SearchScreen(): React.JSX.Element {
             ListEmptyComponent={
               !isLoading &&
               !refreshing && (
-                <View style={STYLES.alignCenterBoth}>
+                <View style={[STYLES.alignCenterBoth,{height:SIZES.height*0.45}]}>
                   {/* <Image
                     source={PNG.SearchPlaceHolder}
                     style={styles.placeholderStyle}
@@ -542,7 +543,7 @@ function SearchScreen(): React.JSX.Element {
                     {t('no_user_found')}
                   </Text>
                   <Text style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
-                    {t('Try searching with similar words and choosing the right tag.')}
+                    {t('search_similar_words')}
                   </Text>
                   {/* <Text style={styles.placeholderTitleStyle}>
                     {t('no_user_found')}
