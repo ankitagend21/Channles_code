@@ -299,7 +299,10 @@ const Blog = ({
     });
     setConfirmationModalVisibility(true);
   };
-  const timeSince = (timestamp: number) => {
+  const timeSince = (timestamp: number,type?:string) => {
+    if(type=="comment"){
+      return timestamp
+    }
     if (timestamp.toString().includes('ago')) {
       return timestamp;
     }
@@ -896,7 +899,7 @@ const Blog = ({
                   {blogItem?.recent_commenter}
                 </Text>
                 <Text style={[styles.commentPostedTime]}>
-                  {timeSince(blogItem?.recent_comment_date)}
+                  {timeSince(blogItem?.recent_comment_date,'comment')}
                 </Text>
               </View>
               {blogItem?.recent_comment_type == TEXT_TYPE ? (
