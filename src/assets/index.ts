@@ -43,7 +43,7 @@ export {default as Gear} from '../assets/icons/drawer/settings.svg';
 export {default as Share} from '../assets/icons/drawer/share.svg';
 export {default as Account} from '../assets/icons/drawer/account.svg';
 export {default as Bell} from '../assets/icons/drawer/bell.svg';
-export {default as SignOut} from '../assets/icons/drawer/signout.svg';
+// export {default as SignOut} from '../assets/icons/drawer/signout.svg';
 export {default as Privacy} from '../assets/icons/drawer/privacy.svg';
 export {default as Patents} from '../assets/icons/drawer/patents.svg';
 export {default as Terms} from '../assets/icons/drawer/terms.svg';

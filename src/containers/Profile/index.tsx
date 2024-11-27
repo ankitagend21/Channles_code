@@ -1059,7 +1059,7 @@ function Profile({ route }): React.JSX.Element {
         },
       ]}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <Header
+     {!!profileInfo && !profileLoader&& <Header
         title={t('profile')}
         // isCelebrity && profileInfo?.user_id != iv_user_id
         //   ? 'Celebrity Profile'
@@ -1083,7 +1083,7 @@ function Profile({ route }): React.JSX.Element {
         }}
         primaryButtonPress={goToEditProfile}
         profileprimaryButtonPress={goToAddNewPost}
-      />
+      />}
 
       <ScrollView showsVerticalScrollIndicator={false}
         nestedScrollEnabled>
