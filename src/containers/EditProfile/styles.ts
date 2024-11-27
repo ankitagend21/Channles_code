@@ -9,12 +9,12 @@ import {
 export const styles = StyleSheet.create({
   editContainer: {
     position: 'absolute',
-    bottom: -pixelRatioLayoutSize(11),
-    right: pixelRatioLayoutSize(17),
+    bottom: -pixelRatioLayoutSize(0),
+    right: pixelRatioLayoutSize(20),
     backgroundColor: COLORS[25],
     borderWidth: 1,
     borderRadius: 46,
-    padding: pixelRatioLayoutSize(16),
+    padding: pixelRatioLayoutSize(8),
     borderColor: COLORS[100],
   },
   inputStyle: {

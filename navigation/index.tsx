@@ -304,7 +304,7 @@ const TopTabs = props => {
   return (
     <TopTab.Navigator
       screenOptions={{
-        swipeEnabled: isSwipeEnabled,
+        swipeEnabled: false,
       }}
       initialRouteName="BottomTabs"
       tabBar={() => null}>

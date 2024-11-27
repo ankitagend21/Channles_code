@@ -477,7 +477,7 @@ const Blog = ({
               ]}>
               {blogItem?.by_blogger_display_name
                 ? blogItem?.by_blogger_display_name
-                : blogItem?.blogger_display_name} {blogIndex}
+                : blogItem?.blogger_display_name}
             </Text>
             {blogItem?.is_shared && (
               <Text style={styles.repostedLabel}>{t('reposted')}</Text>

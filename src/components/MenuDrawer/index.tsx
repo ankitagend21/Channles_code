@@ -151,7 +151,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
                 <View style={styles.itemContainer}>
                   <Icon style={[styles.itemIconStyle, {
                     marginStart: index == 4 ? pixelRatioLayoutSize(4) : 0,
-                    marginEnd: index == 4 ? pixelRatioLayoutSize(10) : pixelRatioLayoutSize(12),
+                    marginEnd: index == 4 ? pixelRatioLayoutSize(10) : pixelRatioLayoutSize(8),
 
                   }]} height={index == 4 ? 19 : 17} />
                   <Text style={styles.itemNameStyle}>{item.name}</Text>
@@ -191,13 +191,14 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
                             },
                           ]}>
                           <Icon style={styles.subItemIconStyle} />
-                          <Text style={styles.subItemNameStyle}>
+                          <Text style={styles.itemNameStyle}>
                             {item.name}
                           </Text>
                         </View>
                       </TouchableOpacity>
                     );
                   }}
+                  contentContainerStyle={{ paddingStart: pixelRatioLayoutSize(12) }}
                 />
               )}
               <View
@@ -235,7 +236,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
               style={styles.logoStyle}
               resizeMode="contain"
             />
-            <AppName style={styles.appNameStyle} />
+            <Text style={styles.appName}>{"Kirusa Channels"}</Text>
           </View>
           <TouchableOpacity
             onPress={toggleDrawer}

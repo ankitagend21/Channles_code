@@ -76,6 +76,7 @@ export {default as LoginBackAndroid} from '../assets/icons/login_back.svg';
 export {default as PlusSquare} from '../assets/icons/plus_square.svg';
 export {default as More} from '../assets/icons/more.svg';
 export {default as NoResult} from '../assets/icons/no_result.svg';
+export {default as ProfileEdit} from '../assets/icons/profile/profile_edit.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

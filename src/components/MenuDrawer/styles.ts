@@ -6,6 +6,12 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  appName: {
+    flex: 1,
+    ...FONTS.Roboto_500_14,
+    color: COLORS.KPrimary,
+    marginStart: pixelRatioLayoutSize(8),
+  },
   divider: {
     height: 1,
     marginTop: pixelRatioLayoutSize(12),
@@ -42,14 +48,14 @@ const styles = StyleSheet.create({
   itemNameStyle: {
     flex: 1,
     color: COLORS[800],
-    ...FONTS.Poppins_500_14,
+    ...FONTS.Roboto_500_14,
   },
   subItemIconStyle: {
     marginEnd: pixelRatioLayoutSize(12),
   },
   subItemNameStyle: {
     color: COLORS[800],
-    ...FONTS.Poppins_300_14,
+    ...FONTS.Roboto_300_14,
   },
   logoStyle: {
     height: pixelRatioLayoutSize(56),
@@ -70,7 +76,10 @@ const styles = StyleSheet.create({
 
     paddingTop: pixelRatioLayoutSize(10),
     paddingBottom: pixelRatioLayoutSize(20),
-    width: Platform.OS === "ios" ? pixelRatioLayoutSize(282) : pixelRatioLayoutSize(262),
+    width:
+      Platform.OS === 'ios'
+        ? pixelRatioLayoutSize(282)
+        : pixelRatioLayoutSize(262),
   },
 });
 export default styles;

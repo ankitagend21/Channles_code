@@ -15,10 +15,10 @@ import {
   BackHandler,
   Linking,
 } from 'react-native';
-import React, {useState, useContext, useEffect} from 'react';
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
-import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
-import {Blog, AppLoader, Header, MediaPickerModal} from '../../components';
+import React, { useState, useContext, useEffect } from 'react';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
+import { Blog, AppLoader, Header, MediaPickerModal } from '../../components';
 import {
   ArrowBack,
   Microphone,
@@ -27,19 +27,20 @@ import {
   Camera,
   ProfileGallery,
   Pencil,
+  ProfileEdit,
 } from '../../assets';
-import {useNavigation} from '@react-navigation/native';
-import {styles} from './styles';
-import {LoginContext, UserContext} from '../../../contexts';
-import {getImageFileName} from '../../../utils';
-import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
-import {useTranslation} from 'react-i18next';
+import { useNavigation } from '@react-navigation/native';
+import { styles } from './styles';
+import { LoginContext, UserContext } from '../../../contexts';
+import { getImageFileName } from '../../../utils';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { useTranslation } from 'react-i18next';
 
-const EditProfile = ({route}) => {
-  const {updateProfileInfo, uploadProfilePic, profileData} =
+const EditProfile = ({ route }) => {
+  const { updateProfileInfo, uploadProfilePic, profileData } =
     useContext(UserContext);
-  const {t} = useTranslation();
-  const {iv_user_id} = useContext(LoginContext);
+  const { t } = useTranslation();
+  const { iv_user_id } = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
@@ -138,7 +139,7 @@ const EditProfile = ({route}) => {
         setImageUploading(true);
         uploadProfilePic(data);
       }
-    } catch (error) {}
+    } catch (error) { }
   };
 
   const getProfileImgCallback = (cbRes: any) => {
@@ -164,7 +165,7 @@ const EditProfile = ({route}) => {
           <View>
             {!!profileImgUrl && profileImgUrl !== '' ? (
               <Image
-                source={{uri: profileImgUrl}}
+                source={{ uri: profileImgUrl }}
                 style={styles.profileImage1}
                 resizeMode="cover"
               />
@@ -187,9 +188,10 @@ const EditProfile = ({route}) => {
           </View>
 
           <TouchableOpacity
+            activeOpacity={1}
             onPress={openMediaPicker}
             style={styles.editContainer}>
-            <Pencil />
+            <ProfileEdit />
           </TouchableOpacity>
         </View>
 
@@ -216,11 +218,11 @@ const EditProfile = ({route}) => {
             onChangeText={n => setUsername(n)}
             defaultValue={username}
             style={styles.inputStyle}
-            // value={username}
+          // value={username}
           />
 
           <Text
-            style={{...styles.titleText, marginTop: pixelRatioLayoutSize(20)}}>
+            style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(20) }}>
             {t('about')}
           </Text>
           <TextInput
@@ -232,11 +234,11 @@ const EditProfile = ({route}) => {
             maxLength={255}
             textAlignVertical="top"
             defaultValue={about}
-            style={{...styles.inputStyle, height: 140}}
+            style={{ ...styles.inputStyle, height: 140 }}
           />
         </View>
 
-        <View style={{marginTop: pixelRatioLayoutSize(20)}}>
+        <View style={{ marginTop: pixelRatioLayoutSize(20) }}>
           <TouchableOpacity onPress={onSave} style={styles.saveBtn}>
             <Text style={styles.saveBtnText}>{t('save')}</Text>
           </TouchableOpacity>
@@ -245,7 +247,7 @@ const EditProfile = ({route}) => {
     );
   };
 
-  const LoaderView = ({style}: any) => {
+  const LoaderView = ({ style }: any) => {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
 
@@ -266,8 +268,8 @@ const EditProfile = ({route}) => {
           Alert.alert(
             t('camera_permission_alert_title'),
             t('camera_permission_alert_desc'),
-            [{text: t('ok')}],
-            {cancelable: false},
+            [{ text: t('ok') }],
+            { cancelable: false },
           );
 
           console.log('Camera permission denied');
@@ -316,7 +318,7 @@ const EditProfile = ({route}) => {
                 text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              {text: t('cancel'), style: 'cancel'},
+              { text: t('cancel'), style: 'cancel' },
             ],
           );
         } else {
@@ -329,9 +331,9 @@ const EditProfile = ({route}) => {
                 text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              {text: t('cancel'), style: 'cancel'},
+              { text: t('cancel'), style: 'cancel' },
             ],
-            {cancelable: false},
+            { cancelable: false },
           );
         }
       } else if (status === RESULTS.GRANTED) {
@@ -347,7 +349,7 @@ const EditProfile = ({route}) => {
               text: t('open_settings'),
               onPress: () => Linking.openSettings(),
             },
-            {text: t('cancel'), style: 'cancel'},
+            { text: t('cancel'), style: 'cancel' },
           ],
         );
       }
@@ -366,9 +368,9 @@ const EditProfile = ({route}) => {
         LeftIcon={ArrowBack}
       />
       {!isLoading ? (
-        <KeyboardAvoidingView style={{flex: 1}}>
+        <KeyboardAvoidingView style={{ flex: 1 }}>
           <ScrollView
-            style={{flex: 1}}
+            style={{ flex: 1 }}
             scrollEnabled
             overScrollMode="never"
             keyboardShouldPersistTaps="handled">
@@ -376,7 +378,7 @@ const EditProfile = ({route}) => {
           </ScrollView>
         </KeyboardAvoidingView>
       ) : (
-        <LoaderView style={{flex: 1}} />
+        <LoaderView style={{ flex: 1 }} />
       )}
       <MediaPickerModal
         openCamera={checkCameraPermission}

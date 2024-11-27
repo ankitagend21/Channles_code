@@ -117,7 +117,7 @@ function Login(): React.JSX.Element {
   const { hash, otp, message, timeoutError, stopListener, startListener } =
     useOtpVerify({ numberOfDigits: 4 });
   const [isListening, setListening] = useState(false);
-  
+
   useEffect(() => {
     if (!!otp) {
       if (isListening) {
@@ -452,7 +452,7 @@ function Login(): React.JSX.Element {
       setIsloading(false);
       await requestNotificationPermission();
       await onGotoHome(res);
-    }    
+    }
   };
 
   const onCloseModal = () => {
@@ -529,7 +529,7 @@ function Login(): React.JSX.Element {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <KeyboardAvoidingView style={styles.subContainer1}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0} 
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
       >
         {/* <View style={styles.resultView}>
           <Text style={styles.resultHeader}>Using Hook</Text>
@@ -680,7 +680,7 @@ function Login(): React.JSX.Element {
                 backgroundColor: isButtonDisabled ? COLORS.grey : COLORS.KPrimary,
                 width: SIZES.width * 0.924,
                 height: pixelRatioLayoutSize(50),
-                marginTop:50
+                marginTop: 50
               }]}
               buttonTextStyle={{ color: COLORS[200] }}
             />)}
@@ -722,7 +722,7 @@ function Login(): React.JSX.Element {
             <Text style={[styles.terms]}> {t("and")}</Text>
 
           </View>
-          <TouchableOpacity onPress={() => {
+          {!keyboardStatus && <TouchableOpacity onPress={() => {
             Linking.openURL(TERMS_AND_CONDITONS_URL);
           }}
             style={{ ...styles.textButton }} activeOpacity={1}>
@@ -732,7 +732,7 @@ function Login(): React.JSX.Element {
               ]}
             >
               {t('terms_of_service')}</Text>
-          </TouchableOpacity>
+          </TouchableOpacity>}
         </View>
       }
       <AppErrorMessage
