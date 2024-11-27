@@ -79,9 +79,11 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
       <View
         style={[
           styles.profileDetailsContainer,
+          comment.comments_type == AUDIO_TYPE && {
+alignItems:'center '          },
           {
             marginTop:
-              index == 0 ? pixelRatioLayoutSize(0) : pixelRatioLayoutSize(0),
+              index == 0 ? pixelRatioLayoutSize(12) : pixelRatioLayoutSize(0),
           },
         ]}>
         {!comment.profile_picture_thumbnail_URI ? (
@@ -143,9 +145,25 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
 
           </View>
 
-          {comment.comments_type == TEXT_TYPE ? (
+          {comment.comments_type == TEXT_TYPE && (
             <Text style={[styles.comment]}>{comment.comments}</Text>
-          ) : (
+          ) }
+          {comment.comments_type == TEXT_TYPE && 
+          <Text style={[styles.commentPostedTime]}>
+            {comment.activity_age}
+          </Text>}
+        </View>
+         
+        {/* <TouchableOpacity style={styles.likesCountContainer}>
+          <Likes
+            height={pixelRatioLayoutSize(12)}
+            width={pixelRatioLayoutSize(14)}
+            color={COLORS.White}
+          />
+          <Text style={[styles.likes]}>{comment?.like_cnt}</Text>
+        </TouchableOpacity> */}
+      </View>
+      { 
             comment.comments_type == AUDIO_TYPE && (
               <AudioPlayer
                 type="comment"
@@ -160,20 +178,11 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
                 onPauseTrack={pauseTrack}
               />
             )
-          )}
-          <Text style={[styles.commentPostedTime]}>
+          }
+          {comment.comments_type == AUDIO_TYPE && 
+          <Text style={[styles.commentPostedTime,{marginRight:pixelRatioLayoutSize(20)}]}>
             {comment.activity_age}
-          </Text>
-        </View>
-        {/* <TouchableOpacity style={styles.likesCountContainer}>
-          <Likes
-            height={pixelRatioLayoutSize(12)}
-            width={pixelRatioLayoutSize(14)}
-            color={COLORS.White}
-          />
-          <Text style={[styles.likes]}>{comment?.like_cnt}</Text>
-        </TouchableOpacity> */}
-      </View>
+          </Text>}
     </>
   );
 };

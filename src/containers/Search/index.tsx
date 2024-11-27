@@ -500,7 +500,7 @@ function SearchScreen(): React.JSX.Element {
           array={categoriesList}
           containerStyle={{
             marginTop:
-              categoriesList?.length > 0 ? pixelRatioLayoutSize(16) : 0,
+              categoriesList?.length > 0 ? pixelRatioLayoutSize(15) : 0,
           }}
         />
       )}

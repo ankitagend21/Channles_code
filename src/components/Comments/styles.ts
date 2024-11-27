@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(50),
   },
 
-  profileNameContainer: {flex: 1},
+  profileNameContainer: {flex: 1, },
   profileImageStyle: {
     height: pixelRatioLayoutSize(39),
     width: pixelRatioLayoutSize(39),

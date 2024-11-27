@@ -116,7 +116,7 @@ const AudioPlayer = ({
     <View
       key={key}
       style={
-        type == 'comment' ? [styles.audioContainer ,fromCommentScreen&&{width:'100%'}]: styles.audioContainer1
+        fromCommentScreen?styles.audioContainer2: type == 'comment' ? [styles.audioContainer ]: styles.audioContainer1
       }>
       <TouchableOpacity
         disabled={playbackState == State.Buffering}
@@ -187,7 +187,7 @@ const AudioPlayer = ({
           toggleRate();
         }}
         style={
-          type == 'comment'
+          fromCommentScreen?styles.speedContollerContainer1: type == 'comment'
             ? styles.speedContollerContainer
             : styles.speedContollerContainer1
         }>

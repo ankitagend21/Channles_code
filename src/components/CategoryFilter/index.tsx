@@ -31,7 +31,7 @@ const CategoryFilter = ({
       <FlatList
         data={array}
         horizontal
-        contentContainerStyle={{height: 38}}
+        contentContainerStyle={{height: 38,}}
         showsHorizontalScrollIndicator={false}
         renderItem={({item, index}) => {
           return (
@@ -40,7 +40,7 @@ const CategoryFilter = ({
                 {
                   borderColor:
                     index == activeItem ? COLORS.KPrimary : COLORS.WhiteSmoke3,
-                    marginLeft:index==0? pixelRatioLayoutSize(8):0,
+                    marginLeft:index==0? pixelRatioLayoutSize(19):0,
                 },
                 styles.buttonContainer,
               ]}

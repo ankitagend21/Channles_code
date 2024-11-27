@@ -454,6 +454,7 @@ const Home = ({ route }) => {
             }
             activeItem={activeCategoryIndex}
             array={categoriesList}
+            containerStyle={{marginTop:pixelRatioLayoutSize(15)}}
           /> : null
         }
         ListFooterComponent={
