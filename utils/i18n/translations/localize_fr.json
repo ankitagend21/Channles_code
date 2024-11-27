@@ -34,7 +34,6 @@
   "following_placeholder_2": "Suivez les gens, vous les verrez ici",
   "when": "Quand",
   "no_comments_yet": "Pas encore de commentaires",
-  "comments_placeholder_desc": "Soyez le premier à laisser un commentaire sur cet article",
   "about": "Environ",
   "save": "Sauvegarder",
   "phone_number": "Numéro de téléphone",
@@ -152,5 +151,17 @@
   "enter_mobile_number": "Entrez le numéro de portable",
   "resend_otp_desc": "Vous ne l’avez pas reçu ? Renvoyer le code dans",
   "otp_verification": "Vérification OTP",
+
+  
+  "search_country_code": "Rechercher l’indicatif du pays",
+  "comments_placeholder_desc": "Soyez le premier à partager vos réflexions ou à entamer une conversation !",
+  "view_all_comments": "Voir tous les commentaires",
+"posts":"Messages",
+"empty_des":"Commencez par mettre à jour votre profil dès aujourd’hui ! Ajoutez une photo de profil et une biographie pour que cela vous appartienne.",
+"create_now": "Créer maintenant",
+"add_now": "Ajouter maintenant",
+"add_brief_intro":"Ajoutez une brève biographie pour personnaliser votre page.",
+"see_all":"Voir tout",
+"search_similar_words":"Essayez de rechercher avec des mots similaires et de choisir la bonne balise."
 
 }

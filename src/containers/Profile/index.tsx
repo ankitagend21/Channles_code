@@ -156,7 +156,7 @@ function Profile({ route }): React.JSX.Element {
   const [profileImgUrl, setProfileImgUrl] = useState('');
   const [imageUploading, setImageUploading] = useState(false);
   const [profileImageData, setProfileImageData] = useState({});
-   const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (refreshBlogsInHome) {
@@ -791,10 +791,10 @@ function Profile({ route }): React.JSX.Element {
     setImageUploading(false);
     setProfileImgUrl("")
     if (cbRes !== undefined) {
-       console.log('cbRes-->', cbRes);
+      console.log('cbRes-->', cbRes);
       setProfileImgUrl(cbRes?.profile_pic_uri);
       handleRefresh?.();
-     }
+    }
   };
 
   const checkGalleryPermission = async () => {
@@ -982,45 +982,45 @@ function Profile({ route }): React.JSX.Element {
               borderRadius: 50,
               borderWidth: 2,
               borderColor: COLORS.KPrimary, ...STYLES.alignCenterBoth,
-             }]}>
-              {!!profileImgUrl?
-               <Image
-               source={{ uri: profileImgUrl }}
-               style={styles.profileImage2}
-               resizeMode="cover"
-             />
-              :!!profileInfo?.profile_pic_uri ? (
-                <FastImage
-                  fallback={true}
-                  source={{
-                    uri: profileInfo?.profile_pic_uri,
-                    headers: { Authorization: 'AuthToken' },
-                    priority: FastImage.priority.high,
-                    cache: FastImage.cacheControl.immutable,
-                  }}
+            }]}>
+              {!!profileImgUrl ?
+                <Image
+                  source={{ uri: profileImgUrl }}
                   style={styles.profileImage2}
                   resizeMode="cover"
                 />
-              ) : (
-                <ProfilePlaceholder
-                  height={pixelRatioLayoutSize(45)}
-                  width={pixelRatioLayoutSize(45)}
-                  color={COLORS[400]}
-                />
-              )}
-              {!!imageUploading&&
-              <ActivityIndicator size={"small"} color={COLORS.White}style={{
-                position: 'absolute',
-                alignSelf: 'center',
-               }}/>}
+                : !!profileInfo?.profile_pic_uri ? (
+                  <FastImage
+                    fallback={true}
+                    source={{
+                      uri: profileInfo?.profile_pic_uri,
+                      headers: { Authorization: 'AuthToken' },
+                      priority: FastImage.priority.high,
+                      cache: FastImage.cacheControl.immutable,
+                    }}
+                    style={styles.profileImage2}
+                    resizeMode="cover"
+                  />
+                ) : (
+                  <ProfilePlaceholder
+                    height={pixelRatioLayoutSize(45)}
+                    width={pixelRatioLayoutSize(45)}
+                    color={COLORS[400]}
+                  />
+                )}
+              {!!imageUploading &&
+                <ActivityIndicator size={"small"} color={COLORS.White} style={{
+                  position: 'absolute',
+                  alignSelf: 'center',
+                }} />}
               <TouchableOpacity
-            activeOpacity={1}
-            onPress={openMediaPicker}
-            style={styles.editContainer}>
-            <ProfileEdit />
-          </TouchableOpacity>
+                activeOpacity={1}
+                onPress={openMediaPicker}
+                style={styles.editContainer}>
+                <ProfileEdit />
+              </TouchableOpacity>
             </View>
-            
+
           </View>
 
 
@@ -1266,7 +1266,7 @@ function Profile({ route }): React.JSX.Element {
         },
       ]}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-     {!!profileInfo && <Header
+      {!!profileInfo && <Header
         title={t('profile')}
         // isCelebrity && profileInfo?.user_id != iv_user_id
         //   ? 'Celebrity Profile'
@@ -1295,7 +1295,7 @@ function Profile({ route }): React.JSX.Element {
       <ScrollView showsVerticalScrollIndicator={false}
         nestedScrollEnabled>
         {!profileInfo && !!profileLoader ? (
-          <LoaderView style={{ flex: 1 }} />
+          <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />
         ) : (
           <>
 
@@ -1332,7 +1332,7 @@ function Profile({ route }): React.JSX.Element {
           />
         )
       }
-       <MediaPickerModal
+      <MediaPickerModal
         openCamera={checkCameraPermission}
         openGallery={checkGalleryPermission}
         isVisible={isMediaPickerVisible}

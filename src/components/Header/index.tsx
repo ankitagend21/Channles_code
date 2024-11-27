@@ -122,27 +122,25 @@ const index = ({
           !!PrimaryButtonIcon && (
             <View style={STYLES.flexRow}>
 
-            <TouchableOpacity
-              onPress={primaryButtonPress}
-              style={[
-                profileData?.user_id == iv_user_id
-                ? styles.editIconContainer
-                : styles.rightIconContainer,
-              ]}>
-              <PrimaryButtonIcon />
-            </TouchableOpacity>
-           {PrimaryProfileButtonIcon&& 
-           <TouchableOpacity
-              onPress={profileprimaryButtonPress}
-              style={[
-                profileData?.user_id == iv_user_id
-                ? styles.editIconContainer
-                : styles.rightIconContainer,
-              ]}>
-              <PrimaryProfileButtonIcon />
-            </TouchableOpacity>
-            }
-                </View>
+              <TouchableOpacity
+                onPress={primaryButtonPress}
+                style={[
+                  profileData?.user_id == iv_user_id
+                    ? styles.editIconContainer
+                    : styles.rightIconContainer,
+                ]}>
+                <PrimaryButtonIcon />
+              </TouchableOpacity>
+              {PrimaryProfileButtonIcon &&
+                <TouchableOpacity
+                  onPress={profileprimaryButtonPress}
+                  style={[
+                    styles.rightIconContainer,
+                  ]}>
+                  <PrimaryProfileButtonIcon />
+                </TouchableOpacity>
+              }
+            </View>
           )
         ))}
     </View>
