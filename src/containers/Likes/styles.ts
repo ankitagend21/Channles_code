@@ -38,8 +38,12 @@ export const styles = StyleSheet.create({
     ...FONTS.Roboto_500_12,
   },
   followButtonStyle: {
-    height: pixelRatioLayoutSize(20),
-    width: pixelRatioLayoutSize(65),
+    paddingHorizontal: 6,
+    paddingVertical: 2.5,
+    borderColor: COLORS.KPrimary,
+    borderWidth: 1.2,
+    backgroundColor: null,
+    borderRadius: 4,
   },
   followingButtonStyle: {
     height: pixelRatioLayoutSize(29),

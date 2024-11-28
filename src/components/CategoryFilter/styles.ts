@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     width: undefined,
     paddingHorizontal: pixelRatioLayoutSize(13),
-paddingVertical: pixelRatioLayoutSize(7),
+    paddingVertical: pixelRatioLayoutSize(7),
     marginRight: pixelRatioLayoutSize(12),
   },
 });

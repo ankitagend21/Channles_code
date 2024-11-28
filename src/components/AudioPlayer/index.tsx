@@ -26,14 +26,14 @@ type AudioPlayerProps = {
   type: string;
   key?: any;
   fromCommentScreen?: boolean;
-   
+
   onPositionChange?: Function
 };
 const AudioPlayer = ({
   item,
-  
+
   key,
-  fromCommentScreen=false,
+  fromCommentScreen = false,
   onStartTrack,
   onPauseTrack,
   type,
@@ -116,7 +116,7 @@ const AudioPlayer = ({
     <View
       key={key}
       style={
-        fromCommentScreen?styles.audioContainer2: type == 'comment' ? [styles.audioContainer ]: styles.audioContainer1
+        fromCommentScreen ? styles.audioContainer2 : type == 'comment' ? [styles.audioContainer] : styles.audioContainer1
       }>
       <TouchableOpacity
         disabled={playbackState == State.Buffering}
@@ -133,7 +133,7 @@ const AudioPlayer = ({
         ) : (
           <Play />
         )}
-          {/* <Text
+        {/* <Text
                   style={[
                     styles.duration,
                     
@@ -187,7 +187,7 @@ const AudioPlayer = ({
           toggleRate();
         }}
         style={
-          fromCommentScreen?styles.speedContollerContainer1: type == 'comment'
+          fromCommentScreen ? styles.speedContollerContainer1 : type == 'comment'
             ? styles.speedContollerContainer
             : styles.speedContollerContainer1
         }>

@@ -127,6 +127,7 @@ const styles = StyleSheet.create({
   },
   imageStyle: {
     minHeight: SIZES.width - pixelRatioLayoutSize(20),
+    backgroundColor: COLORS.Black1,
     // overflow: 'hidden',
     // borderRadius: pixelRatioLayoutSize(18),
   },
@@ -141,8 +142,8 @@ const styles = StyleSheet.create({
     // borderRadius: pixelRatioLayoutSize(18),
   },
   textBlogContainer: {
-    minHeight: pixelRatioLayoutSize(75),
-    width: '100%',
+    minHeight: pixelRatioLayoutSize(20),
+
     marginHorizontal: pixelRatioLayoutSize(20),
   },
   detailsContainer: {
@@ -218,7 +219,7 @@ const styles = StyleSheet.create({
     paddingVertical: pixelRatioLayoutSize(12),
     // borderBottomWidth:0.5,
     // borderTopWidth:0.5,
-    borderWidth:0.5,
+    borderWidth: 0.5,
     borderColor: COLORS.grey1,
     // borderRadius: 8,
     // marginBottom:0.1

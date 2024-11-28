@@ -21,7 +21,6 @@ export const styles = StyleSheet.create({
     ...FONTS.Roboto_500_13,
     color: COLORS.KPrimary,
     textAlign: 'center',
-    borderWidth: 1,
     flex: 1,
   },
   noButtonStyle: {color: COLORS.grey},

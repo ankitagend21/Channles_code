@@ -465,7 +465,7 @@ function SearchScreen(): React.JSX.Element {
               </TouchableOpacity>
             )}
           </View>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={goToAddNewPost}
             style={[
               {
@@ -474,7 +474,7 @@ function SearchScreen(): React.JSX.Element {
               }
             ]}>
             <PlusSquare />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
 
         {/* <TouchableOpacity

@@ -26,8 +26,10 @@ export default StyleSheet.create({
   },
   container: {flex: 1, backgroundColor: COLORS.White},
   followButtonStyle: {
-    height: pixelRatioLayoutSize(20),
-    width: pixelRatioLayoutSize(65),
+    // height: pixelRatioLayoutSize(20),
+    // width: pixelRatioLayoutSize(65),
+    paddingHorizontal: 6,
+    paddingVertical: 2.5,
   },
   profileNameContainer: {flex: 1},
   name: {

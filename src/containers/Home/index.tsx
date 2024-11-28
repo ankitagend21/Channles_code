@@ -98,6 +98,14 @@ const Home = ({ route }) => {
     };
   }, []);
   useEffect(() => {
+    if (!!playingIndex && playingIndex != "") {
+      resetTrackPlayer()
+    }
+  }, [playingIndex]);
+  const resetTrackPlayer = async () => {
+    await TrackPlayer.reset()
+  }
+  useEffect(() => {
     if (categoriesList?.length > 0) {
       setCategoryList(categoriesList)
       setCategoryInLocal()
@@ -146,18 +154,21 @@ const Home = ({ route }) => {
   }, [pageNo]);
 
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
-    if (viewableItems.length > 0) {
-      viewableItems.forEach(viewableItem => {
-        const { index, isViewable } = viewableItem;
+    if (viewableItems.length === 0) return; // Early exit if no viewable items
 
-        if (isViewable) {
-          setPlayingIndex(index);
-        } else if (playingIndex === index) {
-          setPlayingIndex(null);
-        }
-      });
+    const currentItem = viewableItems.find(item => item.isViewable);
+
+    if (currentItem) {
+      const { index } = currentItem;
+
+      if (playingIndex !== index) {
+        setPlayingIndex(index);
+      }
+    } else if (playingIndex !== null) {
+      setPlayingIndex(null);
     }
   });
+
   useEffect(() => {
     if (updatedBlog) {
       resetBlogArray(updatedBlog);
@@ -206,7 +217,6 @@ const Home = ({ route }) => {
     setIsNoMoreRecord(true);
   };
   const reloadBlogs = async (page = pageNo) => {
-
     setBlogLoader(true);
     fetchBlogs?.({
       // page_no: page,
@@ -218,27 +228,7 @@ const Home = ({ route }) => {
       callback: successCallback,
     });
   };
-  const fetchAspectRatio = (imageUrl) => {
-    if (aspectRatios[imageUrl]) {
-      return aspectRatios[imageUrl];
-    }
 
-    // Get image dimensions and calculate aspect ratio
-    Image.getSize(
-      imageUrl,
-      (width, height) => {
-        const aspectRatio = width / height;
-        setAspectRatios((prev) => ({
-          ...prev,
-          [imageUrl]: aspectRatio,
-        }));
-      },
-      (error) => {
-        console.error(`Failed to get image size for ${imageUrl}:`, error);
-      }
-    );
-    return 1;
-  }
   const renderBlogs = ({ item, index }) => {
     const displayHeight = SIZES.width - 40;
     return <Blog
@@ -247,6 +237,7 @@ const Home = ({ route }) => {
       setBlogItem={setUpdatedBlogs}
       unMutedIndex={unMutedIndex}
       playingIndex={playingIndex}
+      setPlayingIndex={setPlayingIndex}
       setUnMutedIndex={setUnMutedIndex}
       displayHeight={displayHeight}
     />
@@ -350,7 +341,7 @@ const Home = ({ route }) => {
         )}
         <Text style={[styles.name]}>{item?.display_name}</Text>
         {item.follow_status == FOLLOW ? (
-          <SecondaryFilledButton
+          <SecondaryOutlinedButton
             isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
               setSelecteUSer(item.blogger_id);

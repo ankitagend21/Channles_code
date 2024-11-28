@@ -31,11 +31,11 @@ import {
   Alert,
   Linking,
 } from 'react-native';
-import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Video from 'react-native-video';
 import Modal from 'react-native-modal';
-import {createThumbnail} from 'react-native-create-thumbnail';
+import { createThumbnail } from 'react-native-create-thumbnail';
 import {
   COLORS,
   FONTS,
@@ -45,9 +45,9 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import {CameraRoll} from '@react-native-camera-roll/camera-roll';
+import { CameraRoll } from '@react-native-camera-roll/camera-roll';
 
-import {Camera1, Gallery1, Microphone1, Video1} from '../../assets';
+import { Camera1, Gallery1, Microphone1, Video1 } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import {
   Header,
@@ -59,19 +59,19 @@ import {
   SecondaryFilledButton,
   AppErrorMessage,
 } from '../../components';
-import {BlogContext, CreateBlogContext, LoginContext} from '../../../contexts';
+import { BlogContext, CreateBlogContext, LoginContext } from '../../../contexts';
 import {
   getAudioFileName,
   getImageFileName,
   getVideoFileName,
 } from '../../../utils';
-import {AudioPlayer} from '../../components';
+import { AudioPlayer } from '../../components';
 import TrackPlayer from 'react-native-track-player';
-import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
-function AddPost({route}): React.JSX.Element {
+function AddPost({ route }): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   // const device = useCameraDevice('back', {
   //   physicalDevices: [
@@ -81,11 +81,11 @@ function AddPost({route}): React.JSX.Element {
   //   ],
   // });
   // alert(JSON.stringify(device))
-  const {t} = useTranslation();
-  const {postTextBlog, postImageBlog, postVideoBlog, postAudioBlog} =
+  const { t } = useTranslation();
+  const { postTextBlog, postImageBlog, postVideoBlog, postAudioBlog } =
     useContext(CreateBlogContext);
-  const {playingTrackId, resetRefresh} = useContext(BlogContext);
-  const {iv_user_id, fetchMediaConfigInfo} = useContext(LoginContext);
+  const { playingTrackId, resetRefresh } = useContext(BlogContext);
+  const { iv_user_id, fetchMediaConfigInfo } = useContext(LoginContext);
   const navigation = useNavigation();
   const scrollRef = useRef(null);
   const inputRef = useRef<TextInput>(null);
@@ -117,15 +117,17 @@ function AddPost({route}): React.JSX.Element {
     React.useCallback(() => {
       resetState?.();
       fetchMediaConfigs();
+
     }, []),
   );
   useFocusEffect(
     useCallback(() => {
       const backAction = () => {
         resetState();
-        route.fromProfile
-          ? navigation.navigate('Profile')
-          : navigation.navigate('BottomTabs');
+        // route.fromProfile
+        //   ? navigation.navigate('Profile')
+        // : navigation.navigate('BottomTabs');
+        navigation.navigate('Home');
         return true;
       };
 
@@ -164,7 +166,7 @@ function AddPost({route}): React.JSX.Element {
     setTextLength(res.text);
     setMediaSize(res.size);
   };
-  const fetchMediaConfigInfoErrorCallback = error => {};
+  const fetchMediaConfigInfoErrorCallback = error => { };
   // useEffect(() => {
   //   const backAction = () => {
   //     resetState();
@@ -218,9 +220,8 @@ function AddPost({route}): React.JSX.Element {
       if (postMesage?.length > textLength?.text_content_annotation) {
         setMessageData({
           isModalVisible: true,
-          message: `${t('caption_length_error')} ${
-            textLength?.text_content_annotation
-          }.`,
+          message: `${t('caption_length_error')} ${textLength?.text_content_annotation
+            }.`,
         });
       } else if (isImageAdded) {
         const fileSize = postImageData.size;
@@ -338,7 +339,7 @@ function AddPost({route}): React.JSX.Element {
       else {
         resetState();
         resetRefresh(true);
-        navigation.navigate('BottomTabs');
+        navigation.navigate('Home');
       }
     }
   };
@@ -442,7 +443,7 @@ function AddPost({route}): React.JSX.Element {
             setThumbnailData(thumbnail);
             console.log(thumbnail);
           })
-          .catch(err => console.log({err}));
+          .catch(err => console.log({ err }));
 
         setIsVideoAdded(true);
         setPostVideoUrl(fileUri);
@@ -481,7 +482,7 @@ function AddPost({route}): React.JSX.Element {
     }
   };
 
-  const LoaderView = ({style}: any) => {
+  const LoaderView = ({ style }: any) => {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
 
@@ -526,8 +527,8 @@ function AddPost({route}): React.JSX.Element {
           Alert.alert(
             t('camera_permission_alert_title'),
             t('camera_permission_alert_desc'),
-            [{text: t('ok')}],
-            {cancelable: false},
+            [{ text: t('ok') }],
+            { cancelable: false },
           );
 
           console.log('Camera permission denied');
@@ -576,7 +577,7 @@ function AddPost({route}): React.JSX.Element {
                 text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              {text: t('cancel'), style: 'cancel'},
+              { text: t('cancel'), style: 'cancel' },
             ],
           );
         } else {
@@ -589,9 +590,9 @@ function AddPost({route}): React.JSX.Element {
                 text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              {text: t('cancel'), style: 'cancel'},
+              { text: t('cancel'), style: 'cancel' },
             ],
-            {cancelable: false},
+            { cancelable: false },
           );
         }
       } else if (status === RESULTS.GRANTED) {
@@ -607,7 +608,7 @@ function AddPost({route}): React.JSX.Element {
               text: t('open_settings'),
               onPress: () => Linking.openSettings(),
             },
-            {text: t('cancel'), style: 'cancel'},
+            { text: t('cancel'), style: 'cancel' },
           ],
         );
       }
@@ -623,7 +624,7 @@ function AddPost({route}): React.JSX.Element {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <Header
+      {/* <Header
         title={t('new_post')}
         isTitleCenterAligned={false}
         primaryButtonTitle={''}
@@ -641,12 +642,12 @@ function AddPost({route}): React.JSX.Element {
           // resetRefresh(true);
           navigation.navigate('BottomTabs');
         }}
-      />
+      /> */}
       {
-        <KeyboardAvoidingView style={{flex: 1}}>
+        <KeyboardAvoidingView style={{ flex: 1 }}>
           <ScrollView
             ref={scrollRef}
-            style={{flex: 1}}
+            style={{ flex: 1 }}
             overScrollMode="never"
             nestedScrollEnabled={true}
             keyboardShouldPersistTaps="handled">
@@ -670,94 +671,94 @@ function AddPost({route}): React.JSX.Element {
               />
             </View>
             {(isAudioAdded || isImageAdded || isVideoAdded) &&
-            textLength?.text_content_annotation > 0 ? (
-              <Text style={{...styles.charLengthStyle}}>
+              textLength?.text_content_annotation > 0 ? (
+              <Text style={{ ...styles.charLengthStyle }}>
                 (
                 {`${postMesage?.length}/${textLength?.text_content_annotation}`}
                 )
               </Text>
             ) : (
               textLength?.text_content > 0 && (
-                <Text style={{...styles.charLengthStyle}}>
+                <Text style={{ ...styles.charLengthStyle }}>
                   ({`${postMesage?.length}/${textLength?.text_content}`})
                 </Text>
               )
             )}
             {((!isAudioAdded && !isImageAdded && !isVideoAdded) ||
               !!recordModalVisible) && (
-              <View style={styles.mediaPickerContainer}>
-                <TouchableOpacity
-                  onPress={() => {
-                    checkCameraPermission('photo');
-                  }}
-                  style={styles.buttonContainer}>
-                  <Camera1 />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => {
-                    checkCameraPermission('video');
-                  }}
-                  style={styles.buttonContainer}>
-                  <Video1 height={25} width={25} />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={checkGalleryPermission}
-                  style={styles.buttonContainer}>
-                  <Gallery1 />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => {
-                    setRecordModalVisible(true);
-                  }}
-                  style={styles.buttonContainer}>
-                  <Microphone1 />
-                </TouchableOpacity>
-              </View>
-            )}
+                <View style={styles.mediaPickerContainer}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      checkCameraPermission('photo');
+                    }}
+                    style={styles.buttonContainer}>
+                    <Camera1 />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => {
+                      checkCameraPermission('video');
+                    }}
+                    style={styles.buttonContainer}>
+                    <Video1 height={25} width={25} />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={checkGalleryPermission}
+                    style={styles.buttonContainer}>
+                    <Gallery1 />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setRecordModalVisible(true);
+                    }}
+                    style={styles.buttonContainer}>
+                    <Microphone1 />
+                  </TouchableOpacity>
+                </View>
+              )}
 
             {!(isAudioAdded && !!postAudioData)
               ? (isImageAdded || isVideoAdded) && (
-                  <View style={styles.mediaContainer}>
-                    {
-                      isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
-                        <Image
-                          source={{uri: postImageUrl}}
-                          style={styles.imageContainer}
-                          resizeMode="cover"
-                        />
-                      ) : isVideoAdded &&
-                        !!postVideoUrl &&
-                        postVideoUrl !== '' ? (
-                        <Video
-                          paused={true}
-                          source={{
-                            uri: postVideoUrl,
-                          }}
-                          // muted={isMuted}
-                          resizeMode="cover"
-                          style={styles.imageContainer}
-                          controls={true}
-                        />
-                      ) : null
-                      // <AddPlaceholder style={styles.addPlaceholder} />
-                    }
-                  </View>
-                )
+                <View style={styles.mediaContainer}>
+                  {
+                    isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
+                      <Image
+                        source={{ uri: postImageUrl }}
+                        style={styles.imageContainer}
+                        resizeMode="cover"
+                      />
+                    ) : isVideoAdded &&
+                      !!postVideoUrl &&
+                      postVideoUrl !== '' ? (
+                      <Video
+                        paused={true}
+                        source={{
+                          uri: postVideoUrl,
+                        }}
+                        // muted={isMuted}
+                        resizeMode="cover"
+                        style={styles.imageContainer}
+                        controls={true}
+                      />
+                    ) : null
+                    // <AddPlaceholder style={styles.addPlaceholder} />
+                  }
+                </View>
+              )
               : !recordModalVisible && (
-                  <View style={styles.playerContainer}>
-                    <AudioPlayer
-                      type={'comment'}
-                      item={{
-                        id: postAudioData.fileName,
-                        url: postAudioData.uri,
-                        title: postAudioData.fileName,
-                      }}
-                      key={postAudioData.fileName}
-                      onStartTrack={startTrack}
-                      onPauseTrack={pauseTrack}
-                    />
-                  </View>
-                )}
+                <View style={styles.playerContainer}>
+                  <AudioPlayer
+                    type={'comment'}
+                    item={{
+                      id: postAudioData.fileName,
+                      url: postAudioData.uri,
+                      title: postAudioData.fileName,
+                    }}
+                    key={postAudioData.fileName}
+                    onStartTrack={startTrack}
+                    onPauseTrack={pauseTrack}
+                  />
+                </View>
+              )}
 
             <SecondaryFilledButton
               disabled={
@@ -855,7 +856,7 @@ function AddPost({route}): React.JSX.Element {
             isModalVisible: false,
           });
         }}
-        containerStyle={{marginBottom: 20}}
+        containerStyle={{ marginBottom: 20 }}
       />
     </SafeAreaView>
   );

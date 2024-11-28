@@ -21,10 +21,10 @@ import {
   AUDIO_TYPE,
   PAGINATION_BLOG_PAGE_SIZE,
 } from '../utils/constants.json';
-import {appReducer, initialState} from '../reducers/BlogReducer';
+import { appReducer, initialState } from '../reducers/BlogReducer';
 import types from '../actions/ActionTypes';
-import {Api, getDeviceUniqueId, logError} from '../utils';
-import {LoginContext} from './LoginContext';
+import { Api, getDeviceUniqueId, logError } from '../utils';
+import { LoginContext } from './LoginContext';
 
 /**
  * Creating the Context with Type Safety
@@ -48,16 +48,16 @@ export const BlogContext = createContext<BlogContextValue | null>(null);
  * Creating the Provider with Improved Structure
  */
 
-export const BlogProvider = ({children}: any) => {
+export const BlogProvider = ({ children }: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
-  const {iv_user_id, iv_user_device_id, user_secure_key} =
+  const { iv_user_id, iv_user_device_id, user_secure_key } =
     useContext(LoginContext);
   const myContext = useMemo(() => {
     return {
       resetRefresh: async (data: any) => {
         dispatch({
           type: `${types.RESET_REFRESH_HOME}_${types.SUCCESS}`,
-          value: {refresh: data},
+          value: { refresh: data },
         });
         dispatch({
           type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
@@ -69,7 +69,7 @@ export const BlogProvider = ({children}: any) => {
       updateActivePlayerTrack: async (data: any) => {
         dispatch({
           type: `${types.UPDATE_CURRENT_PLAYER_TRACK}_${types.SUCCESS}`,
-          value: {track: data},
+          value: { track: data },
         });
         dispatch({
           type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
@@ -137,6 +137,7 @@ export const BlogProvider = ({children}: any) => {
           });
           if (res) {
             if (res.blog_msgs) {
+              console.log("FETCHHHHH", JSON.stringify(res))
               callback?.(
                 res.no_more_record,
                 res.before_blog_id,
@@ -145,19 +146,19 @@ export const BlogProvider = ({children}: any) => {
               );
               type == 'user_blog'
                 ? dispatch({
-                    type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
-                    value: {
-                      blogs: res.blog_msgs,
-                    },
-                  })
+                  type: `${types.FETCH_USER_BLOGS}_${types.SUCCESS}`,
+                  value: {
+                    blogs: res.blog_msgs,
+                  },
+                })
                 : type == 'celeb_blog'
-                ? dispatch({
+                  ? dispatch({
                     type: `${types.FETCH_CELEB_BLOGS}_${types.SUCCESS}`,
                     value: {
                       blogs: res.blog_msgs,
                     },
                   })
-                : dispatch({
+                  : dispatch({
                     type: `${types.FETCH_BLOGS}_${types.SUCCESS}`,
                     value: {
                       blogs: res.blog_msgs,
@@ -189,37 +190,37 @@ export const BlogProvider = ({children}: any) => {
         try {
           const res = file
             ? await Api(
-                {
-                  cmd: BLOG_ACTIVITY,
-                  blog_id: data.blog_id,
-                  activity: data.type,
-                  iv_user_id: iv_user_id,
-                  user_secure_key: user_secure_key,
+              {
+                cmd: BLOG_ACTIVITY,
+                blog_id: data.blog_id,
+                activity: data.type,
+                iv_user_id: iv_user_id,
+                user_secure_key: user_secure_key,
 
-                  ...data,
-                },
-                {
-                  'Content-Type': 'multipart/form-data',
-                  emoji: true,
-                },
-                true,
-                file,
-                AUDIO_TYPE,
-              )
+                ...data,
+              },
+              {
+                'Content-Type': 'multipart/form-data',
+                emoji: true,
+              },
+              true,
+              file,
+              AUDIO_TYPE,
+            )
             : await Api(
-                {
-                  cmd: BLOG_ACTIVITY,
-                  blog_id: data.blog_id,
-                  activity: data.type,
-                  iv_user_id: iv_user_id,
-                  user_secure_key: user_secure_key,
+              {
+                cmd: BLOG_ACTIVITY,
+                blog_id: data.blog_id,
+                activity: data.type,
+                iv_user_id: iv_user_id,
+                user_secure_key: user_secure_key,
 
-                  ...data,
-                },
-                {
-                  emoji: true,
-                },
-              );
+                ...data,
+              },
+              {
+                emoji: true,
+              },
+            );
           if (res) {
             console.log(JSON.stringify(res));
             if (callback) {
@@ -299,7 +300,7 @@ export const BlogProvider = ({children}: any) => {
   }, [state]);
 
   return (
-    <BlogContext.Provider value={{...myContext, ...state}}>
+    <BlogContext.Provider value={{ ...myContext, ...state }}>
       {children}
     </BlogContext.Provider>
   );

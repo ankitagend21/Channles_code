@@ -76,6 +76,7 @@ type BlogProps = {
   refresh?: Function;
   displayHeight?: number;
   isFromProfile?: Function;
+  setPlayingIndex?: Function;
 };
 
 const Blog = ({
@@ -92,6 +93,7 @@ const Blog = ({
   refresh,
   displayHeight,
   isFromProfile,
+  setPlayingIndex,
 }: BlogProps) => {
   const { t } = useTranslation();
   const navigation = useNavigation();
@@ -378,6 +380,7 @@ const Blog = ({
     // if (playbackState != State.Paused) {
     // await TrackPlayer.reset();
     // }
+    setPlayingIndex?.("")
     await setPlayingBlog?.();
     await TrackPlayer.reset();
     try {
@@ -491,10 +494,9 @@ const Blog = ({
           </View>
         </TouchableOpacity>
 
-
-
         {
-          blogItem?.from_blogger_id == iv_user_id && (
+          blogItem?.from_blogger_id == iv_user_id &&
+          (
             <Menu
               icons={
                 blogItem?.from_blogger_id == iv_user_id
@@ -532,7 +534,7 @@ const Blog = ({
                 }
                 : PNG.BlogPlaceHolder
             }
-            style={{ ...styles.imageStyle, height: displayHeight }}
+            style={{ ...styles.imageStyle, }}
           />
         ) : blogItem?.msg_content_type == TEXT_TYPE ? (
           <View style={[styles.textBlogContainer]}>
@@ -554,7 +556,7 @@ const Blog = ({
                 }}
                 muted={unMutedIndex != blogIndex}
                 resizeMode="contain"
-                style={{ width: '100%', height: displayHeight }}
+                style={{ width: '100%', ...styles.imageStyle,}}
                 // controls={true}
                 onProgress={e => {
                   setProgress(Math.floor(e.currentTime));
@@ -595,7 +597,7 @@ const Blog = ({
                         }
                         : PNG.BlogPlaceHolder
                     }
-                    style={{ width: '100%', height: displayHeight }}
+                    style={{ width: '100%', }}
                   />
                   {/* <ActivityIndicator
                 size={"large"}
@@ -838,7 +840,7 @@ const Blog = ({
           </Text>
         )}
         {
-          !disableComment && (
+          !disableComment && !!blogItem?.comment_cnt && (
             <TouchableOpacity
               activeOpacity={1}
               style={{

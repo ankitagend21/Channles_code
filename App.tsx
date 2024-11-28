@@ -1,14 +1,14 @@
 import * as React from 'react';
-import {NavigationContainer} from '@react-navigation/native';
-import {SafeAreaView} from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { AppState, SafeAreaView } from 'react-native';
 import Navigation from './navigation';
-import {UserProvider} from './contexts/UserContext';
-import {LoginProvider} from './contexts/LoginContext';
-import {SearchProvider} from './contexts/SearchContext';
-import {BlogProvider} from './contexts/BlogContext';
-import {CreateBlogProvider} from './contexts/CreateBlogContext';
-import {PaperProvider} from 'react-native-paper';
-import {NetworkProvider} from './contexts/NetworkContext';
+import { UserProvider } from './contexts/UserContext';
+import { LoginProvider } from './contexts/LoginContext';
+import { SearchProvider } from './contexts/SearchContext';
+import { BlogProvider } from './contexts/BlogContext';
+import { CreateBlogProvider } from './contexts/CreateBlogContext';
+import { PaperProvider } from 'react-native-paper';
+import { NetworkProvider } from './contexts/NetworkContext';
 import TrackPlayer from 'react-native-track-player';
 import * as Sentry from '@sentry/react-native';
 import { COLORS } from './utils/theme';
@@ -20,7 +20,17 @@ const App: React.FC = () => {
   React.useEffect(() => {
     setupAudioPlayer();
   }, []);
+  React.useEffect(() => {
+    const handleAppStateChange = async (nextAppState) => {
+      if (nextAppState === 'background') {
+        await TrackPlayer.reset(); 
+      }
+    };
 
+    const subscription = AppState.addEventListener('change', handleAppStateChange);
+
+    return () => subscription.remove();
+  }, []);
   const setupAudioPlayer = async () => {
     await TrackPlayer.setupPlayer({
       waitForBuffer: true,
@@ -35,8 +45,8 @@ const App: React.FC = () => {
             <BlogProvider>
               <CreateBlogProvider>
                 <PaperProvider>
-                {/* <SafeAreaView style={{ flex:0, backgroundColor: COLORS.White }} /> */}
-                  <SafeAreaView style={{flex: 1, backgroundColor: COLORS.White}}>
+                  {/* <SafeAreaView style={{ flex:0, backgroundColor: COLORS.White }} /> */}
+                  <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.White }}>
                     <NavigationContainer>
                       <Navigation />
                     </NavigationContainer>

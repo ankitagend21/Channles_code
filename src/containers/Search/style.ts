@@ -40,12 +40,12 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   followButtonStyle: {
-    height: pixelRatioLayoutSize(20),
-    width: pixelRatioLayoutSize(65),
+    paddingHorizontal: 6,
+    paddingVertical: 2.5,
     borderColor: COLORS.KPrimary,
-    borderWidth:1.2,
-    backgroundColor:null,
-    borderRadius:4
+    borderWidth: 1.2,
+    backgroundColor: null,
+    borderRadius: 4,
   },
   followingButtonStyle: {
     height: pixelRatioLayoutSize(29),
@@ -106,10 +106,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.White,
   },
   searchContainer: {
-    flexDirection: 'row', 
-    paddingHorizontal: pixelRatioLayoutSize(18), 
-    alignItems: 'center', 
-    marginTop: pixelRatioLayoutSize(14)
+    flexDirection: 'row',
+    paddingHorizontal: pixelRatioLayoutSize(18),
+    alignItems: 'center',
+    marginTop: pixelRatioLayoutSize(14),
   },
   searchInputContainer: {
     borderWidth: 1.5,
@@ -168,7 +168,6 @@ const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(70),
     maxHeight: SIZES.height * 0.735,
     // minHeight: pixelRatioLayoutSize(409),
-   
   },
 
   profileImageStyle: {

@@ -70,7 +70,7 @@ const index = ({
         resizeMode="contain"
       />
       <Text style={styles.appName}>{"Kirusa Channels"}</Text>
-      <TouchableOpacity
+      {/* <TouchableOpacity
         onPress={() => goToAddNewPost?.()}
         style={[
           {
@@ -79,7 +79,7 @@ const index = ({
           }
         ]}>
         <PlusSquare />
-      </TouchableOpacity>
+      </TouchableOpacity> */}
       {/* <AppName style={styles.appNameStyle} /> */}
     </View>
   ) : (
@@ -120,27 +120,16 @@ const index = ({
           </Text>
         ) : (
           !!PrimaryButtonIcon && (
-            <View style={STYLES.flexRow}>
 
-              <TouchableOpacity
-                onPress={primaryButtonPress}
-                style={[
-                  profileData?.user_id == iv_user_id
-                    ? styles.editIconContainer
-                    : styles.rightIconContainer,
-                ]}>
-                <PrimaryButtonIcon />
-              </TouchableOpacity>
-              {PrimaryProfileButtonIcon &&
-                <TouchableOpacity
-                  onPress={profileprimaryButtonPress}
-                  style={[
-                    styles.rightIconContainer,
-                  ]}>
-                  <PrimaryProfileButtonIcon />
-                </TouchableOpacity>
-              }
-            </View>
+            <TouchableOpacity
+              onPress={primaryButtonPress}
+              style={[
+                profileData?.user_id == iv_user_id
+                  ? styles.editIconContainer
+                  : styles.rightIconContainer,
+              ]}>
+              <PrimaryButtonIcon />
+            </TouchableOpacity>
           )
         ))}
     </View>
