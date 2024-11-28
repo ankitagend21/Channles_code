@@ -229,6 +229,7 @@ const BottomTabs = () => {
           options={{
             headerShown: false,
             tabBarLabel: '',
+            tabBarHideOnKeyboard: true,
             tabBarIcon: ({color, focused}) =>
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
@@ -252,6 +253,7 @@ const BottomTabs = () => {
           options={{
             headerShown: false,
             tabBarLabel: '',
+            tabBarHideOnKeyboard: true,
             tabBarIcon: ({color, focused}) =>
               focused ? (
                 <View style={STYLES.alignCenterBoth}>

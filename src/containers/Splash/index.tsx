@@ -51,7 +51,7 @@ function Splash(props: any) {
   const {getProfileInfo} = useContext(UserContext);
   
   useEffect(() => {
-    if (!IS_IOS) setData();
+    // if (!IS_IOS) setData();
   }, []);
 
   useEffect(() => {
@@ -133,7 +133,6 @@ function Splash(props: any) {
           source={require('../../assets/animation/splash_animation.json')}
           autoPlay
           loop={false}
-          duration={2000}
           onAnimationFinish={() => {
             console.log('animation complete');
             setData();
@@ -145,7 +144,11 @@ function Splash(props: any) {
           source={require('../../assets/animation/splash_animation.json')}
           autoPlay
           loop={false}
-          duration={2000}
+          // duration={2000}
+          onAnimationFinish={() => {
+            console.log('animation complete');
+            setData();
+          }}
         />
       }
     </SafeAreaView>
