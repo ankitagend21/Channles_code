@@ -536,7 +536,7 @@ function Login(): React.JSX.Element {
 
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <KeyboardAvoidingView style={styles.subContainer1}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled
       >
@@ -710,16 +710,29 @@ function Login(): React.JSX.Element {
             </View>
           )}
         </ScrollView>
-      </KeyboardAvoidingView>
-      {!keyboardStatus && (!isOTPSent && !isResentOTPSent) &&
-        <View style={{ ...styles.bottomContainer, ...STYLES.alignCenterBoth }}>
-          <View style={{ ...STYLES.flexRow, }}>
-            <Text
-              style={[
-                styles.terms,
-              ]}>{t('you_agree')}</Text>
-            <TouchableOpacity onPress={() => {
-              Linking.openURL(PRIVACY_POLICY_URL);
+        {!keyboardStatus && (!isOTPSent && !isResentOTPSent) &&
+          <View style={{ ...styles.bottomContainer, ...STYLES.alignCenterBoth }}>
+            <View style={{ ...STYLES.flexRow, }}>
+              <Text
+                style={[
+                  styles.terms,
+                ]}>{t('you_agree')}</Text>
+              <TouchableOpacity onPress={() => {
+                Linking.openURL(PRIVACY_POLICY_URL);
+              }}
+                style={{ ...styles.textButton }} activeOpacity={1}>
+                <Text
+                  style={[
+                    styles.terms, { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+                  ]}
+                >
+                  {t('privacy_policy')}</Text>
+              </TouchableOpacity>
+              <Text style={[styles.terms]}> {t("and")}</Text>
+
+            </View>
+            {!keyboardStatus && <TouchableOpacity onPress={() => {
+              Linking.openURL(TERMS_AND_CONDITONS_URL);
             }}
               style={{ ...styles.textButton }} activeOpacity={1}>
               <Text
@@ -727,24 +740,12 @@ function Login(): React.JSX.Element {
                   styles.terms, { color: COLORS.KPrimary, textDecorationLine: 'underline' },
                 ]}
               >
-                {t('privacy_policy')}</Text>
-            </TouchableOpacity>
-            <Text style={[styles.terms]}> {t("and")}</Text>
-
+                {t('terms_of_service')}</Text>
+            </TouchableOpacity>}
           </View>
-          {!keyboardStatus && <TouchableOpacity onPress={() => {
-            Linking.openURL(TERMS_AND_CONDITONS_URL);
-          }}
-            style={{ ...styles.textButton }} activeOpacity={1}>
-            <Text
-              style={[
-                styles.terms, { color: COLORS.KPrimary, textDecorationLine: 'underline' },
-              ]}
-            >
-              {t('terms_of_service')}</Text>
-          </TouchableOpacity>}
-        </View>
-      }
+        }
+      </KeyboardAvoidingView>
+
       <AppErrorMessage
         message={modalData.message}
         dismissModal={onCloseModal}

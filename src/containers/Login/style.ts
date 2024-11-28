@@ -83,7 +83,12 @@ const styles = StyleSheet.create({
   },
   subContainer1: {
     // flex: 1,
-    flexGrow:1, 
+    height: '100%',
+    flexGrow: 1,
+    backgroundColor: COLORS.White,
+    paddingTop: pixelRatioLayoutSize(71),
+    paddingBottom: pixelRatioLayoutSize(91),
+    paddingHorizontal: pixelRatioLayoutSize(17),
   },
   placeholderImage: {
     height: pixelRatioLayoutSize(250),
@@ -98,9 +103,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingTop: pixelRatioLayoutSize(71),
-    paddingBottom: pixelRatioLayoutSize(91),
-    paddingHorizontal: pixelRatioLayoutSize(17),
+
     backgroundColor: COLORS.White,
   },
   subContainer: {
