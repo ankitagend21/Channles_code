@@ -968,10 +968,9 @@ function Profile({ route }): React.JSX.Element {
                 justifyContent: 'space-between',
                 marginBottom: pixelRatioLayoutSize(24),
                 paddingHorizontal: pixelRatioLayoutSize(20),
-
               }
             ]}>
-            <View>
+            <View style={{flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12)}}>
               <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
               {!!profileInfo?.about_me ? (
                 <Text style={styles.desc2}>
