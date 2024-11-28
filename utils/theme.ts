@@ -30,6 +30,7 @@ export const COLORS = {
   WhiteSmoke4: '#F2F2F2',
   bottomBarBg: '#242424',
   grey: '#929292',
+  grey1: '#EAEAEA',
   '25': '#fcfcfd',
   '50': '#F9FAFB',
   '100': '#f2f4f7',

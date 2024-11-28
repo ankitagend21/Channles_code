@@ -461,12 +461,12 @@ const Blog = ({
                 styles.profileImagePlaceholder,
                 {
                   borderWidth: 1.4,
-                  borderColor: COLORS.WhiteSmoke3,
+                  borderColor: COLORS.KPrimary,
                 }
               ]}>
               <ProfilePlaceholder
-                height={pixelRatioLayoutSize(38)}
-                width={pixelRatioLayoutSize(38)}
+                height={pixelRatioLayoutSize(40)}
+                width={pixelRatioLayoutSize(40)}
               />
             </View>
           )}
@@ -772,7 +772,7 @@ const Blog = ({
                       {
                         marginLeft: index == 0 ? 0 : -13,
                         borderWidth: 1.4,
-                        borderColor: COLORS.WhiteSmoke3,
+                        borderColor: COLORS.KPrimary,
                       },
                     ]}>
                     <ProfilePlaceholder
