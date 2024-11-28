@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   subContainer: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    // justifyContent: 'center',
   },
   container: {
     paddingHorizontal: pixelRatioLayoutSize(29),
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: COLORS[900],
-    ...FONTS.Roboto_600_20,
+    ...FONTS.Roboto_600_22,
     textAlign: 'center',
     marginTop: '6%',
   },
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   sectionDesc: {
     marginTop: pixelRatioLayoutSize(24),
     color: COLORS.grey,
-    ...FONTS.Roboto_500_13,
+    ...FONTS.Roboto_500_14,
     textAlign: 'center',
   },
 });

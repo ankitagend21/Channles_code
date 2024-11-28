@@ -76,7 +76,7 @@ function Intro(props: any) {
         <View>
           <Image
             source={PNG.AppLogo}
-            style={{ height: 90, width: 90, alignSelf: 'center' }}
+            style={{ height: 90, width: 90, alignSelf: 'center', marginTop: '25%' }}
             resizeMode="contain"
           />
           <Text style={styles.sectionTitle}>{t('welcome_to')} <Text style={{ color: COLORS.KPrimary }}>Kirusa Channels</Text></Text>
