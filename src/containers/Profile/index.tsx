@@ -1142,8 +1142,9 @@ function Profile({ route }): React.JSX.Element {
             <View style={[STYLES.flexRow,
             {
               justifyContent: 'space-between',
+              marginBottom: pixelRatioLayoutSize(10),
             }]}>
-              <View>
+              <View style={{flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12)}}>
                 <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
                 {!!profileInfo?.about_me && (
                   <Text style={styles.desc2}>

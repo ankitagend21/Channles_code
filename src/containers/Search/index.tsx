@@ -20,6 +20,7 @@ import {
   useColorScheme,
   View,
   ViewStyle,
+  Keyboard,
 } from 'react-native';
 
 import {
@@ -446,12 +447,14 @@ function SearchScreen(): React.JSX.Element {
               placeholder="Search"
               placeholderTextColor={COLORS.grey}
               style={styles.searhcKeyStyle}
+              onBlur={() => {Keyboard.dismiss()}}
             />
             {searchKey?.length > 0 && (
               <TouchableOpacity
                 onPress={() => {
                   setPageNo(0);
                   setSearchKey('');
+                  Keyboard.dismiss();
                   setTimeout(() => {
                     setPageNo(1);
                   }, 500)
