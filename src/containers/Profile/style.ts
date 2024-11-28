@@ -169,7 +169,6 @@ const styles = StyleSheet.create({
   userName2: {
     ...FONTS.Roboto_500_14,
     color: COLORS[900],
-    marginBottom:pixelRatioLayoutSize(12)
   },
   emptyViewTitle: {
     ...FONTS.Roboto_500_12,

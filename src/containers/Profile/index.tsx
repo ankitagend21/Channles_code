@@ -969,7 +969,6 @@ function Profile({ route }): React.JSX.Element {
     });
   };
   const UserProfileDetailsView = () => {
-    {/* {getCategoryIcon(profileInfo.blog_category)} */ }
     return (
       <View style={styles.profileCotaniner2}>
         <>
@@ -983,7 +982,13 @@ function Profile({ route }): React.JSX.Element {
               }
             ]}>
             <View style={{ flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12) }}>
+              {<View style={{...STYLES.flexRow,    marginBottom:pixelRatioLayoutSize(12)
+}}>
               <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+              {getCategoryIcon(profileInfo.blog_category)}
+
+              </View>
+              }
               {!!profileInfo?.about_me ? (
                 <Text style={styles.desc2}>
                   {profileInfo?.about_me}
@@ -1037,6 +1042,7 @@ function Profile({ route }): React.JSX.Element {
                   position: 'absolute',
                   alignSelf: 'center',
                 }} />}
+
               <TouchableOpacity
                 activeOpacity={1}
                 onPress={openMediaPicker}
@@ -1121,7 +1127,7 @@ function Profile({ route }): React.JSX.Element {
     );
   };
   const getCategoryIcon = (type: string) => {
-    return <ProfileIcon category={type} />;
+    return <ProfileIcon category={type} />
   };
   const CelebrityProfileDetailsView = () => {
     return (

@@ -12,35 +12,59 @@ const ProfileIcon = ({category = 'General'}: ProfileIconProps) => {
       return null;
     case `Paid`:
       return (
-        <Image source={PNG.AppLogo} style={styles.icon} resizeMode="contain" />
+         <CelebICon
+          height={18}
+          width={18}
+          style={[styles.icon, {}]}
+        />
       );
     case `Entertainment & Info`:
       return (
-        <Image source={PNG.AppLogo} style={styles.icon} resizeMode="contain" />
+         <CelebICon
+          height={18}
+          width={18}
+          style={[styles.icon, {}]}
+        />
       );
     case 'Celebrities':
       return (
         <CelebICon
-          height={22}
-          width={22}
-          style={[styles.icon, {marginTop: -4}]}
+          height={18}
+          width={18}
+          style={[styles.icon, {}]}
         />
       );
     case 'Sports':
       return (
-        <Image source={PNG.AppLogo} style={styles.icon} resizeMode="contain" />
+         <CelebICon
+          height={18}
+          width={18}
+          style={[styles.icon, {}]}
+        />
       );
     case 'Brands & Campaigns':
       return (
-        <Image source={PNG.AppLogo} style={styles.icon} resizeMode="contain" />
+         <CelebICon
+          height={18}
+          width={18}
+          style={[styles.icon, {}]}
+        />
       );
     case 'Music':
       return (
-        <Image source={PNG.AppLogo} style={styles.icon} resizeMode="contain" />
+         <CelebICon
+          height={18}
+          width={18}
+          style={[styles.icon, {}]}
+        />
       );
     case `Editor's Picks`:
       return (
-        <Image source={PNG.AppLogo} style={styles.icon} resizeMode="contain" />
+         <CelebICon
+          height={18}
+          width={18}
+          style={[styles.icon, {}]}
+        />
       );
     default:
       return null;
