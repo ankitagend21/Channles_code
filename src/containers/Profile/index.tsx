@@ -982,10 +982,11 @@ function Profile({ route }): React.JSX.Element {
               }
             ]}>
             <View style={{ flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12) }}>
-              {<View style={{...STYLES.flexRow,    marginBottom:pixelRatioLayoutSize(12)
-}}>
-              <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
-              {getCategoryIcon(profileInfo.blog_category)}
+              {<View style={{
+                ...STYLES.flexRow, marginBottom: pixelRatioLayoutSize(12)
+              }}>
+                <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+                {getCategoryIcon(profileInfo.blog_category)}
 
               </View>
               }
