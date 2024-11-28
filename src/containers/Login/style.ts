@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(56),
     marginLeft: -pixelRatioLayoutSize(20),
   },
-  timer: {...FONTS.Roboto_500_12, color: COLORS.grey, textAlign: 'center'},
+  timer: {...FONTS.Roboto_500_13, color: COLORS.grey, textAlign: 'center'},
   resend: {...FONTS.Roboto_400_16},
   terms: {
     color: COLORS.Black,
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
   resentScreenDesc: {
     textAlign: 'left',
     color: COLORS.grey,
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_13,
     marginTop: pixelRatioLayoutSize(8),
     marginRight: pixelRatioLayoutSize(12),
   },
@@ -67,13 +67,13 @@ const styles = StyleSheet.create({
   mobileContainer: {paddingHorizontal: 0},
   signInTitle: {
     color: COLORS[900],
-    ...FONTS.Roboto_600_16,
+    ...FONTS.Roboto_600_18,
     textAlign: 'left',
   },
   signInDesc: {
     textAlign: 'left',
     color: COLORS.grey,
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_13,
     marginTop: pixelRatioLayoutSize(8),
     marginRight: pixelRatioLayoutSize(12),
   },

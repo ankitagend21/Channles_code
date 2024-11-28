@@ -9,7 +9,7 @@ import {
 const styles = StyleSheet.create({
   appName: {
     flex:1,
-    ...FONTS.Roboto_500_16,
+    ...FONTS.Roboto_500_18,
     color: COLORS.KPrimary,
     marginStart: pixelRatioLayoutSize(8),
   },
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
   },
   headerTitle: {
-    marginLeft: pixelRatioLayoutSize(8),
+    marginLeft: pixelRatioLayoutSize(12),
     flex: 1,
     color: COLORS[900],
     ...FONTS.Roboto_500_16,

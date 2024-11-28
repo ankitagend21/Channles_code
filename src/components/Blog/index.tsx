@@ -823,7 +823,7 @@ const Blog = ({
             ]}>
             {blogItem?.isCaptionExpanded
               ? blogItem?.annotation
-              : blogItem?.annotation?.substring(0, 60)} {blogItem?.annotation}
+              : blogItem?.annotation?.substring(0, 60)}
             {blogItem?.annotation?.length > 60 && (
               <Text
                 onPress={() => {

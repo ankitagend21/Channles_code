@@ -89,7 +89,6 @@ const styles = StyleSheet.create({
   },
   dropdownItemStyle: {
     width: '100%',
-    backgroundColor: 'red',
     ...STYLES.flexRow,
   },
   dropdownItemIconStyle: {},
@@ -220,7 +219,6 @@ const styles = StyleSheet.create({
     // borderBottomWidth:0.5,
     // borderTopWidth:0.5,
     borderWidth:0.5,
-    borderWidth:1,
     borderColor: COLORS.grey1,
     // borderRadius: 8,
     // marginBottom:0.1

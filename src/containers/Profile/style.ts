@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     color: COLORS[900],
   },
   userName2: {
-    ...FONTS.Roboto_500_14,
+    ...FONTS.Roboto_500_16,
     color: COLORS[900],
   },
   emptyViewTitle: {
@@ -190,11 +190,11 @@ const styles = StyleSheet.create({
     color: COLORS.KPrimary,
   },
   title: {
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_14,
     color: COLORS.Black1,
   },
   inactive: {
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_14,
     color: COLORS.grey,
   },
   profileDetailsContainer1: {
@@ -213,17 +213,17 @@ borderBottomWidth:1,
 borderColor:COLORS.WhiteSmoke3,
    },
   desc2: {
-    ...FONTS.Roboto_500_10,
+    ...FONTS.Roboto_500_13,
      textAlign: 'left',
     color: COLORS.Black1,
    },
   desc3: {
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_13,
      textAlign: 'left',
     color: COLORS.grey,
    },
   desc4: {
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_13,
      textAlign: 'left',
     color: COLORS.KPrimary,
     marginTop:2

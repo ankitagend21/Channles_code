@@ -519,7 +519,15 @@ function Login(): React.JSX.Element {
     setIsloading(false);
     setListening(false);
   };
-  console.log(JSON.stringify(cf))
+  function maskPhoneNumber(phoneNumber) {
+    if (!!phoneNumber) {
+      const countryCode = phoneNumber.slice(0, 3);
+      const maskedPart = '*'.repeat(phoneNumber.length - 5);
+      const visiblePart = phoneNumber.slice(-3);
+      return `${countryCode} ${maskedPart}${visiblePart}`;
+    }
+    else { return "" }
+  }
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
     : !phone || phone?.length < 7;
@@ -529,7 +537,7 @@ function Login(): React.JSX.Element {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <KeyboardAvoidingView style={styles.subContainer1}
         behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 :0}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled
       >
         {/* <View style={styles.resultView}>
@@ -546,8 +554,8 @@ function Login(): React.JSX.Element {
           overScrollMode="never"
           bounces={false}
           showsVerticalScrollIndicator={false}
-           // contentContainerStyle={{ flexGrow: 1 }}
-          >
+        // contentContainerStyle={{ flexGrow: 1 }}
+        >
           {(!isOTPSent && !isResentOTPSent) ?
             <View
               style={[
@@ -584,7 +592,7 @@ function Login(): React.JSX.Element {
           {isResentOTPSent ? (
             <Text style={styles.resentScreenDesc}>
               {/* {`${t('otp_send_to')} ${phone}   `} */}
-              {`${t('verification_desc')}`}
+              {`${t('verification_desc')}`} {!!phone && maskPhoneNumber(cc + phone)}
             </Text>
           ) : isOTPSent ? (
             <Text style={styles.signInDesc}>
@@ -593,7 +601,7 @@ function Login(): React.JSX.Element {
                 : // "${String(
                 //     timeoutError,
                 //   )}+ ${otp} + ${message} +' +${hash}
-                `${t('verification_desc')}`
+                `${t('verification_desc')} ${!!phone && maskPhoneNumber(cc + phone)}`
                 // `${t('an_otp_has_been_sent_to')} ${phone} ${t(
                 //   'for_verification',
                 // )}   `

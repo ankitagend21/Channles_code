@@ -240,8 +240,7 @@ const Home = ({ route }) => {
     return 1;
   }
   const renderBlogs = ({ item, index }) => {
-    const aspectRatio = fetchAspectRatio(item.imageUrl);
-    const displayHeight = SIZES.width / aspectRatio;
+    const displayHeight = SIZES.width - 40;
     return <Blog
       blogItem={item}
       blogIndex={index}
