@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
   },
   repostedLabel: {
     color: COLORS.KPrimary,
-    ...FONTS.Roboto_500_11,
+    ...FONTS.Roboto_500_12,
     marginStart: pixelRatioLayoutSize(12),
   },
   likersPlaceHolderImage: {
@@ -250,7 +250,7 @@ borderRadius:6,    paddingVertical:8
   },
   commentName: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_11,
+    ...FONTS.Roboto_500_12,
     marginRight: pixelRatioLayoutSize(8),
   },
   caption: {
@@ -259,7 +259,7 @@ borderRadius:6,    paddingVertical:8
   },
   more: {
     color: COLORS[400],
-    ...FONTS.Roboto_400_14,
+    ...FONTS.Roboto_400_13,
     marginTop: pixelRatioLayoutSize(11),
   },
   duration: {
@@ -268,12 +268,12 @@ borderRadius:6,    paddingVertical:8
   },
   likes: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_11,
+    ...FONTS.Roboto_500_12,
     marginLeft: pixelRatioLayoutSize(7),
   },
   commentValue: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_11,
+    ...FONTS.Roboto_500_12,
   },
   commentPostedTime: {
     color: COLORS[700],
@@ -281,7 +281,7 @@ borderRadius:6,    paddingVertical:8
   },
   viewComments: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_11,
+    ...FONTS.Roboto_500_12,
     // marginTop: pixelRatioLayoutSize(7),
   },
   time: {
