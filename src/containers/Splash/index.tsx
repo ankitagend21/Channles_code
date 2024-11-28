@@ -129,8 +129,8 @@ function Splash(props: any) {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       {IS_IOS ?
         <LottieView
-          style={{ height: '250%', width: '250%', backgroundColor: COLORS.White }}
-          source={require('../../assets/animation/animation.json')}
+          style={{ height: '100%', width: '100%', backgroundColor: COLORS.White }}
+          source={require('../../assets/animation/splash_animation.json')}
           autoPlay
           loop={false}
           duration={2000}
@@ -141,8 +141,8 @@ function Splash(props: any) {
         />
         :
         <LottieView
-          style={{ height: '250%', width: '250%', backgroundColor: COLORS.White }}
-          source={require('../../assets/animation/animation.json')}
+          style={{ height: '100%', width: '100%', backgroundColor: COLORS.White }}
+          source={require('../../assets/animation/splash_animation.json')}
           autoPlay
           loop={false}
           duration={2000}

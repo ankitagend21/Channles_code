@@ -22,7 +22,7 @@ import {
   PushNotifications,
   LanguageSettings,
 } from '../src/containers';
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../utils/theme';
+import {COLORS, FONTS, pixelRatioLayoutSize, STYLES} from '../utils/theme';
 import {
   ProfileTabIcon,
   SearchTabIcon,
@@ -33,6 +33,10 @@ import {
   ProfilePlaceholder,
   ProfileDefaultInactiveTabIcon,
   ProfileDefaultActiveTabIcon,
+  HomeActive, HomeInActive,
+  SearchActive, SearchInActive,
+  PostActive, PostInActive,
+  ProfileActive, ProfileInActive,
 } from '../src/assets';
 import {styles} from './styles';
 import NetInfo from '@react-native-community/netinfo';
@@ -204,14 +208,18 @@ const BottomTabs = () => {
             tabBarLabel: '',
             tabBarIcon: ({color, focused}) =>
               focused ? (
-                <View style={{...STYLES.alignCenterBoth, marginLeft: -50}}>
-                  <HomeActiveTabIcon />
+                <View style={{...STYLES.alignCenterBoth}}>
+                  <HomeActive width={80} height={35} />
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Home</Text>
                   {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   /> */}
                 </View>
               ) : (
-                <HomeTabIcon color={COLORS.White} style={{marginLeft: -50}} />
+                  <View style={{ ...STYLES.alignCenterBoth }}>
+                    <HomeInActive width={70} height={30} />
+                    <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Home</Text>
+                  </View>                
               ),
           }}
         />
@@ -224,13 +232,37 @@ const BottomTabs = () => {
             tabBarIcon: ({color, focused}) =>
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
-                  <SearchActiveTabIcon />
+                  <SearchActive width={80} height={35} />
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Search</Text>
                   {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   /> */}
                 </View>
               ) : (
-                <SearchTabIcon color={COLORS.White} />
+                <View style={STYLES.alignCenterBoth}>
+                  <SearchInActive width={70} height={30} />
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Search</Text>
+                </View>
+              ),
+          }}
+        />
+        <Tab.Screen
+          name="Post"
+          component={AddPostScreen}
+          options={{
+            headerShown: false,
+            tabBarLabel: '',
+            tabBarIcon: ({color, focused}) =>
+              focused ? (
+                <View style={STYLES.alignCenterBoth}>
+                  <PostActive width={80} height={35} />
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Post</Text>
+                </View>
+              ) : (
+                <View style={STYLES.alignCenterBoth}>
+                  <PostInActive width={70} height={30} />
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Post</Text>
+                </View>
               ),
           }}
         />
@@ -242,7 +274,9 @@ const BottomTabs = () => {
             tabBarLabel: '',
             tabBarIcon: ({color, focused}) => {
               const ProfileIcon = ({}) => (
-                <View style={{...styles.profileContainer, marginRight: -50,  height: pixelRatioLayoutSize(30),
+                <View style={{...STYLES.alignCenterBoth}}>
+                  <View style={{...styles.profileContainer,  
+                  height: pixelRatioLayoutSize(30),
                   width: pixelRatioLayoutSize(30),
                   borderRadius: 15,
                   backgroundColor: COLORS.White,
@@ -269,13 +303,76 @@ const BottomTabs = () => {
                     />
                   )}
                 </View>
+                <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8}}>Profile</Text>
+                </View>
               );
-              return focused ? (
-                
-                  <ProfileIcon />
-                   
+
+              const NewActiveIcon = ({ }) => (
+                <View style={{ ...STYLES.alignCenterBoth }}>
+                  <View style={{ backgroundColor: '#FACCD3', width: 65, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
+                  {profileData && profileData?.profile_pic_uri ? (
+                    <FastImage
+                      source={{uri: profileData?.profile_pic_uri}}
+                      style={{...styles.profilePicContainer, borderColor: '#f63955', borderWidth: 1}}
+                      resizeMode="cover"
+                    />
+                  ) : focused ? (
+                    <ProfileDefaultActiveTabIcon
+                      height={28}
+                      width={28}
+                      color={COLORS.White}
+                    />
+                  ) : (
+                    <ProfileDefaultInactiveTabIcon
+                      height={28}
+                      width={28}
+                      color={COLORS.White}
+                    />
+                  )}
+                  </View>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>Profile</Text>
+                </View>
+              );
+
+              const NewInActiveIcon = ({ }) => (
+                <View style={{ ...STYLES.alignCenterBoth }}>
+                  <View style={{ width: 60, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
+                  {profileData && profileData?.profile_pic_uri ? (
+                    <FastImage
+                      source={{uri: profileData?.profile_pic_uri}}
+                      style={styles.profilePicContainer}
+                      resizeMode="cover"
+                    />
+                  ) : focused ? (
+                    <ProfileDefaultActiveTabIcon
+                      height={28}
+                      width={28}
+                      color={COLORS.White}
+                    />
+                  ) : (
+                    <ProfileDefaultInactiveTabIcon
+                      height={28}
+                      width={28}
+                      color={COLORS.White}
+                    />
+                  )}
+                  </View>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>Profile</Text>
+                </View>
+              );
+              return focused ? (      
+                <NewActiveIcon />          
+              //   <View style={STYLES.alignCenterBoth}>
+              //   <ProfileActive width={80} height={35} />
+              //   <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Profile</Text>
+              // </View>               
                ) : (
-                <ProfileIcon height={28} width={28} />
+                <NewInActiveIcon />
+                // <View style={STYLES.alignCenterBoth}>
+                //   <ProfileInActive width={70} height={30} />
+                //   <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Profile</Text>
+                // </View>
+                // <ProfileIcon height={28} width={28} />
               );
             },
           }}

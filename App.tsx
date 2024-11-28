@@ -35,8 +35,8 @@ const App: React.FC = () => {
             <BlogProvider>
               <CreateBlogProvider>
                 <PaperProvider>
-                <SafeAreaView style={{ flex:0, backgroundColor: COLORS.White }} />
-                  <SafeAreaView style={{flex: 1,backgroundColor:COLORS.bottomBarBg}}>
+                {/* <SafeAreaView style={{ flex:0, backgroundColor: COLORS.White }} /> */}
+                  <SafeAreaView style={{flex: 1, backgroundColor: COLORS.White}}>
                     <NavigationContainer>
                       <Navigation />
                     </NavigationContainer>

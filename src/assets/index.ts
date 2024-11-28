@@ -77,6 +77,14 @@ export {default as PlusSquare} from '../assets/icons/plus_square.svg';
 export {default as More} from '../assets/icons/more.svg';
 export {default as NoResult} from '../assets/icons/no_result.svg';
 export {default as ProfileEdit} from '../assets/icons/profile/profile_edit.svg';
+export {default as HomeActive} from '../assets/icons/tab/home_active1.svg';
+export {default as HomeInActive} from '../assets/icons/tab/home_inactive.svg';
+export {default as SearchActive} from '../assets/icons/tab/search_active1.svg';
+export {default as SearchInActive} from '../assets/icons/tab/search_inactive.svg';
+export {default as PostActive} from '../assets/icons/tab/post_active.svg';
+export {default as PostInActive} from '../assets/icons/tab/post_inactive.svg';
+export {default as ProfileActive} from '../assets/icons/tab/profile_active.svg';
+export {default as ProfileInActive} from '../assets/icons/tab/profile_inactive.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),
