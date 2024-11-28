@@ -179,7 +179,7 @@ function Profile({ route }): React.JSX.Element {
   const fetchCategoriesCallback = res => { };
   const fetchCategoriesErrCallback = err => { };
   useEffect(() => {
-    if (activeMainTab == 'posts' && blogs.length == 0) {
+    if (activeMainTab == 'posts' && blogs?.length == 0) {
       setBlogLoader(true);
       setPageNo(0);
       setTimeout(() => {
@@ -262,6 +262,18 @@ function Profile({ route }): React.JSX.Element {
       setBlogLoader(false);
       setFollowLoading(false)
       setIsNoMoreRecord(no_more_record);
+      fetchFollowerList?.({
+        page: 1,
+        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+        callback: fetchFollowersCallback,
+        errorCallback: fetchFollowersErrorCallback,
+      })
+      fetchFollowingList?.({
+        page: 1,
+        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+        callback: fetchFollowingCallback,
+        errorCallback: fetchFollowingErrorCallback,
+      });
     } catch (error) {
       setBlogLoader(false);
       console.log(JSON.stringify(error));

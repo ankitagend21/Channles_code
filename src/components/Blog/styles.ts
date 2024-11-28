@@ -211,9 +211,9 @@ const styles = StyleSheet.create({
     width: SIZES.width,
     backgroundColor: COLORS.White,
     padding: pixelRatioLayoutSize(20),
-    borderBottomWidth:0.5,
-    borderTopWidth:0.5,
-    borderWidth:0.5,
+    borderBottomWidth:0.3,
+    borderTopWidth:0.3,
+    borderWidth:0.3,
     borderColor:COLORS.grey1,
     borderRadius:8,
     marginBottom:0.5
