@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     width: undefined,
     paddingHorizontal: pixelRatioLayoutSize(13),
 paddingVertical: pixelRatioLayoutSize(7),
-    marginRight: pixelRatioLayoutSize(25),
+    marginRight: pixelRatioLayoutSize(12),
   },
 });
 export default styles;

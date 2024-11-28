@@ -295,10 +295,20 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(21),
   },
+  Roboto_500_13: {
+    fontSize: pixelRatioFontSize(13),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(17),
+  },
   Roboto_500_12: {
     fontSize: pixelRatioFontSize(12),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(18),
+  },
+  Roboto_500_11: {
+    fontSize: pixelRatioFontSize(11),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(14),
   },
   Roboto_500_10: {
     fontSize: pixelRatioFontSize(10),

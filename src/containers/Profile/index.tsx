@@ -372,7 +372,7 @@ function Profile({ route }): React.JSX.Element {
   });
 
   const handleLoadMore = () => {
-    activeMainTab == 'posts' && setPageNo(pageNo + 1);
+     activeMainTab == 'posts' && setPageNo(pageNo + 1);
   };
   const EmptyView = () => {
     return (
@@ -412,6 +412,7 @@ function Profile({ route }): React.JSX.Element {
   // };
   useEffect(() => {
     if (pageNo > 0) {
+      setBlogLoader(true)
       getBlogs?.(pageNo);
     } else {
       setBlogs([]);
@@ -587,6 +588,7 @@ function Profile({ route }): React.JSX.Element {
             blogs?.length > 0 &&
             pageNo > 0 &&
             isNoMoreRecord != null &&
+            !blogLoader&&
             (!isNoMoreRecord ? handleLoadMore : null)
           }
         />
@@ -613,7 +615,7 @@ function Profile({ route }): React.JSX.Element {
           keyExtractor={keyExtractor}
           ListEmptyComponent={() => !followLoader && followers?.length != 0 && AccountsEmptyView("followers")}
 
-          ListFooterComponent={!followLoader && followers?.length != 0 && <TouchableOpacity
+          ListFooterComponent={ followers?.length != 0 && <TouchableOpacity
             onPress={() => navigateToAccounts('Followers')}
 
             activeOpacity={1}

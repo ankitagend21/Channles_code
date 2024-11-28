@@ -46,6 +46,7 @@ import { getDeviceUniqueId, setUpdatedBlogItem } from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
 import { useTranslation } from 'react-i18next';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const Home = ({ route }) => {
   const { fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome } =
     useContext(BlogContext);
@@ -67,6 +68,7 @@ const Home = ({ route }) => {
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [nextBlogId, setNextBlogId] = useState('');
   const [beforeBlogId, setBeforeBlogId] = useState('');
+  const [categoryList, setCategoryList] = useState([]);
 
   const [followLoader, setFollowLoader] = useState(false);
   const [appModalData, setAppModalData] = useState({
@@ -85,6 +87,7 @@ const Home = ({ route }) => {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
 
   useEffect(() => {
+    getLocalCategories()
     fetchCategories({});
     getProfileInfo?.();
     setPageNo(1);
@@ -94,7 +97,21 @@ const Home = ({ route }) => {
       await TrackPlayer.reset();
     };
   }, []);
+useEffect(()=>{
+  if(categoriesList?.length>0)
+{
+  setCategoryList(categoriesList)
+  setCategoryInLocal()
 
+}},[categoriesList])
+const setCategoryInLocal=async()=>{
+ await AsyncStorage.setItem("categories",JSON.stringify(categoriesList))
+}
+const getLocalCategories=async()=>{
+let catListString=await AsyncStorage.getItem("categories")
+let catListJSON=JSON.parse(catListString)
+ setCategoryList(catListJSON)
+ }
   useFocusEffect(
     useCallback(() => {
       console.log('HomeScreen: Adding back handler');
@@ -448,14 +465,17 @@ const Home = ({ route }) => {
           itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
         }}
         ListHeaderComponent={
-          categoriesList?.length != 0 ? <CategoryFilter
+          categoryList?.length != 0 ?<View style={{marginBottom:8}}>
+             <CategoryFilter
             onChange={(index, categoryId) =>
               onChangeCategory(index, categoryId)
             }
             activeItem={activeCategoryIndex}
-            array={categoriesList}
+            array={categoryList}
             containerStyle={{marginTop:pixelRatioLayoutSize(15)}}
-          /> : null
+          /> 
+          </View>
+          : null
         }
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
