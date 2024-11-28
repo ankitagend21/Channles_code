@@ -153,17 +153,15 @@
   "enter_mobile_number": "Enter Mobile Number",
   "resend_otp_desc": "Didn't receive it ? Resend code in",
   "otp_verification": "OTP Verification",
-  
-  
+
   "search_country_code": "Search Country Code",
   "comments_placeholder_desc": "Be the first to share your thoughts or start a conversation!",
   "view_all_comments": "View all Comments",
-"posts":"Posts",
-"empty_des":"Start by updating your profile today! Add a profile picture and bio to make this yours.",
-"create_now": "Create Now",
-"add_now": "Add Now",
-"add_brief_intro":"Add a brief bio to personalize your page.",
-"see_all":"See all",
-"search_similar_words":"Try searching with similar words and choosing the right tag."
-
+  "posts": "Posts",
+  "empty_des": "Start by updating your profile today! Add a profile picture and bio to make this yours.",
+  "create_now": "Create Now",
+  "add_now": "Add Now",
+  "add_brief_intro": "Add a brief bio to personalize your page.",
+  "see_all": "See all",
+  "search_similar_words": "Try searching with similar words and choosing the right tag."
 }

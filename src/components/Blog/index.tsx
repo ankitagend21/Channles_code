@@ -299,8 +299,8 @@ const Blog = ({
     });
     setConfirmationModalVisibility(true);
   };
-  const timeSince = (timestamp: number,type?:string) => {
-    if(type=="comment"){
+  const timeSince = (timestamp: number, type?: string) => {
+    if (type == "comment") {
       return timestamp
     }
     if (timestamp.toString().includes('ago')) {
@@ -486,7 +486,7 @@ const Blog = ({
         </TouchableOpacity>
 
 
-       
+
         {
           blogItem?.from_blogger_id == iv_user_id && (
             <Menu
@@ -634,42 +634,45 @@ const Blog = ({
             />
           </View>
         ) : null}
-         {blogItem.msg_content_type ==VIDEO_TYPE &&
-              !!blogItem?.duration && (
-                <View style={              
-                  {backgroundColor: "rgba(19, 19, 19, 0.4)",
-                  position: 'absolute',
-                  bottom: 12,
-                  left: pixelRatioLayoutSize(12),
-                  paddingHorizontal:pixelRatioLayoutSize(7.5),
-                  paddingVertical:pixelRatioLayoutSize(5.5),
-                  borderRadius:50
-                } 
+        {blogItem.msg_content_type == VIDEO_TYPE &&
+          !!blogItem?.duration && (
+            <View style={
+              {
+                backgroundColor: "rgba(19, 19, 19, 0.4)",
+                position: 'absolute',
+                bottom: 12,
+                left: pixelRatioLayoutSize(12),
+                paddingHorizontal: pixelRatioLayoutSize(7.5),
+                paddingVertical: pixelRatioLayoutSize(5.5),
+                borderRadius: 50
+              }
             }>
-                  
-                <Text
-                  style={[
-                    styles.duration,
-                    {
-                      color:
+
+              <Text
+                style={[
+                  styles.duration,
+                  {
+                    color:
                       blogItem.msg_content_type == TEXT_TYPE ||
-                      blogItem.msg_content_type == AUDIO_TYPE
-                      ? COLORS[900]
-                      : COLORS[50],
-                    },
-                  ]}>
-                  {`${(blogItem.msg_content_type == AUDIO_TYPE && activeTrack?.id == blogItem?.msg_id) ||
-                    (blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
-                    (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
-                    ? progressInMinutes + '/'
-                    : ''
+                        blogItem.msg_content_type == AUDIO_TYPE
+                        ? COLORS[900]
+                        : COLORS[50],
+                  },
+                ]}>
+                {`${(blogItem.msg_content_type == AUDIO_TYPE && activeTrack?.id == blogItem?.msg_id) ||
+                  (blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
+                  (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
+                  ? progressInMinutes + '/'
+                  : ''
                   }${durationInMinutes} ${t('mins')}`}
-                </Text>
-                  </ View>
-              )}
+              </Text>
+            </ View>
+          )}
         {
           blogItem?.msg_content_type == VIDEO_TYPE && (
             <TouchableOpacity
+              activeOpacity={1}
+
               style={styles.muteIconStyle}
               onPress={() => {
                 setUnMutedIndex(unMutedIndex === blogIndex ? null : blogIndex);
@@ -683,6 +686,7 @@ const Blog = ({
 
       {!fromLikes && <View style={[STYLES.flexRow, styles.likesContainer]}>
         <TouchableOpacity
+          activeOpacity={1}
           onPress={() => {
             handlePress();
           }}
@@ -707,6 +711,7 @@ const Blog = ({
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
+          activeOpacity={1}
           onPress={navigateToComments}
           style={styles.likesCountContainer}>
           <Comments
@@ -718,6 +723,7 @@ const Blog = ({
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
+          activeOpacity={1}
           onPress={repostBlog}
           style={[styles.likesCountContainer]}>
           <Repost
@@ -739,6 +745,8 @@ const Blog = ({
           }}>
           {blogItem?.recent_likers?.length > 0 && (
             <TouchableOpacity
+              activeOpacity={1}
+
               onPress={navigateToLikes}
               style={styles.likesGroupContainer}>
               {blogItem?.recent_likers?.map((item, index) => {
@@ -835,7 +843,7 @@ const Blog = ({
               <Text
                 style={[
                   styles.viewComments,
-                   
+
                 ]}>
                 {`${t('view_all_comments')}`}
                 {/* {`${t('view')} ${blogItem?.comment_cnt} ${t('comments')}`} */}
@@ -899,7 +907,7 @@ const Blog = ({
                   {blogItem?.recent_commenter}
                 </Text>
                 <Text style={[styles.commentPostedTime]}>
-                  {timeSince(blogItem?.recent_comment_date,'comment')}
+                  {timeSince(blogItem?.recent_comment_date, 'comment')}
                 </Text>
               </View>
               {blogItem?.recent_comment_type == TEXT_TYPE ? (
@@ -909,8 +917,8 @@ const Blog = ({
               ) : (
                 <View style={{}}>
                   <AudioPlayer
-                  duration={durationInMinutes}
-                  progress={progressInMinutes}
+                    duration={durationInMinutes}
+                    progress={progressInMinutes}
                     key={blogIndex}
                     item={{
                       id: blogItem?.recent_commenter_blogger_id,
