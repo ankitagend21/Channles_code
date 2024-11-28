@@ -22,7 +22,7 @@ const CategoryFilter = ({
         {
           paddingBottom:
             array?.length > 0
-              ? pixelRatioLayoutSize(14)
+              ? pixelRatioLayoutSize(10)
               : pixelRatioLayoutSize(0),
           backgroundColor: array?.length > 0 ? COLORS.White: '',
         },
@@ -31,7 +31,7 @@ const CategoryFilter = ({
       <FlatList
         data={array}
         horizontal
-        contentContainerStyle={{height: 38,}}
+        // contentContainerStyle={{height: 38,}}
         showsHorizontalScrollIndicator={false}
         renderItem={({item, index}) => {
           return (

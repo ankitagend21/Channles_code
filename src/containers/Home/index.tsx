@@ -455,7 +455,7 @@ let catListJSON=JSON.parse(catListString)
         }
         onEndReachedThreshold={2.5}
         refreshing={refreshing}
-        onRefresh={handleRefresh}
+        onRefresh={()=>!blogLoader&&handleRefresh()}
         renderItem={renderBlogs}
         // ItemSeparatorComponent={<View style={styles.divider} />}
         style={[styles.listContainerStyle]}
