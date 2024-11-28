@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     // paddingVertical: pixelRatioLayoutSize(22),
-    height: pixelRatioLayoutSize(75),
+    height: pixelRatioLayoutSize(52),
     paddingLeft: pixelRatioLayoutSize(20),
     paddingRight: pixelRatioLayoutSize(20),
     backgroundColor: COLORS.White,
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
   },
   headerTitle: {
-    marginLeft: pixelRatioLayoutSize(12),
+    marginLeft: pixelRatioLayoutSize(8),
     flex: 1,
     color: COLORS[900],
     ...FONTS.Roboto_500_16,

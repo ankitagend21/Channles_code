@@ -8,8 +8,8 @@ import {
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
   profileMainContainer: {
-    height: pixelRatioLayoutSize(42),
-    width: pixelRatioLayoutSize(42),
+    height: pixelRatioLayoutSize(44),
+    width: pixelRatioLayoutSize(44),
     borderRadius: 40,
     backgroundColor: COLORS.White,
     ...STYLES.alignCenterBoth,
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
   },
   repostedLabel: {
     color: COLORS.KPrimary,
-    ...FONTS.Roboto_500_10,
+    ...FONTS.Roboto_500_12,
     marginStart: pixelRatioLayoutSize(12),
   },
   likersPlaceHolderImage: {
@@ -189,8 +189,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   profileImageStyle: {
-    height: pixelRatioLayoutSize(38),
-    width: pixelRatioLayoutSize(38),
+    height: pixelRatioLayoutSize(40),
+    width: pixelRatioLayoutSize(40),
     borderRadius: 40,
     // shadowColor: COLORS.Black,
     // elevation: 6,
@@ -211,7 +211,13 @@ const styles = StyleSheet.create({
     width: SIZES.width,
     backgroundColor: COLORS.White,
     padding: pixelRatioLayoutSize(20),
-    marginTop: pixelRatioLayoutSize(0),
+    borderBottomWidth:0.5,
+    borderTopWidth:0.5,
+    borderWidth:0.5,
+    borderColor:COLORS.grey1,
+    borderRadius:8,
+    marginBottom:0.5
+    // marginTop: pixelRatioLayoutSize(0),
   },
   profileDetailsContainer: {
     ...STYLES.flexRow,
@@ -228,10 +234,12 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
     justifyContent: 'space-between',
     marginTop: pixelRatioLayoutSize(8),
+    backgroundColor:COLORS.WhiteSmoke3,
+borderRadius:6,    paddingVertical:8
   },
   name: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_14,
     // ...FONTS.Roboto_600_14,
   },
   commentsSectionTitle: {
@@ -242,12 +250,12 @@ const styles = StyleSheet.create({
   },
   commentName: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_10,
+    ...FONTS.Roboto_500_12,
     marginRight: pixelRatioLayoutSize(8),
   },
   caption: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_14,
   },
   more: {
     color: COLORS[400],
@@ -260,12 +268,12 @@ const styles = StyleSheet.create({
   },
   likes: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_10,
+    ...FONTS.Roboto_500_12,
     marginLeft: pixelRatioLayoutSize(7),
   },
   commentValue: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_10,
+    ...FONTS.Roboto_500_12,
   },
   commentPostedTime: {
     color: COLORS[700],
@@ -273,7 +281,7 @@ const styles = StyleSheet.create({
   },
   viewComments: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_10,
+    ...FONTS.Roboto_500_12,
     // marginTop: pixelRatioLayoutSize(7),
   },
   time: {

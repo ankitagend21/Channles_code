@@ -105,6 +105,8 @@ function Profile({ route }): React.JSX.Element {
   const [followLoader, setFollowLoader] = useState(false);
   const [activeMainTab, setActiveMainTab] = useState("");
   const [profileInfo, setProfileInfo] = useState('');
+  const [followLoading, setFollowLoading] = useState(false);
+  const [selectedBlogger, setSelectedBlogger] = useState(null);
   const [appModalData, setAppModalData] = useState({
     isVisible: false,
     message: '',
@@ -258,6 +260,7 @@ function Profile({ route }): React.JSX.Element {
       setBeforeBlogId(before_blog_id);
       setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
       setBlogLoader(false);
+      setFollowLoading(false)
       setIsNoMoreRecord(no_more_record);
     } catch (error) {
       setBlogLoader(false);
@@ -590,6 +593,14 @@ function Profile({ route }): React.JSX.Element {
       </>
     );
   };
+
+  const errorCallback = () => {
+    setFollowLoading(false);
+    setAppModalData({
+      isVisible: true,
+      message: t("subscribe_error_message")
+    })
+  };
   const FollowersList = () => {
     let data = blogs;
     return (
@@ -655,7 +666,7 @@ function Profile({ route }): React.JSX.Element {
         {
           item.follow_status == FOLLOW ? (
             <SecondaryOutlinedButton
-              // isLoading={selectedBlogger == item.blogger_id && followLoading}
+              isLoading={selectedBlogger == item.blogger_id && followLoading}
               onPress={() => {
                 setSelectedBlogger(item.blogger_id);
                 setFollowLoading(true);
@@ -675,7 +686,7 @@ function Profile({ route }): React.JSX.Element {
             />
           ) : (
             <SecondaryOutlinedButton
-              // isLoading={selectedBlogger == item.blogger_id && followLoading}
+              isLoading={selectedBlogger == item.blogger_id && followLoading}
               disabled={item.follow_status == PENDING}
               onPress={() => {
                 setFollowLoading(true);
