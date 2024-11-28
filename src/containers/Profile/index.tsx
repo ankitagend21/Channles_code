@@ -384,7 +384,7 @@ function Profile({ route }): React.JSX.Element {
   });
 
   const handleLoadMore = () => {
-     activeMainTab == 'posts' && setPageNo(pageNo + 1);
+    activeMainTab == 'posts' && setPageNo(pageNo + 1);
   };
   const EmptyView = () => {
     return (
@@ -600,7 +600,7 @@ function Profile({ route }): React.JSX.Element {
             blogs?.length > 0 &&
             pageNo > 0 &&
             isNoMoreRecord != null &&
-            !blogLoader&&
+            !blogLoader &&
             (!isNoMoreRecord ? handleLoadMore : null)
           }
         />
@@ -627,7 +627,7 @@ function Profile({ route }): React.JSX.Element {
           keyExtractor={keyExtractor}
           ListEmptyComponent={() => !followLoader && followers?.length != 0 && AccountsEmptyView("followers")}
 
-          ListFooterComponent={ followers?.length != 0 && <TouchableOpacity
+          ListFooterComponent={followers?.length != 0 && <TouchableOpacity
             onPress={() => navigateToAccounts('Followers')}
 
             activeOpacity={1}
@@ -982,7 +982,7 @@ function Profile({ route }): React.JSX.Element {
                 paddingHorizontal: pixelRatioLayoutSize(20),
               }
             ]}>
-            <View style={{flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12)}}>
+            <View style={{ flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12) }}>
               <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
               {!!profileInfo?.about_me ? (
                 <Text style={styles.desc2}>
