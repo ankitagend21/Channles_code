@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     color: COLORS[25],
   },
   headerContainerStyle: {
-    ...(Platform.OS == 'ios'
+     ...(Platform.OS == 'ios'
       ? {
           shadowColor: null,
           shadowOffset: {

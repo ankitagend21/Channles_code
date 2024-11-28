@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
   audioContainer: {
     alignItems: 'center',
     justifyContent: 'center',
+    marginHorizontal: 12,
   },
   profileImagePlaceholder: {
     overflow: 'hidden',
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(34),
   },
   imageStyle: {
-    height: SIZES.width - pixelRatioLayoutSize(20),
+    minHeight: SIZES.width - pixelRatioLayoutSize(20),
     // overflow: 'hidden',
     // borderRadius: pixelRatioLayoutSize(18),
   },
@@ -141,8 +142,9 @@ const styles = StyleSheet.create({
     // borderRadius: pixelRatioLayoutSize(18),
   },
   textBlogContainer: {
-    minHeight: pixelRatioLayoutSize(68),
+    minHeight: pixelRatioLayoutSize(75),
     width: '100%',
+    marginHorizontal: pixelRatioLayoutSize(20),
   },
   detailsContainer: {
     paddingHorizontal: pixelRatioLayoutSize(8),
@@ -166,10 +168,14 @@ const styles = StyleSheet.create({
   likesGroupContainer: {
     ...STYLES.flexRow,
     flex: 1,
-    paddingTop: pixelRatioLayoutSize(9),
+    marginTop: pixelRatioLayoutSize(9),
+    marginHorizontal: 8,
   },
 
-  likesContainer: {},
+  likesContainer: {
+    paddingLeft: pixelRatioLayoutSize(8),
+    paddingRight: pixelRatioLayoutSize(18),
+  },
   muteIconStyle: {
     position: 'absolute',
     bottom: 12,
@@ -210,16 +216,18 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: SIZES.width,
     backgroundColor: COLORS.White,
-    padding: pixelRatioLayoutSize(20),
+    paddingVertical: pixelRatioLayoutSize(12),
     // borderBottomWidth:0.5,
     // borderTopWidth:0.5,
     borderWidth:0.5,
-    borderColor:COLORS.grey1,
-    borderRadius:8,
+    borderWidth:1,
+    borderColor: COLORS.grey1,
+    // borderRadius: 8,
     // marginBottom:0.1
     // marginTop: pixelRatioLayoutSize(0),
   },
   profileDetailsContainer: {
+    paddingHorizontal: pixelRatioLayoutSize(20),
     ...STYLES.flexRow,
     marginBottom: pixelRatioLayoutSize(14),
   },
@@ -230,12 +238,14 @@ const styles = StyleSheet.create({
     // width: SIZES.width - 500,
   },
   commentsContainer: {
+    marginHorizontal: pixelRatioLayoutSize(20),
     paddingHorizontal: pixelRatioLayoutSize(8),
     ...STYLES.flexRow,
     justifyContent: 'space-between',
     marginTop: pixelRatioLayoutSize(8),
-    backgroundColor:COLORS.WhiteSmoke3,
-borderRadius:6,    paddingVertical:8
+    backgroundColor: COLORS.WhiteSmoke3,
+    borderRadius: 6,
+    paddingVertical: 8,
   },
   name: {
     color: COLORS.Black1,
@@ -256,6 +266,7 @@ borderRadius:6,    paddingVertical:8
   caption: {
     color: COLORS.Black1,
     ...FONTS.Roboto_500_13,
+    marginHorizontal: 12,
   },
   more: {
     color: COLORS[400],

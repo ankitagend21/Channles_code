@@ -59,6 +59,7 @@ import { PanGestureHandler, State } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator } from 'react-native-paper';
+import FastImage from '@d11/react-native-fast-image';
 
 function SearchScreen(): React.JSX.Element {
   const { bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList } =
@@ -274,19 +275,19 @@ function SearchScreen(): React.JSX.Element {
         }}
         style={styles.profileDetailsContainer}>
         {item?.profile_picture_thumbnail_URI ? (
-          <Image
+          <FastImage
             source={{ uri: item?.profile_picture_thumbnail_URI }}
             resizeMode="cover"
             defaultSource={PNG.ProfilePlaceholder}
-            fadeDuration={300}
+            // fadeDuration={300}
             style={styles.ProfileImageStyle}
           />
         ) : (
           <View
             style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
             <ProfilePlaceholder
-              height={pixelRatioLayoutSize(41)}
-              width={pixelRatioLayoutSize(41)}
+              height={pixelRatioLayoutSize(39)}
+              width={pixelRatioLayoutSize(39)}
             />
           </View>
         )}
@@ -295,7 +296,7 @@ function SearchScreen(): React.JSX.Element {
           <Text style={[styles.followersCount]}>{item?.followers_cnt ?? 0} Followers</Text>
         </View>
         {item.follow_status == FOLLOW ? (
-          <SecondaryFilledButton
+          <SecondaryOutlinedButton
             isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
               setSelecteUSer(item.blogger_id);
@@ -319,7 +320,8 @@ function SearchScreen(): React.JSX.Element {
               // toggleBlogger(index);
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
-            buttonContainerStyle={styles.followingButtonStyle}
+            buttonTextStyle={styles.followButtonTitleStyle}
+            buttonContainerStyle={styles.followButtonStyle}
             title={item.follow_status + ' ' +
               item.follow_status == PENDING
               ? t('pending')
@@ -342,7 +344,7 @@ function SearchScreen(): React.JSX.Element {
   }) => {
     return (
       <TouchableOpacity
-      activeOpacity={1}
+        activeOpacity={1}
         onPress={() => {
           navigateToCelebProfile(item.blogger_id);
         }}
@@ -367,7 +369,7 @@ function SearchScreen(): React.JSX.Element {
   };
   const FollowList = () => {
     return (
-      <View style={{...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5)}}>
+      <View style={{ ...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5) }}>
         {/* {moreCatList?.length > 0 && (
           <Text style={styles.followLabel}>{t('subscribe')}</Text>
         )} */}
@@ -402,11 +404,11 @@ function SearchScreen(): React.JSX.Element {
                   source={PNG.SearchPlaceHolder}
                   style={styles.placeholderStyle}
                 /> */}
-                <NoResult style={{marginBottom: pixelRatioLayoutSize(15)}} />
+                <NoResult style={{ marginBottom: pixelRatioLayoutSize(15) }} />
                 <Text style={styles.placeholderTitleStyle}>
                   {t('no_user_found')}
                 </Text>
-                <Text style={{...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3)}}>
+                <Text style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
                   {t('Try searching with similar words and choosing the right tag.')}
                 </Text>
               </View>
@@ -447,7 +449,7 @@ function SearchScreen(): React.JSX.Element {
               placeholder="Search"
               placeholderTextColor={COLORS.grey}
               style={styles.searhcKeyStyle}
-              onBlur={() => {Keyboard.dismiss()}}
+              onBlur={() => { Keyboard.dismiss() }}
             />
             {searchKey?.length > 0 && (
               <TouchableOpacity
@@ -536,7 +538,7 @@ function SearchScreen(): React.JSX.Element {
             ListEmptyComponent={
               !isLoading &&
               !refreshing && (
-                <View style={[STYLES.alignCenterBoth, {height: SIZES.height * 0.56}]}>
+                <View style={[STYLES.alignCenterBoth, { height: SIZES.height * 0.56 }]}>
                   {/* <Image
                     source={PNG.SearchPlaceHolder}
                     style={styles.placeholderStyle}

@@ -189,8 +189,8 @@ const Accounts = ({ route }) => {
                 styles.profileImagePlaceholder,
               ]}>
               <ProfilePlaceholder
-                height={pixelRatioLayoutSize(41)}
-                width={pixelRatioLayoutSize(41)}
+                height={pixelRatioLayoutSize(39)}
+                width={pixelRatioLayoutSize(39)}
               />
             </View>
           )

@@ -37,6 +37,7 @@ import { AudioPlayer } from '..';
 import { BlogContext } from '../../../contexts';
 import TrackPlayer, { State, usePlaybackState } from 'react-native-track-player';
 import { useNavigation } from '@react-navigation/native';
+import moment from 'moment';
 type indexProps = {
   comment?: object;
   index?: number;
@@ -74,13 +75,47 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
       blogger_id: blogger_id,
     });
   };
+  const timeSince = (timestamp: number, type?: string) => {
+    if (type == "comment") {
+      if (/^\d+$/.test(timestamp.toString())) {
+        return `${moment(timestamp).format('MMM DD, YYYY')}`;
+      }
+      else return timestamp
+    }
+    if (timestamp.toString().includes('ago') || timestamp.toString().includes('UTC')) {
+      return timestamp;
+    }
+    const now = Date.now();
+    const secondsPast = (now - timestamp) / 1000;
+    if (secondsPast < 60) {
+      return `${Math.round(secondsPast)}s ago`;
+    }
+    if (secondsPast < 3600) {
+      return `${Math.round(secondsPast / 60)}m ago`;
+    }
+    if (secondsPast < 86400) {
+      return `${Math.round(secondsPast / 3600)}h ago`;
+    }
+    if (secondsPast < 604800) {
+      return `${Math.round(secondsPast / 86400)}d ago`;
+    }
+    // if (secondsPast < 2592000) {
+    //   return `${Math.round(secondsPast / 604800)}w ago`;
+    // }
+    return `${moment(timestamp).format('MMM DD, YYYY')}`;
+    // if (secondsPast < 31536000) {
+    //   return `${Math.round(secondsPast / 2592000)}mo ago`;
+    // }
+    // return `${Math.round(secondsPast / 31536000)}y ago`;
+  };
   return (
-    <>
+    <View style={{ borderBottomWidth: 0.5, borderColor: COLORS.grey1, }}>
       <View
         style={[
           styles.profileDetailsContainer,
           comment.comments_type == AUDIO_TYPE && {
-alignItems:'center '          },
+            alignItems: 'center '
+          },
           {
             marginTop:
               index == 0 ? pixelRatioLayoutSize(12) : pixelRatioLayoutSize(0),
@@ -108,8 +143,8 @@ alignItems:'center '          },
               }
             ]}>
             <ProfilePlaceholder
-              height={pixelRatioLayoutSize(30)}
-              width={pixelRatioLayoutSize(30)}
+              height={pixelRatioLayoutSize(22)}
+              width={pixelRatioLayoutSize(22)}
               color={COLORS[400]}
             />
           </TouchableOpacity>
@@ -147,13 +182,13 @@ alignItems:'center '          },
 
           {comment.comments_type == TEXT_TYPE && (
             <Text style={[styles.comment]}>{comment.comments}</Text>
-          ) }
-          {comment.comments_type == TEXT_TYPE && 
-          <Text style={[styles.commentPostedTime]}>
-            {comment.activity_age}
-          </Text>}
+          )}
+          {comment.comments_type == TEXT_TYPE &&
+            <Text style={[styles.commentPostedTime]}>
+              {timeSince(comment.activity_age)}
+            </Text>}
         </View>
-         
+
         {/* <TouchableOpacity style={styles.likesCountContainer}>
           <Likes
             height={pixelRatioLayoutSize(12)}
@@ -163,27 +198,27 @@ alignItems:'center '          },
           <Text style={[styles.likes]}>{comment?.like_cnt}</Text>
         </TouchableOpacity> */}
       </View>
-      { 
-            comment.comments_type == AUDIO_TYPE && (
-              <AudioPlayer
-                type="comment"
-                fromCommentScreen={true}
-                key={comment?.blogger_activity_id}
-                item={{
-                  id: comment.blogger_activity_id,
-                  url: comment.blog_comment_vbc_uri,
-                  title: comment.blog_comment_vbc_uri,
-                }}
-                onStartTrack={startTrack}
-                onPauseTrack={pauseTrack}
-              />
-            )
-          }
-          {comment.comments_type == AUDIO_TYPE && 
-          <Text style={[styles.commentPostedTime,{marginRight:pixelRatioLayoutSize(20)}]}>
-            {comment.activity_age}
-          </Text>}
-    </>
+      {
+        comment.comments_type == AUDIO_TYPE && (
+          <AudioPlayer
+            type="comment"
+            fromCommentScreen={true}
+            key={comment?.blogger_activity_id}
+            item={{
+              id: comment.blogger_activity_id,
+              url: comment.blog_comment_vbc_uri,
+              title: comment.blog_comment_vbc_uri,
+            }}
+            onStartTrack={startTrack}
+            onPauseTrack={pauseTrack}
+          />
+        )
+      }
+      {comment.comments_type == AUDIO_TYPE &&
+        <Text style={[styles.commentPostedTime, { marginRight: pixelRatioLayoutSize(20) }]}>
+          {comment.activity_age}
+        </Text>}
+    </View>
   );
 };
 

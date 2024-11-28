@@ -5,8 +5,8 @@
  * @format
  */
 
-import React, {useContext, useEffect, useState} from 'react';
-import type {PropsWithChildren} from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import type { PropsWithChildren } from 'react';
 import {
   Image,
   SafeAreaView,
@@ -19,6 +19,7 @@ import {
   ViewStyle,
   PermissionsAndroid,
   Platform,
+  TouchableOpacity,
 } from 'react-native';
 
 import {
@@ -28,20 +29,20 @@ import {
   LearnMoreLinks,
   ReloadInstructions,
 } from 'react-native/Libraries/NewAppScreen';
-import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
+import { COLORS, FONTS, scale, STYLES } from '../../../utils/theme';
 import styles from './style';
-import {IntroBg, PNG} from '../../assets';
-import {CommonActions, useNavigation} from '@react-navigation/native';
-import {PrimaryButton} from '../../components';
-import {LoginContext} from '../../../contexts';
-import {useTranslation} from 'react-i18next';
+import { AppLogo, IntroBg, PNG } from '../../assets';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import { PrimaryButton } from '../../components';
+import { LoginContext } from '../../../contexts';
+import { useTranslation } from 'react-i18next';
 
 function Intro(props: any) {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [desc, setDesc] = useState('');
-  const {fetchMediaConfigInfo} = useContext(LoginContext);
+  const { fetchMediaConfigInfo } = useContext(LoginContext);
   useEffect(() => {
     fetchConfig();
   });
@@ -54,16 +55,16 @@ function Intro(props: any) {
   const fetchConfigCallback = res => {
     setDesc(
       res.display_comment ??
-        'Get connected to the celebrities with Kirusa Channels!',
+      'Get connected to the celebrities with Kirusa Channels!',
     );
   };
-  const fetchConfigErrorCallback = error => {};
+  const fetchConfigErrorCallback = error => { };
 
   const navigatToLogin = async () => {
     navigation.dispatch(
       CommonActions.reset({
         index: 1,
-        routes: [{name: 'Login'}],
+        routes: [{ name: 'Login' }],
       }),
     );
   };
@@ -73,17 +74,28 @@ function Intro(props: any) {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <View style={styles.subContainer}>
         <View>
-          <IntroBg />
-          <Text style={styles.sectionTitle}>{t('intro_title')} 👋</Text>
+          <Image
+            source={PNG.AppLogo}
+            style={{ height: 90, width: 90, alignSelf: 'center' }}
+            resizeMode="contain"
+          />
+          <Text style={styles.sectionTitle}>{t('welcome_to')} <Text style={{ color: COLORS.KPrimary }}>Kirusa Channels</Text></Text>
+
+          <IntroBg style={{ marginTop: '10%' }} />
+          {/* <Text style={styles.sectionTitle}>{t('intro_title')}</Text> */}
           <Text style={styles.sectionDesc}>{desc}</Text>
         </View>
 
-        <PrimaryButton
-          title={t('proceed')}
+
+        <TouchableOpacity
+          activeOpacity={1}
           onPress={navigatToLogin}
-          buttonContainerStyle={styles.buttonStyle}
-          buttonTextStyle={styles.buttonTextStyle}
-        />
+          style={styles.buttonStyle}
+        >
+          <Text style={styles.buttonTextStyle
+          }>{t('get_started')}</Text>
+
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );

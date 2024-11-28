@@ -85,7 +85,7 @@ const Home = ({ route }) => {
   const [blogLoader, setBlogLoader] = useState(false);
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
-
+  const [aspectRatios, setAspectRatios] = useState({});
   useEffect(() => {
     getLocalCategories()
     fetchCategories({});
@@ -97,21 +97,21 @@ const Home = ({ route }) => {
       await TrackPlayer.reset();
     };
   }, []);
-useEffect(()=>{
-  if(categoriesList?.length>0)
-{
-  setCategoryList(categoriesList)
-  setCategoryInLocal()
+  useEffect(() => {
+    if (categoriesList?.length > 0) {
+      setCategoryList(categoriesList)
+      setCategoryInLocal()
 
-}},[categoriesList])
-const setCategoryInLocal=async()=>{
- await AsyncStorage.setItem("categories",JSON.stringify(categoriesList))
-}
-const getLocalCategories=async()=>{
-let catListString=await AsyncStorage.getItem("categories")
-let catListJSON=JSON.parse(catListString)
- setCategoryList(catListJSON)
- }
+    }
+  }, [categoriesList])
+  const setCategoryInLocal = async () => {
+    await AsyncStorage.setItem("categories", JSON.stringify(categoriesList))
+  }
+  const getLocalCategories = async () => {
+    let catListString = await AsyncStorage.getItem("categories")
+    let catListJSON = JSON.parse(catListString)
+    setCategoryList(catListJSON)
+  }
   useFocusEffect(
     useCallback(() => {
       console.log('HomeScreen: Adding back handler');
@@ -218,17 +218,40 @@ let catListJSON=JSON.parse(catListString)
       callback: successCallback,
     });
   };
+  const fetchAspectRatio = (imageUrl) => {
+    if (aspectRatios[imageUrl]) {
+      return aspectRatios[imageUrl];
+    }
 
-  const renderBlogs = ({ item, index }) => (
-    <Blog 
+    // Get image dimensions and calculate aspect ratio
+    Image.getSize(
+      imageUrl,
+      (width, height) => {
+        const aspectRatio = width / height;
+        setAspectRatios((prev) => ({
+          ...prev,
+          [imageUrl]: aspectRatio,
+        }));
+      },
+      (error) => {
+        console.error(`Failed to get image size for ${imageUrl}:`, error);
+      }
+    );
+    return 1;
+  }
+  const renderBlogs = ({ item, index }) => {
+    const aspectRatio = fetchAspectRatio(item.imageUrl);
+    const displayHeight = SIZES.width / aspectRatio;
+    return <Blog
       blogItem={item}
       blogIndex={index}
       setBlogItem={setUpdatedBlogs}
       unMutedIndex={unMutedIndex}
       playingIndex={playingIndex}
       setUnMutedIndex={setUnMutedIndex}
+      displayHeight={displayHeight}
     />
-  );
+  };
 
   const goToAddNewPost = () => {
     navigation.navigate('AddPost', {
@@ -321,8 +344,8 @@ let catListJSON=JSON.parse(catListString)
           <View
             style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
             <ProfilePlaceholder
-              height={pixelRatioLayoutSize(41)}
-              width={pixelRatioLayoutSize(41)}
+              height={pixelRatioLayoutSize(39)}
+              width={pixelRatioLayoutSize(39)}
             />
           </View>
         )}
@@ -432,16 +455,17 @@ let catListJSON=JSON.parse(catListString)
       setPageNo(1);
     }, 300);
   };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <Header isAppHeader={true} goToAddNewPost={goToAddNewPost}/>
+      <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
 
       <FlatList
         onScroll={() => {
           setScrolling(true);
         }}
-        
+
         showsVerticalScrollIndicator={false}
 
         onMomentumScrollEnd={() => setScrolling(false)}
@@ -455,7 +479,7 @@ let catListJSON=JSON.parse(catListString)
         }
         onEndReachedThreshold={2.5}
         refreshing={refreshing}
-        onRefresh={()=>!blogLoader&&handleRefresh()}
+        onRefresh={() => !blogLoader && handleRefresh()}
         renderItem={renderBlogs}
         // ItemSeparatorComponent={<View style={styles.divider} />}
         style={[styles.listContainerStyle]}
@@ -465,17 +489,17 @@ let catListJSON=JSON.parse(catListString)
           itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
         }}
         ListHeaderComponent={
-          categoryList?.length != 0 ?<View style={{marginBottom:8}}>
-             <CategoryFilter
-            onChange={(index, categoryId) =>
-              onChangeCategory(index, categoryId)
-            }
-            activeItem={activeCategoryIndex}
-            array={categoryList}
-            containerStyle={{marginTop:pixelRatioLayoutSize(15)}}
-          /> 
+          categoryList?.length != 0 ? <View style={{ marginBottom: 8 }}>
+            <CategoryFilter
+              onChange={(index, categoryId) =>
+                onChangeCategory(index, categoryId)
+              }
+              activeItem={activeCategoryIndex}
+              array={categoryList}
+              containerStyle={{ marginTop: pixelRatioLayoutSize(15) }}
+            />
           </View>
-          : null
+            : null
         }
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />

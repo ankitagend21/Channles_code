@@ -6,7 +6,9 @@ import {
   ViewStyle,
 } from 'react-native';
 import styles from './styles';
-import {COLORS} from '../../../utils/theme';
+import { COLORS } from '../../../utils/theme';
+import LottieView from 'lottie-react-native';
+import { Animation } from '../../assets';
 
 type indexProps = {
   buttonContainerStyle?: ViewStyle;
@@ -33,7 +35,25 @@ const index: React.FC<indexProps> = ({
       style={[styles.button, buttonContainerStyle]}
       {...props}>
       {isLoading ? (
-        <ActivityIndicator color={COLORS.KPrimary} />
+        // <ActivityIndicator color={COLORS.KPrimary} />
+        <LottieView source={Animation.AnimatedLoader} autoPlay loop style={{ width: '100%', height: 150 }} colorFilters={[
+          {
+            keypath: 'Shape Layer 1',
+            color: COLORS.KPrimary,
+          },
+          {
+            keypath: 'Shape Layer 2',
+            color: COLORS.KPrimary,
+          },
+          {
+            keypath: 'Shape Layer 3',
+            color: COLORS.KPrimary,
+          },
+          {
+            keypath: 'Shape Layer 4',
+            color: COLORS.KPrimary,
+          },
+        ]} />
       ) : (
         <Text style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
       )}

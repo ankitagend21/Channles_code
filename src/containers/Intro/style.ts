@@ -3,21 +3,28 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
   buttonStyle: {
+    height: 50,
     backgroundColor: COLORS.KPrimary,
-    width: '100%',
+    width: SIZES.width - 40,
     borderWidth: 1,
+    alignSelf: 'center',
     borderColor: COLORS.KPrimary,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: '12%',
     // marginHorizontal: pixelRatioLayoutSize(29),
   },
   subContainer: {
     flex: 1,
-    paddingTop: pixelRatioLayoutSize(77),
-    justifyContent: 'space-between',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   container: {
     paddingHorizontal: pixelRatioLayoutSize(29),
@@ -27,19 +34,19 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: COLORS[900],
-    ...FONTS.Poppins_600_32,
+    ...FONTS.Roboto_600_20,
     textAlign: 'center',
-    marginTop: pixelRatioLayoutSize(5),
+    marginTop: '6%',
   },
   buttonTextStyle: {
     color: COLORS[25],
-    ...FONTS.Poppins_600_18,
+    ...FONTS.Roboto_600_18,
     textAlign: 'center',
   },
   sectionDesc: {
     marginTop: pixelRatioLayoutSize(24),
-    color: COLORS[900],
-    ...FONTS.Poppins_400_18,
+    color: COLORS.grey,
+    ...FONTS.Roboto_500_13,
     textAlign: 'center',
   },
 });

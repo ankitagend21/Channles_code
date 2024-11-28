@@ -27,6 +27,7 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 import { useNavigation } from '@react-navigation/native';
@@ -73,6 +74,7 @@ type BlogProps = {
   setUnMutedIndex: Function;
   resetComments?: Function;
   refresh?: Function;
+  displayHeight?: number;
   isFromProfile?: Function;
 };
 
@@ -88,6 +90,7 @@ const Blog = ({
   setUnMutedIndex,
   resetComments,
   refresh,
+  displayHeight,
   isFromProfile,
 }: BlogProps) => {
   const { t } = useTranslation();
@@ -301,7 +304,10 @@ const Blog = ({
   };
   const timeSince = (timestamp: number, type?: string) => {
     if (type == "comment") {
-      return timestamp
+      if (/^\d+$/.test(timestamp.toString())) {
+        return `${moment(timestamp).format('MMM DD, YYYY')}`;
+      }
+      else return timestamp
     }
     if (timestamp.toString().includes('ago')) {
       return timestamp;
@@ -323,7 +329,7 @@ const Blog = ({
     // if (secondsPast < 2592000) {
     //   return `${Math.round(secondsPast / 604800)}w ago`;
     // }
-    return `${moment(timestamp).format('DD MMMM YYYY')}`;
+    return `${moment(timestamp).format('MMM DD, YYYY')}`;
     // if (secondsPast < 31536000) {
     //   return `${Math.round(secondsPast / 2592000)}mo ago`;
     // }
@@ -427,6 +433,7 @@ const Blog = ({
   let progressInMinutes = convertSecondsToMinutes(progress);
   let durationInMinutes = convertSecondsToMinutes(blogItem?.duration);
 
+
   return (
     <View
       style={[
@@ -436,7 +443,6 @@ const Blog = ({
       <View
         style={[
           styles.profileDetailsContainer,
-
         ]}>
         <TouchableOpacity
           activeOpacity={0.9}
@@ -465,8 +471,8 @@ const Blog = ({
                 }
               ]}>
               <ProfilePlaceholder
-                height={pixelRatioLayoutSize(40)}
-                width={pixelRatioLayoutSize(40)}
+                height={pixelRatioLayoutSize(39)}
+                width={pixelRatioLayoutSize(39)}
               />
             </View>
           )}
@@ -507,10 +513,10 @@ const Blog = ({
       </View>
       <View
         style={{
-          borderRadius:
-            pixelRatioLayoutSize(12),
+          // borderRadius:
+          //   pixelRatioLayoutSize(12),
           overflow: 'hidden',
-          marginBottom: pixelRatioLayoutSize(15)
+          marginBottom: pixelRatioLayoutSize(15),
         }}>
         {blogItem?.msg_content_type == IMAGE_TYPE &&
           jsonContent?.img?.[0]?.url ? (
@@ -526,7 +532,7 @@ const Blog = ({
                 }
                 : PNG.BlogPlaceHolder
             }
-            style={styles.imageStyle}
+            style={{ ...styles.imageStyle, height: displayHeight }}
           />
         ) : blogItem?.msg_content_type == TEXT_TYPE ? (
           <View style={[styles.textBlogContainer]}>
@@ -536,7 +542,7 @@ const Blog = ({
           playingIndex == blogIndex ? (
             <View
               style={{
-                borderRadius: pixelRatioLayoutSize(8),
+                // borderRadius: pixelRatioLayoutSize(8),
                 overflow: 'hidden',
               }}>
               <Video
@@ -547,8 +553,8 @@ const Blog = ({
                   // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
                 }}
                 muted={unMutedIndex != blogIndex}
-                resizeMode="cover"
-                style={styles.imageStyle}
+                resizeMode="contain"
+                style={{ width: '100%', height: displayHeight }}
                 // controls={true}
                 onProgress={e => {
                   setProgress(Math.floor(e.currentTime));
@@ -589,7 +595,7 @@ const Blog = ({
                         }
                         : PNG.BlogPlaceHolder
                     }
-                    style={styles.imagePlaceholderStyle}
+                    style={{ width: '100%', height: displayHeight }}
                   />
                   {/* <ActivityIndicator
                 size={"large"}
@@ -682,8 +688,6 @@ const Blog = ({
           )
         }
       </View>
-
-
       {!fromLikes && <View style={[STYLES.flexRow, styles.likesContainer]}>
         <TouchableOpacity
           activeOpacity={1}
@@ -784,8 +788,8 @@ const Blog = ({
                       },
                     ]}>
                     <ProfilePlaceholder
-                      height={pixelRatioLayoutSize(16)}
-                      width={pixelRatioLayoutSize(16)}
+                      height={pixelRatioLayoutSize(14)}
+                      width={pixelRatioLayoutSize(14)}
                       color={COLORS[400]}
                     />
                   </View>
@@ -811,7 +815,7 @@ const Blog = ({
               </TouchableOpacity>
             )} */}
         </View>
-        {!!blogItem?.annotation && (
+        {!!blogItem?.annotation && blogItem?.annotation != " " && (
           <Text
             style={[
               styles.caption,
@@ -819,7 +823,7 @@ const Blog = ({
             ]}>
             {blogItem?.isCaptionExpanded
               ? blogItem?.annotation
-              : blogItem?.annotation?.substring(0, 60)}
+              : blogItem?.annotation?.substring(0, 60)} {blogItem?.annotation}
             {blogItem?.annotation?.length > 60 && (
               <Text
                 onPress={() => {
@@ -837,6 +841,9 @@ const Blog = ({
           !disableComment && (
             <TouchableOpacity
               activeOpacity={1}
+              style={{
+                paddingHorizontal: pixelRatioLayoutSize(10),
+              }}
               onPress={() => {
                 navigateToComments();
               }}>
@@ -895,8 +902,8 @@ const Blog = ({
                   }
                 ]}>
                 <ProfilePlaceholder
-                  height={pixelRatioLayoutSize(22)}
-                  width={pixelRatioLayoutSize(22)}
+                  height={pixelRatioLayoutSize(20)}
+                  width={pixelRatioLayoutSize(20)}
                   color={COLORS[400]}
                 />
               </View>

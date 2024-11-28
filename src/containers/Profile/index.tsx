@@ -625,7 +625,7 @@ function Profile({ route }): React.JSX.Element {
 
           showsVerticalScrollIndicator={false}
           keyExtractor={keyExtractor}
-          ListEmptyComponent={() => !followLoader && followers?.length != 0 && AccountsEmptyView("followers")}
+          ListEmptyComponent={() => !followLoader && followers?.length == 0 && AccountsEmptyView("followers")}
 
           ListFooterComponent={followers?.length != 0 && <TouchableOpacity
             onPress={() => navigateToAccounts('Followers')}
@@ -666,8 +666,8 @@ function Profile({ route }): React.JSX.Element {
                 styles.profileImagePlaceholder,
               ]}>
               <ProfilePlaceholder
-                height={pixelRatioLayoutSize(41)}
-                width={pixelRatioLayoutSize(41)}
+                height={pixelRatioLayoutSize(39)}
+                width={pixelRatioLayoutSize(39)}
               />
             </View>
           )
@@ -922,7 +922,7 @@ function Profile({ route }): React.JSX.Element {
 
           showsVerticalScrollIndicator={false}
           keyExtractor={keyExtractor}
-          ListEmptyComponent={() => !followLoader && following?.length != 0 && AccountsEmptyView("following")}
+          ListEmptyComponent={() => !followLoader && following?.length == 0 && AccountsEmptyView("following")}
           ListFooterComponent={!followLoader && following?.length != 0 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
 
             activeOpacity={1}
@@ -1033,8 +1033,8 @@ function Profile({ route }): React.JSX.Element {
                   />
                 ) : (
                   <ProfilePlaceholder
-                    height={pixelRatioLayoutSize(45)}
-                    width={pixelRatioLayoutSize(45)}
+                    height={pixelRatioLayoutSize(43)}
+                    width={pixelRatioLayoutSize(43)}
                     color={COLORS[400]}
                   />
                 )}
@@ -1144,7 +1144,7 @@ function Profile({ route }): React.JSX.Element {
               justifyContent: 'space-between',
               marginBottom: pixelRatioLayoutSize(10),
             }]}>
-              <View style={{flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12)}}>
+              <View style={{ flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12) }}>
                 <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
                 {!!profileInfo?.about_me && (
                   <Text style={styles.desc2}>
@@ -1173,8 +1173,8 @@ function Profile({ route }): React.JSX.Element {
                   />
                 ) : (
                   <ProfilePlaceholder
-                    height={pixelRatioLayoutSize(45)}
-                    width={pixelRatioLayoutSize(45)}
+                    height={pixelRatioLayoutSize(43)}
+                    width={pixelRatioLayoutSize(43)}
                     color={COLORS[400]}
                   />
                 )}

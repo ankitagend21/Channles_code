@@ -168,8 +168,8 @@ const Likes = ({ route }) => {
               }
             ]}>
             <ProfilePlaceholder
-              height={pixelRatioLayoutSize(38)}
-              width={pixelRatioLayoutSize(38)}
+              height={pixelRatioLayoutSize(27)}
+              width={pixelRatioLayoutSize(27)}
               color={COLORS[400]}
             />
           </View>

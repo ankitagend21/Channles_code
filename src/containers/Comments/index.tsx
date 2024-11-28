@@ -89,7 +89,7 @@ const Comments = ({ route }) => {
 
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
 
-  const [pageNo, setPageNo] = useState(1);
+  const [pageNo, setPageNo] = useState(0);
   const [beforeActivityId, setBeforeActivityId] = useState(null);
   const [profileInfo, setProfileInfo] = useState(null);
   const [commentsLoader, setCommentsLoader] = useState(false);
@@ -125,8 +125,9 @@ const Comments = ({ route }) => {
 
     setCommentsLoader(true);
     setCommets([]);
-    !profileData && getProfileInfo?.();
     fetchComments(1);
+
+    !profileData && getProfileInfo?.();
     fetchMediaConfigs();
     return async () => {
       await TrackPlayer.reset();
@@ -413,12 +414,12 @@ const Comments = ({ route }) => {
         style={[
           styles.bottomContainer,
           {
-            height: !!audioFile ? null : pixelRatioLayoutSize(123),
+            // height: !!audioFile ? null : pixelRatioLayoutSize(123),
             // borderWidth:1,
             backgroundColor: !!audioFile ? COLORS.White : COLORS.White,
           },
         ]}>
-        {!audioFile && (
+        {/* {!audioFile && (
           <FlatList
             horizontal
             data={replies}
@@ -427,7 +428,7 @@ const Comments = ({ route }) => {
             style={styles.repliesListContainer}
             ListFooterComponent={<View style={styles.repliesFooter} />}
           />
-        )}
+        )} */}
         <View
           style={[
             styles.profileDetailsContainer1,
@@ -476,8 +477,8 @@ const Comments = ({ route }) => {
                 }
               ]}>
               <ProfilePlaceholder
-                height={pixelRatioLayoutSize(37)}
-                width={pixelRatioLayoutSize(37)}
+                height={pixelRatioLayoutSize(35)}
+                width={pixelRatioLayoutSize(35)}
               />
             </TouchableOpacity>
           )}

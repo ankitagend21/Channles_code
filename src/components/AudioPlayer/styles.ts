@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   audioContainer: {
     ...STYLES.flexRow,
     justifyContent: 'space-between',
-    width: pixelRatioLayoutSize(259),
+    width: '100%',
     height: pixelRatioLayoutSize(58),
     backgroundColor: COLORS.White,
     borderRadius: 18,

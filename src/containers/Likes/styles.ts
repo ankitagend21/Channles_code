@@ -72,6 +72,6 @@ export const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(20),
     color: COLORS.Black1,
     paddingHorizontal: pixelRatioLayoutSize(20),
-    ...FONTS.Roboto_600_14,
+    ...FONTS.Roboto_600_16,
   },
 });

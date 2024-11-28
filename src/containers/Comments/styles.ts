@@ -70,12 +70,12 @@ export const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(36),
   },
   emptyViewTitle: {
-    ...FONTS.Roboto_600_12,
+    ...FONTS.Roboto_600_14,
     color: COLORS.Black1,
     marginBottom: pixelRatioLayoutSize(6),
   },
   emptyViewDesc: {
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_14,
     color: COLORS.grey,
     textAlign: 'center',
     width: pixelRatioLayoutSize(275),
@@ -83,6 +83,7 @@ export const styles = StyleSheet.create({
   },
   commentsSectionContainer: {
     backgroundColor: COLORS.White,
+    marginTop: 8,
   },
   replyMessageStyleContainer: {
     marginRight: pixelRatioLayoutSize(6),
@@ -106,7 +107,7 @@ export const styles = StyleSheet.create({
   commentsSectionTitle: {
     color: COLORS[800],
     paddingHorizontal: pixelRatioLayoutSize(20),
-    ...FONTS.Roboto_600_14,
+    ...FONTS.Roboto_600_16,
   },
   activeButtonTitle: {
     ...FONTS.Roboto_600_12,
@@ -133,7 +134,7 @@ export const styles = StyleSheet.create({
   },
 
   bottomContainer: {
-    height: pixelRatioLayoutSize(123),
+    // height: pixelRatioLayoutSize(123),
     backgroundColor: COLORS.White,
   },
   divider: {
@@ -172,9 +173,9 @@ export const styles = StyleSheet.create({
     ...FONTS.Roboto_400_14,
   },
   profileDetailsContainer1: {
-     ...STYLES.flexRow,
+    ...STYLES.flexRow,
     padding: pixelRatioLayoutSize(20),
-    paddingTop: pixelRatioLayoutSize(9),
+    // paddingTop: pixelRatioLayoutSize(9),
   },
   container: {
     flex: 1,

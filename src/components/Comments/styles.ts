@@ -57,11 +57,11 @@ const styles = StyleSheet.create({
 
   name: {
     color: COLORS[900],
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_13,
   },
   comment: {
     color: COLORS[900],
-    ...FONTS.Roboto_500_10,
+    ...FONTS.Roboto_500_11,
     marginTop: pixelRatioLayoutSize(4),
   },
 
