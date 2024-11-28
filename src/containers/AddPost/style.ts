@@ -8,6 +8,12 @@ import {
 } from '../../../utils/theme';
 
 const styles = StyleSheet.create({
+  title: {
+    color: COLORS[900],
+    ...FONTS.Roboto_500_16,
+    margin: 20,
+    marginBottom: 8,
+  },
   buttonContainer: {
     ...STYLES.alignCenterBoth,
     backgroundColor: COLORS.KPrimary10,
@@ -26,6 +32,7 @@ const styles = StyleSheet.create({
   playerContainer: {
     alignSelf: 'center',
     marginTop: pixelRatioLayoutSize(25),
+    marginHorizontal: 20,
   },
   container: {flex: 1, backgroundColor: COLORS.White},
   menuAnchorContainer: {

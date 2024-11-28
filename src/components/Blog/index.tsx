@@ -844,7 +844,7 @@ const Blog = ({
             <TouchableOpacity
               activeOpacity={1}
               style={{
-                paddingHorizontal: pixelRatioLayoutSize(10),
+                paddingHorizontal: pixelRatioLayoutSize(12),
               }}
               onPress={() => {
                 navigateToComments();

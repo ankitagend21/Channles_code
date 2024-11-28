@@ -169,11 +169,11 @@ const styles = StyleSheet.create({
     ...STYLES.flexRow,
     flex: 1,
     marginTop: pixelRatioLayoutSize(9),
-    marginHorizontal: 8,
+    marginHorizontal: 12,
   },
 
   likesContainer: {
-    paddingLeft: pixelRatioLayoutSize(8),
+    paddingLeft: pixelRatioLayoutSize(10),
     paddingRight: pixelRatioLayoutSize(18),
   },
   muteIconStyle: {

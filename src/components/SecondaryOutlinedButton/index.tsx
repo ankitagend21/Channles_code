@@ -32,7 +32,10 @@ const index: React.FC<indexProps> = ({
     <TouchableOpacity
       onPress={() => onPress?.()}
       disabled={disabled}
-      style={[styles.button, buttonContainerStyle]}
+      style={[styles.button, buttonContainerStyle, isLoading && {
+        height: 20,
+        width: 60
+      }]}
       {...props}>
       {isLoading ? (
         // <ActivityIndicator color={COLORS.KPrimary} />

@@ -384,6 +384,11 @@ function Profile({ route }): React.JSX.Element {
   });
 
   const handleLoadMore = () => {
+    // alert("l" + blogs?.length + ' ' +
+    //   pageNo + ' ' +
+    //   isNoMoreRecord + ' ' +
+    //   blogLoader + ' ' +
+    //   (isNoMoreRecord))
     activeMainTab == 'posts' && setPageNo(pageNo + 1);
   };
   const EmptyView = () => {
@@ -575,6 +580,7 @@ function Profile({ route }): React.JSX.Element {
             ...styles.blogListViewContainer,
             backgroundColor: COLORS.White
           }}
+          initialNumToRender={10}
           indicatorStyle="black"
           ListEmptyComponent={!blogLoader && <EmptyView />}
           ListFooterComponent={!!blogLoader && <LoaderView style={{}} />}
@@ -587,7 +593,7 @@ function Profile({ route }): React.JSX.Element {
           viewabilityConfig={{
             itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
           }}
-          onEndReachedThreshold={3}
+          onEndReachedThreshold={0.5}
           refreshing={refreshing}
           onRefresh={handleRefresh}
           onScroll={() => {
@@ -603,6 +609,7 @@ function Profile({ route }): React.JSX.Element {
             !blogLoader &&
             (!isNoMoreRecord ? handleLoadMore : null)
           }
+
         />
       </>
     );
@@ -1271,16 +1278,9 @@ function Profile({ route }): React.JSX.Element {
   const LoaderView = ({ style }) => {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
-  const handleScroll = ({ nativeEvent }) => {
-    if (isCloseToBottom(nativeEvent)) {
-      setBlogLoader(true);
-      if (!blogLoader && !isNoMoreRecord) {
-        handleLoadMore();
-      }
-    }
-  };
+
   const isCloseToBottom = ({ layoutMeasurement, contentOffset, contentSize }) => {
-    const paddingToBottom = 20;
+    const paddingToBottom = 800; // Distance from the bottom before loading more
     return (
       layoutMeasurement.height + contentOffset.y >=
       contentSize.height - paddingToBottom
@@ -1325,7 +1325,9 @@ function Profile({ route }): React.JSX.Element {
       />}
 
       <ScrollView showsVerticalScrollIndicator={false}
-        nestedScrollEnabled>
+        nestedScrollEnabled
+
+      >
         {!profileInfo && !!profileLoader ? (
           <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />
         ) : (

@@ -633,16 +633,15 @@ function AddPost({ route }): React.JSX.Element {
           // !isLoading ? onPost() : null;
         }}
         disablePrimaryButton={
-          !(isImageAdded || isVideoAdded || isAudioAdded || !!postMesage)
-        }
-        isLeftIconEnabled={true}
-        isRightIconEnabled={true}
+          true}
+        isLeftIconEnabled={false}
+        isRightIconEnabled={false}
         leftButtonPress={() => {
-          resetState?.();
-          // resetRefresh(true);
-          navigation.navigate('BottomTabs');
+
         }}
       /> */}
+      <Text style={{ ...styles.title }}>
+        {t("new_post")}</Text>
       {
         <KeyboardAvoidingView style={{ flex: 1 }}>
           <ScrollView

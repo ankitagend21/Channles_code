@@ -180,11 +180,11 @@ const styles = StyleSheet.create({
   name: {
     color: COLORS.Black1,
     // flex: 1,
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_13,
   },
   followersCount: {
     color: COLORS.grey,
-    ...FONTS.Roboto_500_8,
+    ...FONTS.Roboto_500_11,
   },
   profileDetailsContainer: {
     ...STYLES.flexRow,
