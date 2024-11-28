@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
   },
   subContainer1: {
     // flex: 1,
-    flexGrow:1,height:'100%'
+    flexGrow:1, 
   },
   placeholderImage: {
     height: pixelRatioLayoutSize(250),

@@ -734,7 +734,7 @@ const Blog = ({
             {reFormatNumberToShort(blogItem?.shares_cnt)}
           </Text>
         </TouchableOpacity>
-        <Text style={[styles.time]}>{timeSince(blogItem?.msg_dt)} {blogItem?.msg_dt}</Text>
+        <Text style={[styles.time]}>{timeSince(blogItem?.msg_dt)}</Text>
       </View>}
       <View style={styles.detailsContainer}>
         <View

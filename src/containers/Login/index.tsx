@@ -528,8 +528,9 @@ function Login(): React.JSX.Element {
 
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <KeyboardAvoidingView style={styles.subContainer1}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 :0}
+        enabled
       >
         {/* <View style={styles.resultView}>
           <Text style={styles.resultHeader}>Using Hook</Text>
@@ -545,7 +546,8 @@ function Login(): React.JSX.Element {
           overScrollMode="never"
           bounces={false}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ flexGrow: 1 }}>
+           // contentContainerStyle={{ flexGrow: 1 }}
+          >
           {(!isOTPSent && !isResentOTPSent) ?
             <View
               style={[
