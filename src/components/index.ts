@@ -23,3 +23,4 @@ export {default as OTPInput} from './OTPInput';
 export {default as CategoryFilter} from './CategoryFilter';
 export {default as ProfileIcon} from './ProfileIcon';
 export {default as FilterModal} from './FilterModal';
+export {default as BlogsSort} from './BlogsSort';

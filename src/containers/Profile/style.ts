@@ -196,6 +196,11 @@ const styles = StyleSheet.create({
     ...FONTS.Roboto_500_14,
     color: COLORS.Black1,
   },
+  sortBy: {
+    flex: 1,
+    ...FONTS.Roboto_500_14,
+    color: COLORS.Black1,
+  },
   inactive: {
     ...FONTS.Roboto_500_14,
     color: COLORS.grey,

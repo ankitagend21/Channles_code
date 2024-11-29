@@ -40,6 +40,7 @@ import {
   AppLoader,
   AppMessageModal,
   Blog,
+  BlogsSort,
   BlurImageLoader,
   Header,
   MediaPickerModal,
@@ -413,20 +414,20 @@ function Profile({ route }): React.JSX.Element {
       </View>
     );
   };
-  // const setTabSelected = (index: string) => {
-  //   setBlogLoader(true);
-  //   setPageNo(0);
-  //   setBlogs([]);
-  //   let tabs = [...tabItems];
-  //   tabs.map(item => {
-  //     item.isSelected = false;
-  //   });
-  //   tabs[index].isSelected = true;
-  //   setTabItems(tabs);
-  //   setTimeout(() => {
-  //     setPageNo(1);
-  //   }, 300);
-  // };
+  const setTabSelected = (index: string) => {
+    setBlogLoader(true);
+    setPageNo(0);
+    setBlogs([]);
+    let tabs = [...tabItems];
+    tabs.map(item => {
+      item.isSelected = false;
+    });
+    tabs[index].isSelected = true;
+    setTabItems(tabs);
+    setTimeout(() => {
+      setPageNo(1);
+    }, 300);
+  };
   useEffect(() => {
     if (pageNo > 0) {
       setBlogLoader(true)
@@ -436,66 +437,66 @@ function Profile({ route }): React.JSX.Element {
     }
   }, [pageNo]);
 
-  const renderTabItems = ({ item, index }) => {
-    const w = (SIZES.width - 20) * 0.33;
-    return (
-      // profileInfo?.user_id == iv_user_id ? (
-      //   item.isSelected ? (
-      //     <SecondaryOutlinedButton
-      //       title={item.title}
-      //       onPress={() => {
-      //         setTabSelected(index);
-      //       }}
-      //       buttonContainerStyle={styles.menuButtonStyle1}
-      //       buttonTextStyle={styles.secondaryButtonText}
-      //     />
-      //   ) : (
-      //     <PrimaryButton
-      //       onPress={() => {
-      //         setTabSelected(index);
-      //       }}
-      //       title={item.title}
-      //       buttonContainerStyle={styles.menuButtonStyle2}
-      //       buttonTextStyle={styles.primaryButtonText}
-      //     />
-      //   )
-      // ) : (
-      <View
-        style={{
-          width: w,
-        }}>
-        <TouchableOpacity
-          onPress={() => {
-            setTabSelected(index);
-          }}
-          style={[
-            styles.menuButton,
-            {
-              flex: 1,
-              alignSelf:
-                index == 0
-                  ? 'flex-start'
-                  : index == tabItems?.length - 1
-                    ? 'flex-end'
-                    : 'center',
-            },
-          ]}>
-          <Text style={styles.tabTitle}>{t(item.title)}</Text>
-          {item.isSelected && (
-            <View
-              style={[
-                styles.activeBorder,
-                {
-                  width: index == 0 ? w * 0.2 : w * 0.4,
-                },
-              ]}
-            />
-          )}
-        </TouchableOpacity>
-      </View>
-      // );
-    );
-  };
+  // const renderTabItems = ({ item, index }) => {
+  //   const w = (SIZES.width - 20) * 0.33;
+  //   return (
+  //     // profileInfo?.user_id == iv_user_id ? (
+  //     //   item.isSelected ? (
+  //     //     <SecondaryOutlinedButton
+  //     //       title={item.title}
+  //     //       onPress={() => {
+  //     //         setTabSelected(index);
+  //     //       }}
+  //     //       buttonContainerStyle={styles.menuButtonStyle1}
+  //     //       buttonTextStyle={styles.secondaryButtonText}
+  //     //     />
+  //     //   ) : (
+  //     //     <PrimaryButton
+  //     //       onPress={() => {
+  //     //         setTabSelected(index);
+  //     //       }}
+  //     //       title={item.title}
+  //     //       buttonContainerStyle={styles.menuButtonStyle2}
+  //     //       buttonTextStyle={styles.primaryButtonText}
+  //     //     />
+  //     //   )
+  //     // ) : (
+  //     <View
+  //       style={{
+  //         width: w,
+  //       }}>
+  //       <TouchableOpacity
+  //         onPress={() => {
+  //           setTabSelected(index);
+  //         }}
+  //         style={[
+  //           styles.menuButton,
+  //           {
+  //             flex: 1,
+  //             alignSelf:
+  //               index == 0
+  //                 ? 'flex-start'
+  //                 : index == tabItems?.length - 1
+  //                   ? 'flex-end'
+  //                   : 'center',
+  //           },
+  //         ]}>
+  //         <Text style={styles.tabTitle}>{t(item.title)}</Text>
+  //         {item.isSelected && (
+  //           <View
+  //             style={[
+  //               styles.activeBorder,
+  //               {
+  //                 width: index == 0 ? w * 0.2 : w * 0.4,
+  //               },
+  //             ]}
+  //           />
+  //         )}
+  //       </TouchableOpacity>
+  //     </View>
+  //     // );
+  //   );
+  // };
   const followSuccessCallback = () => {
     getProfile();
   };
@@ -535,24 +536,24 @@ function Profile({ route }): React.JSX.Element {
       />
     );
   };
-  const TabView = () => {
-    return (
-      <FlatList
-        horizontal
-        data={tabItems}
-        showsHorizontalScrollIndicator={false}
-        renderItem={renderTabItems}
-        contentContainerStyle={{}}
-        style={[
-          styles.menuContainer,
-          {
-            marginTop:
-              profileInfo.user_id == iv_user_id ? pixelRatioLayoutSize(18) : 0,
-          },
-        ]}
-      />
-    );
-  };
+  // const TabView = () => {
+  //   return (
+  //     <FlatList
+  //       horizontal
+  //       data={tabItems}
+  //       showsHorizontalScrollIndicator={false}
+  //       renderItem={renderTabItems}
+  //       contentContainerStyle={{}}
+  //       style={[
+  //         styles.menuContainer,
+  //         {
+  //           marginTop:
+  //             profileInfo.user_id == iv_user_id ? pixelRatioLayoutSize(18) : 0,
+  //         },
+  //       ]}
+  //     />
+  //   );
+  // };
   const getListingHeader = () => {
     return (
       <View
@@ -565,6 +566,14 @@ function Profile({ route }): React.JSX.Element {
         ) : (
           <CelebrityProfileDetailsView />
         )}
+        {activeMainTab == 'posts' &&
+          <View style={[STYLES.flexRow, { marginHorizontal: 20, marginVertical: 16 }]}>
+            <Text style={styles.sortBy}>{t("sort_by")}                       </Text>
+            <BlogsSort
+              setTabSelected={setTabSelected}
+            />
+          </View>
+        }
         {/* {blogs?.length > 0 && <TabView />} */}
       </View>
     );

@@ -442,6 +442,7 @@ const Blog = ({
       style={[
         styles.container,
         containerStyle,
+        blogIndex == 0 && { borderTopWidth: 1 }
       ]}>
       <View
         style={[
@@ -556,7 +557,7 @@ const Blog = ({
                 }}
                 muted={unMutedIndex != blogIndex}
                 resizeMode="contain"
-                style={{ width: '100%', ...styles.imageStyle,}}
+                style={{ width: '100%', ...styles.imageStyle, }}
                 // controls={true}
                 onProgress={e => {
                   setProgress(Math.floor(e.currentTime));
