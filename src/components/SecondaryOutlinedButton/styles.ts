@@ -2,7 +2,7 @@ import {PixelRatio, StyleSheet} from 'react-native';
 import {COLORS, FONTS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 const styles = StyleSheet.create({
   button: {
-    // width: pixelRatioLayoutSize(82),
+    minWidth: pixelRatioLayoutSize(80),
     // height: pixelRatioLayoutSize(34),
     borderRadius: pixelRatioLayoutSize(4),
     backgroundColor: COLORS[25],

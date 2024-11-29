@@ -251,7 +251,7 @@ function AddPost({ route }): React.JSX.Element {
             )} ${t('minutes')}`,
           });
         }
-        postVideo();
+        else postVideo();
       } else if (isAudioAdded) {
         const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
         const fileSize = stats.size;
@@ -270,7 +270,7 @@ function AddPost({ route }): React.JSX.Element {
             )} ${t('minutes')}`,
           });
         }
-        postAudio();
+        else postAudio();
       }
     } else if (postMesage !== '') {
       postText();
@@ -279,7 +279,7 @@ function AddPost({ route }): React.JSX.Element {
   const postText = () => {
     setIsLoading(true);
     let data = {
-      msg_text: postMesage,
+      msg_text: postMesage.trim(),
       callback: getPostCallback,
       errorCallback: getPostErrorCallback,
     };
@@ -656,7 +656,9 @@ function AddPost({ route }): React.JSX.Element {
                 multiline
                 ref={inputRef}
                 textAlignVertical="top"
-                onChangeText={setPostMesage}
+                onChangeText={(value) => {
+                  setPostMesage(value)
+                }}
                 maxLength={
                   isAudioAdded || isVideoAdded || isImageAdded
                     ? textLength?.text_content_annotation
@@ -762,7 +764,7 @@ function AddPost({ route }): React.JSX.Element {
             <SecondaryFilledButton
               disabled={
                 isLoading ||
-                !(isImageAdded || isVideoAdded || isAudioAdded || !!postMesage)
+                !(isImageAdded || isVideoAdded || isAudioAdded || (!!postMesage && postMesage.trim()?.length != 0))
               }
               isLoading={isLoading}
               title={isLoading ? `${t('posting')}...` : t('post')}

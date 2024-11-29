@@ -389,7 +389,7 @@ function Profile({ route }): React.JSX.Element {
     //   isNoMoreRecord + ' ' +
     //   blogLoader + ' ' +
     //   (isNoMoreRecord))
-    activeMainTab == 'posts' && setPageNo(pageNo + 1);
+    // activeMainTab == 'posts' && setPageNo(pageNo + 1);
   };
   const EmptyView = () => {
     return (
