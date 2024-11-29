@@ -140,7 +140,7 @@ export const BlogProvider = ({ children }: any) => {
               console.log("FETCHHHHH", JSON.stringify(res))
               callback?.(
                 res.no_more_record,
-                res.before_blog_id,
+                res.before_blog_id ? res.before_blog_id : res.last_blog_id,
                 res.blog_msgs,
                 data.page,
               );

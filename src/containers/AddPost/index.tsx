@@ -640,8 +640,8 @@ function AddPost({ route }): React.JSX.Element {
 
         }}
       /> */}
-      <Text style={{ ...styles.title }}>
-        {t("new_post")}</Text>
+      {/* <Text style={{ ...styles.title }}>
+        {t("new_post")}</Text> */}
       {
         <KeyboardAvoidingView style={{ flex: 1 }}>
           <ScrollView

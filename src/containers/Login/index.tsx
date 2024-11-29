@@ -58,7 +58,7 @@ import {
 } from '../../components';
 import { Animation, AppName, ArrowBack, PNG } from '../../assets';
 import { phoneInputValidation, phoneValadation } from '../../../utils/validation';
-import { useNavigation } from '@react-navigation/native';
+import { CommonActions, useNavigation } from '@react-navigation/native';
 import { LoginContext } from '../../../contexts';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import OTPTextView from 'react-native-otp-textinput';
@@ -415,7 +415,12 @@ function Login(): React.JSX.Element {
       iv_user_id: successData?.iv_user_id,
       iv_user_device_id: successData?.iv_user_device_id,
     });
-    navigation.navigate('Main');
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 1,
+        routes: [{ name: 'Main' }],
+      }),
+    );
   };
 
   const requestUserPermissionForiOS = async () => {
