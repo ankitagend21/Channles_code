@@ -371,7 +371,7 @@ const Home = ({ route }) => {
             disabled={followLoader || item.follow_status == PENGING}
             title={
               !item.category_desc || item.category_desc == 'General'
-                ? t('following')
+                ? t('unfollow')
                 : item.follow_status == PENDING
                   ? t('pending')
                   : t('subscribed')

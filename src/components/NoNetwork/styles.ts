@@ -18,7 +18,7 @@ export default StyleSheet.create({
   },
   buttonText: {
     color: COLORS[25],
-    ...FONTS.Poppins_500_14,
+    ...FONTS.Roboto_500_14,
   },
   container: {
     flex: 1,
@@ -33,19 +33,18 @@ export default StyleSheet.create({
     height: pixelRatioLayoutSize(285),
     marginTop: SIZES.width * 0.3,
     width: SIZES.width * 0.8,
-    borderWidth: 2,
-  },
+   },
   placeholderText: {
     marginTop: pixelRatioLayoutSize(40),
     color: COLORS[900],
-    ...FONTS.Poppins_600_20,
+    ...FONTS.Roboto_600_20,
     textAlign: 'center',
   },
   placeholderDesc: {
     marginHorizontal: pixelRatioLayoutSize(27),
     marginTop: pixelRatioLayoutSize(17),
     color: COLORS[900],
-    ...FONTS.Poppins_400_14,
+    ...FONTS.Roboto_400_14,
     textAlign: 'center',
   },
 });

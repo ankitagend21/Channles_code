@@ -85,7 +85,7 @@ const Navigation = () => {
 
       <Stack.Screen
         name="Main"
-        component={TopTabs}
+        component={BottomTabs}
         options={{
           headerShown: false,
           presentation: 'modal', 

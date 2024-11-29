@@ -240,7 +240,7 @@ const Accounts = ({ route }) => {
                 item.follow_status == PENDING
                   ? t('pending')
                   : !item.category_desc || item.category_desc == 'General'
-                    ? t('following')
+                    ? t('unfollow')
                     : t('unsubscribe')
               }
             />
@@ -259,6 +259,8 @@ const Accounts = ({ route }) => {
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
+        leftButtonPress={()=>{      navigation.goBack();
+        }        }
       />
       <FlatList
         data={accounts}

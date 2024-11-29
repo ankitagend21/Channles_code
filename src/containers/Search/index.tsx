@@ -258,7 +258,7 @@ function SearchScreen(): React.JSX.Element {
   const toggleBlogger = (index: number) => {
     let list = [...moreCatList];
     list[index].follow_status =
-      list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
+    list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
     setMoreCatList(list);
   };
   const renderSearchFollowItems = ({
@@ -270,6 +270,7 @@ function SearchScreen(): React.JSX.Element {
   }) => {
     return (
       <TouchableOpacity
+      activeOpacity={1}
         onPress={() => {
           navigateToCelebProfile(item.blogger_id);
         }}
@@ -326,7 +327,7 @@ function SearchScreen(): React.JSX.Element {
               item.follow_status == PENDING
               ? t('pending')
               : !item.category_desc || item.category_desc == 'General'
-                ? t('following')
+                ? t('unfollow')
                 : t('unsubscribe')
 
             }
@@ -369,7 +370,7 @@ function SearchScreen(): React.JSX.Element {
   };
   const FollowList = () => {
     return (
-      <View style={{ ...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5) }}>
+      <View style={{ ...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5) ,paddingBottom:130}}>
         {/* {moreCatList?.length > 0 && (
           <Text style={styles.followLabel}>{t('subscribe')}</Text>
         )} */}

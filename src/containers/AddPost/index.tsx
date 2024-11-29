@@ -671,17 +671,19 @@ function AddPost({ route }): React.JSX.Element {
                 placeholderTextColor={COLORS[400]}
               />
             </View>
-            {(isAudioAdded || isImageAdded || isVideoAdded) &&
-              textLength?.text_content_annotation > 0 ? (
+            {(isAudioAdded || isImageAdded || isVideoAdded) 
+            // &&
+            //   textLength?.text_content_annotation > 0 
+              ? (
               <Text style={{ ...styles.charLengthStyle }}>
-                (
-                {`${postMesage?.length}/${textLength?.text_content_annotation}`}
-                )
+               {textLength?.text_content > 0 &&`(
+                ${`${postMesage?.length}/${textLength?.text_content_annotation}`}
+                )`}
               </Text>
             ) : (
-              textLength?.text_content > 0 && (
+               (
                 <Text style={{ ...styles.charLengthStyle }}>
-                  ({`${postMesage?.length}/${textLength?.text_content}`})
+                  {textLength?.text_content > 0 && `(${`${postMesage?.length}/${textLength?.text_content}`})`}
                 </Text>
               )
             )}

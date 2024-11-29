@@ -264,18 +264,18 @@ function Profile({ route }): React.JSX.Element {
       setBlogLoader(false);
       setFollowLoading(false)
       setIsNoMoreRecord(no_more_record);
-      // fetchFollowerList?.({
-      //   page: 1,
-      //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-      //   callback: fetchFollowersCallback,
-      //   errorCallback: fetchFollowersErrorCallback,
-      // })
-      // fetchFollowingList?.({
-      //   page: 1,
-      //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-      //   callback: fetchFollowingCallback,
-      //   errorCallback: fetchFollowingErrorCallback,
-      // });
+      fetchFollowerList?.({
+        page: 1,
+        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+        callback: fetchFollowersCallback,
+        errorCallback: fetchFollowersErrorCallback,
+      })
+      fetchFollowingList?.({
+        page: 1,
+        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+        callback: fetchFollowingCallback,
+        errorCallback: fetchFollowingErrorCallback,
+      });
     } catch (error) {
       setBlogLoader(false);
       console.log(JSON.stringify(error));
@@ -326,6 +326,7 @@ function Profile({ route }): React.JSX.Element {
     setIsNoMoreRecord(no_more_record);
 
     setAccountsListingLoader(false)
+    setFollowLoading(false)
 
     setFollowers(res);
   };
@@ -335,6 +336,7 @@ function Profile({ route }): React.JSX.Element {
   };
   const fetchFollowingCallback = (no_more_record: any, res: any) => {
     setIsNoMoreRecord(no_more_record);
+    setFollowLoading(false)
 
     setAccountsListingLoader(false)
     setFollowing(res);
@@ -502,6 +504,18 @@ function Profile({ route }): React.JSX.Element {
   // };
   const followSuccessCallback = () => {
     getProfile();
+     fetchFollowingList?.({
+      page: 1,
+      blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      callback: fetchFollowingCallback,
+      errorCallback: fetchFollowingErrorCallback,
+    });
+   fetchFollowerList?.({
+      page: 1,
+      blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      callback: fetchFollowersCallback,
+      errorCallback: fetchFollowersErrorCallback,
+    })
   };
   const followBlogger = () => {
     followOrUnFollowBlogger({
@@ -648,7 +662,7 @@ function Profile({ route }): React.JSX.Element {
 
           ListFooterComponent={!!accountsListingLoader ?
             <AppLoader />
-            : followers?.length != 0 && <TouchableOpacity
+            : followers?.length >0&&profileInfo?.follower_cnt>25 && <TouchableOpacity
               onPress={() => navigateToAccounts('Followers')}
 
               activeOpacity={1}
@@ -708,7 +722,7 @@ function Profile({ route }): React.JSX.Element {
                 followOrUnFollowBlogger({
                   type: FOLLOW,
                   blogger_id: item.blogger_id,
-                  callback: successCallback,
+                  callback: followSuccessCallback,
                   errorCallback: errorCallback,
                 });
               }}
@@ -729,7 +743,7 @@ function Profile({ route }): React.JSX.Element {
                 followOrUnFollowBlogger({
                   type: item.follow_status == PENDING ? PENDING : UNFOLLOW,
                   blogger_id: item.blogger_id,
-                  callback: successCallback,
+                  callback: followSuccessCallback,
                   errorCallback: errorCallback,
                 });
               }}
@@ -738,7 +752,7 @@ function Profile({ route }): React.JSX.Element {
                 item.follow_status == PENDING
                   ? t('pending')
                   : !item.category_desc || item.category_desc == 'General'
-                    ? t('following')
+                    ? t('unfollow')
                     : t('unsubscribe')
               }
             />
@@ -947,7 +961,7 @@ function Profile({ route }): React.JSX.Element {
           }}
           ListFooterComponent={!!accountsListingLoader ?
             <AppLoader />
-            : following?.length != 0 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
+            : following?.length != 0 &&profileInfo?.following_cnt>25 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
 
               activeOpacity={1}
               style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
@@ -1212,7 +1226,7 @@ function Profile({ route }): React.JSX.Element {
                     ? t('pending')
                     : !profileInfo.blog_category ||
                       profileInfo.blog_category == 'General'
-                      ? t('following')
+                      ? t('unfollow')
                       : t('subscribed')
                 }
                 onPress={() => {
@@ -1333,9 +1347,11 @@ function Profile({ route }): React.JSX.Element {
         PrimaryButtonIcon={Pencil}
         PrimaryProfileButtonIcon={PlusSquare}
         leftButtonPress={() => {
-          profileInfo?.user_id != iv_user_id
+           profileInfo?.user_id != iv_user_id
             ? goBack?.()
-            : toggleDrawer?.();
+            : isCelebrity?
+             goBack?.():
+            toggleDrawer?.();
         }}
         primaryButtonPress={goToEditProfile}
         profileprimaryButtonPress={goToAddNewPost}

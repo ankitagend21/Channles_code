@@ -285,7 +285,7 @@ const Blog = ({
     navigation.push('CelebProfile', {
       isCelebrity: true,
       blogItem,
-      blogger_id: blogItem.blogger_id ?? blogItem.from_blogger_id,
+      blogger_id: blogItem.is_shared?blogItem.by_blogger_id:blogItem.blogger_id ?? blogItem.from_blogger_id,
     });
   };
   const repostBlog = () => {
@@ -496,11 +496,11 @@ const Blog = ({
         </TouchableOpacity>
 
         {
-          blogItem?.from_blogger_id == iv_user_id &&
+          ((blogItem?.is_shared&&( blogItem.by_blogger_id==iv_user_id))||(blogItem?.from_blogger_id == iv_user_id)) &&
           (
             <Menu
               icons={
-                blogItem?.from_blogger_id == iv_user_id
+                (blogItem?.is_shared&&( blogItem.by_blogger_id==iv_user_id))||(blogItem?.from_blogger_id == iv_user_id)
                   ? ['delete']
                   : ['hide', 'report']
               }
@@ -713,7 +713,6 @@ const Blog = ({
               />
             )}
           </Animated.View>
-
           <Text style={[styles.likes]}>
             {reFormatNumberToShort(blogItem?.like_cnt)}
           </Text>
@@ -749,7 +748,6 @@ const Blog = ({
           style={{
             ...STYLES.flexRow,
             marginBottom: pixelRatioLayoutSize(12)
-
           }}>
           {blogItem?.recent_likers?.length > 0 && (
             <TouchableOpacity
@@ -926,11 +924,10 @@ const Blog = ({
                   {blogItem?.recent_comment}
                 </Text>
               ) : (
-                <View style={{}}>
-                  
+                <View style={{}}>                
                   <AudioPlayer
-                    duration={durationInMinutes}
-                    progress={progressInMinutes}
+                    durationInMinutes={durationInMinutes}
+                    progressInMinutes={progressInMinutes}
                     key={blogIndex}
                     item={{
                       id: blogItem?.recent_commenter_blogger_id,
