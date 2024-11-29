@@ -249,32 +249,32 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
           </TouchableOpacity>
         </View>
         <DrawerItems />
-        <TouchableOpacity style={{ zIndex: 1 ,borderTopWidth:1.2,borderColor:COLORS.WhiteSmoke3}} onPress={drawerItems[4]?.onPress}>
-                <View style={styles.itemContainer}>
-                  <Logout style={[styles.itemIconStyle, {
-                    marginStart:  pixelRatioLayoutSize(4),
-                    marginEnd:  pixelRatioLayoutSize(10),
+        <TouchableOpacity style={{ zIndex: 1, borderTopWidth: 1.2, borderColor: COLORS.WhiteSmoke3 }} onPress={drawerItems[4]?.onPress}>
+          <View style={styles.itemContainer}>
+            <Logout style={[styles.itemIconStyle, {
+              marginStart: pixelRatioLayoutSize(4),
+              marginEnd: pixelRatioLayoutSize(10),
 
-                  }]} height={ 19 } />
-                  <Text style={styles.itemNameStyle}>{drawerItems[4]?.name}</Text>
-                  {drawerItems[4]?.subItems?.length > 0 && (
-                    <View style={{ alignSelf: 'flex-end' }}>
-                      <ArrowDown
-                        height={pixelRatioLayoutSize(24)}
-                        width={pixelRatioLayoutSize(24)}
-                        color={COLORS[800]}
-                        style={{
-                          transform: [
-                            {
-                              rotate: drawerItems[4]?.isExpanded ? '180deg' : '0deg',
-                            },
-                          ],
-                        }}
-                      />
-                    </View>
-                  )}
-                </View>
-              </TouchableOpacity>
+            }]} height={19} />
+            <Text style={styles.itemNameStyle}>{drawerItems[4]?.name}</Text>
+            {drawerItems[4]?.subItems?.length > 0 && (
+              <View style={{ alignSelf: 'flex-end' }}>
+                <ArrowDown
+                  height={pixelRatioLayoutSize(24)}
+                  width={pixelRatioLayoutSize(24)}
+                  color={COLORS[800]}
+                  style={{
+                    transform: [
+                      {
+                        rotate: drawerItems[4]?.isExpanded ? '180deg' : '0deg',
+                      },
+                    ],
+                  }}
+                />
+              </View>
+            )}
+          </View>
+        </TouchableOpacity>
       </View>
     </Modal>
   );

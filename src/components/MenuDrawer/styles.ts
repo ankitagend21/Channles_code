@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: pixelRatioLayoutSize(27),
     paddingStart: pixelRatioLayoutSize(15),
-    paddingEnd: pixelRatioLayoutSize(25),
+    paddingEnd: pixelRatioLayoutSize(26),
     paddingTop: Platform.OS === 'ios' ? pixelRatioLayoutSize(35) : 0,
   },
   headerContainer1: {
@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
 
     paddingTop: pixelRatioLayoutSize(10),
-    paddingBottom: pixelRatioLayoutSize(20),
+    paddingBottom: Platform.OS === 'ios' ? pixelRatioLayoutSize(25) : pixelRatioLayoutSize(20),
     width:
       Platform.OS === 'ios'
         ? pixelRatioLayoutSize(282)
