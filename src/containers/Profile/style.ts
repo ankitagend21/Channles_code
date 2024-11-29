@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
     padding: pixelRatioLayoutSize(8),
   },
   emptyViewContainer: {
-    marginTop: pixelRatioLayoutSize(20),
+    marginTop: '50%',
     paddingHorizontal: 20,
     ...STYLES.alignCenterBoth,
   },
@@ -177,6 +177,7 @@ const styles = StyleSheet.create({
     ...FONTS.Roboto_500_12,
     color: COLORS.Black1,
     textAlign: 'center',
+    marginTop: 12,
   },
   emptyViewDesc: {
     ...FONTS.Roboto_500_12,

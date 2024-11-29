@@ -218,12 +218,14 @@ const Home = ({ route }) => {
   };
   const reloadBlogs = async (page = pageNo) => {
     setBlogLoader(true);
+
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
       category_id: !!activeCategoryId ? activeCategoryId : 0,
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
+      last_blog_id: activeCategoryId ? beforeBlogId ? beforeBlogId : undefined : undefined,
       errorCallback: blogFetchErrorCallback,
       callback: successCallback,
     });

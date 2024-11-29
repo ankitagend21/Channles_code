@@ -104,6 +104,7 @@ function Profile({ route }): React.JSX.Element {
   const [isMediaPickerVisible, setMediaPicker] = useState(false);
 
   const [followLoader, setFollowLoader] = useState(false);
+  const [accountsListingLoader, setAccountsListingLoader] = useState(false);
   const [activeMainTab, setActiveMainTab] = useState("");
   const [profileInfo, setProfileInfo] = useState('');
   const [followLoading, setFollowLoading] = useState(false);
@@ -263,18 +264,18 @@ function Profile({ route }): React.JSX.Element {
       setBlogLoader(false);
       setFollowLoading(false)
       setIsNoMoreRecord(no_more_record);
-      fetchFollowerList?.({
-        page: 1,
-        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-        callback: fetchFollowersCallback,
-        errorCallback: fetchFollowersErrorCallback,
-      })
-      fetchFollowingList?.({
-        page: 1,
-        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-        callback: fetchFollowingCallback,
-        errorCallback: fetchFollowingErrorCallback,
-      });
+      // fetchFollowerList?.({
+      //   page: 1,
+      //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      //   callback: fetchFollowersCallback,
+      //   errorCallback: fetchFollowersErrorCallback,
+      // })
+      // fetchFollowingList?.({
+      //   page: 1,
+      //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      //   callback: fetchFollowingCallback,
+      //   errorCallback: fetchFollowingErrorCallback,
+      // });
     } catch (error) {
       setBlogLoader(false);
       console.log(JSON.stringify(error));
@@ -324,20 +325,22 @@ function Profile({ route }): React.JSX.Element {
   const fetchFollowersCallback = (no_more_record: any, res: any) => {
     setIsNoMoreRecord(no_more_record);
 
-    setFollowingLoader(false);
+    setAccountsListingLoader(false)
+
     setFollowers(res);
   };
   const fetchFollowersErrorCallback = (res: any) => {
-    setFollowingLoader(false);
+    setAccountsListingLoader(false)
+
   };
   const fetchFollowingCallback = (no_more_record: any, res: any) => {
     setIsNoMoreRecord(no_more_record);
 
-    setFollowingLoader(false);
+    setAccountsListingLoader(false)
     setFollowing(res);
   };
   const fetchFollowingErrorCallback = (res: any) => {
-    setFollowingLoader(false);
+    setAccountsListingLoader(false)
   };
   const profileSuccessCallback = async res => {
     console.log('usesffect_profileData' + res.user_id, pageNo);
@@ -641,15 +644,17 @@ function Profile({ route }): React.JSX.Element {
 
           showsVerticalScrollIndicator={false}
           keyExtractor={keyExtractor}
-          ListEmptyComponent={() => !followLoader && followers?.length == 0 && AccountsEmptyView("followers")}
+          ListEmptyComponent={() => !accountsListingLoader && followers?.length == 0 && AccountsEmptyView("followers")}
 
-          ListFooterComponent={followers?.length != 0 && <TouchableOpacity
-            onPress={() => navigateToAccounts('Followers')}
+          ListFooterComponent={!!accountsListingLoader ?
+            <AppLoader />
+            : followers?.length != 0 && <TouchableOpacity
+              onPress={() => navigateToAccounts('Followers')}
 
-            activeOpacity={1}
-            style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
-            <Text style={styles.seeAll}>{t("see_all")}</Text>
-          </TouchableOpacity>}
+              activeOpacity={1}
+              style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
+              <Text style={styles.seeAll}>{t("see_all")}</Text>
+            </TouchableOpacity>}
           renderItem={renderAccountItem}
         />
       </>
@@ -935,16 +940,19 @@ function Profile({ route }): React.JSX.Element {
         <FlatList
           data={following}
           overScrollMode="never"
-
           showsVerticalScrollIndicator={false}
           keyExtractor={keyExtractor}
-          ListEmptyComponent={() => !followLoader && following?.length == 0 && AccountsEmptyView("following")}
-          ListFooterComponent={!followLoader && following?.length != 0 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
+          ListEmptyComponent={() => {
+            return (!accountsListingLoader && following?.length == 0 && AccountsEmptyView("following"))
+          }}
+          ListFooterComponent={!!accountsListingLoader ?
+            <AppLoader />
+            : following?.length != 0 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
 
-            activeOpacity={1}
-            style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
-            <Text style={styles.seeAll}>{t("see_all")}</Text>
-          </TouchableOpacity>}
+              activeOpacity={1}
+              style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
+              <Text style={styles.seeAll}>{t("see_all")}</Text>
+            </TouchableOpacity>}
           renderItem={renderAccountItem}
         />
       </>
@@ -1089,7 +1097,7 @@ function Profile({ route }): React.JSX.Element {
             onPress={() => {
               setActiveMainTab("following")
               if (following?.length == 0) {
-                setFollowLoader(true)
+                setAccountsListingLoader(true)
 
                 fetchFollowingList?.({
                   page: 1,
@@ -1117,7 +1125,7 @@ function Profile({ route }): React.JSX.Element {
             onPress={() => {
               setActiveMainTab("followers")
               if (followers?.length == 0) {
-                setFollowLoader(true)
+                setAccountsListingLoader(true)
                 fetchFollowerList?.({
                   page: 1,
                   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
