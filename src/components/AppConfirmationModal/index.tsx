@@ -1,8 +1,8 @@
-import {View, Text} from 'react-native';
+import { View, Text } from 'react-native';
 import React from 'react';
-import {styles} from './styles';
+import { styles } from './styles';
 import Modal from 'react-native-modal';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 type indexProps = {
   isModalVisible: boolean;
@@ -20,7 +20,7 @@ const index = ({
   onPressYes,
   onPressNo,
 }: indexProps) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <Modal
       animationIn="bounceIn"
@@ -32,15 +32,7 @@ const index = ({
         {/* <Text style={styles.titleStyle}>{title}</Text> */}
         <Text style={styles.messageStyle}>{message}</Text>
         <View style={[styles.buttonContainer]}>
-         
-          <Text
-            onPress={() => {
-              onPressYes?.();
-              dismissModal?.();
-            }}
-            style={[styles.buttonTitle]}>
-            {t('yes')}
-          </Text>
+
           <Text
             onPress={() => {
               onPressNo?.();
@@ -48,6 +40,14 @@ const index = ({
             }}
             style={[styles.buttonTitle, styles.noButtonStyle]}>
             {t('no')}
+          </Text>
+          <Text
+            onPress={() => {
+              onPressYes?.();
+              dismissModal?.();
+            }}
+            style={[styles.buttonTitle,]}>
+            {t('yes')}
           </Text>
         </View>
       </View>

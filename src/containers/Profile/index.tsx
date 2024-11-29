@@ -1105,8 +1105,11 @@ function Profile({ route }): React.JSX.Element {
                   callback: fetchFollowingCallback,
                   errorCallback: fetchFollowingErrorCallback,
                 });
+
               }
+
             }}
+
             activeOpacity={1}
             style={[styles.itemContainer, activeMainTab == 'following' && {
               borderBottomWidth: 3,
@@ -1118,7 +1121,6 @@ function Profile({ route }): React.JSX.Element {
                 : 0}
             </Text>
           </TouchableOpacity>
-
           <TouchableOpacity
             onPress={() => {
               setActiveMainTab("followers")
@@ -1133,6 +1135,7 @@ function Profile({ route }): React.JSX.Element {
               }
             }
             }
+
             activeOpacity={1}
             style={[styles.itemContainer, activeMainTab == 'followers' && {
               borderBottomWidth: 3,

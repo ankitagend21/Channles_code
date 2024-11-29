@@ -628,6 +628,8 @@ const Blog = ({
         ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
           <View style={styles.audioContainer}>
             <AudioPlayer
+              durationInMinutes={durationInMinutes}
+              progressInMinutes={progressInMinutes}
               onPositionChange={(position) => {
                 setProgressValue(position)
               }}
@@ -668,11 +670,10 @@ const Blog = ({
                         : COLORS[50],
                   },
                 ]}>
-                {`${(blogItem.msg_content_type == AUDIO_TYPE && activeTrack?.id == blogItem?.msg_id) ||
-                  (blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
-                  (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
-                  ? progressInMinutes + '/'
-                  : ''
+                {`${(blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
+                    (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
+                    ? progressInMinutes + '/'
+                    : ''
                   }${durationInMinutes} ${t('mins')}`}
               </Text>
             </ View>
@@ -926,6 +927,7 @@ const Blog = ({
                 </Text>
               ) : (
                 <View style={{}}>
+                  
                   <AudioPlayer
                     duration={durationInMinutes}
                     progress={progressInMinutes}

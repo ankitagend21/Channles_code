@@ -26,6 +26,8 @@ type AudioPlayerProps = {
   type: string;
   key?: any;
   fromCommentScreen?: boolean;
+  durationInMinutes?: any;
+  progressInMinutes?: any;
 
   onPositionChange?: Function
 };
@@ -33,7 +35,9 @@ const AudioPlayer = ({
   item,
 
   key,
+  durationInMinutes = "00",
   fromCommentScreen = false,
+  progressInMinutes = "00",
   onStartTrack,
   onPauseTrack,
   type,
@@ -133,13 +137,12 @@ const AudioPlayer = ({
         ) : (
           <Play />
         )}
-        {/* <Text
-                  style={[
-                    styles.duration,
-                    
-                  ]}>
-                    {duration}
-                  </Text> */}
+        <Text
+          style={[
+            styles.duration,
+          ]}>
+          {!!progressInMinutes && progressInMinutes != "00" ? progressInMinutes : durationInMinutes != "00" ? durationInMinutes : "k"}
+        </Text>
       </TouchableOpacity>
       <View style={styles.playbackContainer}>
         {/* <View style={styles.playbackBackground} /> */}
