@@ -155,7 +155,7 @@
   "search_country_code": "Rechercher l’indicatif du pays",
   "comments_placeholder_desc": "Soyez le premier à partager vos réflexions ou à entamer une conversation !",
   "view_all_comments": "Voir tous les commentaires",
-  "posts": "Messages",
+  "posts": "Publier",
   "empty_des": "Commencez par mettre à jour votre profil dès aujourd’hui ! Ajoutez une photo de profil et une biographie pour que cela vous appartienne.",
   "create_now": "Créer maintenant",
   "add_now": "Ajouter maintenant",
@@ -163,5 +163,7 @@
   "see_all": "Voir tout",
   "search_similar_words": "Essayez de rechercher avec des mots similaires et de choisir la bonne balise.",
   "welcome_to": "Bienvenue à",
-  "get_started": "Démarrer"
+  "get_started": "Démarrer",
+  "sort_by": "Trier par",
+  "home": "Domicile",
 }

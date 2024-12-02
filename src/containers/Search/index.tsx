@@ -76,8 +76,8 @@ function SearchScreen(): React.JSX.Element {
   });
   const [searchKey, setSearchKey] = useState('');
   const [pageNo, setPageNo] = useState(0);
-  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
-  const [activeCategoryId, setActiveCategoryId] = useState(1);
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(-1);
+  const [activeCategoryId, setActiveCategoryId] = useState("");
   const [searchResult, setSearchResult] = useState([]);
   const [moreCatList, setMoreCatList] = useState([]);
   const [filterModalVisible, setFilterModalVisible] = useState(false);
@@ -105,7 +105,9 @@ function SearchScreen(): React.JSX.Element {
     return () => backHandler.remove();
   }, []);
   const goToAddNewPost = () => {
-    navigation.navigate('AddPost', {});
+    navigation.navigate('AddPost', {
+      fromSearch: true,
+    });
   };
   const onGestureEvent = event => {
     if (
@@ -146,9 +148,10 @@ function SearchScreen(): React.JSX.Element {
      * Get more category blogs to follow
      */
     setIsLoading(true);
+
     searchKey?.length > 0
       ? searchBlogger({
-        category_id: activeCategoryId ? activeCategoryId : 0,
+        category_id: !!activeCategoryId ? activeCategoryId : undefined,
         searchKey,
         page_no: page,
         callback: fetchExploreListSuccess,
@@ -156,7 +159,7 @@ function SearchScreen(): React.JSX.Element {
       })
       : fetchExploreList({
         searchKey,
-        category_id: activeCategoryId ? activeCategoryId : 0,
+        category_id: !!activeCategoryId ? activeCategoryId : undefined,
         callback: fetchExploreListSuccess,
         errorCallback: fetchExploreListError,
       });
@@ -423,10 +426,10 @@ function SearchScreen(): React.JSX.Element {
   const onChangeCategory = (index, categoryId) => {
     setPageNo(0);
     setIsLoading(true);
-    setActiveCategoryId(categoryId);
-    setActiveCategoryIndex(index);
-    // setActiveCategoryId(index == activeCategoryIndex ? "" : categoryId);
-    // setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
+    // setActiveCategoryId(categoryId);
+    // setActiveCategoryIndex(index);
+    setActiveCategoryId(index == activeCategoryIndex ? "" : categoryId);
+    setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
     setTimeout(() => {
       setMoreCatList([]);
       setPageNo(1);
@@ -579,7 +582,7 @@ function SearchScreen(): React.JSX.Element {
         searchKey?.length == 0 && FollowList()
       )}
 
-      {/* {
+      {
         !isScrolling && (
           <TouchableOpacity
             onPress={goToAddNewPost}
@@ -616,7 +619,7 @@ function SearchScreen(): React.JSX.Element {
             />
           </TouchableOpacity>
         )
-      } */}
+      }
 
       {
         !!appModalData.isVisible && (

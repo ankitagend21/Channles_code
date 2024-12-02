@@ -89,6 +89,9 @@ const LanguageSettings = () => {
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
+        leftButtonPress={() => {
+          navigation.goBack()
+        }}
       />
       <View style={styles.langaugeMainContainer}>
         {languages.map((item, index) => {

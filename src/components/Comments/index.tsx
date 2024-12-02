@@ -45,13 +45,16 @@ type indexProps = {
   blogItem?: object;
 };
 
-const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
+const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) => {
   const audioRef = useRef<IWaveformRef>(null);
   const navigation = useNavigation();
+  const [progress, setProgress] = useState(0);
+
   const startTrack = async () => {
     setPlaying?.(index);
 
     await TrackPlayer.reset();
+
     try {
       let duraiton = await TrackPlayer.getDuration();
       let track = {
@@ -108,7 +111,23 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
     // }
     // return `${Math.round(secondsPast / 31536000)}y ago`;
   };
-  return (
+  const convertSecondsToMinutes = (seconds: number) => {
+    if (seconds < 0) {
+      console.log('Seconds cannot be negative');
+      return "00:00"
+    }
+    else if (seconds == 0) {
+      return `00:00`
+    }
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds
+      .toString()
+      .padStart(2, '0')}`;
+  };
+  let progressInMinutes = convertSecondsToMinutes(progress);
+  let durationInMinutes = convertSecondsToMinutes(comment?.comments_duration);
+   return (
     <View style={{ borderBottomWidth: 0.5, borderColor: COLORS.grey1, }}>
       <View
         style={[
@@ -201,6 +220,8 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index }) => {
       {
         comment.comments_type == AUDIO_TYPE && (
           <AudioPlayer
+            // durationInMinutes={durationInMinutes}
+            // progressInMinutes={progressInMinutes}
             type="comment"
             fromCommentScreen={true}
             key={comment?.blogger_activity_id}

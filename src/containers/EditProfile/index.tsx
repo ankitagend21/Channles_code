@@ -366,6 +366,9 @@ const EditProfile = ({ route }) => {
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
+        leftButtonPress={() => {
+          navigation.goBack()
+        }}
       />
       {!isLoading ? (
         <KeyboardAvoidingView style={{ flex: 1 }}>

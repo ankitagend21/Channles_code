@@ -358,11 +358,26 @@ function Profile({ route }): React.JSX.Element {
     });
   };
   const goToAddNewPost = () => {
-    navigation.navigate('AddPostScreen', {
+    navigation.navigate('AddPost', {
       fromProfile: true,
       handleRefresh: handleRefresh,
     });
   };
+  const refreshProfileAndAccounts = async () => {
+    getProfile();
+    fetchFollowingList?.({
+      page: 1,
+      blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      callback: fetchFollowingCallback,
+      errorCallback: fetchFollowingErrorCallback,
+    });
+    fetchFollowerList?.({
+      page: 1,
+      blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      callback: fetchFollowersCallback,
+      errorCallback: fetchFollowersErrorCallback,
+    })
+  }
   const handleRefresh = () => {
     setBlogs([]);
     setBlogLoader(true);
@@ -374,6 +389,7 @@ function Profile({ route }): React.JSX.Element {
       setPageNo(1);
       setRefreshing(false);
     }, 300);
+    refreshProfileAndAccounts()
   };
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
     if (viewableItems.length > 0) {
@@ -390,12 +406,8 @@ function Profile({ route }): React.JSX.Element {
   });
 
   const handleLoadMore = () => {
-    // alert("l" + blogs?.length + ' ' +
-    //   pageNo + ' ' +
-    //   isNoMoreRecord + ' ' +
-    //   blogLoader + ' ' +
-    //   (isNoMoreRecord))
-    activeMainTab == 'posts' && setPageNo(pageNo + 1);
+
+    setPageNo(pageNo + 1);
   };
   const EmptyView = () => {
     return (
@@ -504,13 +516,13 @@ function Profile({ route }): React.JSX.Element {
   // };
   const followSuccessCallback = () => {
     getProfile();
-     fetchFollowingList?.({
+    fetchFollowingList?.({
       page: 1,
       blogger_id: !!bloggerId ? bloggerId : iv_user_id,
       callback: fetchFollowingCallback,
       errorCallback: fetchFollowingErrorCallback,
     });
-   fetchFollowerList?.({
+    fetchFollowerList?.({
       page: 1,
       blogger_id: !!bloggerId ? bloggerId : iv_user_id,
       callback: fetchFollowersCallback,
@@ -585,7 +597,7 @@ function Profile({ route }): React.JSX.Element {
         )}
         {activeMainTab == 'posts' &&
           <View style={[STYLES.flexRow, { marginHorizontal: 20, marginVertical: 16 }]}>
-            <Text style={styles.sortBy}>{t("sort_by")}                       </Text>
+            <Text style={styles.sortBy}>{t("sort_by")}</Text>
             <BlogsSort
               setTabSelected={setTabSelected}
             />
@@ -619,22 +631,22 @@ function Profile({ route }): React.JSX.Element {
           viewabilityConfig={{
             itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
           }}
-          onEndReachedThreshold={0.5}
-          refreshing={refreshing}
-          onRefresh={handleRefresh}
-          onScroll={() => {
-            setScrolling(true);
-          }}
-          onMomentumScrollEnd={() => setScrolling(false)}
-          scrollEventThrottle={20}
-          overScrollMode="never"
-          onEndReached={
-            blogs?.length > 0 &&
-            pageNo > 0 &&
-            isNoMoreRecord != null &&
-            !blogLoader &&
-            (!isNoMoreRecord ? handleLoadMore : null)
-          }
+        // onEndReachedThreshold={0.5}
+        // // refreshing={refreshing}
+        // // onRefresh={handleRefresh}
+        // onScroll={() => {
+        //   setScrolling(true);
+        // }}
+        // onMomentumScrollEnd={() => setScrolling(false)}
+        // scrollEventThrottle={20}
+        // overScrollMode="never"
+        // onEndReached={
+        //   blogs?.length > 0 &&
+        //   pageNo > 0 &&
+        //   isNoMoreRecord != null &&
+        //   !blogLoader &&
+        //   (!isNoMoreRecord ? handleLoadMore : null)
+        // }
 
         />
       </>
@@ -662,7 +674,7 @@ function Profile({ route }): React.JSX.Element {
 
           ListFooterComponent={!!accountsListingLoader ?
             <AppLoader />
-            : followers?.length >0&&profileInfo?.follower_cnt>25 && <TouchableOpacity
+            : followers?.length > 0 && profileInfo?.follower_cnt > 25 && <TouchableOpacity
               onPress={() => navigateToAccounts('Followers')}
 
               activeOpacity={1}
@@ -961,7 +973,7 @@ function Profile({ route }): React.JSX.Element {
           }}
           ListFooterComponent={!!accountsListingLoader ?
             <AppLoader />
-            : following?.length != 0 &&profileInfo?.following_cnt>25 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
+            : following?.length != 0 && profileInfo?.following_cnt > 25 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
 
               activeOpacity={1}
               style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
@@ -1347,17 +1359,18 @@ function Profile({ route }): React.JSX.Element {
         PrimaryButtonIcon={Pencil}
         PrimaryProfileButtonIcon={PlusSquare}
         leftButtonPress={() => {
-           profileInfo?.user_id != iv_user_id
+          profileInfo?.user_id != iv_user_id
             ? goBack?.()
-            : isCelebrity?
-             goBack?.():
-            toggleDrawer?.();
+            : isCelebrity ?
+              goBack?.() :
+              toggleDrawer?.();
         }}
         primaryButtonPress={goToEditProfile}
         profileprimaryButtonPress={goToAddNewPost}
       />}
 
-      <ScrollView showsVerticalScrollIndicator={false}
+      {/* <ScrollView 
+      showsVerticalScrollIndicator={false}
         nestedScrollEnabled
 
       >
@@ -1377,8 +1390,50 @@ function Profile({ route }): React.JSX.Element {
             )}
           </>
         )}
-      </ScrollView>
+      </ScrollView> */}
 
+      {!profileInfo && !!profileLoader ? (
+        <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />
+      ) : (
+        <FlatList data={[1]}
+          refreshing={refreshing}
+          onRefresh={handleRefresh}
+          ListHeaderComponent={() => getListingHeader()}
+          renderItem={() => {
+            return <>
+              {activeMainTab == 'posts' && BlogListView()}
+              {(activeMainTab == 'followers') && (
+                FollowersList()
+              )}
+              {(activeMainTab == 'following') && (
+                FollowingList()
+              )}
+            </>
+          }}
+          onEndReachedThreshold={0.5}
+          // refreshing={refreshing}
+          // onRefresh={handleRefresh}
+          onScroll={() => {
+            setScrolling(true);
+          }}
+          onMomentumScrollEnd={() => setScrolling(false)}
+          scrollEventThrottle={20}
+          overScrollMode="never"
+          onEndReached={() => {
+
+            if (activeMainTab == 'posts' &&
+              blogs?.length > 0 &&
+              pageNo > 0 &&
+              isNoMoreRecord != null &&
+              !blogLoader) {
+              if (!isNoMoreRecord) {
+                handleLoadMore()
+              }
+            }
+          }
+          }
+        />
+      )}
 
       {
         !isCelebrity && isDrawerOpen && (
@@ -1405,6 +1460,44 @@ function Profile({ route }): React.JSX.Element {
         isVisible={isMediaPickerVisible}
         onCloseModal={onCloseModal}
       />
+      {
+        !isScrolling && (
+          <TouchableOpacity
+            onPress={goToAddNewPost}
+            style={[
+              styles.buttonContainer,
+              t('post')?.length > 4 && {
+                width: pixelRatioLayoutSize(60),
+                left: -14,
+              },
+            ]}>
+            <Text
+              allowFontScaling={false}
+              onPress={goToAddNewPost}
+              style={{
+                ...styles.addButtonText,
+              }}>
+              {t('post')}
+            </Text>
+            <Image
+              source={require('../../assets/img/add_bg.png')}
+              resizeMode="contain"
+              style={{
+                height:
+                  t('post')?.length > 4
+                    ? pixelRatioLayoutSize(300)
+                    : pixelRatioLayoutSize(200),
+                width:
+                  t('post')?.length > 4
+                    ? pixelRatioLayoutSize(135)
+                    : pixelRatioLayoutSize(120),
+                position: 'absolute',
+                opacity: 0.9,
+              }}
+            />
+          </TouchableOpacity>
+        )
+      }
     </SafeAreaView >
   );
 }

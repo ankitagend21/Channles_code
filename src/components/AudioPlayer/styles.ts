@@ -12,7 +12,12 @@ const styles = StyleSheet.create({
   },
   duration: {
     color: COLORS.KPrimary,
-    ...FONTS.Roboto_400_12,
+    ...FONTS.Roboto_500_10,
+    textAlign: 'center',
+    position: 'absolute',
+    top:21 ,
+    left: -10,
+    right: -10,
   },
   playbackContainer: {
     flex: 1,
@@ -72,8 +77,8 @@ const styles = StyleSheet.create({
   audioContainer2: {
     ...STYLES.flexRow,
     justifyContent: 'space-between',
-    alignSelf:'center',
-    marginHorizontal:pixelRatioLayoutSize(20),
+    alignSelf: 'center',
+    marginHorizontal: pixelRatioLayoutSize(20),
     height: pixelRatioLayoutSize(75),
     backgroundColor: COLORS.White,
     borderRadius: 18,

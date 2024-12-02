@@ -390,6 +390,9 @@ const Comments = ({ route }) => {
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
+        leftButtonPress={() => {
+          navigation.goBack()
+        }}
       />
       <FlatList
         showsVerticalScrollIndicator={false}

@@ -142,7 +142,7 @@ const Likes = ({ route }) => {
             backgroundColor: COLORS.White,
             ...STYLES.alignCenterBoth,
             borderWidth: 1.4,
-            borderColor: COLORS.KPrimary,    marginRight: pixelRatioLayoutSize(12),
+            borderColor: COLORS.KPrimary, marginRight: pixelRatioLayoutSize(12),
 
           }]}>
             <Image
@@ -163,7 +163,7 @@ const Likes = ({ route }) => {
                 backgroundColor: COLORS.White,
                 ...STYLES.alignCenterBoth,
                 borderWidth: 1.4,
-                borderColor: COLORS.KPrimary,    marginRight: pixelRatioLayoutSize(12),
+                borderColor: COLORS.KPrimary, marginRight: pixelRatioLayoutSize(12),
 
               }
             ]}>
@@ -234,6 +234,9 @@ const Likes = ({ route }) => {
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
+        leftButtonPress={() => {
+          navigation.goBack()
+        }}
       />
 
       <FlatList

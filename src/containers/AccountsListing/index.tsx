@@ -259,8 +259,9 @@ const Accounts = ({ route }) => {
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
-        leftButtonPress={()=>{      navigation.goBack();
-        }        }
+        leftButtonPress={() => {
+          navigation.goBack();
+        }}
       />
       <FlatList
         data={accounts}

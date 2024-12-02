@@ -5,6 +5,7 @@ import {
   Platform,
   PermissionsAndroid,
   Alert,
+  AppState,
 } from 'react-native';
 import React, {
   useCallback,
@@ -141,6 +142,15 @@ const Index = ({
         error,
       );
     }
+    const handleAppStateChange = async (nextAppState) => {
+      if (nextAppState === 'background') {
+        recording && onStopRecord()
+      }
+    };
+
+    const subscription = AppState.addEventListener('change', handleAppStateChange);
+
+    return () => subscription.remove();
   }, []);
 
   const getAudioDuration = async filePath => {

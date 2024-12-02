@@ -1,9 +1,9 @@
-import {useContext, useEffect, useState} from 'react';
-import {Alert, BackHandler, Keyboard, Platform, Text, View} from 'react-native';
-import {NavigationContainer, useNavigation} from '@react-navigation/native';
-import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
+import { useContext, useEffect, useState } from 'react';
+import { Alert, BackHandler, Keyboard, Platform, Text, View } from 'react-native';
+import { NavigationContainer, useNavigation } from '@react-navigation/native';
+import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import {
   LoginScreen,
   SplashScreen,
@@ -22,7 +22,7 @@ import {
   PushNotifications,
   LanguageSettings,
 } from '../src/containers';
-import {COLORS, FONTS, pixelRatioLayoutSize, STYLES} from '../utils/theme';
+import { COLORS, FONTS, pixelRatioLayoutSize, STYLES } from '../utils/theme';
 import {
   ProfileTabIcon,
   SearchTabIcon,
@@ -38,11 +38,12 @@ import {
   PostActive, PostInActive,
   ProfileActive, ProfileInActive,
 } from '../src/assets';
-import {styles} from './styles';
+import { styles } from './styles';
 import NetInfo from '@react-native-community/netinfo';
-import {NoNetwork} from '../src/components';
-import {NetworkContext, UserContext} from '../contexts';
+import { NoNetwork } from '../src/components';
+import { NetworkContext, UserContext } from '../contexts';
 import FastImage from "@d11/react-native-fast-image";
+import { useTranslation } from 'react-i18next';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -50,11 +51,11 @@ const TopTab = createMaterialTopTabNavigator();
 
 const Navigation = () => {
   const navigation = useNavigation();
-  const {isConnected} = useContext(NetworkContext);
+  const { isConnected } = useContext(NetworkContext);
 
   if (!isConnected) {
     return (
-      <View style={{flex: 1, backgroundColor: COLORS[25]}}>
+      <View style={{ flex: 1, backgroundColor: COLORS[25] }}>
         <NoNetwork />
       </View>
     );
@@ -68,83 +69,83 @@ const Navigation = () => {
       }}
       initialRouteName="Splash">
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Splash"
         component={SplashScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Intro"
         component={Intro}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Login"
         component={LoginScreen}
       />
 
       <Stack.Screen
         name="Main"
-        component={BottomTabs}
+        component={TopTabs}
         options={{
           headerShown: false,
-          presentation: 'modal', 
+          presentation: 'modal',
           ...TransitionPresets.DefaultTransition,
-          gestureEnabled: true, 
+          gestureEnabled: true,
         }}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Likes"
         component={LikesScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Comments"
         component={CommentsScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="AccountsListing"
         component={AccountsListing}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="CelebProfile"
         component={ProfileScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="InnerCelebProfile"
         component={ProfileScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="AddPostScreen"
         component={AddPostScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="EditProfile"
         component={EditProfileScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="AccountSettings"
         component={AccountSettings}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="SocialSharing"
         component={SocialSharing}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="PushNotifications"
         component={PushNotifications}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="LanguageSettings"
         component={LanguageSettings}
       />
@@ -152,8 +153,9 @@ const Navigation = () => {
   );
 };
 const BottomTabs = () => {
-  const {profileData} = useContext(UserContext);
+  const { profileData } = useContext(UserContext);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
+  const { t } = useTranslation();
   useEffect(() => {
     const keyboardDidShow = () => setKeyboardVisible(true);
     const keyboardDidHide = () => setKeyboardVisible(false);
@@ -178,7 +180,7 @@ const BottomTabs = () => {
       backHandler.remove();
     };
   }, []);
-  useEffect(() => {}, [profileData]);
+  useEffect(() => { }, [profileData]);
   return (
     <View
       style={{
@@ -206,20 +208,20 @@ const BottomTabs = () => {
           options={{
             headerShown: false,
             tabBarLabel: '',
-            tabBarIcon: ({color, focused}) =>
+            tabBarIcon: ({ color, focused }) =>
               focused ? (
-                <View style={{...STYLES.alignCenterBoth}}>
+                <View style={{ ...STYLES.alignCenterBoth }}>
                   <HomeActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Home</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("home")}</Text>
                   {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   /> */}
                 </View>
               ) : (
-                  <View style={{ ...STYLES.alignCenterBoth }}>
-                    <HomeInActive width={70} height={30} />
-                    <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Home</Text>
-                  </View>                
+                <View style={{ ...STYLES.alignCenterBoth }}>
+                  <HomeInActive width={70} height={30} />
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{t("home")}</Text>
+                </View>
               ),
           }}
         />
@@ -230,11 +232,11 @@ const BottomTabs = () => {
             headerShown: false,
             tabBarLabel: '',
             tabBarHideOnKeyboard: true,
-            tabBarIcon: ({color, focused}) =>
+            tabBarIcon: ({ color, focused }) =>
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <SearchActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Search</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("search")}</Text>
                   {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   /> */}
@@ -242,7 +244,7 @@ const BottomTabs = () => {
               ) : (
                 <View style={STYLES.alignCenterBoth}>
                   <SearchInActive width={70} height={30} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Search</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{t("search")}</Text>
                 </View>
               ),
           }}
@@ -254,16 +256,16 @@ const BottomTabs = () => {
             headerShown: false,
             tabBarLabel: '',
             tabBarHideOnKeyboard: true,
-            tabBarIcon: ({color, focused}) =>
+            tabBarIcon: ({ color, focused }) =>
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <PostActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Post</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("post")}</Text>
                 </View>
               ) : (
                 <View style={STYLES.alignCenterBoth}>
-                  <PostInActive width={70} height={30} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Post</Text>
+                  <PostInActive width={30} height={30} />
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{t("post")}</Text>
                 </View>
               ),
           }}
@@ -274,101 +276,103 @@ const BottomTabs = () => {
           options={{
             headerShown: false,
             tabBarLabel: '',
-            tabBarIcon: ({color, focused}) => {
-              const ProfileIcon = ({}) => (
-                <View style={{...STYLES.alignCenterBoth}}>
-                  <View style={{...styles.profileContainer,  
-                  height: pixelRatioLayoutSize(30),
-                  width: pixelRatioLayoutSize(30),
-                  borderRadius: 15,
-                  backgroundColor: COLORS.White,
-                  ...STYLES.alignCenterBoth,
-                  borderWidth: 1.2,
-                  borderColor: focused?COLORS.KPrimary:COLORS.White   }}>
-                  {profileData && profileData?.profile_pic_uri ? (
-                    <FastImage
-                      source={{uri: profileData?.profile_pic_uri}}
-                      style={styles.profilePicContainer}
-                      resizeMode="cover"
-                    />
-                  ) : focused ? (
-                    <ProfileDefaultActiveTabIcon
-                      height={28}
-                      width={28}
-                      color={COLORS.White}
-                    />
-                  ) : (
-                    <ProfileDefaultInactiveTabIcon
-                      height={28}
-                      width={28}
-                      color={COLORS.White}
-                    />
-                  )}
-                </View>
-                <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8}}>Profile</Text>
+            tabBarIcon: ({ color, focused }) => {
+              const ProfileIcon = ({ }) => (
+                <View style={{ ...STYLES.alignCenterBoth }}>
+                  <View style={{
+                    ...styles.profileContainer,
+                    height: pixelRatioLayoutSize(30),
+                    width: pixelRatioLayoutSize(30),
+                    borderRadius: 15,
+                    backgroundColor: COLORS.White,
+                    ...STYLES.alignCenterBoth,
+                    borderWidth: 1.2,
+                    borderColor: focused ? COLORS.KPrimary : COLORS.White
+                  }}>
+                    {profileData && profileData?.profile_pic_uri ? (
+                      <FastImage
+                        source={{ uri: profileData?.profile_pic_uri }}
+                        style={styles.profilePicContainer}
+                        resizeMode="cover"
+                      />
+                    ) : focused ? (
+                      <ProfileDefaultActiveTabIcon
+                        height={28}
+                        width={28}
+                        color={COLORS.White}
+                      />
+                    ) : (
+                      <ProfileDefaultInactiveTabIcon
+                        height={28}
+                        width={28}
+                        color={COLORS.White}
+                      />
+                    )}
+                  </View>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8 }}>{t("profile")}</Text>
                 </View>
               );
 
               const NewActiveIcon = ({ }) => (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <View style={{ backgroundColor: '#FACCD3', width: 65, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
-                  {profileData && profileData?.profile_pic_uri ? (
-                    <FastImage
-                      source={{uri: profileData?.profile_pic_uri}}
-                      style={{...styles.profilePicContainer, borderColor: '#f63955', borderWidth: 1}}
-                      resizeMode="cover"
-                    />
-                  ) : focused ? (
-                    <ProfileDefaultActiveTabIcon
-                      height={28}
-                      width={28}
-                      color={COLORS.White}
-                    />
-                  ) : (
-                    <ProfileDefaultInactiveTabIcon
-                      height={28}
-                      width={28}
-                      color={COLORS.White}
-                    />
-                  )}
+                    {profileData && profileData?.profile_pic_uri ? (
+                      <FastImage
+                        source={{ uri: profileData?.profile_pic_uri }}
+                        style={{ ...styles.profilePicContainer, borderColor: '#f63955', borderWidth: 1 }}
+                        resizeMode="cover"
+                      />
+                    ) : focused ? (
+                      <ProfileDefaultActiveTabIcon
+                        height={28}
+                        width={28}
+                        color={COLORS.White}
+                      />
+                    ) : (
+                      <ProfileDefaultInactiveTabIcon
+                        height={28}
+                        width={28}
+                        color={COLORS.White}
+                      />
+                    )}
                   </View>
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>Profile</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("profile")}</Text>
                 </View>
               );
 
               const NewInActiveIcon = ({ }) => (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <View style={{ width: 60, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
-                  {profileData && profileData?.profile_pic_uri ? (
-                    <FastImage
-                      source={{uri: profileData?.profile_pic_uri}}
-                      style={styles.profilePicContainer}
-                      resizeMode="cover"
-                    />
-                  ) : focused ? (
-                    <ProfileDefaultActiveTabIcon
-                      height={28}
-                      width={28}
-                      color={COLORS.White}
-                    />
-                  ) : (
-                    <ProfileDefaultInactiveTabIcon
-                      height={28}
-                      width={28}
-                      color={COLORS.White}
-                    />
-                  )}
+                    {profileData && profileData?.profile_pic_uri ? (
+                      <FastImage
+                        source={{ uri: profileData?.profile_pic_uri }}
+                        style={styles.profilePicContainer}
+                        resizeMode="cover"
+                      />
+                    ) : focused ? (
+                      <ProfileDefaultActiveTabIcon
+                        height={28}
+                        width={28}
+                        color={COLORS.White}
+                      />
+                    ) : (
+                      <ProfileDefaultInactiveTabIcon
+                        height={28}
+                        width={28}
+                        color={COLORS.White}
+                      />
+                    )}
                   </View>
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>Profile</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("profile")}</Text>
                 </View>
               );
-              return focused ? (      
-                <NewActiveIcon />          
-              //   <View style={STYLES.alignCenterBoth}>
-              //   <ProfileActive width={80} height={35} />
-              //   <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Profile</Text>
-              // </View>               
-               ) : (
+              return focused ? (
+                <NewActiveIcon />
+                //   <View style={STYLES.alignCenterBoth}>
+                //   <ProfileActive width={80} height={35} />
+                //   <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Profile</Text>
+                // </View>               
+              ) : (
                 <NewInActiveIcon />
                 // <View style={STYLES.alignCenterBoth}>
                 //   <ProfileInActive width={70} height={30} />
@@ -403,7 +407,7 @@ const TopTabs = props => {
   return (
     <TopTab.Navigator
       screenOptions={{
-        swipeEnabled: false,
+        swipeEnabled: true,
       }}
       initialRouteName="BottomTabs"
       tabBar={() => null}>

@@ -282,10 +282,10 @@ const Blog = ({
   const navigateToCelebProfile = async () => {
     setUnMutedIndex('');
     await updateBlog(blogItem);
-    navigation.push('CelebProfile', {
+    navigation.navigate('CelebProfile', {
       isCelebrity: true,
       blogItem,
-      blogger_id: blogItem.is_shared?blogItem.by_blogger_id:blogItem.blogger_id ?? blogItem.from_blogger_id,
+      blogger_id: blogItem.is_shared ? blogItem.by_blogger_id : blogItem.blogger_id ?? blogItem.from_blogger_id,
     });
   };
   const repostBlog = () => {
@@ -496,11 +496,11 @@ const Blog = ({
         </TouchableOpacity>
 
         {
-          ((blogItem?.is_shared&&( blogItem.by_blogger_id==iv_user_id))||(blogItem?.from_blogger_id == iv_user_id)) &&
+          ((blogItem?.is_shared && (blogItem.by_blogger_id == iv_user_id)) || (blogItem?.from_blogger_id == iv_user_id)) &&
           (
             <Menu
               icons={
-                (blogItem?.is_shared&&( blogItem.by_blogger_id==iv_user_id))||(blogItem?.from_blogger_id == iv_user_id)
+                (blogItem?.is_shared && (blogItem.by_blogger_id == iv_user_id)) || (blogItem?.from_blogger_id == iv_user_id)
                   ? ['delete']
                   : ['hide', 'report']
               }
@@ -671,9 +671,9 @@ const Blog = ({
                   },
                 ]}>
                 {`${(blogItem.msg_content_type == VIDEO_TYPE && playingIndex == blogIndex) &&
-                    (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
-                    ? progressInMinutes + '/'
-                    : ''
+                  (progress > 0 && (progress != durationInMinutes)) && progressInMinutes <= durationInMinutes
+                  ? progressInMinutes + '/'
+                  : ''
                   }${durationInMinutes} ${t('mins')}`}
               </Text>
             </ View>
@@ -741,7 +741,7 @@ const Blog = ({
             {reFormatNumberToShort(blogItem?.shares_cnt)}
           </Text>
         </TouchableOpacity>
-        <Text style={[styles.time]}>{timeSince(blogItem?.msg_dt)}</Text>
+        <Text style={[styles.time]}>{blogItem.is_shared ? timeSince(blogItem?.blog_shared_date_long) : timeSince(blogItem?.msg_dt)}</Text>
       </View>}
       <View style={styles.detailsContainer}>
         <View
@@ -924,7 +924,7 @@ const Blog = ({
                   {blogItem?.recent_comment}
                 </Text>
               ) : (
-                <View style={{}}>                
+                <View style={{}}>
                   <AudioPlayer
                     durationInMinutes={durationInMinutes}
                     progressInMinutes={progressInMinutes}
@@ -974,4 +974,4 @@ const Blog = ({
   );
 };
 
-export default Blog;
+export default memo(Blog);

@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   subContainer: {
     flex: 1,
     alignItems: 'center',
-    // justifyContent: 'center',
+    justifyContent: 'center',
   },
   container: {
     paddingHorizontal: pixelRatioLayoutSize(29),

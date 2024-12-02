@@ -258,6 +258,9 @@ const PushNotifications = ({ route }) => {
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
+        leftButtonPress={() => {
+          navigation.goBack()
+        }}
       />
 
       <View style={styles.subContainer}>

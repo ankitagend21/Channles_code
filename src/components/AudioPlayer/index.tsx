@@ -1,9 +1,9 @@
 import { View, Text, TouchableOpacity, Platform } from 'react-native';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { memo, useContext, useEffect, useState } from 'react';
 import { Pause, Play, PlayerPause, Wave } from '../../assets';
 import styles from './styles';
 import AudioRecorderPlayer from 'react-native-audio-recorder-player';
-import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
+import { COLORS, FONTS, pixelRatioLayoutSize } from '../../../utils/theme';
 import TrackPlayer, {
   State,
   Event,
@@ -34,9 +34,9 @@ type AudioPlayerProps = {
 const AudioPlayer = ({
   item,
   key,
-  durationInMinutes = "00",
+  durationInMinutes = "00:00",
   fromCommentScreen = false,
-  progressInMinutes = "00",
+  progressInMinutes = "00:00",
   onStartTrack,
   onPauseTrack,
   type,
@@ -96,6 +96,7 @@ const AudioPlayer = ({
   const toggleRate = async () => {
     const newRate = rate === 1 ? 1.5 : rate === 1.5 ? 2 : 1;
     setRate(newRate);
+
     await TrackPlayer.setRate(newRate);
   };
   useEffect(() => {
@@ -124,10 +125,15 @@ const AudioPlayer = ({
       <TouchableOpacity
         disabled={playbackState == State.Buffering}
         style={styles.playButtonStyle}
-        onPress={() => {
-          playbackState == State.Playing && isPlaying
-            ? onPauseTrack?.()
-            : onStartTrack?.();
+        onPress={async () => {
+          if (playbackState == State.Playing && isPlaying)
+            onPauseTrack?.()
+          else {
+            setRate(1)
+            await TrackPlayer.setRate(1)
+            onStartTrack?.();
+          }
+
         }}>
         {playbackState == State.Buffering && isPlaying ? (
           <ActivityIndicator />
@@ -136,13 +142,20 @@ const AudioPlayer = ({
         ) : (
           <Play />
         )}
-        {/* <Text
+        <Text
           style={[
             styles.duration,
-          ]}>
-          {  durationInMinutes 
+            type == 'comment' && {
+              ...FONTS.Roboto_500_8
             }
-        </Text> */}
+          ]}>
+          {
+            // playbackState == State.Buffering && isPlaying ? "" :
+            !!progressInMinutes && progressInMinutes != "00:00" ? progressInMinutes
+              : !!durationInMinutes && durationInMinutes != "00:00" ? durationInMinutes
+                : ""
+          }
+        </Text>
       </TouchableOpacity>
       <View style={styles.playbackContainer}>
         {/* <View style={styles.playbackBackground} /> */}
@@ -199,4 +212,4 @@ const AudioPlayer = ({
     </View>
   );
 };
-export default AudioPlayer;
+export default memo(AudioPlayer);

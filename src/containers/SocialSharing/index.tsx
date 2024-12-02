@@ -44,6 +44,9 @@ const SocialSharing = ({route}) => {
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
+        leftButtonPress={() => {
+          navigation.goBack()
+        }}
       />
       <KeyboardAvoidingView style={{flex: 1}}>
         <ScrollView

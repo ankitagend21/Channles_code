@@ -30,6 +30,7 @@ import {
   BackHandler,
   Alert,
   Linking,
+  Keyboard,
 } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -124,10 +125,8 @@ function AddPost({ route }): React.JSX.Element {
     useCallback(() => {
       const backAction = () => {
         resetState();
-        // route.fromProfile
-        //   ? navigation.navigate('Profile')
-        // : navigation.navigate('BottomTabs');
-        navigation.navigate('Home');
+        navigation.navigate('BottomTabs');
+
         return true;
       };
 
@@ -216,6 +215,7 @@ function AddPost({ route }): React.JSX.Element {
     return seconds / 60;
   };
   const onPost = async () => {
+    Keyboard.dismiss()
     if (isImageAdded || isVideoAdded || isAudioAdded) {
       if (postMesage?.length > textLength?.text_content_annotation) {
         setMessageData({
@@ -335,11 +335,14 @@ function AddPost({ route }): React.JSX.Element {
     setIsLoading(false);
     if (!!imgRes && imgRes !== undefined) {
       await route?.params?.handleRefresh?.();
-      if (route.fromProfile) navigation.goBack();
+      if (route?.params?.fromProfile) navigation.goBack();
       else {
         resetState();
         resetRefresh(true);
-        navigation.navigate('Home');
+        route?.params?.fromProfile
+          ? navigation.navigate('Profile')
+          : navigation.navigate('Home');
+        // navigation.navigate('Home');
       }
     }
   };
@@ -620,11 +623,10 @@ function AddPost({ route }): React.JSX.Element {
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
-  // console.log(JSON.stringify(postAudioData), isAudioAdded + ' ' + recordTime);
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      {/* <Header
+      {(!!route?.params?.fromHome || !!route?.params?.fromSearch || !!route?.params?.fromProfile) && <Header
         title={t('new_post')}
         isTitleCenterAligned={false}
         primaryButtonTitle={''}
@@ -634,12 +636,13 @@ function AddPost({ route }): React.JSX.Element {
         }}
         disablePrimaryButton={
           true}
-        isLeftIconEnabled={false}
+        isLeftIconEnabled={true}
         isRightIconEnabled={false}
         leftButtonPress={() => {
-
+          resetState();
+          navigation.navigate("BottomTabs");
         }}
-      /> */}
+      />}
       {/* <Text style={{ ...styles.title }}>
         {t("new_post")}</Text> */}
       {
@@ -653,6 +656,7 @@ function AddPost({ route }): React.JSX.Element {
             <View style={styles.mediaCaptionContainer}>
               <TextInput
                 value={postMesage}
+                editable={!isLoading}
                 multiline
                 ref={inputRef}
                 textAlignVertical="top"
@@ -671,26 +675,25 @@ function AddPost({ route }): React.JSX.Element {
                 placeholderTextColor={COLORS[400]}
               />
             </View>
-            {(isAudioAdded || isImageAdded || isVideoAdded) 
-            // &&
-            //   textLength?.text_content_annotation > 0 
+            {(isAudioAdded || isImageAdded || isVideoAdded)
+              // &&
+              //   textLength?.text_content_annotation > 0 
               ? (
-              <Text style={{ ...styles.charLengthStyle }}>
-               {textLength?.text_content > 0 &&`(
-                ${`${postMesage?.length}/${textLength?.text_content_annotation}`}
-                )`}
-              </Text>
-            ) : (
-               (
                 <Text style={{ ...styles.charLengthStyle }}>
-                  {textLength?.text_content > 0 && `(${`${postMesage?.length}/${textLength?.text_content}`})`}
+                  {textLength?.text_content > 0 && `(${`${postMesage?.length}/${textLength?.text_content_annotation}`})`}
                 </Text>
-              )
-            )}
+              ) : (
+                (
+                  <Text style={{ ...styles.charLengthStyle }}>
+                    {textLength?.text_content > 0 && `(${`${postMesage?.length}/${textLength?.text_content}`})`}
+                  </Text>
+                )
+              )}
             {((!isAudioAdded && !isImageAdded && !isVideoAdded) ||
               !!recordModalVisible) && (
                 <View style={styles.mediaPickerContainer}>
                   <TouchableOpacity
+                    disabled={isLoading}
                     onPress={() => {
                       checkCameraPermission('photo');
                     }}
@@ -698,6 +701,7 @@ function AddPost({ route }): React.JSX.Element {
                     <Camera1 />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    disabled={isLoading}
                     onPress={() => {
                       checkCameraPermission('video');
                     }}
@@ -705,11 +709,13 @@ function AddPost({ route }): React.JSX.Element {
                     <Video1 height={25} width={25} />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    disabled={isLoading}
                     onPress={checkGalleryPermission}
                     style={styles.buttonContainer}>
                     <Gallery1 />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    disabled={isLoading}
                     onPress={() => {
                       setRecordModalVisible(true);
                     }}

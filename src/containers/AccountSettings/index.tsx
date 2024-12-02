@@ -12,27 +12,27 @@ import {
   FlatList,
   BackHandler,
 } from 'react-native';
-import React, {useState, useContext, useEffect} from 'react';
-import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
+import React, { useState, useContext, useEffect } from 'react';
+import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
 import {
   AppErrorMessage,
   Blog,
   CommentsComponent,
   Header,
 } from '../../components';
-import {ArrowBack, Microphone, PNG, Send, Camera, Pencil} from '../../assets';
-import {useNavigation} from '@react-navigation/native';
-import {styles} from './styles';
-import {UserContext} from '../../../contexts';
-import {emailValadation} from '../../../utils/validation';
-import {useTranslation} from 'react-i18next';
+import { ArrowBack, Microphone, PNG, Send, Camera, Pencil } from '../../assets';
+import { useNavigation } from '@react-navigation/native';
+import { styles } from './styles';
+import { UserContext } from '../../../contexts';
+import { emailValadation } from '../../../utils/validation';
+import { useTranslation } from 'react-i18next';
 
-const AccountSettings = ({route}) => {
-  const {updateProfileInfo, getProfileInfo, profileData} =
+const AccountSettings = ({ route }) => {
+  const { updateProfileInfo, getProfileInfo, profileData } =
     useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   const [username, setUsername] = useState('');
   const [nickname, setNickname] = useState('');
@@ -107,7 +107,7 @@ const AccountSettings = ({route}) => {
   const errorCallback = (error: any) => {
     let message =
       error == 'Handle Already Exists' ? `${t('nich_name_taken')}.` : error;
-    setModalData({isVisible: true, message: message});
+    setModalData({ isVisible: true, message: message });
     setIsSaving(false);
   };
 
@@ -132,11 +132,11 @@ const AccountSettings = ({route}) => {
               ...styles.inputStyle,
               backgroundColor: enableEdit ? COLORS[100] : COLORS[25],
             }}
-            // value={username}
+          // value={username}
           />
 
           <Text
-            style={{...styles.titleText, marginTop: pixelRatioLayoutSize(26)}}>
+            style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(26) }}>
             {t('nick_name')}
           </Text>
           <TextInput
@@ -151,7 +151,7 @@ const AccountSettings = ({route}) => {
           />
 
           <Text
-            style={{...styles.titleText, marginTop: pixelRatioLayoutSize(26)}}>
+            style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(26) }}>
             {t('email')}
           </Text>
           <TextInput
@@ -191,10 +191,13 @@ const AccountSettings = ({route}) => {
           enableEdit ? (isSaving ? `${t('saving')}...` : t('save')) : ''
         }
         primaryButtonPress={enableEdit ? onSave : setEdit}
+        leftButtonPress={() => {
+          navigation.goBack()
+        }}
       />
-      <KeyboardAvoidingView style={{flex: 1}}>
+      <KeyboardAvoidingView style={{ flex: 1 }}>
         <ScrollView
-          style={{flex: 1}}
+          style={{ flex: 1 }}
           scrollEnabled
           overScrollMode="never"
           keyboardShouldPersistTaps="handled">

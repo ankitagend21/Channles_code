@@ -62,8 +62,8 @@ const Home = ({ route }) => {
   const { state } = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
-  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
-  const [activeCategoryId, setActiveCategoryId] = useState(1);
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(-1);
+  const [activeCategoryId, setActiveCategoryId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [nextBlogId, setNextBlogId] = useState('');
@@ -141,6 +141,9 @@ const Home = ({ route }) => {
       setPageNo(0);
       setTimeout(() => {
         setBlogLoader(true);
+        setActiveCategoryId("")
+        setActiveCategoryIndex(-1)
+        setBeforeBlogId("")
         setBlogs([]);
         setPageNo(1);
       }, 300);
@@ -200,6 +203,7 @@ const Home = ({ route }) => {
     setBlogs(updatedBlogs);
   };
   const successCallback = (no_more_record, before_blog_id, res) => {
+
     resetRefresh(false);
     setIsNoMoreRecord(no_more_record);
     setBeforeBlogId(before_blog_id);
@@ -218,11 +222,16 @@ const Home = ({ route }) => {
   };
   const reloadBlogs = async (page = pageNo) => {
     setBlogLoader(true);
-
+    // alert(JSON.stringify({
+    //   category_id: !!activeCategoryId ? activeCategoryId : 0,
+    //   before_blog_id:
+    //     page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
+    //   last_blog_id: activeCategoryId ? beforeBlogId ? beforeBlogId : undefined : undefined,
+    // }))
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
-      category_id: !!activeCategoryId ? activeCategoryId : 0,
+      category_id: !!activeCategoryId ? activeCategoryId : undefined,
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
       last_blog_id: activeCategoryId ? beforeBlogId ? beforeBlogId : undefined : undefined,
@@ -247,6 +256,7 @@ const Home = ({ route }) => {
 
   const goToAddNewPost = () => {
     navigation.navigate('AddPost', {
+      fromHome: true,
       handleRefresh: handleRefresh,
     });
   };
@@ -434,14 +444,13 @@ const Home = ({ route }) => {
     setPageNo(pageNo + 1);
   };
   const onChangeCategory = (index, categoryId) => {
-
-    setActiveCategoryId(categoryId);
-    // setActiveCategoryId(index == activeCategoryIndex ? "" : categoryId);
+    // setActiveCategoryId(categoryId);
+    setActiveCategoryId(index == activeCategoryIndex ? "" : categoryId);
     setPageNo(0);
     setBlogLoader(true);
     setBlogs([]);
-    setActiveCategoryIndex(index);
-    // setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
+    // setActiveCategoryIndex(index);
+    setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
     setTimeout(() => {
       setMoreCatList([]);
       setPageNo(1);
@@ -499,7 +508,7 @@ const Home = ({ route }) => {
         ListEmptyComponent={EmptyView()}
       />
 
-      {/* {!isScrolling && (
+      {!isScrolling && (
         <TouchableOpacity
           onPress={goToAddNewPost}
           style={[
@@ -534,7 +543,7 @@ const Home = ({ route }) => {
             }}
           />
         </TouchableOpacity>
-      )} */}
+      )}
       {!!appModalData.isVisible && (
         <AppMessageModal
           message={appModalData?.message}
