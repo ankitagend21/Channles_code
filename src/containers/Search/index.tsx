@@ -261,7 +261,7 @@ function SearchScreen(): React.JSX.Element {
   const toggleBlogger = (index: number) => {
     let list = [...moreCatList];
     list[index].follow_status =
-    list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
+      list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
     setMoreCatList(list);
   };
   const renderSearchFollowItems = ({
@@ -273,7 +273,7 @@ function SearchScreen(): React.JSX.Element {
   }) => {
     return (
       <TouchableOpacity
-      activeOpacity={1}
+        activeOpacity={1}
         onPress={() => {
           navigateToCelebProfile(item.blogger_id);
         }}
@@ -373,7 +373,7 @@ function SearchScreen(): React.JSX.Element {
   };
   const FollowList = () => {
     return (
-      <View style={{ ...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5) ,paddingBottom:130}}>
+      <View style={{ ...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5), paddingBottom: 130 }}>
         {/* {moreCatList?.length > 0 && (
           <Text style={styles.followLabel}>{t('subscribe')}</Text>
         )} */}
@@ -413,7 +413,7 @@ function SearchScreen(): React.JSX.Element {
                   {t('no_user_found')}
                 </Text>
                 <Text style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
-                  {t('Try searching with similar words and choosing the right tag.')}
+                  {t('search_similar_words')}
                 </Text>
               </View>
             )
