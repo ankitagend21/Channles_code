@@ -98,7 +98,7 @@ const index: React.FC<indexProps> = ({
           <View style={[styles.inputContainer1]}>
             <TextInput
               value={value}
-              maxLength={10}
+              maxLength={15}
               keyboardType="numeric"
               onChangeText={onChangeText}
               style={[
@@ -107,7 +107,6 @@ const index: React.FC<indexProps> = ({
                   ...FONTS.Roboto_500_12,
                   color: COLORS[900],
                 }
-
               ]}
               returnKeyType="go"
               placeholder={t('enter_mobile_number')}

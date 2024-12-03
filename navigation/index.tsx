@@ -40,7 +40,7 @@ import {
 } from '../src/assets';
 import { styles } from './styles';
 import NetInfo from '@react-native-community/netinfo';
-import { NoNetwork } from '../src/components';
+import { BlurImageLoader, NoNetwork } from '../src/components';
 import { NetworkContext, UserContext } from '../contexts';
 import FastImage from "@d11/react-native-fast-image";
 import { useTranslation } from 'react-i18next';
@@ -155,6 +155,7 @@ const Navigation = () => {
 const BottomTabs = () => {
   const { profileData } = useContext(UserContext);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
+  const [isImageLoading, setIsImageLoading] = useState(true);
   const { t } = useTranslation();
   useEffect(() => {
     const keyboardDidShow = () => setKeyboardVisible(true);
@@ -249,7 +250,7 @@ const BottomTabs = () => {
               ),
           }}
         />
-        <Tab.Screen
+        {/* <Tab.Screen
           name="Post"
           component={AddPostScreen}
           options={{
@@ -269,7 +270,7 @@ const BottomTabs = () => {
                 </View>
               ),
           }}
-        />
+        /> */}
         <Tab.Screen
           name="Profile"
           component={ProfileScreen}
@@ -277,51 +278,52 @@ const BottomTabs = () => {
             headerShown: false,
             tabBarLabel: '',
             tabBarIcon: ({ color, focused }) => {
-              const ProfileIcon = ({ }) => (
-                <View style={{ ...STYLES.alignCenterBoth }}>
-                  <View style={{
-                    ...styles.profileContainer,
-                    height: pixelRatioLayoutSize(30),
-                    width: pixelRatioLayoutSize(30),
-                    borderRadius: 15,
-                    backgroundColor: COLORS.White,
-                    ...STYLES.alignCenterBoth,
-                    borderWidth: 1.2,
-                    borderColor: focused ? COLORS.KPrimary : COLORS.White
-                  }}>
-                    {profileData && profileData?.profile_pic_uri ? (
-                      <FastImage
-                        source={{ uri: profileData?.profile_pic_uri }}
-                        style={styles.profilePicContainer}
-                        resizeMode="cover"
-                      />
-                    ) : focused ? (
-                      <ProfileDefaultActiveTabIcon
-                        height={28}
-                        width={28}
-                        color={COLORS.White}
-                      />
-                    ) : (
-                      <ProfileDefaultInactiveTabIcon
-                        height={28}
-                        width={28}
-                        color={COLORS.White}
-                      />
-                    )}
-                  </View>
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8 }}>{t("profile")}</Text>
-                </View>
-              );
+              // const ProfileIcon = ({ }) => (
+              //   <View style={{ ...STYLES.alignCenterBoth }}>
+              //     <View style={{
+              //       ...styles.profileContainer,
+              //       height: pixelRatioLayoutSize(30),
+              //       width: pixelRatioLayoutSize(30),
+              //       borderRadius: 15,
+              //       backgroundColor: COLORS.White,
+              //       ...STYLES.alignCenterBoth,
+              //       borderWidth: 1.2,
+              //       borderColor: focused ? COLORS.KPrimary : COLORS.White
+              //     }}>
+              //       {profileData && profileData?.profile_pic_uri ? (
+              //         <FastImage
+              //           source={{ uri: profileData?.profile_pic_uri }}
+              //           style={styles.profilePicContainer}
+              //           resizeMode="cover"
+              //         />
+              //       ) : focused ? (
+              //         <ProfileDefaultActiveTabIcon
+              //           height={28}
+              //           width={28}
+              //           color={COLORS.White}
+              //         />
+              //       ) : (
+              //         <ProfileDefaultInactiveTabIcon
+              //           height={28}
+              //           width={28}
+              //           color={COLORS.White}
+              //         />
+              //       )}
+              //     </View>
+              //     <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8 }}>{t("profile")}</Text>
+              //   </View>
+              // );
 
               const NewActiveIcon = ({ }) => (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <View style={{ backgroundColor: '#FACCD3', width: 65, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
                     {profileData && profileData?.profile_pic_uri ? (
-                      <FastImage
+                      <BlurImageLoader
                         source={{ uri: profileData?.profile_pic_uri }}
+                        defaultSource={{ uri: profileData?.profile_pic_uri }}
                         style={{ ...styles.profilePicContainer, borderColor: '#f63955', borderWidth: 1 }}
-                        resizeMode="cover"
                       />
+
                     ) : focused ? (
                       <ProfileDefaultActiveTabIcon
                         height={28}
@@ -344,9 +346,11 @@ const BottomTabs = () => {
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <View style={{ width: 60, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
                     {profileData && profileData?.profile_pic_uri ? (
-                      <FastImage
+                      <BlurImageLoader
+                        onLoadStart={() => setIsImageLoading(true)}
+                        onLoadEnd={() => setIsImageLoading(false)}
                         source={{ uri: profileData?.profile_pic_uri }}
-                        style={styles.profilePicContainer}
+                        style={{ ...styles.profilePicContainer, borderColor: '#f63955', borderWidth: 1 }}
                         resizeMode="cover"
                       />
                     ) : focused ? (
