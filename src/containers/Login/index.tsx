@@ -125,7 +125,6 @@ function Login(): React.JSX.Element {
         otpRef.current?.setValue(otp, true);
       }
     }
-    console.log(otp);
   }, [otp]);
 
   useEffect(() => {
@@ -286,7 +285,7 @@ function Login(): React.JSX.Element {
     if (Platform.OS == 'android') {
       getHash()
         .then(res => {
-          console.log(JSON.stringify(res));
+          console.log(res);
           setHashFromMethod(res);
         })
         .catch(console.log);

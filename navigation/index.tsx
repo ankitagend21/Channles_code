@@ -164,7 +164,6 @@ const BottomTabs = () => {
     Keyboard.addListener('keyboardDidShow', keyboardDidShow);
     Keyboard.addListener('keyboardDidHide', keyboardDidHide);
     const backAction = () => {
-      console.log('back pressed');
       BackHandler.exitApp();
       return true;
     };

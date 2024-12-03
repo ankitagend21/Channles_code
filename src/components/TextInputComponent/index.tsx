@@ -18,6 +18,8 @@ import {
 } from '../../../utils/theme';
 // import OTPTextInput from 'react-native-otp-textinput';
 import OTPTextInput from '../OTPInput';
+// import { OtpInput } from 'react-native-otp-entry';
+
 import {
   CountryButton,
   CountryPicker,
@@ -117,6 +119,34 @@ const index: React.FC<indexProps> = ({
           </View>
         ) : !!isValidationCode ? (
           <View style={{ marginTop: -40 }}>
+
+            {/* <OtpInput
+              ref={ref}
+              // editable={editable}
+              // defaultValue={value}
+              numberOfDigits={4}
+              focusColor={COLORS[300]}
+              focusStickBlinkingDuration={400}
+              // isOTPError={isOTPError}
+              // offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+              // tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+              theme={{
+                containerStyle: { ...styles.otpContainerStyle },
+                pinCodeTextStyle: { ...styles.otpTextStyle },
+                pinCodeContainerStyle: { ...styles.otpTextContainerStyle, borderColor: isOTPError ? COLORS.KPrimary : COLORS[300] }
+              }
+              }
+              onTextChange={onChangeText}
+              onSubmitEditing={(isValid, otp) => {
+                if (isValid) {
+                  onChangeText(otp)
+                } else {
+                  console.error('Invalid OTP');
+                }
+              }}
+              keyboardType="numeric"
+            // {...props}
+            /> */}
             <OTPTextInput
               ref={ref}
               editable={editable}
@@ -150,7 +180,7 @@ const index: React.FC<indexProps> = ({
             <Eye />
           </View>
         )}
-        
+
       <CountryPicker
         show={show}
         lang={'en'}
@@ -220,9 +250,11 @@ const index: React.FC<indexProps> = ({
           // Styles for list of countries [FlatList]
           itemsList: {},
           // Styles for input [TextInput]
-          textInput: { ...styles.input, 
-               marginHorizontal: 0,
-               paddingHorizontal:20,borderRadius:50,backgroundColor:COLORS.WhiteSmoke3 },
+          textInput: {
+            ...styles.input,
+            marginHorizontal: 0,
+            paddingHorizontal: 20, borderRadius: 50, backgroundColor: COLORS.WhiteSmoke3
+          },
           // Styles for country button [TouchableOpacity]
           countryButtonStyles: {
             height: pixelRatioFontSize(50),

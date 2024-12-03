@@ -101,7 +101,6 @@ class OTPTextView extends Component<IProps, IState> {
    * @param value A string containing the new OTP value.
    */
   setValue = (value: string) => {
-    alert("ll" + value)
 
     const { inputCount, inputCellLength, handleTextChange } = this.props;
     const otpChunks = this.getOTPChunks(inputCount, inputCellLength, value);
@@ -201,7 +200,7 @@ class OTPTextView extends Component<IProps, IState> {
               testID={`${testIDPrefix}${i}`}
               autoFocus={autoFocus && i === 0}
               onSubmitEditing={this.validateAndSubmit}
-              onPaste={() => this.handlePaste(i)}  
+              onPaste={() => this.handlePaste(i)}
             />
           ))}
       </View>
@@ -226,3 +225,4 @@ const styles = StyleSheet.create({
 });
 
 export default OTPTextView;
+

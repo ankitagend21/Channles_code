@@ -173,9 +173,8 @@ function Profile({ route }): React.JSX.Element {
     }
   }, [refreshBlogsInHome]);
   useEffect(() => {
-    if (categoriesList) {
+    if (categoriesList?.length > 0) {
       setCategories(categoriesList);
-      console.log(categories);
     }
   }, [categoriesList]);
   const fetchCategoriesCallback = res => { };
@@ -225,6 +224,20 @@ function Profile({ route }): React.JSX.Element {
     if (iv_user_id != profileInfo?.user_id && !!celebProfileData) {
       setProfileInfo(celebProfileData);
     }
+    if (profileData) {
+      fetchFollowerList?.({
+        page: 1,
+        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+        callback: fetchFollowersCallback,
+        errorCallback: fetchFollowersErrorCallback,
+      })
+      fetchFollowingList?.({
+        page: 1,
+        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+        callback: fetchFollowingCallback,
+        errorCallback: fetchFollowingErrorCallback,
+      });
+    }
     // alert(profileInfo?.blog_category)
   }, [profileData, celebProfileData]);
   const resetBlogArray = async (updatedBlog: any) => {
@@ -237,7 +250,6 @@ function Profile({ route }): React.JSX.Element {
   };
   const getProfile = async () => {
     setProfileLoader(true);
-    console.log('BHIVA');
     getProfileInfo?.({
       blogger_id: bloggerId,
       errorCallback: profileFetchErrorCallback,
@@ -1366,7 +1378,7 @@ function Profile({ route }): React.JSX.Element {
               toggleDrawer?.();
         }}
         primaryButtonPress={goToEditProfile}
-        profileprimaryButtonPress={goToAddNewPost}
+        profileprimaryButtonPress={()=>{}}
       />}
 
       {/* <ScrollView 
@@ -1461,7 +1473,7 @@ function Profile({ route }): React.JSX.Element {
         onCloseModal={onCloseModal}
       />
       {
-        !isScrolling && (
+        !isScrolling && iv_user_id == profileInfo?.user_id && (
           <TouchableOpacity
             onPress={goToAddNewPost}
             style={[
@@ -1473,8 +1485,7 @@ function Profile({ route }): React.JSX.Element {
             ]}>
             <Text
               allowFontScaling={false}
-              onPress={goToAddNewPost}
-              style={{
+               style={{
                 ...styles.addButtonText,
               }}>
               {t('post')}

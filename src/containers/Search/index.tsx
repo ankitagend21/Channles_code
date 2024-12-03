@@ -167,8 +167,8 @@ function SearchScreen(): React.JSX.Element {
   // useEffect(() => {
   //   if (selectedUser > -1) {
   //     let follows = [...moreCatList];
-  //     follows[selectedUser].follow_status =
-  //       follows[selectedUser].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
+  //     follows[selectedUser]?.follow_status =
+  //       follows[selectedUser]?.follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
   //     setMoreCatList(follows);
   //   }
   // }, [selectedUser]);
@@ -196,12 +196,13 @@ function SearchScreen(): React.JSX.Element {
       }
     }
   }, [searchKey]);
-  const fetchExploreListSuccess = (no_more_record, array) => {
+  const fetchExploreListSuccess = async (no_more_record, array) => {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsLoading(false);
     setIsNoMoreRecord(no_more_record);
 
   };
+
   const fetchExploreListError = res => { };
   const handleRefresh = () => {
     setPageNo(0);
@@ -242,7 +243,11 @@ function SearchScreen(): React.JSX.Element {
     getProfileInfo?.();
     toggleBlogger(index);
   };
-  const followErrorCallback = () => {
+  const removeItemById = (array, idToRemove) => {
+    return array.filter(item => item.blogger_id != idToRemove);
+  }
+
+  const followErrorCallback = (e) => {
     setFollowLoader(false)
     setAppModalData({
       isVisible: true,
@@ -258,11 +263,12 @@ function SearchScreen(): React.JSX.Element {
       errorCallback: followErrorCallback,
     });
   };
-  const toggleBlogger = (index: number) => {
-    let list = [...moreCatList];
-    list[index].follow_status =
-      list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
-    setMoreCatList(list);
+  const toggleBlogger = async (index: number) => {
+    // let list = [...moreCatList];
+    // list[index].follow_status =
+    //   list[index].follow_status == FOLLOW ? UNFOLLOW : FOLLOW;
+    let updated_array = await removeItemById(moreCatList, moreCatList[index].blogger_id)
+    setMoreCatList(updated_array);
   };
   const renderSearchFollowItems = ({
     item,
@@ -299,7 +305,7 @@ function SearchScreen(): React.JSX.Element {
           <Text style={[styles.name]}>{item?.display_name}</Text>
           <Text style={[styles.followersCount]}>{item?.followers_cnt ?? 0} Followers</Text>
         </View>
-        {item.follow_status == FOLLOW ? (
+        {item?.follow_status == FOLLOW ? (
           <SecondaryOutlinedButton
             isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
@@ -317,7 +323,7 @@ function SearchScreen(): React.JSX.Element {
           />
         ) : (
           <SecondaryOutlinedButton
-            disabled={item.follow_status == PENDING}
+            disabled={item?.follow_status == PENDING}
             isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
               setSelecteUSer(item.blogger_id);
@@ -326,8 +332,8 @@ function SearchScreen(): React.JSX.Element {
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
-            title={item.follow_status + ' ' +
-              item.follow_status == PENDING
+            title={item?.follow_status + ' ' +
+              item?.follow_status == PENDING
               ? t('pending')
               : !item.category_desc || item.category_desc == 'General'
                 ? t('unfollow')

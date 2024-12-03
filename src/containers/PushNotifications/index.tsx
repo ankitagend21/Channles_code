@@ -48,7 +48,9 @@ const PushNotifications = ({ route }) => {
   const [selectedUserIndex, setSelectedUserIndex] = useState(null);
 
   const toggleSwitch = async () => {
-    setFollowers([]);
+    let followersArray = [...followers];
+    followersArray.map((item) => { item.pn_post_enabled = false })
+    setFollowers(followersArray);
     setPageNo(0);
     setIsNoMoreRecord(null);
     setRefreshing(false);
@@ -215,7 +217,7 @@ const PushNotifications = ({ route }) => {
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={() => {
-          navigateToCelebProfile(item.blogger_id);
+          granted && navigateToCelebProfile(item.blogger_id);
         }}
         style={styles.profileDetailsContainer}>
         {item.profile_picture_thumbnail_URI ? (
@@ -245,6 +247,7 @@ const PushNotifications = ({ route }) => {
           onValueChange={() =>
             toggleSubscriptionSwitch(index, !item.pn_post_enabled)
           }
+          style={{ opacity: granted ? 1 : 0.5 }}
           value={item.pn_post_enabled}
         />
       </TouchableOpacity>
@@ -290,6 +293,7 @@ const PushNotifications = ({ route }) => {
           ListFooterComponent={
             !!accountsLoader && !loader && !subscribingLoader && <AppLoader />
           }
+          style={{ paddingBottom: 2, paddingTop: 20 }}
           renderItem={renderAccountItem}
         />
       </View>

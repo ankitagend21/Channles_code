@@ -246,7 +246,6 @@ const Accounts = ({ route }) => {
             />
           )
         }
-        {console.log(item.category_desc)}
       </TouchableOpacity >
     );
   };
