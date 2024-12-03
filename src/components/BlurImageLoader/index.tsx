@@ -25,7 +25,7 @@ const BlurImageLoader = ({ source, style, defaultSource }) => {
     // prefetchImages(imageUrls);
   }, [source]);
   return (
-    <View style={{}}>
+    <View style={{backgroundColor:'red'}}>
       {/* <Image
         source={{
           uri: source.uri,

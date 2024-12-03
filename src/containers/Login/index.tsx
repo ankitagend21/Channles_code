@@ -61,7 +61,8 @@ import { phoneInputValidation, phoneValadation } from '../../../utils/validation
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import { LoginContext } from '../../../contexts';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
-import OTPTextView from 'react-native-otp-textinput';
+import OTPTextView from '../../components/OTPInput';
+import { OtpInput } from 'react-native-otp-entry';
 import { useTranslation } from 'react-i18next';
 import SimCardsManager from 'react-native-sim-cards-manager';
 import LottieView from 'lottie-react-native';
@@ -72,7 +73,7 @@ function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const { t } = useTranslation();
   const navigation = useNavigation();
-  const otpRef = useRef<OTPTextView>();
+  const otpRef = useRef();
   const { HashKeyModule } = NativeModules;
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
@@ -231,6 +232,8 @@ function Login(): React.JSX.Element {
     });
   };
   const handleResendOTP = () => {
+    otpRef.current.clear()
+
     if (isResendEnabled) {
       setIsResentOTPSent(true);
       setCode("")
@@ -301,10 +304,7 @@ function Login(): React.JSX.Element {
 
     // BackHandler.addEventListener('hardwareBackPress', handleBackPress);
 
-    setTimeout(() => {
-      otpRef.current?.setValue("5567", true);
-
-    }, (3000));
+     
     return () => {
       setListening(false);
 
@@ -627,20 +627,76 @@ function Login(): React.JSX.Element {
             {!!isOTPSent ? (
               // !!isListening &&
               (
-                <TextInputComponent
-                  value={code}
-                  onChangeText={(value) => {
-                    if (phoneInputValidation(value))
-                      setCode(value)
-                  }}
-                  isValidationCode
-                  isOTPError={isOTPError}
-                  title=""
-                  ref={otpRef}
-                  phone={phone}
-                  editable={!isLoading}
-                  inputFieldContainerStyle={styles.validationContainer}
-                />
+                // <TextInputComponent
+                //   value={code}
+                //   onChangeText={(value) => {
+                //     if (phoneInputValidation(value))
+                //       setCode(value)
+                //   }}
+                //   isValidationCode
+                //   isOTPError={isOTPError}
+                //   title=""
+                //   ref={otpRef}
+                //   phone={phone}
+                //   editable={!isLoading}
+                //   inputFieldContainerStyle={styles.validationContainer}
+                // />
+                <View style={{  }}>
+
+                  {/* <OtpInput
+                    ref={otpRef}
+                    // editable={editable}
+                    // defaultValue={value}
+                    numberOfDigits={4}
+                    focusColor={COLORS[300]}
+                    focusStickBlinkingDuration={400}
+                    // isOTPError={isOTPError}
+                    // offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+                    // tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+                    theme={{
+                      containerStyle: { ...styles.otpContainerStyle },
+                      pinCodeTextStyle: { ...styles.otpTextStyle },
+                      pinCodeContainerStyle: { borderWidth: 1, borderColor: isOTPError ? COLORS.KPrimary : COLORS[300] }
+                    }
+                    }
+                    onTextChange={(value) => {
+                      if (phoneInputValidation(value))
+                        setCode(value)
+                    }}
+                    // onSubmitEditing={(isValid, otp) => {
+                    //   if (isValid) {
+                    //     onChangeText(otp)
+                    //   } else {
+                    //     console.error('Invalid OTP');
+                    //   }
+                    // }}
+                    keyboardType="numeric"
+                  /> */}
+                  <OTPTextView
+                    ref={otpRef}
+                    editable={!isLoading}
+                    defaultValue={code}
+                    inputCount={4}
+                    isOTPError={isOTPError}
+                    offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+                    tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+                    containerStyle={styles.otpContainerStyle}
+                    textInputStyle={styles.otpTextStyle}
+                    handleTextChange={(value) => {
+                      if (phoneInputValidation(value))
+                        setCode(value)
+                    }}
+                    onSubmitEditing={(isValid, otp) => {
+                      if (isValid) {
+                        if (phoneInputValidation(otp))
+                          setCode(otp)
+                      } else {
+                        console.error('Invalid OTP');
+                      }
+                    }}
+                    keyboardType="numeric"
+                  />
+                </View>
               )
             ) : (
               <View>

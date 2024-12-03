@@ -492,6 +492,8 @@ const Blog = ({
             {blogItem?.is_shared && (
               <Text style={styles.repostedLabel}>{t('reposted')}</Text>
             )}
+            {/* <Text style={styles.name}>{blogItem.msg_id}</Text> */}
+            
           </View>
         </TouchableOpacity>
 
@@ -555,6 +557,7 @@ const Blog = ({
                   // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
                   // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
                 }}
+                repeat={playingIndex == blogIndex}
                 muted={unMutedIndex != blogIndex}
                 resizeMode="contain"
                 style={{ width: '100%', ...styles.imageStyle, }}
@@ -576,7 +579,7 @@ const Blog = ({
                 onLoadStart={handleVideoLoadStart}
                 onLoad={handleVideoLoad}
               />
-              {isVideoLoading && (
+              {!isVideoLoading && (
                 <View
                   style={{
                     position: 'absolute',
@@ -598,7 +601,7 @@ const Blog = ({
                         }
                         : PNG.BlogPlaceHolder
                     }
-                    style={{ width: '100%', }}
+                    style={{  }}
                   />
                   {/* <ActivityIndicator
                 size={"large"}

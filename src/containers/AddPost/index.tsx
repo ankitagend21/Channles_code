@@ -118,7 +118,6 @@ function AddPost({ route }): React.JSX.Element {
     React.useCallback(() => {
       resetState?.();
       fetchMediaConfigs();
-
     }, []),
   );
   useFocusEffect(
@@ -147,18 +146,7 @@ function AddPost({ route }): React.JSX.Element {
       errorCallback: fetchMediaConfigInfoErrorCallback,
     });
   };
-  const loadPhotos = async () => {
-    CameraRoll.getPhotos({
-      first: 20,
-      assetType: 'Photos',
-    })
-      .then(r => {
-        alert(JSON.stringify(r));
-      })
-      .catch(err => {
-        alert(err);
-      });
-  };
+   
   const fetchMediaConfigInfoCallback = res => {
     setMediaDuration(res.duration);
     setMediaFormats(res.format);
@@ -335,15 +323,18 @@ function AddPost({ route }): React.JSX.Element {
     setIsLoading(false);
     if (!!imgRes && imgRes !== undefined) {
       await route?.params?.handleRefresh?.();
-      if (route?.params?.fromProfile) navigation.goBack();
-      else {
-        resetState();
-        resetRefresh(true);
-        route?.params?.fromProfile
-          ? navigation.navigate('Profile')
-          : navigation.navigate('Home');
-        // navigation.navigate('Home');
-      }
+      resetState();
+      resetRefresh(true);
+      navigation.navigate("BottomTabs")
+      // if (route?.params?.fromProfile) navigation.goBack();
+      // else {
+      //   resetState();
+      //   resetRefresh(true);
+      //   route?.params?.fromProfile
+      //     ? navigation.navigate('Profile')
+      //     : navigation.navigate('Home');
+      //   // navigation.navigate('Home');
+      // }
     }
   };
 
@@ -626,23 +617,25 @@ function AddPost({ route }): React.JSX.Element {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      {(!!route?.params?.fromHome || !!route?.params?.fromSearch || !!route?.params?.fromProfile) && <Header
-        title={t('new_post')}
-        isTitleCenterAligned={false}
-        primaryButtonTitle={''}
-        // primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
-        primaryButtonPress={() => {
-          // !isLoading ? onPost() : null;
-        }}
-        disablePrimaryButton={
-          true}
-        isLeftIconEnabled={true}
-        isRightIconEnabled={false}
-        leftButtonPress={() => {
-          resetState();
-          navigation.navigate("BottomTabs");
-        }}
-      />}
+      {
+        // (!!route?.params?.fromHome || !!route?.params?.fromSearch || !!route?.params?.fromProfile) &&
+        <Header
+          title={t('new_post')}
+          isTitleCenterAligned={false}
+          primaryButtonTitle={''}
+          // primaryButtonTitle={isLoading ? 'Posting...' : 'Post'}
+          primaryButtonPress={() => {
+            // !isLoading ? onPost() : null;
+          }}
+          disablePrimaryButton={
+            true}
+          isLeftIconEnabled={true}
+          isRightIconEnabled={false}
+          leftButtonPress={() => {
+            resetState();
+            navigation.navigate("BottomTabs");
+          }}
+        />}
       {/* <Text style={{ ...styles.title }}>
         {t("new_post")}</Text> */}
       {

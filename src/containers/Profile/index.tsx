@@ -241,6 +241,7 @@ function Profile({ route }): React.JSX.Element {
     // alert(profileInfo?.blog_category)
   }, [profileData, celebProfileData]);
   const resetBlogArray = async (updatedBlog: any) => {
+
     const updatedBlogs = await setUpdatedBlogItem(
       [...blogs],
       updatedBlog,
@@ -272,7 +273,7 @@ function Profile({ route }): React.JSX.Element {
   ) => {
     try {
       setBeforeBlogId(before_blog_id);
-      setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
+      setBlogs(pageNo == 1 ? res : [...blogs, ...res]);
       setBlogLoader(false);
       setFollowLoading(false)
       setIsNoMoreRecord(no_more_record);
@@ -297,6 +298,7 @@ function Profile({ route }): React.JSX.Element {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
 
     setBlogLoader(true);
+    
     fetchBlogs?.({
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
@@ -1378,7 +1380,7 @@ function Profile({ route }): React.JSX.Element {
               toggleDrawer?.();
         }}
         primaryButtonPress={goToEditProfile}
-        profileprimaryButtonPress={()=>{}}
+        profileprimaryButtonPress={() => { }}
       />}
 
       {/* <ScrollView 
@@ -1485,7 +1487,7 @@ function Profile({ route }): React.JSX.Element {
             ]}>
             <Text
               allowFontScaling={false}
-               style={{
+              style={{
                 ...styles.addButtonText,
               }}>
               {t('post')}

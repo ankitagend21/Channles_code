@@ -17,8 +17,8 @@ import {
   STYLES,
 } from '../../../utils/theme';
 // import OTPTextInput from 'react-native-otp-textinput';
-import OTPTextInput from '../OTPInput';
-// import { OtpInput } from 'react-native-otp-entry';
+// import OTPTextInput from '../OTPInput';
+import { OtpInput } from 'react-native-otp-entry';
 
 import {
   CountryButton,
@@ -120,7 +120,7 @@ const index: React.FC<indexProps> = ({
         ) : !!isValidationCode ? (
           <View style={{ marginTop: -40 }}>
 
-            {/* <OtpInput
+            <OtpInput
               ref={ref}
               // editable={editable}
               // defaultValue={value}
@@ -133,7 +133,7 @@ const index: React.FC<indexProps> = ({
               theme={{
                 containerStyle: { ...styles.otpContainerStyle },
                 pinCodeTextStyle: { ...styles.otpTextStyle },
-                pinCodeContainerStyle: { ...styles.otpTextContainerStyle, borderColor: isOTPError ? COLORS.KPrimary : COLORS[300] }
+                pinCodeContainerStyle: { borderWidth:1, borderColor: isOTPError ? COLORS.KPrimary : COLORS[300] }
               }
               }
               onTextChange={onChangeText}
@@ -146,8 +146,8 @@ const index: React.FC<indexProps> = ({
               }}
               keyboardType="numeric"
             // {...props}
-            /> */}
-            <OTPTextInput
+            />
+            {/* <OTPTextInput
               ref={ref}
               editable={editable}
               defaultValue={value}
@@ -167,7 +167,7 @@ const index: React.FC<indexProps> = ({
               }}
               keyboardType="numeric"
             // {...props}
-            />
+            /> */}
           </View>
         ) : (
           <View style={[styles.inputContainer, STYLES.flexRow]}>

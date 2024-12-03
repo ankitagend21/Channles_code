@@ -7,6 +7,7 @@ import {
   STYLES,
 } from '../../../utils/theme';
 const styles = StyleSheet.create({
+  
   container: {
     width: '100%',
     height: pixelRatioLayoutSize(50),
@@ -17,7 +18,7 @@ const styles = StyleSheet.create({
     marginTop: pixelRatioLayoutSize(29),
     // marginLeft: -4,
   },
-  otpTextContainerStyle: {
+  otpTextStyle: {
     borderWidth: 1.5,
     backgroundColor: COLORS.WhiteSmoke3,
     // borderBottomWidth: 1,
@@ -25,8 +26,6 @@ const styles = StyleSheet.create({
     height: SIZES.width * 0.21, //pixelRatioLayoutSize(50),
     width: SIZES.width * 0.21,
     // marginRight: pixelRatioLayoutSize(2.8),
-  },
-  otpTextStyle: {
     ...FONTS.Roboto_600_16,
     color: COLORS[900],
   },

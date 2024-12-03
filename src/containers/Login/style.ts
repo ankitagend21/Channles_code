@@ -3,6 +3,7 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 
@@ -10,6 +11,24 @@ const styles = StyleSheet.create({
   textButton: {
     marginHorizontal: 4,
   },
+
+  otpContainerStyle: {
+    width: '100%',
+    marginTop: pixelRatioLayoutSize(29),
+    // marginLeft: -4,
+  },
+  otpTextStyle: {
+    borderWidth: 1.5,
+    backgroundColor: COLORS.WhiteSmoke3,
+    // borderBottomWidth: 1,
+    borderRadius: 10,
+    height: SIZES.width * 0.21, //pixelRatioLayoutSize(50),
+    width: SIZES.width * 0.21,
+    // marginRight: pixelRatioLayoutSize(2.8),
+    ...FONTS.Roboto_600_16,
+    color: COLORS[900],
+  },
+
   verifyButton: {
     height: pixelRatioLayoutSize(42),
     position: undefined,

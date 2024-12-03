@@ -20,6 +20,7 @@ interface IProps {
   defaultValue: string;
   isOTPError: boolean;
   editable: boolean;
+  ref: any;
   inputCount: number;
   containerStyle: ViewStyle;
   textInputStyle: ViewStyle;
@@ -41,6 +42,7 @@ class OTPTextView extends Component<IProps, IState> {
     defaultValue: '',
     isOTPError: false,
     editable: true,
+    ref: "",
     inputCount: 4,
     containerStyle: {},
     textInputStyle: {},
@@ -70,12 +72,18 @@ class OTPTextView extends Component<IProps, IState> {
     };
   }
 
+  /**
+   * Breaks the OTP string into chunks for each input cell.
+   */
   getOTPChunks = (inputCount: number, inputCellLength: number, text: string) => {
     return text
       .match(new RegExp(`.{1,${inputCellLength}}`, 'g'))
       ?.slice(0, inputCount) || Array(inputCount).fill('');
   };
 
+  /**
+   * Handles text changes in individual input cells.
+   */
   onTextChange = (text: string, i: number) => {
     const { otpText } = this.state;
     const { inputCount, inputCellLength, handleTextChange, handleCellTextChange } = this.props;
@@ -98,14 +106,22 @@ class OTPTextView extends Component<IProps, IState> {
 
   /**
    * Sets the OTP value programmatically.
-   * @param value A string containing the new OTP value.
    */
   setValue = (value: string) => {
-
     const { inputCount, inputCellLength, handleTextChange } = this.props;
     const otpChunks = this.getOTPChunks(inputCount, inputCellLength, value);
     this.setState({ otpText: otpChunks });
     handleTextChange(otpChunks.join(''));
+  };
+
+  /**
+   * Clears the OTP value programmatically.
+   */
+  clear = () => {
+    const { inputCount, handleTextChange } = this.props;
+    const clearedOtp = Array(inputCount).fill('');
+    this.setState({ otpText: clearedOtp });
+    handleTextChange('');
   };
 
   onKeyPress = (e: NativeSyntheticEvent<TextInputKeyPressEventData>, i: number) => {
@@ -121,7 +137,7 @@ class OTPTextView extends Component<IProps, IState> {
         updatedText[i] = '';
       }
 
-      this.setState({ otpText: updatedText }, () => { });
+      this.setState({ otpText: updatedText });
     }
   };
 
@@ -147,7 +163,7 @@ class OTPTextView extends Component<IProps, IState> {
     const { otpText } = this.state;
     const { inputCount, inputCellLength } = this.props;
 
-    const newOtpText = clipboardContent.split('').slice(0, inputCount); // take only required characters
+    const newOtpText = clipboardContent.split('').slice(0, inputCount);
     const updatedOtpText = [...otpText];
 
     for (let j = 0; j < newOtpText.length; j++) {
@@ -170,7 +186,7 @@ class OTPTextView extends Component<IProps, IState> {
       tintColor,
       borderWidth = 0,
       offTintColor,
-      isOTPError
+      isOTPError,
     } = this.props;
 
     return (
@@ -180,19 +196,32 @@ class OTPTextView extends Component<IProps, IState> {
           .map((_, i) => (
             <TextInput
               key={i}
-              ref={(ref) => (this.inputs[i] = ref!)}
-              style={[{ textAlign: 'center' }, textInputStyle, {
-                borderWidth: isOTPError ? 1.5 : borderWidth,
-                borderColor: focusedInput === i
-                  ? (Array.isArray(tintColor) ? tintColor[i] : tintColor)
-                  : (Array.isArray(offTintColor) ? offTintColor[i] : offTintColor),
-              }]}
+              ref={(ref) => {
+                return (this.inputs[i] = ref!)
+              }}
+              style={[
+                { textAlign: 'center' },
+                textInputStyle,
+                {
+                  borderWidth:
+                    //  isOTPError ?
+                    1
+                  //  : borderWidth
+                  ,
+                  borderColor:
+                    focusedInput === i
+                      ? (Array.isArray(tintColor) ? tintColor[i] : tintColor)
+                      : (Array.isArray(offTintColor) ? offTintColor[i] : offTintColor),
+                },
+              ]}
               keyboardType={keyboardType}
               maxLength={this.props.inputCellLength}
               editable={this.props.editable}
               value={otpText[i]}
               onChangeText={(text) => {
-                if (phoneInputValidation(text)) { this.onTextChange(text, i) }
+                if (phoneInputValidation(text)) {
+                  this.onTextChange(text, i);
+                }
               }}
               onKeyPress={(e) => this.onKeyPress(e, i)}
               onFocus={() => this.onInputFocus(i)}
@@ -225,4 +254,3 @@ const styles = StyleSheet.create({
 });
 
 export default OTPTextView;
-
