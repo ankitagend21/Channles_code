@@ -151,15 +151,17 @@ function SearchScreen(): React.JSX.Element {
 
     searchKey?.length > 0
       ? searchBlogger({
-        category_id: !!activeCategoryId ? activeCategoryId : undefined,
+        category_id: !!activeCategoryId ? activeCategoryId : -1,
         searchKey,
         page_no: page,
         callback: fetchExploreListSuccess,
         errorCallback: fetchExploreListError,
       })
       : fetchExploreList({
+        page_no: page,
         searchKey,
-        category_id: !!activeCategoryId ? activeCategoryId : undefined,
+        category_profile_cnt: page == 1 ? 0 : ((page - 1) * 25) + 1,
+        category_id: !!activeCategoryId ? activeCategoryId : -1,
         callback: fetchExploreListSuccess,
         errorCallback: fetchExploreListError,
       });
@@ -233,7 +235,7 @@ function SearchScreen(): React.JSX.Element {
   // }, [bloggerSearchResult]);
 
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.push('CelebProfile', {
+    navigation.navigate('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });
@@ -284,23 +286,27 @@ function SearchScreen(): React.JSX.Element {
           navigateToCelebProfile(item.blogger_id);
         }}
         style={styles.profileDetailsContainer}>
-        {item?.profile_picture_thumbnail_URI ? (
-          <FastImage
-            source={{ uri: item?.profile_picture_thumbnail_URI }}
-            resizeMode="cover"
-            defaultSource={PNG.ProfilePlaceholder}
-            // fadeDuration={300}
-            style={styles.ProfileImageStyle}
-          />
-        ) : (
-          <View
-            style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
-            <ProfilePlaceholder
-              height={pixelRatioLayoutSize(39)}
-              width={pixelRatioLayoutSize(39)}
+        <View style={{
+          borderWidth: 1.4, borderColor: COLORS.KPrimary, borderRadius: 50, padding: 0.1, marginRight: pixelRatioLayoutSize(13),
+        }}>
+          {item?.profile_picture_thumbnail_URI ? (
+            <FastImage
+              source={{ uri: item?.profile_picture_thumbnail_URI }}
+              resizeMode="cover"
+              defaultSource={PNG.ProfilePlaceholder}
+              // fadeDuration={300}
+              style={styles.ProfileImageStyle}
             />
-          </View>
-        )}
+          ) : (
+            <View
+              style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
+              <ProfilePlaceholder
+                height={pixelRatioLayoutSize(39)}
+                width={pixelRatioLayoutSize(39)}
+              />
+            </View>
+          )}
+        </View>
         <View style={{ flex: 1 }}>
           <Text style={[styles.name]}>{item?.display_name}</Text>
           <Text style={[styles.followersCount]}>{item?.followers_cnt ?? 0} Followers</Text>
@@ -362,17 +368,21 @@ function SearchScreen(): React.JSX.Element {
           marginBottom: moreCatList?.length > 10 && index == moreCatList?.length - 1 ? pixelRatioLayoutSize(41) : pixelRatioLayoutSize(20),
 
         }]}>
-        <Image
-          source={
-            item.profile_picture_thumbnail_URI
-              ? { uri: item.profile_picture_thumbnail_URI }
-              : PNG.BlogPlaceHolder
-          }
-          defaultSource={PNG.ProfilePlaceholder}
-          fadeDuration={300}
-          resizeMode="cover"
-          style={styles.profileImageStyle}
-        />
+        <View style={{
+          borderWidth: 1.4, borderColor: COLORS.KPrimary, borderRadius: 50, padding: 0.1, marginRight: pixelRatioLayoutSize(13),
+        }}>
+          <Image
+            source={
+              item.profile_picture_thumbnail_URI
+                ? { uri: item.profile_picture_thumbnail_URI }
+                : PNG.BlogPlaceHolder
+            }
+            defaultSource={PNG.ProfilePlaceholder}
+            fadeDuration={300}
+            resizeMode="cover"
+            style={styles.profileImageStyle}
+          />
+        </View>
         <Text style={[styles.name]}>{item.display_name}</Text>
       </TouchableOpacity>
     );

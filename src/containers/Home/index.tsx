@@ -216,6 +216,9 @@ const Home = ({ route }) => {
   };
 
   const blogFetchErrorCallback = () => {
+    if (pageNo == 1 && blogs?.length == 0) {
+      fetchMoreCat(1);
+    }
     setBlogLoader(false);
     setRefreshing(false);
     setIsNoMoreRecord(true);
@@ -228,6 +231,7 @@ const Home = ({ route }) => {
     //     page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
     //   last_blog_id: activeCategoryId ? beforeBlogId ? beforeBlogId : undefined : undefined,
     // }))
+
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
@@ -301,7 +305,9 @@ const Home = ({ route }) => {
     setIsLoading(true);
 
     fetchExploreList({
-      category_id: !!activeCategoryId ? activeCategoryId : 1,
+      category_id: !!activeCategoryId ? activeCategoryId : -1,
+      category_profile_cnt: page == 1 ? 0 : ((page - 1) * 25) + 1,
+      page_no: page,
       callback: fetchExploreListSuccess,
       errorCallback: fetchExploreListError,
     });
@@ -334,23 +340,27 @@ const Home = ({ route }) => {
           navigateToCelebProfile(item.blogger_id);
         }}
         style={styles.profileDetailsContainer}>
-        {item?.profile_picture_thumbnail_URI ? (
-          <Image
-            source={{ uri: item?.profile_picture_thumbnail_URI }}
-            resizeMode="cover"
-            defaultSource={PNG.ProfilePlaceholder}
-            fadeDuration={300}
-            style={styles.ProfileImageStyle}
-          />
-        ) : (
-          <View
-            style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
-            <ProfilePlaceholder
-              height={pixelRatioLayoutSize(39)}
-              width={pixelRatioLayoutSize(39)}
+        <View style={{
+          borderWidth: 1.4, borderColor: COLORS.KPrimary, borderRadius: 50, padding: 0.1, marginRight: pixelRatioLayoutSize(13),
+        }}>
+          {item?.profile_picture_thumbnail_URI ? (
+            <Image
+              source={{ uri: item?.profile_picture_thumbnail_URI }}
+              resizeMode="cover"
+              defaultSource={PNG.ProfilePlaceholder}
+              fadeDuration={300}
+              style={styles.ProfileImageStyle}
             />
-          </View>
-        )}
+          ) : (
+            <View
+              style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
+              <ProfilePlaceholder
+                height={pixelRatioLayoutSize(39)}
+                width={pixelRatioLayoutSize(39)}
+              />
+            </View>
+          )}
+        </View>
         <Text style={[styles.name]}>{item?.display_name}</Text>
         {item.follow_status == FOLLOW ? (
           <SecondaryOutlinedButton
@@ -394,7 +404,7 @@ const Home = ({ route }) => {
   const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
-        <Text style={styles.followLabel}>{t('subscribe')}</Text>
+        {moreCatList?.length > 0 && <Text style={styles.followLabel}>{t('subscribe')}</Text>}
         <FlatList
           onScroll={() => {
             setScrolling(true);
@@ -425,6 +435,21 @@ const Home = ({ route }) => {
       </View>
     );
   };
+  const handleRefreshCat = () => {
+    setPageNo(0);
+    setMoreCatList([]);
+    setRefreshing(true);
+    setTimeout(() => {
+      setPageNo(1);
+      setRefreshing(false);
+    }, 800);
+  }
+  const handleLoadMoreCat = () => {
+    moreCatList?.length > 0 && setPageNo(pageNo + 1);
+    // searchKey?.length == 0
+    //   ? fetchMoreCat(pageNo + 1)
+    //   : filterPeople(pageNo + 1);
+  };
   const handleRefresh = () => {
     setPageNo(0);
     setBlogs([]);
@@ -445,6 +470,7 @@ const Home = ({ route }) => {
   };
   const onChangeCategory = (index, categoryId) => {
     // setActiveCategoryId(categoryId);
+    setBeforeBlogId("")
     setActiveCategoryId(index == activeCategoryIndex ? "" : categoryId);
     setPageNo(0);
     setBlogLoader(true);

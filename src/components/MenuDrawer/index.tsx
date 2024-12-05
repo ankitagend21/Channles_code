@@ -23,7 +23,7 @@ import {
   PNG,
   Privacy,
   Share,
-   Terms,
+  Terms,
 } from '../../assets';
 import Modal from 'react-native-modal';
 import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
@@ -87,7 +87,8 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
           icon: Bell,
           onPress: () => {
             toggleDrawer?.();
-            navigation.navigate('PushNotifications');
+            navigation.navigate('PushNotifications', {
+            });
           },
         },
         {
@@ -145,75 +146,75 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
         renderItem={({ item, index }) => {
           let Icon = item.icon;
           return (
-            index<4 ?
-            <>
-              <TouchableOpacity style={{ zIndex: 1 }} onPress={item?.onPress}>
-                <View style={styles.itemContainer}>
-                  <Icon style={[styles.itemIconStyle, {
-                    marginStart: index == 4 ? pixelRatioLayoutSize(4) : 0,
-                    marginEnd: index == 4 ? pixelRatioLayoutSize(10) : pixelRatioLayoutSize(8),
+            index < 4 ?
+              <>
+                <TouchableOpacity style={{ zIndex: 1 }} onPress={item?.onPress}>
+                  <View style={styles.itemContainer}>
+                    <Icon style={[styles.itemIconStyle, {
+                      marginStart: index == 4 ? pixelRatioLayoutSize(4) : 0,
+                      marginEnd: index == 4 ? pixelRatioLayoutSize(10) : pixelRatioLayoutSize(8),
 
-                  }]} height={index == 4 ? 19 : 17} />
-                  <Text style={styles.itemNameStyle}>{item.name}</Text>
-                  {item.subItems?.length > 0 && (
-                    <View style={{ alignSelf: 'flex-end' }}>
-                      <ArrowDown
-                        height={pixelRatioLayoutSize(24)}
-                        width={pixelRatioLayoutSize(24)}
-                        color={COLORS[800]}
-                        style={{
-                          transform: [
-                            {
-                              rotate: item.isExpanded ? '180deg' : '0deg',
-                            },
-                          ],
-                        }}
-                      />
-                    </View>
-                  )}
-                </View>
-              </TouchableOpacity>
-              {item.isExpanded && (
-                <FlatList
-                  data={item.subItems}
-                  renderItem={({ item, index }) => {
-                    let Icon = item.icon;
-                    return (
-                      <TouchableOpacity onPress={item.onPress}>
-                        <View
-                          style={[
-                            styles.subItemContainer,
-                            {
-                              marginTop:
-                                index == 0
-                                  ? pixelRatioLayoutSize(28)
-                                  : pixelRatioLayoutSize(32),
-                            },
-                          ]}>
-                          <Icon style={styles.subItemIconStyle} />
-                          <Text style={styles.itemNameStyle}>
-                            {item.name}
-                          </Text>
-                        </View>
-                      </TouchableOpacity>
-                    );
-                  }}
-                  style={{ paddingStart: pixelRatioLayoutSize(12) }}
+                    }]} height={index == 4 ? 19 : 17} />
+                    <Text style={styles.itemNameStyle}>{item.name}</Text>
+                    {item.subItems?.length > 0 && (
+                      <View style={{ alignSelf: 'flex-end' }}>
+                        <ArrowDown
+                          height={pixelRatioLayoutSize(24)}
+                          width={pixelRatioLayoutSize(24)}
+                          color={COLORS[800]}
+                          style={{
+                            transform: [
+                              {
+                                rotate: item.isExpanded ? '180deg' : '0deg',
+                              },
+                            ],
+                          }}
+                        />
+                      </View>
+                    )}
+                  </View>
+                </TouchableOpacity>
+                {item.isExpanded && (
+                  <FlatList
+                    data={item.subItems}
+                    renderItem={({ item, index }) => {
+                      let Icon = item.icon;
+                      return (
+                        <TouchableOpacity onPress={item.onPress}>
+                          <View
+                            style={[
+                              styles.subItemContainer,
+                              {
+                                marginTop:
+                                  index == 0
+                                    ? pixelRatioLayoutSize(28)
+                                    : pixelRatioLayoutSize(32),
+                              },
+                            ]}>
+                            <Icon style={styles.subItemIconStyle} />
+                            <Text style={styles.itemNameStyle}>
+                              {item.name}
+                            </Text>
+                          </View>
+                        </TouchableOpacity>
+                      );
+                    }}
+                    style={{ paddingStart: pixelRatioLayoutSize(12) }}
+                  />
+                )}
+                <View
+                  style={[
+                    styles.divider,
+                    {
+                      marginTop:
+                        index == 1
+                          ? pixelRatioLayoutSize(19)
+                          : pixelRatioLayoutSize(12),
+                    },
+                  ]}
                 />
-              )}
-              <View
-                style={[
-                  styles.divider,
-                  {
-                    marginTop:
-                      index == 1
-                        ? pixelRatioLayoutSize(19)
-                        : pixelRatioLayoutSize(12),
-                  },
-                ]}
-              />
-            </>
-          :null);
+              </>
+              : null);
         }}
       />
     );

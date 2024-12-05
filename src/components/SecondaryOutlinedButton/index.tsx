@@ -31,7 +31,7 @@ const index: React.FC<indexProps> = ({
   return (
     <TouchableOpacity
       onPress={() => onPress?.()}
-      disabled={disabled}
+      disabled={disabled || isLoading}
       style={[styles.button, buttonContainerStyle, isLoading && {
         height: 20,
         width: 60

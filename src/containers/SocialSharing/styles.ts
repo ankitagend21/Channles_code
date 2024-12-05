@@ -7,7 +7,7 @@ import {
 } from '../../../utils/theme';
 
 export const styles = StyleSheet.create({
-  descContainer:{
+  descContainer: {
     paddingHorizontal: pixelRatioLayoutSize(38),
     marginTop: pixelRatioLayoutSize(36),
   },
@@ -97,5 +97,7 @@ export const styles = StyleSheet.create({
     ...FONTS.Poppins_400_16,
     color: '#333333',
     marginLeft: pixelRatioLayoutSize(16),
+    marginRight: pixelRatioLayoutSize(25),
+    flex: 1,
   },
 });

@@ -106,7 +106,7 @@ const index: React.FC<indexProps> = ({
               style={[
                 styles.input,
                 {
-                  ...FONTS.Roboto_500_12,
+                  ...FONTS.Roboto_500_13,
                   color: COLORS[900],
                 }
               ]}
@@ -230,8 +230,8 @@ const index: React.FC<indexProps> = ({
               ...STYLES.flexRow
             }} >
             <View style={[STYLES.flexRow, { flex: 1 }]}>
-              <Text style={{ color: COLORS.Black, ...FONTS.Roboto_500_12, }}>{item.flag}</Text>
-              <Text style={{ color: COLORS.Black, ...FONTS.Roboto_500_12, marginStart: pixelRatioLayoutSize(12) }}>{item.name.en}</Text>
+              <Text style={{ color: COLORS.Black, ...FONTS.Roboto_500_13, }}>{item.flag}</Text>
+              <Text style={{ color: COLORS.Black, ...FONTS.Roboto_500_13, marginStart: pixelRatioLayoutSize(12) }}>{item.name.en}</Text>
             </View>
             {cname == item.name.en && <Tick color={COLORS.KPrimary} height={16} width={16} />}
           </TouchableOpacity>

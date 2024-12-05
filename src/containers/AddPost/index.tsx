@@ -146,7 +146,7 @@ function AddPost({ route }): React.JSX.Element {
       errorCallback: fetchMediaConfigInfoErrorCallback,
     });
   };
-   
+
   const fetchMediaConfigInfoCallback = res => {
     setMediaDuration(res.duration);
     setMediaFormats(res.format);
@@ -213,7 +213,7 @@ function AddPost({ route }): React.JSX.Element {
         });
       } else if (isImageAdded) {
         const fileSize = postImageData.size;
-        const bytes = mediaSize.image;
+        const bytes = mediaSize?.image;
 
         if (fileSize >= bytes) {
           setMessageData({
@@ -224,7 +224,7 @@ function AddPost({ route }): React.JSX.Element {
       } else if (isVideoAdded) {
         const fileSize = postVideoData.size;
         const duration = postVideoData.duration;
-        const bytes = mediaSize.video;
+        const bytes = mediaSize?.video;
 
         if (fileSize >= bytes) {
           setMessageData({
@@ -244,7 +244,7 @@ function AddPost({ route }): React.JSX.Element {
         const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
         const fileSize = stats.size;
         const duration = recordTime;
-        const bytes = mediaSize.audio;
+        const bytes = mediaSize?.audio;
         if (fileSize >= bytes) {
           setMessageData({
             isModalVisible: true,
@@ -356,11 +356,11 @@ function AddPost({ route }): React.JSX.Element {
       // const fileSize = result?.assets[0].fileSize;
       // const duration = result?.assets[0].duration;
       // const bytes = isImageAdded
-      //   ? mediaSize.image
+      //   ? mediaSize?.image
       //   : isVideoAdded
-      //   ? mediaSize.video
+      //   ? mediaSize?.video
       //   : isAudioAdded
-      //   ? mediaSize.audio
+      //   ? mediaSize?.audio
       //   : 20000000;
       // if (fileSize >= bytes) {
       //   const megabytes = bytes / (1024 * 1024);
@@ -405,7 +405,7 @@ function AddPost({ route }): React.JSX.Element {
     setPostVideoUrl('');
     setPostVideoData('');
 
-    console.log('ImagePicker resL: ', response);
+    console.log('ImagePicker resL: ', response, mediaFormats);
     let item = response.assets[0];
     if (response?.error) {
       console.log('ImagePicker Error: ', response?.error);
@@ -413,7 +413,7 @@ function AddPost({ route }): React.JSX.Element {
       let fileUri = item?.uri;
       let type = item?.type;
       let fileName = type?.includes('video')
-        ? getVideoFileName(iv_user_id, mediaFormats.video)
+        ? getVideoFileName(iv_user_id, mediaFormats?.video ?? "mp4")
         : getImageFileName(iv_user_id);
       let data = {
         uri: fileUri,

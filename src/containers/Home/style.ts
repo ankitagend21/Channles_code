@@ -36,7 +36,6 @@ const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(41),
     width: pixelRatioLayoutSize(41),
     borderRadius: 40,
-    marginRight: pixelRatioLayoutSize(13),
   },
   profileImagePlaceholder: {
     backgroundColor: COLORS.White,

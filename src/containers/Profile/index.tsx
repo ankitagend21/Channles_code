@@ -105,7 +105,7 @@ function Profile({ route }): React.JSX.Element {
 
   const [followLoader, setFollowLoader] = useState(false);
   const [accountsListingLoader, setAccountsListingLoader] = useState(false);
-  const [activeMainTab, setActiveMainTab] = useState("");
+  const [activeMainTab, setActiveMainTab] = useState("posts");
   const [profileInfo, setProfileInfo] = useState('');
   const [followLoading, setFollowLoading] = useState(false);
   const [selectedBlogger, setSelectedBlogger] = useState(null);
@@ -173,6 +173,12 @@ function Profile({ route }): React.JSX.Element {
     }
   }, [refreshBlogsInHome]);
   useEffect(() => {
+    if (profileInfo) {
+      setProfileImgUrl("")
+
+    }
+  }, [profileInfo])
+  useEffect(() => {
     if (categoriesList?.length > 0) {
       setCategories(categoriesList);
     }
@@ -180,25 +186,29 @@ function Profile({ route }): React.JSX.Element {
   const fetchCategoriesCallback = res => { };
   const fetchCategoriesErrCallback = err => { };
   useEffect(() => {
-    if (activeMainTab == 'posts' && blogs?.length == 0) {
-      setBlogLoader(true);
-      setPageNo(0);
-      setTimeout(() => {
-        setPageNo(1);
-      }, 300);
-    }
+    // if (activeMainTab == 'posts' && blogs?.length == 0) {
+    //   setBlogLoader(true);
+    //   setPageNo(0);
+    //   setTimeout(() => {
+    //     setPageNo(1);
+    //   }, 300);
+    // }
   }, [activeMainTab])
   useEffect(() => {
+    setBloggerId(route?.params?.blogger_id)
     setActiveMainTab("posts")
     resetBlogs?.();
+    setPageNo(0)
     setBlogs([]);
-
     fetchCategories({
       callback: fetchCategoriesCallback,
       errorCallback: fetchCategoriesErrCallback,
     });
     // setUserId(iv_user_id);
     getProfile();
+    setTimeout(() => {
+      setPageNo(1);
+    }, 300);
 
     const backAction = () => {
       isCelebrity ? goBack() : navigation.navigate('Home'); //BackHandler.exitApp();
@@ -218,10 +228,15 @@ function Profile({ route }): React.JSX.Element {
     }
   }, [updatedBlog]);
   useEffect(() => {
-    if (iv_user_id == profileInfo?.user_id && !!profileData) {
+    if (iv_user_id == profileInfo?.user_id
+      && !!profileData
+    ) {
+      console.log("ll")
       setProfileInfo(profileData);
     }
-    if (iv_user_id != profileInfo?.user_id && !!celebProfileData) {
+    if (iv_user_id != profileInfo?.user_id
+      && !!celebProfileData
+    ) {
       setProfileInfo(celebProfileData);
     }
     if (profileData) {
@@ -240,14 +255,33 @@ function Profile({ route }): React.JSX.Element {
     }
     // alert(profileInfo?.blog_category)
   }, [profileData, celebProfileData]);
-  const resetBlogArray = async (updatedBlog: any) => {
+  // const resetBlogArray = async (updatedBlog: any) => {
 
+  //   const updatedBlogs = await setUpdatedBlogItem(
+  //     [...blogs],
+  //     updatedBlog,
+  //     updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
+  //   );
+  //   alert("l")
+  //       !!updatedBlogs && setBlogs(updatedBlogs);
+  // };
+  const resetBlogArray = async (updatedBlog: any) => {
     const updatedBlogs = await setUpdatedBlogItem(
       [...blogs],
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-    !!updatedBlogs && setBlogs(updatedBlogs);
+    if (updatedBlog.isPlaying) {
+      const newArray = updatedBlogs.map(item => {
+        return {
+          ...item,
+          isPlaying: item.msg_id === updatedBlog.msg_id,
+        };
+      });
+      setBlogs(newArray);
+    } else {
+      setBlogs(updatedBlogs);
+    }
   };
   const getProfile = async () => {
     setProfileLoader(true);
@@ -298,23 +332,26 @@ function Profile({ route }): React.JSX.Element {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
 
     setBlogLoader(true);
-    
+    console.log("PROFLEI FETCH",)
+
     fetchBlogs?.({
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
       blogger_id:
-        bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
-          ? undefined
-          : bloggerId,
+        // bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
+        //   ? undefined
+        //   :
+        !!bloggerId ? bloggerId : iv_user_id,
       fetch_self: bloggerId == iv_user_id || profileInfo.user_id == iv_user_id,
       type: isCelebrity ? 'celeb_blog' : 'user_blog',
       dt_sort_order: !!order_type ? order_type : undefined,
       page_no: page,
-      fetch_profile_posted: !!bloggerId
-        ? bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
-          ? false
-          : true
-        : false,
+      fetch_profile_posted: true,//!!bloggerId ? bloggerId == iv_user_id : profileInfo.user_id == iv_user_id,
+      // fetch_profile_posted: !!bloggerId
+      //   ? bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
+      //     ? false
+      //     : true
+      //   : false,
       errorCallback: blogFetchErrorCallback,
       callback: successCallback,
     });
@@ -360,9 +397,11 @@ function Profile({ route }): React.JSX.Element {
   };
   const profileSuccessCallback = async res => {
     console.log('usesffect_profileData' + res.user_id, pageNo);
+ 
     setProfileInfo(res);
     setProfileLoader(false);
     setFollowLoader(false);
+
 
   };
   const navigateToCelebProfile = (blogger_id: any) => {
@@ -614,6 +653,7 @@ function Profile({ route }): React.JSX.Element {
             <Text style={styles.sortBy}>{t("sort_by")}</Text>
             <BlogsSort
               setTabSelected={setTabSelected}
+              selectedItem={tabItems.findIndex((item,) => item.isSelected)}
             />
           </View>
         }
@@ -875,12 +915,14 @@ function Profile({ route }): React.JSX.Element {
 
   const getProfileImgCallback = (cbRes: any) => {
     setImageUploading(false);
-    setProfileImgUrl("")
-    if (cbRes !== undefined) {
-      console.log('cbRes-->', cbRes);
-      setProfileImgUrl(cbRes?.profile_pic_uri);
-      handleRefresh?.();
-    }
+    setTimeout(() => {
+
+      if (cbRes !== undefined) {
+        console.log('cbRes-->', cbRes);
+        // setProfileImgUrl(cbRes?.profile_pic_uri);
+        handleRefresh?.();
+      }
+    }, 400)
   };
 
   const checkGalleryPermission = async () => {
@@ -1001,6 +1043,7 @@ function Profile({ route }): React.JSX.Element {
   const goToEditProfile = () => {
     navigation.navigate('EditProfile', {
       handleRefresh: getProfile,
+      profileInfo: profileInfo,
       handleRefreshBlogs: () => {
         setPageNo(0);
         setTimeout(() => {
@@ -1064,7 +1107,7 @@ function Profile({ route }): React.JSX.Element {
                   <Text style={styles.desc3}>
                     {t('add_brief_intro')}
                   </Text>
-                  <Text style={styles.desc4}>
+                  <Text onPress={goToEditProfile} style={styles.desc4}>
                     {t('add_now')}
                   </Text>
                 </>
@@ -1406,7 +1449,7 @@ function Profile({ route }): React.JSX.Element {
         )}
       </ScrollView> */}
 
-      {!profileInfo && !!profileLoader ? (
+      {!!profileLoader && !profileInfo ? (
         <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />
       ) : (
         <FlatList data={[1]}

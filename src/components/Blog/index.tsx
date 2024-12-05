@@ -249,18 +249,23 @@ const Blog = ({
     });
     setConfirmationModalVisibility(true);
   };
-  const deleteBlogContent = () => {
+  const deleteBlogContent = async () => {
+
     createBlogActivities({
       type: DELETE_TYPE,
       blog_id: blogItem?.msg_id,
-      callback: () => {
+      callback: async () => {
+
         setAppModalMessage(t('post_has_been_deleted'));
         setAppMessageModalVisibility(true);
         removeBlogFromList();
       },
     });
   };
-  const deleteBlog = () => {
+  const deleteBlog = async () => {
+    if (activeTrack?.id == blogItem?.msg_id) {
+      await TrackPlayer.reset()
+    }
     setConfirmationModal({
       title: t('delete_blog'),
       message: `${t('are_you_sure_want_to_delete_the_content')}?`,
@@ -492,8 +497,8 @@ const Blog = ({
             {blogItem?.is_shared && (
               <Text style={styles.repostedLabel}>{t('reposted')}</Text>
             )}
-            {/* <Text style={styles.name}>{blogItem.msg_id}</Text> */}
-            
+            {/* <Text style={styles.name}>{iv_user_id}</Text> */}
+
           </View>
         </TouchableOpacity>
 
@@ -601,7 +606,7 @@ const Blog = ({
                         }
                         : PNG.BlogPlaceHolder
                     }
-                    style={{  }}
+                    style={{}}
                   />
                   {/* <ActivityIndicator
                 size={"large"}

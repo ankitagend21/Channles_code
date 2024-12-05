@@ -42,6 +42,7 @@ export const COLORS = {
   '700': '#344054',
   '800': '#1D2939',
   '900': '#101828',
+  Blue1: '#08a2eb',
   Gradient1: '#FDFAFD',
   Gradient2: '#D6172B',
   KPrimary: '#F63955', //'#DE4858',

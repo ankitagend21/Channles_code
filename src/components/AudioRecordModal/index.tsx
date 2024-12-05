@@ -31,6 +31,7 @@ import { LoginContext } from '../../../contexts';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { useTranslation } from 'react-i18next';
 import LottieView from 'lottie-react-native';
+import { activateKeepAwake, deactivateKeepAwake } from '@sayem314/react-native-keep-awake';
 
 type RecorderProps = {
   recordModalVisible: boolean;
@@ -114,6 +115,7 @@ const Index = ({
     );
   };
   const onStartRecord = React.useCallback(async () => {
+    activateKeepAwake();
     setAudioFile?.(null);
     setTime?.(0);
     try {
@@ -142,15 +144,7 @@ const Index = ({
         error,
       );
     }
-    const handleAppStateChange = async (nextAppState) => {
-      if (nextAppState === 'background') {
-        recording && onStopRecord()
-      }
-    };
 
-    const subscription = AppState.addEventListener('change', handleAppStateChange);
-
-    return () => subscription.remove();
   }, []);
 
   const getAudioDuration = async filePath => {
@@ -162,7 +156,9 @@ const Index = ({
       console.error('Error getting duration:', error);
     }
   };
+
   const onStopRecord = useCallback(async () => {
+    deactivateKeepAwake()
     setRecording(false);
     setRecordingPaused(false);
     const result = await audioRecorderPlayer.stopRecorder();
@@ -176,11 +172,19 @@ const Index = ({
       type: 'audio/iv',
     };
     await setAudioFile(file, recordTime);
-    // setRecordTime('00:00');
-    //onCloseModal()
-    // const msg = await audioRecorderPlayer.startPlayer(file.uri);
-  }, []);
 
+  }, []);
+  useEffect(() => {
+    const handleAppStateChange = async (nextAppState) => {
+      if (nextAppState === 'background') {
+        recording && onStopRecord()
+      }
+    };
+
+    const subscription = AppState.addEventListener('change', handleAppStateChange);
+
+    return () => subscription.remove();
+  }, [])
   return (
     <Modal
       animationIn="slideInUp"

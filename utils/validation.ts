@@ -1,5 +1,5 @@
 var regexObject = {
-  phone: /^[0-9]{7,10}$/,
+  phone: /^[0-9]{7,15}$/,
   ios_unique_id: /[^a-zA-Z0-9]/g,
   email: /^[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*@[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*$/,
 };

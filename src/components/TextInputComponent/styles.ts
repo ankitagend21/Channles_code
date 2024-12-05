@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: COLORS.Black,
-    ...FONTS.Roboto_500_12,
+    ...FONTS.Roboto_500_13,
     // ...FONTS.Roboto_400_14,
     marginBottom: pixelRatioLayoutSize(8),
   },

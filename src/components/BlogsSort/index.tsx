@@ -1,16 +1,18 @@
 import * as React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { Button, Menu, Divider, PaperProvider } from 'react-native-paper';
-import { Bin, Hide, More, Options, Report, Sort, UnFollow } from '../../assets';
+import { Bin, Checked, Close, Hide, More, Options, Report, Sort, Tick, UnChecked, UnFollow } from '../../assets';
 import styles from './styles';
 import { COLORS } from '../../../utils/theme';
 import { TEXT_TYPE, AUDIO_TYPE } from '../../../utils/constants.json';
 import { useTranslation } from 'react-i18next';
 type SortingProps = {
   setTabSelected?: (index: string) => void
+  selectedItem?: number
 };
 const SortComponent = ({
   setTabSelected,
+  selectedItem = 0
 }: SortingProps) => {
   const { t } = useTranslation();
   const [visible, setVisible] = React.useState(false);
@@ -45,6 +47,7 @@ const SortComponent = ({
               setTabSelected?.(1)
             }}
             title={t('latest')}
+            leadingIcon={((selectedItem == 0) || (selectedItem == 1)) ? Checked : UnChecked}
             titleStyle={styles.titleStyle}
           />
         )}
@@ -54,6 +57,7 @@ const SortComponent = ({
               closeMenu();
               setTabSelected?.(2)
             }}
+            leadingIcon={(selectedItem) == 2 ? Checked : UnChecked}
             title={t('oldest')}
             titleStyle={styles.titleStyle}
           />

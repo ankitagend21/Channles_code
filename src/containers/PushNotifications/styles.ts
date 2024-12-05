@@ -33,8 +33,16 @@ export const styles = StyleSheet.create({
   accountsListContainer: {
     paddingVertical: pixelRatioLayoutSize(19),
     marginBottom: pixelRatioLayoutSize(20),
+    paddingBottom: 30,
   },
-  loaderContainer: {position: 'absolute', right: 0, left: 0, top: 0, bottom: 0},
+  loaderContainer: {
+    position: 'absolute',
+    right: 0,
+    left: 0,
+    top: 0,
+    bottom: 0,
+    zIndex: 100,
+  },
   label: {
     ...FONTS.Poppins_400_14,
     color: COLORS[900],

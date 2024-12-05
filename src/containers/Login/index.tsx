@@ -304,7 +304,7 @@ function Login(): React.JSX.Element {
 
     // BackHandler.addEventListener('hardwareBackPress', handleBackPress);
 
-     
+
     return () => {
       setListening(false);
 
@@ -475,23 +475,28 @@ function Login(): React.JSX.Element {
     });
   };
   const checkValidation = () => {
-    if (phoneValadation(phone)) {
-      Keyboard.dismiss()
-      setIsloading(true);
-      joinUser?.({
-        login_id: cc + phone,
-        phone_num_edited: true,
-        country_code: cc,
-        ...simInfo,
-        callback: joinSuccessCallback,
-        errorCallback: joinErrorCallback,
-      });
-    } else {
-      setModalData({
-        isVisible: true,
-        message: t('enter_a_valid_phone_number'),
-      });
+    try {
+
+      if (phoneValadation(phone)) {
+        Keyboard.dismiss()
+        setIsloading(true);
+        joinUser?.({
+          login_id: cc + phone,
+          phone_num_edited: true,
+          country_code: cc,
+          ...simInfo,
+          callback: joinSuccessCallback,
+          errorCallback: joinErrorCallback,
+        });
+      } else {
+        setModalData({
+          isVisible: true,
+          message: t('enter_a_valid_phone_number'),
+        });
+      }
+    } catch (error) {
     }
+
   };
   const joinSuccessCallback = async (res: any) => {
     setIsloading(false);
@@ -545,13 +550,13 @@ function Login(): React.JSX.Element {
         enabled
       >
         {/* <View style={styles.resultView}>
-          <Text style={styles.resultHeader}>Using Hook</Text>
-          <Text style={{color: 'red'}}>Your Hash is: {hash}</Text>
-          <Text style={{color: 'red'}}>Your otp is: {otp}</Text>
-          <Text style={{color: 'red'}}>
+          <Text allowFontScaling={false}style={styles.resultHeader}>Using Hook</Text>
+          <Text allowFontScaling={false}style={{color: 'red'}}>Your Hash is: {hash}</Text>
+          <Text allowFontScaling={false}style={{color: 'red'}}>Your otp is: {otp}</Text>
+          <Text allowFontScaling={false}style={{color: 'red'}}>
             Timeout Error: {String(timeoutError)}
           </Text>
-          <Text style={{color: 'red'}}>listening: {String(isListening)}</Text>
+          <Text allowFontScaling={false}style={{color: 'red'}}>listening: {String(isListening)}</Text>
         </View> */}
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -582,7 +587,7 @@ function Login(): React.JSX.Element {
               </TouchableOpacity>
             )
           }
-          <Text style={styles.signInTitle}>
+          <Text allowFontScaling={false} style={styles.signInTitle}>
             {isResentOTPSent
               ? t('otp_verification')
               : isOTPSent
@@ -590,16 +595,16 @@ function Login(): React.JSX.Element {
                 : t('welcome_to_kirusa')}
           </Text>
           {!(isResentOTPSent
-            || isOTPSent) && <Text style={styles.signInDesc}>
+            || isOTPSent) && <Text allowFontScaling={false} style={styles.signInDesc}>
               {t('login_desc')}
             </Text>}
           {isResentOTPSent ? (
-            <Text style={styles.resentScreenDesc}>
+            <Text allowFontScaling={false} style={styles.resentScreenDesc}>
               {/* {`${t('otp_send_to')} ${phone}   `} */}
               {`${t('verification_desc')}`} {!!phone && maskPhoneNumber(cc + phone)}
             </Text>
           ) : isOTPSent ? (
-            <Text style={styles.signInDesc}>
+            <Text allowFontScaling={false} style={styles.signInDesc}>
               {isListening
                 ? `${t('wait_for_otp')}...`
                 : // "${String(
@@ -620,7 +625,7 @@ function Login(): React.JSX.Element {
               )} */}
             </Text>
           ) : (
-            <Text style={styles.signInDesc}></Text>
+            <Text allowFontScaling={false} style={styles.signInDesc}></Text>
           )}
 
           <View style={styles.inputFieldsContainer}>
@@ -641,7 +646,7 @@ function Login(): React.JSX.Element {
                 //   editable={!isLoading}
                 //   inputFieldContainerStyle={styles.validationContainer}
                 // />
-                <View style={{  }}>
+                <View style={{}}>
 
                   {/* <OtpInput
                     ref={otpRef}
@@ -764,7 +769,7 @@ function Login(): React.JSX.Element {
                   { color: isResendEnabled ? COLORS.KPrimary : COLORS[400], textAlign: 'center', alignSelf: 'center' },
                 ]}>
                 {t('resend_otp')}
-              </Text> : <Text style={styles.timer}>{t("resend_otp_desc")} <Text style={{ color: COLORS.KPrimary }}>{`00:${timeLeft < 10 ? '0' : ''
+              </Text> : <Text allowFontScaling={false} style={styles.timer}>{t("resend_otp_desc")} <Text allowFontScaling={false} style={{ color: COLORS.KPrimary }}>{`00:${timeLeft < 10 ? '0' : ''
                 }${timeLeft}`}</Text>
               </Text>}
             </View>
@@ -788,7 +793,7 @@ function Login(): React.JSX.Element {
                 >
                   {t('privacy_policy')}</Text>
               </TouchableOpacity>
-              <Text style={[styles.terms]}> {t("and")}</Text>
+              <Text allowFontScaling={false} style={[styles.terms]}> {t("and")}</Text>
 
             </View>
             {!keyboardStatus && <TouchableOpacity onPress={() => {

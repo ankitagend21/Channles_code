@@ -37,9 +37,9 @@ const PushNotifications = ({ route }) => {
   const [granted, setGranted] = useState(false);
   const [loader, setLoader] = useState(false);
   const [followers, setFollowers] = useState([]);
-  const [accountsLoader, setAccountsLoader] = useState(true);
+  const [accountsLoader, setAccountsLoader] = useState(false);
   const { iv_user_id } = useContext(LoginContext);
-  const { updatePushNotificationInfo, fetchFollowingList } =
+  const { updatePushNotificationInfo, fetchFollowingList, profileData } =
     useContext(UserContext);
   const [pageNo, setPageNo] = useState(0);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
@@ -129,7 +129,7 @@ const PushNotifications = ({ route }) => {
   };
 
   useEffect(() => {
-    if (granted) {
+    if (profileData.following_cnt > 0) {
       setPageNo(1);
     }
   }, [granted]);
@@ -241,14 +241,15 @@ const PushNotifications = ({ route }) => {
         )}
         <Text style={[styles.name]}>{item.display_name}</Text>
         <Switch
-          trackColor={{ false: COLORS[200], true: COLORS.KPrimary }}
-          thumbColor={item.pn_post_enabled ? COLORS.White : COLORS.KPrimary}
+          trackColor={{ false: COLORS[200], true: COLORS.Blue1 }}
+          thumbColor={item.pn_post_enabled ? COLORS.White : COLORS.Blue1}
           ios_backgroundColor={COLORS.White}
           onValueChange={() =>
             toggleSubscriptionSwitch(index, !item.pn_post_enabled)
           }
           style={{ opacity: granted ? 1 : 0.5 }}
           value={item.pn_post_enabled}
+          disabled={subscribingLoader}
         />
       </TouchableOpacity>
     );
@@ -270,11 +271,12 @@ const PushNotifications = ({ route }) => {
         <View style={styles.labelContainer}>
           <Text style={styles.label}>{t('allow_push_notification')}</Text>
           <Switch
-            trackColor={{ false: COLORS[200], true: COLORS.KPrimary }}
-            thumbColor={granted ? COLORS.White : COLORS.KPrimary}
+            trackColor={{ false: COLORS[200], true: COLORS.Blue1 }}
+            thumbColor={granted ? COLORS.White : COLORS.Blue1}
             ios_backgroundColor={COLORS.White}
             onValueChange={toggleSwitch}
             value={granted}
+            disabled={accountsLoader || subscribingLoader}
           />
         </View>
         <FlatList
@@ -290,14 +292,15 @@ const PushNotifications = ({ route }) => {
           onRefresh={handleRefresh}
           keyExtractor={keyExtractor}
           style={styles.accountsListContainer}
+          contentContainerStyle={{ paddingBottom: 30 }}
           ListFooterComponent={
-            !!accountsLoader && !loader && !subscribingLoader && <AppLoader />
+            !!accountsLoader && !subscribingLoader && <AppLoader />
           }
           style={{ paddingBottom: 2, paddingTop: 20 }}
           renderItem={renderAccountItem}
         />
       </View>
-      {(!!loader || !!subscribingLoader) && (
+      {(!!subscribingLoader) && (
         <AppLoader containerStyle={styles.loaderContainer} />
       )}
     </View>

@@ -327,13 +327,13 @@ const BottomTabs = () => {
                       <ProfileDefaultActiveTabIcon
                         height={28}
                         width={28}
-                        color={COLORS.White}
+                        color={COLORS[500]}
                       />
                     ) : (
                       <ProfileDefaultInactiveTabIcon
                         height={28}
                         width={28}
-                        color={COLORS.White}
+                        color={COLORS[500]}
                       />
                     )}
                   </View>
@@ -356,13 +356,13 @@ const BottomTabs = () => {
                       <ProfileDefaultActiveTabIcon
                         height={28}
                         width={28}
-                        color={COLORS.White}
+                        color={COLORS[500]}
                       />
                     ) : (
                       <ProfileDefaultInactiveTabIcon
                         height={28}
                         width={28}
-                        color={COLORS.White}
+                        color={COLORS[500]}
                       />
                     )}
                   </View>

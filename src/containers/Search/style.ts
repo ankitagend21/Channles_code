@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(41),
     width: pixelRatioLayoutSize(41),
     borderRadius: 40,
-    marginRight: pixelRatioLayoutSize(13),
+    // marginRight: pixelRatioLayoutSize(13),
   },
   followListSubContainer: {
     marginTop: pixelRatioLayoutSize(16),
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     height: pixelRatioLayoutSize(37),
     width: pixelRatioLayoutSize(37),
     borderRadius: 40,
-    marginRight: pixelRatioLayoutSize(13),
+    // marginRight: pixelRatioLayoutSize(13),
   },
   likesListContainer: {marginHorizontal: pixelRatioLayoutSize(0)},
   name: {

@@ -86,6 +86,8 @@ export {default as PostActive} from '../assets/icons/tab/post_active.svg';
 export {default as PostInActive} from '../assets/icons/tab/post_inactive.svg';
 export {default as ProfileActive} from '../assets/icons/tab/profile_active.svg';
 export {default as ProfileInActive} from '../assets/icons/tab/profile_inactive.svg';
+export {default as Checked} from '../assets/icons/blog/checked.svg';
+export {default as UnChecked} from '../assets/icons/blog/unchecked.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

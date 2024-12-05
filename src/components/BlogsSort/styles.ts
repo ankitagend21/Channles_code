@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.White,
     marginTop: pixelRatioLayoutSize(8),
     alignContent: 'center',
-    width: pixelRatioLayoutSize(100),
+    width: pixelRatioLayoutSize(150),
     // marginRight:20
   },
   titleStyle: {

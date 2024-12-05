@@ -12,18 +12,19 @@ import { NetworkProvider } from './contexts/NetworkContext';
 import TrackPlayer from 'react-native-track-player';
 import * as Sentry from '@sentry/react-native';
 import { COLORS } from './utils/theme';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 Sentry.init({
   dsn: 'https://932da3a25c894cad9437772b70afbbf2@glitchtip.inovatrik.com/12',
 });
 const App: React.FC = () => {
+
   React.useEffect(() => {
     setupAudioPlayer();
-  }, []);
-  React.useEffect(() => {
+
     const handleAppStateChange = async (nextAppState) => {
       if (nextAppState === 'background') {
-        await TrackPlayer.reset(); 
+        await TrackPlayer.reset();
       }
     };
 
@@ -32,10 +33,23 @@ const App: React.FC = () => {
     return () => subscription.remove();
   }, []);
   const setupAudioPlayer = async () => {
-    await TrackPlayer.setupPlayer({
-      waitForBuffer: true,
-    });
-    await TrackPlayer.reset();
+    try {
+
+      // if (isPlayerInitialized != '1') {
+
+      await TrackPlayer.setupPlayer({
+        waitForBuffer: true,
+      });
+      await TrackPlayer.reset();
+      // await AsyncStorage.setItem("isPlayerInitialized", "1");
+      // }
+      // else {
+
+      // }
+    } catch (error) {
+
+    }
+
   };
   return (
     <NetworkProvider>

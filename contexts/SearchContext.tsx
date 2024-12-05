@@ -9,15 +9,15 @@ import React, {
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import {FETCH_MORE_CATEGORY_BLOG, BLOGGER_SEARCH} from '../utils/commands.json';
+import { FETCH_MORE_CATEGORY_BLOG, BLOGGER_SEARCH } from '../utils/commands.json';
 import {
   PAGINATION_SEARCH_PAGE_SIZE,
   PAGINATION_MORE_CATEGORY_BLOG_PAGE_SIZE,
 } from '../utils/constants.json';
-import {appReducer, initialState} from '../reducers/SearchReducer';
+import { appReducer, initialState } from '../reducers/SearchReducer';
 import types from '../actions/ActionTypes';
-import {Api, getDeviceUniqueId, logError} from '../utils';
-import {LoginContext} from './LoginContext';
+import { Api, getDeviceUniqueId, logError } from '../utils';
+import { LoginContext } from './LoginContext';
 
 /**
  * Creating the Context with Type Safety
@@ -34,9 +34,9 @@ export const SearchContext = createContext<SearchContextValue | null>(null);
 /**
  * Creating the Provider with Improved Structure
  */
-export const SearchProvider = ({children}: any) => {
+export const SearchProvider = ({ children }: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
-  const {iv_user_device_id, iv_user_id, user_secure_key} =
+  const { iv_user_device_id, iv_user_id, user_secure_key } =
     useContext(LoginContext);
   const myContext = useMemo(() => {
     return {
@@ -71,7 +71,7 @@ export const SearchProvider = ({children}: any) => {
               callback?.(res.no_more_record, res.more_category_list);
               dispatch({
                 type: `${types.MORE_CATEGORY_BLOGGER}_${types.SUCCESS}`,
-                value: {result: res.more_category_list},
+                value: { result: res.more_category_list },
               });
             }
           }
@@ -103,7 +103,7 @@ export const SearchProvider = ({children}: any) => {
               callback?.(res.no_more_record, res.more_blogger_list);
               dispatch({
                 type: `${types.SEARCH_BLOGGER}_${types.SUCCESS}`,
-                value: {result: res.more_blogger_list},
+                value: { result: res.more_blogger_list },
               });
             }
           }
@@ -121,7 +121,7 @@ export const SearchProvider = ({children}: any) => {
   }, [state]);
 
   return (
-    <SearchContext.Provider value={{...myContext, ...state}}>
+    <SearchContext.Provider value={{ ...myContext, ...state }}>
       {children}
     </SearchContext.Provider>
   );

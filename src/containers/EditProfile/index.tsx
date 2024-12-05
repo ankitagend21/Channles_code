@@ -44,21 +44,21 @@ const EditProfile = ({ route }) => {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
-  const [username, setUsername] = useState('');
-  const [about, setAbout] = useState('');
-  const [profileImgUrl, setProfileImgUrl] = useState('');
+  const [username, setUsername] = useState(route?.params?.profileInfo?.screen_name);
+  const [about, setAbout] = useState(route?.params?.profileInfo?.about_me);
+  const [profileImgUrl, setProfileImgUrl] = useState((route?.params?.profileInfo?.profile_pic_uri));
   const [imageUploading, setImageUploading] = useState(false);
   const [profileImageData, setProfileImageData] = useState({});
   const [isMediaPickerVisible, setMediaPicker] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    if (profileData && profileData !== undefined) {
-      setUsername(profileData?.screen_name ?? '');
-      setAbout(profileData?.about_me ?? '');
-      setProfileImgUrl(profileData?.profile_pic_uri ?? '');
-    }
-  }, [profileData]);
+  // useEffect(() => {
+  //   if (profileData && profileData !== undefined) {
+  //     !!username && setUsername(profileData?.screen_name ?? '');
+  //     !!about && setAbout(profileData?.about_me ?? '');
+  //     setProfileImgUrl(profileData?.profile_pic_uri ?? '');
+  //   }
+  // }, [profileData]);
   useEffect(() => {
     const backAction = () => {
       navigation.goBack();
