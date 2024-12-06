@@ -36,7 +36,11 @@ const styles = StyleSheet.create({
     marginTop: pixelRatioLayoutSize(32),
     borderRadius: 8,
   },
-  appNameStyle: {marginLeft: pixelRatioLayoutSize(4)},
+  appNameStyle: {
+    // marginLeft: pixelRatioLayoutSize(4)
+    color: COLORS.KPrimary,
+    ...FONTS.Roboto_600_16,
+  },
   logoStyle: {
     height: pixelRatioLayoutSize(56),
     width: pixelRatioLayoutSize(56),
@@ -83,11 +87,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 0,
     marginTop: pixelRatioLayoutSize(30),
   },
-  mobileContainer: {paddingHorizontal: 0},
+  mobileContainer: {
+    flex: 1,
+    // borderWidth: 1,
+    marginStart: pixelRatioLayoutSize(12),
+    marginEnd: pixelRatioLayoutSize(2),
+  },
+  countryCodeContainer: {
+    minWidth: '20%',
+    // borderWidth: 1,
+  },
   signInTitle: {
     color: COLORS[900],
     ...FONTS.Roboto_600_18,
     textAlign: 'left',
+  },
+  fieldTitle: {
+    color: COLORS[900],
+    ...FONTS.Roboto_500_16,
+    textAlign: 'left',
+    marginBottom: pixelRatioLayoutSize(12),
   },
   signInDesc: {
     textAlign: 'left',
@@ -132,8 +151,8 @@ const styles = StyleSheet.create({
     // height: '30%',
     paddingHorizontal: pixelRatioLayoutSize(12),
     marginBottom: pixelRatioLayoutSize(24),
-    marginTop: -10,
-    ...STYLES.flexRow,
+    // ...STYLES.flexRow,
+    alignItems: 'flex-end',
   },
 
   resultView: {

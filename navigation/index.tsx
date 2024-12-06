@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { Alert, BackHandler, Keyboard, Platform, Text, View } from 'react-native';
+import { Alert, BackHandler, Image, Keyboard, Platform, Text, View } from 'react-native';
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -37,6 +37,7 @@ import {
   SearchActive, SearchInActive,
   PostActive, PostInActive,
   ProfileActive, ProfileInActive,
+  PNG,
 } from '../src/assets';
 import { styles } from './styles';
 import NetInfo from '@react-native-community/netinfo';
@@ -44,6 +45,7 @@ import { BlurImageLoader, NoNetwork } from '../src/components';
 import { NetworkContext, UserContext } from '../contexts';
 import FastImage from "@d11/react-native-fast-image";
 import { useTranslation } from 'react-i18next';
+import TrackPlayer from 'react-native-track-player';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -205,6 +207,11 @@ const BottomTabs = () => {
         <Tab.Screen
           name="Home"
           component={Home}
+          listeners={{
+            focus: async () => {
+               await TrackPlayer.reset();
+            },
+          }}
           options={{
             headerShown: false,
             tabBarLabel: '',
@@ -247,6 +254,11 @@ const BottomTabs = () => {
                   <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{t("search")}</Text>
                 </View>
               ),
+          }}
+          listeners={{
+            focus: async () => {
+               await TrackPlayer.reset();
+            },
           }}
         />
         {/* <Tab.Screen
@@ -316,7 +328,7 @@ const BottomTabs = () => {
               const NewActiveIcon = ({ }) => (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <View style={{ backgroundColor: '#FACCD3', width: 65, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
-                    {profileData && profileData?.profile_pic_uri ? (
+                    {!!profileData && profileData?.profile_pic_uri ? (
                       <BlurImageLoader
                         source={{ uri: profileData?.profile_pic_uri }}
                         defaultSource={{ uri: profileData?.profile_pic_uri }}
@@ -324,11 +336,14 @@ const BottomTabs = () => {
                       />
 
                     ) : focused ? (
-                      <ProfileDefaultActiveTabIcon
-                        height={28}
-                        width={28}
-                        color={COLORS[500]}
-                      />
+                      // <ProfileDefaultActiveTabIcon
+                      //   height={28}
+                      //   width={28}
+                      //   color={COLORS.Black}
+                      // />
+                      <Image
+                        source={PNG.ProfileTabDefault}
+                        style={{ height: 28, width: 28, tintColor: COLORS.KPrimary }} tintColor={COLORS.KPrimary} />
                     ) : (
                       <ProfileDefaultInactiveTabIcon
                         height={28}
@@ -344,7 +359,7 @@ const BottomTabs = () => {
               const NewInActiveIcon = ({ }) => (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <View style={{ width: 60, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
-                    {profileData && profileData?.profile_pic_uri ? (
+                    {!!profileData && profileData?.profile_pic_uri ? (
                       <BlurImageLoader
                         onLoadStart={() => setIsImageLoading(true)}
                         onLoadEnd={() => setIsImageLoading(false)}
@@ -353,17 +368,23 @@ const BottomTabs = () => {
                         resizeMode="cover"
                       />
                     ) : focused ? (
-                      <ProfileDefaultActiveTabIcon
-                        height={28}
-                        width={28}
-                        color={COLORS[500]}
-                      />
+                      // <ProfileDefaultActiveTabIcon
+                      //   height={28}
+                      //   width={28}
+                      //   color={COLORS[500]}
+                      // />
+                      <Image
+                        source={PNG.ProfileTabDefault}
+                        style={{ height: 28, width: 28, tintColor: COLORS.Black }} tintColor={COLORS.Black} />
                     ) : (
-                      <ProfileDefaultInactiveTabIcon
-                        height={28}
-                        width={28}
-                        color={COLORS[500]}
-                      />
+                      // <ProfileDefaultInactiveTabIcon
+                      //   height={28}
+                      //   width={28}
+                      //   color={COLORS[500]}
+                      // />
+                      <Image
+                        source={PNG.ProfileTabDefault}
+                        style={{ height: 28, width: 28, tintColor: COLORS.Black }} tintColor={COLORS.Black} />
                     )}
                   </View>
                   <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("profile")}</Text>
@@ -383,6 +404,11 @@ const BottomTabs = () => {
                 // </View>
                 // <ProfileIcon height={28} width={28} />
               );
+            },
+          }}
+          listeners={{
+            focus: async () => {
+               await TrackPlayer.reset();
             },
           }}
         />

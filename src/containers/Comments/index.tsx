@@ -174,7 +174,7 @@ const Comments = ({ route }) => {
     before_activity_id: number,
     res: any,
   ) => {
-    res = res.map((item, index) => {
+    res = res?.map((item, index) => {
       return { ...item, isPlaying: index === 0 && pageNo === 1 };
     });
     if (pageNo == 1) {
@@ -284,7 +284,7 @@ const Comments = ({ route }) => {
     }
   }, [updatedBlog]);
   const setPlaying = (playingIndex: number) => {
-    let updatedComments = comments.map((item, index) => {
+    let updatedComments = comments?.map((item, index) => {
       if (playingIndex === 0) {
         return { ...item, isPlaying: false };
       } else {
@@ -320,7 +320,7 @@ const Comments = ({ route }) => {
   };
   const startTrack = async () => {
     let c = [...comments];
-    c.map((item, index) => (item.isPlaying = false));
+    c?.map((item, index) => (item.isPlaying = false));
     setCommets(c);
     setAudioFile({ ...audioFile, isPlaying: true });
 

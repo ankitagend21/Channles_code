@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     width: pixelRatioLayoutSize(54),
     ...STYLES.alignCenterBoth,
   },
-  iconStyle: {marginLeft: -10},
+  iconStyle: {marginLeft: 6},
   input: {
     // marginHorizontal: pixelRatioLayoutSize(8),
     color: COLORS[900],

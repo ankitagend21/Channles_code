@@ -33,7 +33,7 @@ import {
   Keyboard,
 } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { CommonActions, useFocusEffect, useNavigation, NavigationAction } from '@react-navigation/native';
 import Video from 'react-native-video';
 import Modal from 'react-native-modal';
 import { createThumbnail } from 'react-native-create-thumbnail';
@@ -60,7 +60,7 @@ import {
   SecondaryFilledButton,
   AppErrorMessage,
 } from '../../components';
-import { BlogContext, CreateBlogContext, LoginContext } from '../../../contexts';
+import { BlogContext, CreateBlogContext, LoginContext, UserContext } from '../../../contexts';
 import {
   getAudioFileName,
   getImageFileName,
@@ -87,6 +87,8 @@ function AddPost({ route }): React.JSX.Element {
     useContext(CreateBlogContext);
   const { playingTrackId, resetRefresh } = useContext(BlogContext);
   const { iv_user_id, fetchMediaConfigInfo } = useContext(LoginContext);
+  const { getProfileInfo } = useContext(UserContext);
+
   const navigation = useNavigation();
   const scrollRef = useRef(null);
   const inputRef = useRef<TextInput>(null);
@@ -118,6 +120,7 @@ function AddPost({ route }): React.JSX.Element {
     React.useCallback(() => {
       resetState?.();
       fetchMediaConfigs();
+
     }, []),
   );
   useFocusEffect(
@@ -324,8 +327,22 @@ function AddPost({ route }): React.JSX.Element {
     if (!!imgRes && imgRes !== undefined) {
       await route?.params?.handleRefresh?.();
       resetState();
+      getProfileInfo?.({
+        blogger_id: iv_user_id,
+        errorCallback: () => { },
+        callback: () => { },
+      });
       resetRefresh(true);
-      navigation.navigate("BottomTabs")
+      // navigation.navigate("BottomTabs")
+
+
+      navigation.dispatch(
+        navigation.navigate({
+          name: 'BottomTabs', params: {
+            screen: 'Home'
+          }
+        }));
+
       // if (route?.params?.fromProfile) navigation.goBack();
       // else {
       //   resetState();
@@ -351,7 +368,11 @@ function AddPost({ route }): React.JSX.Element {
       quality: 0.9,
       videoQuality: 'high',
       durationLimit: 300,
+      maxHeight: SIZES.width * 0.8,
+      maxWidth: SIZES.width * 0.8,
+      includeExtra: true
     }).then(result => {
+
       console.log('selected image-->', result);
       // const fileSize = result?.assets[0].fileSize;
       // const duration = result?.assets[0].duration;
@@ -381,7 +402,11 @@ function AddPost({ route }): React.JSX.Element {
       mediaType: 'mixed',
       quality: 0.9,
       videoQuality: 'high',
+      maxHeight: SIZES.width * 0.8,
+      maxWidth: SIZES.width * 0.8,
+      includeExtra: true,
     }).then(result => {
+      console.log("SELECTED", result)
       // const fileSize = result?.assets[0].fileSize;
       // const duration = result?.assets[0].duration;
       // if (fileSize >= 20000000) {
@@ -389,7 +414,10 @@ function AddPost({ route }): React.JSX.Element {
       // } else if (duration > 300) {
       //   alert(`${t("media_duration_error")} 5 minutes `);
       // } else
-      processImage(result);
+      if (!result.didCancel)
+        processImage(result);
+    }).catch((err) => {
+      console.log(err)
     });
   };
 
@@ -686,30 +714,40 @@ function AddPost({ route }): React.JSX.Element {
               !!recordModalVisible) && (
                 <View style={styles.mediaPickerContainer}>
                   <TouchableOpacity
+                    activeOpacity={0.9}
                     disabled={isLoading}
                     onPress={() => {
+                      setPostAudioData(null)
+                      setIsAudioAdded(false)
                       checkCameraPermission('photo');
                     }}
                     style={styles.buttonContainer}>
                     <Camera1 />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    activeOpacity={0.9}
                     disabled={isLoading}
                     onPress={() => {
+                      setPostAudioData(null)
+                      setIsAudioAdded(false)
                       checkCameraPermission('video');
                     }}
                     style={styles.buttonContainer}>
                     <Video1 height={25} width={25} />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    activeOpacity={0.9}
                     disabled={isLoading}
                     onPress={checkGalleryPermission}
                     style={styles.buttonContainer}>
                     <Gallery1 />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    activeOpacity={0.9}
                     disabled={isLoading}
                     onPress={() => {
+                      setPostAudioData(null)
+                      setIsAudioAdded(false)
                       setRecordModalVisible(true);
                     }}
                     style={styles.buttonContainer}>
@@ -726,7 +764,7 @@ function AddPost({ route }): React.JSX.Element {
                       <Image
                         source={{ uri: postImageUrl }}
                         style={styles.imageContainer}
-                        resizeMode="cover"
+                        resizeMode="contain"
                       />
                     ) : isVideoAdded &&
                       !!postVideoUrl &&
@@ -737,7 +775,7 @@ function AddPost({ route }): React.JSX.Element {
                           uri: postVideoUrl,
                         }}
                         // muted={isMuted}
-                        resizeMode="cover"
+                        resizeMode="contain"
                         style={styles.imageContainer}
                         controls={true}
                       />
@@ -746,7 +784,7 @@ function AddPost({ route }): React.JSX.Element {
                   }
                 </View>
               )
-              : !recordModalVisible && (
+              : !recordModalVisible && !!isAudioAdded && !!postAudioData && (
                 <View style={styles.playerContainer}>
                   <AudioPlayer
                     type={'comment'}
@@ -801,7 +839,6 @@ function AddPost({ route }): React.JSX.Element {
           setIsVideoAdded(false);
           setPostVideoUrl('');
           setPostVideoData('');
-
           setPostAudioData(!!file ? file : null);
           setIsAudioAdded(!!file ? true : false);
         }}

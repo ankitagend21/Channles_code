@@ -105,11 +105,11 @@ const Likes = ({ route }) => {
     fetchLikes(1);
     getProfileInfo?.();
   };
-  const followErrorCallback = () => {
+  const followErrorCallback = (error, action) => {
     setFollowLoader(false);
     setAppModalData({
       isVisible: true,
-      message: t("subscribe_error_message")
+      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
     })
   };
   const keyExtractor = (item: LikeInterface) => item?.id;

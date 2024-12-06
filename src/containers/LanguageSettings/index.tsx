@@ -49,7 +49,7 @@ const LanguageSettings = () => {
   };
   const setLangArray = (languageTag: string) => {
     let array = [...languages];
-    array.map(item => {
+    array?.map(item => {
       item.isEnabled = languageTag.includes(item.languageTag);
     });
     setLanguages(array);
@@ -94,7 +94,7 @@ const LanguageSettings = () => {
         }}
       />
       <View style={styles.langaugeMainContainer}>
-        {languages.map((item, index) => {
+        {languages?.map((item, index) => {
           return (
             <TouchableOpacity
               onPress={() => {

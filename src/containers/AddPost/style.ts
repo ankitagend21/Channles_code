@@ -115,6 +115,7 @@ const styles = StyleSheet.create({
   imageContainer: {
     height: '100%',
     width: '100%',
+    backgroundColor: COLORS.Black1,
   },
 });
 export default styles;

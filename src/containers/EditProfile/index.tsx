@@ -17,14 +17,13 @@ import {
 } from 'react-native';
 import React, { useState, useContext, useEffect } from 'react';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
-import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
+import { COLORS, pixelRatioLayoutSize, SIZES } from '../../../utils/theme';
 import { Blog, AppLoader, Header, MediaPickerModal } from '../../components';
 import {
   ArrowBack,
   Microphone,
   PNG,
   Send,
-  Camera,
   ProfileGallery,
   Pencil,
   ProfileEdit,
@@ -97,6 +96,9 @@ const EditProfile = ({ route }) => {
     launchImageLibrary({
       mediaType: 'photo',
       quality: 0.9,
+      maxHeight: SIZES.width * 0.8,
+      maxWidth: SIZES.width * 0.8,
+      includeExtra: true
     }).then(result => {
       const fileSize = result?.assets[0].fileSize;
       if (fileSize >= 20000000) {
@@ -109,6 +111,8 @@ const EditProfile = ({ route }) => {
     launchCamera({
       mediaType: 'photo',
       quality: 0.9,
+      maxHeight: SIZES.width * 0.8,
+      maxWidth: SIZES.width * 0.8,
     }).then(result => {
       const fileSize = result?.assets[0].fileSize;
       if (fileSize >= 20000000) {

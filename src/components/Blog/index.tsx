@@ -322,25 +322,25 @@ const Blog = ({
     const now = Date.now();
     const secondsPast = (now - timestamp) / 1000;
     if (secondsPast < 60) {
-      return `${Math.round(secondsPast)}s ago`;
+      return `${Math.round(secondsPast)}s ${t("ago")}`;
     }
     if (secondsPast < 3600) {
-      return `${Math.round(secondsPast / 60)}m ago`;
+      return `${Math.round(secondsPast / 60)}m ${t("ago")}`;
     }
     if (secondsPast < 86400) {
-      return `${Math.round(secondsPast / 3600)}h ago`;
+      return `${Math.round(secondsPast / 3600)}h ${t("ago")}`;
     }
     if (secondsPast < 604800) {
-      return `${Math.round(secondsPast / 86400)}d ago`;
+      return `${Math.round(secondsPast / 86400)}d ${t("ago")}`;
     }
     // if (secondsPast < 2592000) {
-    //   return `${Math.round(secondsPast / 604800)}w ago`;
+    //   return `${Math.round(secondsPast / 604800)}w ${t("ago")}`;
     // }
     return `${moment(timestamp).format('MMM DD, YYYY')}`;
     // if (secondsPast < 31536000) {
-    //   return `${Math.round(secondsPast / 2592000)}mo ago`;
+    //   return `${Math.round(secondsPast / 2592000)}mo ${t("ago")}`;
     // }
-    // return `${Math.round(secondsPast / 31536000)}y ago`;
+    // return `${Math.round(secondsPast / 31536000)}y ${t("ago")}`;
   };
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
@@ -421,8 +421,10 @@ const Blog = ({
   const handleVideoLoadStart = () => {
     setVideoLoading(true);
   };
-  const handleVideoLoad = () => {
+  const handleVideoLoad = (data) => {
     setVideoLoading(false);
+    // console.log('Video Dimensions:', data.naturalSize);
+
   };
   const setProgressValue = (position) => {
 
@@ -440,7 +442,7 @@ const Blog = ({
     : blogItem?.profile_picture_thumbnail_URI;
   let progressInMinutes = convertSecondsToMinutes(progress);
   let durationInMinutes = convertSecondsToMinutes(blogItem?.duration);
-
+  // playingIndex == blogIndex && !!jsonContent && console.log("VIDEOOO", jsonContent.vid_p)
 
   return (
     <View
@@ -555,17 +557,24 @@ const Blog = ({
                 // borderRadius: pixelRatioLayoutSize(8),
                 overflow: 'hidden',
               }}>
+
               <Video
-                paused={playingIndex !== blogIndex}
                 source={{
                   uri: convertToCache(jsonContent.vid_p),
-                  // uri: 'https://videos.pexels.com/video-files/27256545/12103590_1920_1080_24fps.mp4',
-                  // uri: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_20mb.mp4',
+                  // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
+                paused={playingIndex !== blogIndex}
+
                 repeat={playingIndex == blogIndex}
                 muted={unMutedIndex != blogIndex}
                 resizeMode="contain"
-                style={{ width: '100%', ...styles.imageStyle, }}
+                style={{
+                  width: '100%',
+                  height: SIZES.width - pixelRatioLayoutSize(20),
+                  // aspectRatio: 9 / 16 ,
+                  backgroundColor: COLORS.Black1,
+
+                }}
                 // controls={true}
                 onProgress={e => {
                   setProgress(Math.floor(e.currentTime));
@@ -934,8 +943,8 @@ const Blog = ({
               ) : (
                 <View style={{}}>
                   <AudioPlayer
-                    durationInMinutes={durationInMinutes}
-                    progressInMinutes={progressInMinutes}
+                    // durationInMinutes={durationInMinutes}
+                    // progressInMinutes={progressInMinutes}
                     key={blogIndex}
                     item={{
                       id: blogItem?.recent_commenter_blogger_id,

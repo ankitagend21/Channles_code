@@ -165,8 +165,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(4),
     paddingTop: pixelRatioLayoutSize(21),
     marginTop: pixelRatioLayoutSize(15),
-    marginBottom: pixelRatioLayoutSize(70),
-    maxHeight: SIZES.height * 0.735,
+    marginBottom: pixelRatioLayoutSize(50),
+    // maxHeight: SIZES.height * 0.735,
     // minHeight: pixelRatioLayoutSize(409),
   },
 

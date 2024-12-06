@@ -38,6 +38,7 @@ import { BlogContext } from '../../../contexts';
 import TrackPlayer, { State, usePlaybackState } from 'react-native-track-player';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
+import { useTranslation } from 'react-i18next';
 type indexProps = {
   comment?: object;
   index?: number;
@@ -48,6 +49,7 @@ type indexProps = {
 const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) => {
   const audioRef = useRef<IWaveformRef>(null);
   const navigation = useNavigation();
+  const { t } = useTranslation();
   const [progress, setProgress] = useState(0);
 
   const startTrack = async () => {
@@ -91,25 +93,25 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) =
     const now = Date.now();
     const secondsPast = (now - timestamp) / 1000;
     if (secondsPast < 60) {
-      return `${Math.round(secondsPast)}s ago`;
+      return `${Math.round(secondsPast)}s ${t("ago")}`;
     }
     if (secondsPast < 3600) {
-      return `${Math.round(secondsPast / 60)}m ago`;
+      return `${Math.round(secondsPast / 60)}m ${t("ago")}`;
     }
     if (secondsPast < 86400) {
-      return `${Math.round(secondsPast / 3600)}h ago`;
+      return `${Math.round(secondsPast / 3600)}h ${t("ago")}`;
     }
     if (secondsPast < 604800) {
-      return `${Math.round(secondsPast / 86400)}d ago`;
+      return `${Math.round(secondsPast / 86400)}d ${t("ago")}`;
     }
     // if (secondsPast < 2592000) {
-    //   return `${Math.round(secondsPast / 604800)}w ago`;
+    //   return `${Math.round(secondsPast / 604800)}w ${t("ago")}`;
     // }
     return `${moment(timestamp).format('MMM DD, YYYY')}`;
     // if (secondsPast < 31536000) {
-    //   return `${Math.round(secondsPast / 2592000)}mo ago`;
+    //   return `${Math.round(secondsPast / 2592000)}mo ${t("ago")}`;
     // }
-    // return `${Math.round(secondsPast / 31536000)}y ago`;
+    // return `${Math.round(secondsPast / 31536000)}y ${t("ago")}`;
   };
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
@@ -127,7 +129,7 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) =
   };
   let progressInMinutes = convertSecondsToMinutes(progress);
   let durationInMinutes = convertSecondsToMinutes(comment?.comments_duration);
-   return (
+  return (
     <View style={{ borderBottomWidth: 0.5, borderColor: COLORS.grey1, }}>
       <View
         style={[

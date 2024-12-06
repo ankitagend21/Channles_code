@@ -176,8 +176,8 @@ const Index = ({
   }, []);
   useEffect(() => {
     const handleAppStateChange = async (nextAppState) => {
-      if (nextAppState === 'background') {
-        recording && onStopRecord()
+      if (nextAppState === 'inactive' || nextAppState === 'background') {
+         recording && onStopRecord()
       }
     };
 

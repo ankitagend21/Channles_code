@@ -171,7 +171,7 @@ const AudioPlayer = ({
               }
               : { gap: pixelRatioLayoutSize(3) },
           ]}>
-          {metering.map((db, index) => (
+          {metering?.map((db, index) => (
             <View
               style={[
                 styles.waveLine,

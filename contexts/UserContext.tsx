@@ -191,7 +191,7 @@ export const UserProvider = ({ children }: any) => {
             console.log(JSON.stringify(res));
           }
         } catch (error) {
-          errorCallback?.(error);
+          errorCallback?.(error, data.type);
           logError(error);
         }
         console.log('Signing in with datkkka:', data);

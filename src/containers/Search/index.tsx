@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import {
   BackHandler,
   FlatList,
@@ -53,7 +53,7 @@ import {
   PlusSquare,
   NoResult,
 } from '../../assets';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { SearchContext, UserContext } from '../../../contexts';
 import { PanGestureHandler, State } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
@@ -61,7 +61,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator } from 'react-native-paper';
 import FastImage from '@d11/react-native-fast-image';
 
-function SearchScreen(): React.JSX.Element {
+function SearchScreen({ route }): React.JSX.Element {
   const { bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList } =
     useContext(SearchContext);
   const { followOrUnFollowBlogger, getProfileInfo, categoriesList } =
@@ -104,6 +104,7 @@ function SearchScreen(): React.JSX.Element {
 
     return () => backHandler.remove();
   }, []);
+
   const goToAddNewPost = () => {
     navigation.navigate('AddPost', {
       fromSearch: true,
@@ -249,11 +250,11 @@ function SearchScreen(): React.JSX.Element {
     return array.filter(item => item.blogger_id != idToRemove);
   }
 
-  const followErrorCallback = (e) => {
+  const followErrorCallback = (e, action) => {
     setFollowLoader(false)
     setAppModalData({
       isVisible: true,
-      message: t("subscribe_error_message")
+      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
     })
   }
   const followBlogger = (status, blogger_id, index) => {
@@ -533,14 +534,7 @@ function SearchScreen(): React.JSX.Element {
 
       {searchKey?.length > 1 ? (
         <View style={[styles.searchListContainer, moreCatList?.length > 0 && {
-          elevation: 10,
-          shadowColor: COLORS[400],
-          shadowOffset: {
-            width: 0,
-            height: 4,
-          },
-          shadowOpacity: 0.4,
-          shadowRadius: 8,
+
         }]
         }>
           <Animated.FlatList

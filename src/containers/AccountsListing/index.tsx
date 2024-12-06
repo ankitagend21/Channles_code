@@ -149,11 +149,11 @@ const Accounts = ({ route }) => {
     }, 800);
     getProfileInfo();
   };
-  const errorCallback = () => {
+  const errorCallback = (error, action) => {
     setFollowLoading(false);
     setAppModalData({
       isVisible: true,
-      message: t("subscribe_error_message")
+      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
     })
   };
   const navigateToCelebProfile = (blogger_id: any) => {

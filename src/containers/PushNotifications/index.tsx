@@ -49,7 +49,7 @@ const PushNotifications = ({ route }) => {
 
   const toggleSwitch = async () => {
     let followersArray = [...followers];
-    followersArray.map((item) => { item.pn_post_enabled = false })
+    followersArray?.map((item) => { item.pn_post_enabled = false })
     setFollowers(followersArray);
     setPageNo(0);
     setIsNoMoreRecord(null);
@@ -69,7 +69,7 @@ const PushNotifications = ({ route }) => {
     setFollowers[array];
     let finalArray = followers
       .filter(item => !item.pn_post_enabled)
-      .map(item => item.blogger_id);
+      ?.map(item => item.blogger_id);
 
     if (!status) {
       finalArray.push(followers[index]?.blogger_id);

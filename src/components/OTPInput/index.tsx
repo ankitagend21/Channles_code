@@ -193,7 +193,7 @@ class OTPTextView extends Component<IProps, IState> {
       <View style={[styles.container, containerStyle]}>
         {Array(inputCount)
           .fill(0)
-          .map((_, i) => (
+          ?.map((_, i) => (
             <TextInput
               key={i}
               ref={(ref) => {

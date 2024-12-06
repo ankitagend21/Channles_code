@@ -40,7 +40,7 @@ const App: React.FC = () => {
       await TrackPlayer.setupPlayer({
         waitForBuffer: true,
       });
-      await TrackPlayer.reset();
+      // await TrackPlayer.reset();
       // await AsyncStorage.setItem("isPlayerInitialized", "1");
       // }
       // else {

@@ -69,7 +69,7 @@ const Home = ({ route }) => {
   const [nextBlogId, setNextBlogId] = useState('');
   const [beforeBlogId, setBeforeBlogId] = useState('');
   const [categoryList, setCategoryList] = useState([]);
-
+  const blogListRef = useRef(null)
   const [followLoader, setFollowLoader] = useState(false);
   const [appModalData, setAppModalData] = useState({
     message: "",
@@ -97,6 +97,24 @@ const Home = ({ route }) => {
       await TrackPlayer.reset();
     };
   }, []);
+  useFocusEffect(
+    useCallback(() => {
+      // alert(blogs.length + ' ' + activeCategoryId)
+      // if (activeCategoryId != "") {
+      //   setPageNo(0);
+      //   setActiveCategoryId("")
+      //   setActiveCategoryIndex(-1)
+      //   setTimeout(() => {
+      //     setBlogLoader(true);
+      //     setBeforeBlogId("")
+      //     setBlogs([]);
+      //     setPageNo(1);
+      //   }, 300)
+      // }
+      return async () => {
+      };
+    }, [route]),
+  );
   useEffect(() => {
     if (!!playingIndex && playingIndex != "") {
       resetTrackPlayer()
@@ -184,7 +202,7 @@ const Home = ({ route }) => {
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
     if (updatedBlog.isPlaying) {
-      const newArray = updatedBlogs.map(item => {
+      const newArray = updatedBlogs?.map(item => {
         return {
           ...item,
           isPlaying: item.msg_id === updatedBlog.msg_id,
@@ -210,9 +228,12 @@ const Home = ({ route }) => {
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
     setRefreshing(false);
+    pageNo == 1 && blogListRef?.current?.scrollToOffset?.({ offset: 0, animated: true });
+
     if (pageNo == 1 && res?.length == 0) {
       fetchMoreCat(1);
     }
+
   };
 
   const blogFetchErrorCallback = () => {
@@ -225,12 +246,6 @@ const Home = ({ route }) => {
   };
   const reloadBlogs = async (page = pageNo) => {
     setBlogLoader(true);
-    // alert(JSON.stringify({
-    //   category_id: !!activeCategoryId ? activeCategoryId : 0,
-    //   before_blog_id:
-    //     page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
-    //   last_blog_id: activeCategoryId ? beforeBlogId ? beforeBlogId : undefined : undefined,
-    // }))
 
     fetchBlogs?.({
       // page_no: page,
@@ -290,13 +305,14 @@ const Home = ({ route }) => {
     }, 300);
     // reloadBlogs(1);
   };
-  const followErrorCallback = () => {
+  const followErrorCallback = (error, action) => {
     setFollowLoader(false);
     setAppModalData({
       isVisible: true,
-      message: t("subscribe_error_message")
+      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
     })
   };
+
   const fetchMoreCat = (page = pageNo) => {
     /**
      * Get more category blogs to follow
@@ -388,7 +404,7 @@ const Home = ({ route }) => {
               followBlogger(UNFOLLOW, item.blogger_id);
             }}
             buttonContainerStyle={styles.followingButtonStyle}
-            disabled={followLoader || item.follow_status == PENGING}
+            disabled={followLoader || item.follow_status == PENDING}
             title={
               !item.category_desc || item.category_desc == 'General'
                 ? t('unfollow')
@@ -489,6 +505,7 @@ const Home = ({ route }) => {
       <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
 
       <FlatList
+        ref={blogListRef}
         onScroll={() => {
           setScrolling(true);
         }}

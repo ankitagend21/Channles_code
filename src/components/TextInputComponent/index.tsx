@@ -89,10 +89,9 @@ const index: React.FC<indexProps> = ({
             {
               ...FONTS.Roboto_600_12,
               color: COLORS[900],
-              flex: 1
             }
           ]}
-        >{flag}      {cname}</Text>
+        >{flag}  +{countryCode}</Text>
         <ArrowDown style={styles.iconStyle} />
       </TouchableOpacity> :
         !!isMobile ? (
@@ -133,7 +132,7 @@ const index: React.FC<indexProps> = ({
               theme={{
                 containerStyle: { ...styles.otpContainerStyle },
                 pinCodeTextStyle: { ...styles.otpTextStyle },
-                pinCodeContainerStyle: { borderWidth:1, borderColor: isOTPError ? COLORS.KPrimary : COLORS[300] }
+                pinCodeContainerStyle: { borderWidth: 1, borderColor: isOTPError ? COLORS.KPrimary : COLORS[300] }
               }
               }
               onTextChange={onChangeText}
@@ -278,6 +277,7 @@ const index: React.FC<indexProps> = ({
             marginLeft: 0
           },
         }}
+        searchMessage={t("country_code_error_message")}
         pickerButtonOnPress={item => {
           let cc = item.dial_code.slice(1);
           let cf = item.flag

@@ -88,6 +88,7 @@ export {default as ProfileActive} from '../assets/icons/tab/profile_active.svg';
 export {default as ProfileInActive} from '../assets/icons/tab/profile_inactive.svg';
 export {default as Checked} from '../assets/icons/blog/checked.svg';
 export {default as UnChecked} from '../assets/icons/blog/unchecked.svg';
+export {default as LoginBg} from '../assets/img/login_bg.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),
@@ -100,6 +101,7 @@ export const PNG = {
   Unmute: require('../assets/icons/blog/unmute.png'),
   AddBG: require('../assets/img/add_bg.png'),
   ProfilePlaceholder: require('../assets/img/profile_placeholder.png'),
+  ProfileTabDefault: require('../assets/icons/profile/profile_tab_default.png'),
   VerifyIcon: require('../assets/icons/profile/verify.png'),
 };
 

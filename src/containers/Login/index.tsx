@@ -25,6 +25,7 @@ import {
   Alert,
   BackHandler,
   TouchableOpacity,
+  Animated,
 } from 'react-native';
 import {
   TERMS_AND_CONDITONS_URL,
@@ -56,7 +57,7 @@ import {
   TextInputComponent,
   AppErrorMessage,
 } from '../../components';
-import { Animation, AppName, ArrowBack, PNG } from '../../assets';
+import { Animation, AppName, ArrowBack, LoginBg, PNG } from '../../assets';
 import { phoneInputValidation, phoneValadation } from '../../../utils/validation';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import { LoginContext } from '../../../contexts';
@@ -78,6 +79,7 @@ function Login(): React.JSX.Element {
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
+  const imageScale = useRef(new Animated.Value(1)).current;
 
   const [keyboardStatus, setKeyboardStatus] = useState(false);
   const [simInfo, setSimInfo] = useState({
@@ -275,12 +277,14 @@ function Login(): React.JSX.Element {
       'keyboardDidShow',
       () => {
         setKeyboardStatus(true);
+        animateImageScale(0.6);
       },
     );
     const keyboardDidHideListener = Keyboard.addListener(
       'keyboardDidHide',
       () => {
         setKeyboardStatus(false);
+        animateImageScale(1);
       },
     );
 
@@ -302,7 +306,6 @@ function Login(): React.JSX.Element {
     }
 
 
-    // BackHandler.addEventListener('hardwareBackPress', handleBackPress);
 
 
     return () => {
@@ -537,6 +540,13 @@ function Login(): React.JSX.Element {
     }
     else { return "" }
   }
+  const animateImageScale = (toValue) => {
+    Animated.timing(imageScale, {
+      toValue,
+      duration: 300,
+      useNativeDriver: false, // For scale animation, native driver is supported but not required
+    }).start();
+  };
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
     : !phone || phone?.length < 7;
@@ -570,12 +580,13 @@ function Login(): React.JSX.Element {
               style={[
                 styles.headerContainer,
               ]}>
-              <Image
+              {/* <Image
                 source={PNG.AppLogo}
                 style={styles.logoStyle}
                 resizeMode="contain"
-              />
-              <AppName style={styles.appNameStyle} />
+              /> */}
+              <Text style={styles.appNameStyle}>{"Kirusa Channels"}</Text>
+              {/* <AppName style={styles.appNameStyle} /> */}
             </View>
             : (
               <TouchableOpacity
@@ -587,12 +598,26 @@ function Login(): React.JSX.Element {
               </TouchableOpacity>
             )
           }
+          {!isOTPSent && !isOTPSent && <Animated.View
+            style={{
+              transform: [{ scale: imageScale }],
+              height: SIZES.width * 0.6,
+              width: SIZES.width * 0.9,
+              alignSelf: 'center',
+              // borderWidth: 1,
+              marginTop: keyboardStatus ? -32 : 0,
+              marginBottom: keyboardStatus ? -20 : pixelRatioLayoutSize(40)
+            }}
+          >
+            <LoginBg height={SIZES.width * 0.6}
+              width={SIZES.width * 0.9} />
+          </Animated.View>}
           <Text allowFontScaling={false} style={styles.signInTitle}>
             {isResentOTPSent
               ? t('otp_verification')
               : isOTPSent
                 ? t('otp_verification')
-                : t('welcome_to_kirusa')}
+                : t('begin_your_journey')}
           </Text>
           {!(isResentOTPSent
             || isOTPSent) && <Text allowFontScaling={false} style={styles.signInDesc}>
@@ -705,41 +730,45 @@ function Login(): React.JSX.Element {
               )
             ) : (
               <View>
-                <TextInputComponent
-                  isCountryCode
-                  onSubmitEditing={checkValidation}
-                  value={phone}
-                  onChangeText={(value) => {
-                    if (phoneInputValidation(value))
-                      setPhone(value)
-                  }}
-                  maxLength={10}
-                  onChangeCountryCode={(cCode, cFlag, cName) => {
-                    setCC(cCode)
-                    setCF(cFlag)
-                    setCName(cName)
-                  }
-                  }
-                  title={t("country_code")}
-                  countryCode={cc}
-                  flag={cf}
-                  cname={cname}
-                  inputFieldContainerStyle={styles.mobileContainer}
-                />
-                <TextInputComponent
-                  title={t("mobile_number")}
-                  isMobile
-                  onSubmitEditing={checkValidation}
-                  value={phone}
-                  onChangeText={(value) => {
-                    if (phoneInputValidation(value))
-                      setPhone(value)
-                  }}
-                  maxLength={10}
-                  onChangeCountryCode={setCC}
-                  countryCode={cc}
-                  inputFieldContainerStyle={[styles.mobileContainer, { marginTop: pixelRatioLayoutSize(32) }]}
-                />
+
+                <Text allowFontScaling={false} style={styles.fieldTitle}>{t("mobile_number")}</Text>
+                <View style={{ ...STYLES.flexRow }}>
+                  <TextInputComponent
+                    isCountryCode
+                    onSubmitEditing={checkValidation}
+                    value={phone}
+                    onChangeText={(value) => {
+                      if (phoneInputValidation(value))
+                        setPhone(value)
+                    }}
+                    maxLength={10}
+                    onChangeCountryCode={(cCode, cFlag, cName) => {
+                      setCC(cCode)
+                      setCF(cFlag)
+                      setCName(cName)
+                    }
+                    }
+                    // title={t("country_code")}
+                    countryCode={cc}
+                    flag={cf}
+                    cname={cname}
+                    inputFieldContainerStyle={styles.countryCodeContainer}
+                  />
+                  <TextInputComponent
+                    // title={t("mobile_number")}
+                    isMobile
+                    onSubmitEditing={checkValidation}
+                    value={phone}
+                    onChangeText={(value) => {
+                      if (phoneInputValidation(value))
+                        setPhone(value)
+                    }}
+                    maxLength={10}
+                    onChangeCountryCode={setCC}
+                    countryCode={cc}
+                    inputFieldContainerStyle={[styles.mobileContainer]}
+                  />
+                </View>
               </View>
             )}
           </View>
@@ -755,7 +784,7 @@ function Login(): React.JSX.Element {
                 backgroundColor: isButtonDisabled ? COLORS.grey : COLORS.KPrimary,
                 width: SIZES.width * 0.924,
                 height: pixelRatioLayoutSize(50),
-                marginTop: 50
+                marginTop: pixelRatioLayoutSize(32)
               }]}
               buttonTextStyle={{ color: COLORS[200] }}
             />)}

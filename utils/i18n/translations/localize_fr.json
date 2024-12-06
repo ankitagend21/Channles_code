@@ -137,10 +137,11 @@
   "follow": "Suivre",
   "pending": "En instance",
   "subscribe_error_message": "Une erreur s’est produite lors de l’abonnement",
+  "unsubscribe_error_message": "Une erreur s'est produite lors de la désinscription",
   "exit_App": "Quitter l’application",
   "exit_app_message": "Êtes-vous sûr de vouloir quitter ?",
   "welcome_to_kirusa": "Bienvenue à Kirusa",
-  "login_desc": "Inscrivez-vous maintenant et faites partie de notre communauté en entrant votre numéro de portable",
+  "login_desc": "Inscrivez-vous maintenant et faites partie de notre communauté dynamique",
   "verification_desc": "Entrez le code de vérification que nous avons envoyé à",
   "verify": "Vérifier",
   "you_agree": "En vérifiant, vous acceptez notre",
@@ -166,4 +167,7 @@
   "get_started": "Démarrer",
   "sort_by": "Trier par",
   "home": "Domicile",
+  "begin_your_journey": "Commencez votre voyage",
+  "ago": "il y a",
+  "country_code_error_message":"Veuillez sélectionner un pays valide"
 }

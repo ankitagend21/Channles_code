@@ -6,7 +6,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import styles from './styles';
-import {COLORS} from '../../../utils/theme';
+import { COLORS } from '../../../utils/theme';
 
 type indexProps = {
   buttonContainerStyle?: ViewStyle;
@@ -27,12 +27,13 @@ const index: React.FC<indexProps> = ({
 }) => {
   return (
     <TouchableOpacity
-      disabled={disabled}
+      activeOpacity={1}
+      disabled={isLoading || disabled}
       onPress={() => onPress?.()}
       style={[
         styles.button,
         buttonContainerStyle,
-        {opacity: disabled ? 0.8 : 1},
+        { opacity: disabled ? 0.8 : 1 },
       ]}>
       {isLoading ? (
         <ActivityIndicator color={COLORS.White} />

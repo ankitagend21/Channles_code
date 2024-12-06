@@ -172,12 +172,7 @@ function Profile({ route }): React.JSX.Element {
       }, 300);
     }
   }, [refreshBlogsInHome]);
-  useEffect(() => {
-    if (profileInfo) {
-      setProfileImgUrl("")
 
-    }
-  }, [profileInfo])
   useEffect(() => {
     if (categoriesList?.length > 0) {
       setCategories(categoriesList);
@@ -272,7 +267,7 @@ function Profile({ route }): React.JSX.Element {
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
     if (updatedBlog.isPlaying) {
-      const newArray = updatedBlogs.map(item => {
+      const newArray = updatedBlogs?.map(item => {
         return {
           ...item,
           isPlaying: item.msg_id === updatedBlog.msg_id,
@@ -397,7 +392,7 @@ function Profile({ route }): React.JSX.Element {
   };
   const profileSuccessCallback = async res => {
     console.log('usesffect_profileData' + res.user_id, pageNo);
- 
+
     setProfileInfo(res);
     setProfileLoader(false);
     setFollowLoader(false);
@@ -405,7 +400,7 @@ function Profile({ route }): React.JSX.Element {
 
   };
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.push('CelebProfile', {
+    navigation.navigate('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
     });
@@ -489,7 +484,7 @@ function Profile({ route }): React.JSX.Element {
     setPageNo(0);
     setBlogs([]);
     let tabs = [...tabItems];
-    tabs.map(item => {
+    tabs?.map(item => {
       item.isSelected = false;
     });
     tabs[index].isSelected = true;
@@ -592,11 +587,11 @@ function Profile({ route }): React.JSX.Element {
             : UNFOLLOW,
       blogger_id: bloggerId,
       callback: followSuccessCallback,
-      errorCallback: error => {
+      errorCallback: (error, action) => {
         setFollowLoader(false);
         setAppModalData({
           isVisible: true,
-          message: t('subscribe_error_message'),
+          message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
         });
       },
     });
@@ -707,11 +702,11 @@ function Profile({ route }): React.JSX.Element {
     );
   };
 
-  const errorCallback = () => {
+  const errorCallback = (error, action) => {
     setFollowLoading(false);
     setAppModalData({
       isVisible: true,
-      message: t("subscribe_error_message")
+      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
     })
   };
   const FollowersList = () => {
@@ -918,7 +913,7 @@ function Profile({ route }): React.JSX.Element {
     setTimeout(() => {
 
       if (cbRes !== undefined) {
-        console.log('cbRes-->', cbRes);
+
         // setProfileImgUrl(cbRes?.profile_pic_uri);
         handleRefresh?.();
       }
@@ -1042,7 +1037,10 @@ function Profile({ route }): React.JSX.Element {
   };
   const goToEditProfile = () => {
     navigation.navigate('EditProfile', {
-      handleRefresh: getProfile,
+      handleRefresh: () => {
+        setProfileImgUrl("")
+        getProfile()
+      },
       profileInfo: profileInfo,
       handleRefreshBlogs: () => {
         setPageNo(0);
@@ -1068,7 +1066,7 @@ function Profile({ route }): React.JSX.Element {
     });
   };
   const navigateToAccounts = (title: string) => {
-    navigation.push('AccountsListing', {
+    navigation.navigate('AccountsListing', {
       title: title,
       bloggerId: bloggerId,
       bloggerName: profileInfo.screen_name,
