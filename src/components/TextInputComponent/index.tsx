@@ -79,6 +79,7 @@ const index: React.FC<indexProps> = ({
         <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
       )}
       {!!isCountryCode ? <TouchableOpacity
+        disabled={!editable}
         onPress={() => setShow(true)}
         style={[styles.inputContainer1, STYLES.flexRow]}>
 
@@ -99,6 +100,7 @@ const index: React.FC<indexProps> = ({
           <View style={[styles.inputContainer1]}>
             <TextInput
               value={value}
+              editable={editable}
               maxLength={15}
               keyboardType="numeric"
               onChangeText={onChangeText}
@@ -171,6 +173,8 @@ const index: React.FC<indexProps> = ({
         ) : (
           <View style={[styles.inputContainer, STYLES.flexRow]}>
             <TextInput
+              editable={editable}
+
               value="******"
               secureTextEntry={true}
               onChangeText={onChangeText}

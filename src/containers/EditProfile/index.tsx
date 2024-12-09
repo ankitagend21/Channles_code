@@ -15,6 +15,9 @@ import {
   BackHandler,
   Linking,
 } from 'react-native';
+import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
+import ImageResizer from '@bam.tech/react-native-image-resizer'
+
 import React, { useState, useContext, useEffect } from 'react';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { COLORS, pixelRatioLayoutSize, SIZES } from '../../../utils/theme';
@@ -120,8 +123,52 @@ const EditProfile = ({ route }) => {
       } else processImage(result);
     });
   };
+  const correctImageIfNecessary = async (uri, originalWidth, originalHeight) => {
+    try {
 
-  const processImage = (response: any) => {
+      const exifData = await ExifReader.load(uri, { expanded: true })
+      // const exifData = await fetch(uri)
+      //   .then((response) => response.blob())
+      //   .then((blob) => ExifReader.load(blob, { expanded: true }));
+
+      // console.log("TAGS", JSON.stringify(exifData))
+      if (exifData?.exif?.Orientation) {
+        // console.log('EXIF Orientation Detected:', exifData.exif.Orientation.description);
+
+
+        const correctedImage = await ImageResizer.createResizedImage(
+          uri,
+          originalWidth,
+          originalHeight,
+          'JPEG',
+          100,
+          0,
+          null,
+          true,
+          {
+            mode: 'contain',
+            onlyScaleDown: false
+          }
+        )
+          .then((response) => {
+            // alert(JSON.stringify(response))
+            return response
+          })
+          .catch((err) => {
+            console.log(err)
+          });
+
+        return correctedImage.uri;
+      } else {
+        console.log('No Orientation in EXIF; returning original image.');
+        return uri;
+      }
+    } catch (error) {
+      console.error('Error handling image orientation:', error);
+      return uri;
+    }
+  };
+  const processImage = async (response: any) => {
     try {
       if (response?.error) {
         console.log('ImagePicker Error: ', response?.error);
@@ -130,8 +177,10 @@ const EditProfile = ({ route }) => {
         let fileUri = item?.uri;
         let type = item?.type;
         let fileName = getImageFileName(iv_user_id);
+        const afterCorrection = await correctImageIfNecessary(fileUri, response.assets[0].width, response.assets[0].height,) //ExifReader.load(fileUri, { expanded: true });
+
         let data = {
-          uri: fileUri,
+          uri: afterCorrection ?? fileUri,
           type: type,
           fileName: fileName,
           callback: getProfileImgCallback,

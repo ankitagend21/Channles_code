@@ -89,6 +89,7 @@ export {default as ProfileInActive} from '../assets/icons/tab/profile_inactive.s
 export {default as Checked} from '../assets/icons/blog/checked.svg';
 export {default as UnChecked} from '../assets/icons/blog/unchecked.svg';
 export {default as LoginBg} from '../assets/img/login_bg.svg';
+export {default as Replay} from '../assets/icons/blog/replay.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

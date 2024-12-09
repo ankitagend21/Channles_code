@@ -734,6 +734,7 @@ function Login(): React.JSX.Element {
                 <Text allowFontScaling={false} style={styles.fieldTitle}>{t("mobile_number")}</Text>
                 <View style={{ ...STYLES.flexRow }}>
                   <TextInputComponent
+                    editable={!isLoading}
                     isCountryCode
                     onSubmitEditing={checkValidation}
                     value={phone}
@@ -755,6 +756,8 @@ function Login(): React.JSX.Element {
                     inputFieldContainerStyle={styles.countryCodeContainer}
                   />
                   <TextInputComponent
+                    editable={!isLoading}
+
                     // title={t("mobile_number")}
                     isMobile
                     onSubmitEditing={checkValidation}

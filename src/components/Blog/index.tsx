@@ -1,4 +1,4 @@
-import React, { memo, useContext, useEffect, useState } from 'react';
+import React, { memo, useContext, useEffect, useRef, useState } from 'react';
 import {
   Image,
   StyleSheet,
@@ -20,6 +20,7 @@ import {
   Options,
   PNG,
   ProfilePlaceholder,
+  Replay,
   Repost,
   UnMute,
 } from '../../assets';
@@ -95,6 +96,8 @@ const Blog = ({
   isFromProfile,
   setPlayingIndex,
 }: BlogProps) => {
+  const videoRef = useRef(null);
+
   const { t } = useTranslation();
   const navigation = useNavigation();
   const scale = useSharedValue(1);
@@ -559,15 +562,18 @@ const Blog = ({
               }}>
 
               <Video
+                ref={videoRef}
+
                 source={{
                   uri: convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
                 paused={playingIndex !== blogIndex}
 
-                repeat={playingIndex == blogIndex}
+                // repeat={playingIndex == blogIndex}
                 muted={unMutedIndex != blogIndex}
                 resizeMode="contain"
+                // key={jsonContent.vid_p}
                 style={{
                   width: '100%',
                   height: SIZES.width - pixelRatioLayoutSize(20),
@@ -705,6 +711,23 @@ const Blog = ({
                 setUnMutedIndex(unMutedIndex === blogIndex ? null : blogIndex);
               }}>
               {unMutedIndex == blogIndex ? <UnMute /> : <Mute />}
+            </TouchableOpacity>
+          )
+        }
+        {
+          blogItem?.msg_content_type == VIDEO_TYPE && (playingIndex == blogIndex) && (
+            <TouchableOpacity
+              activeOpacity={1}
+
+              style={[styles.muteIconStyle, {
+                bottom: 50,
+                
+              }]}
+              onPress={() => {
+                videoRef?.current?.seek?.(0)
+
+              }}>
+              {<Replay />}
             </TouchableOpacity>
           )
         }
