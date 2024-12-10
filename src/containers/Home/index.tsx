@@ -50,7 +50,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const Home = ({ route }) => {
   const { fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome } =
     useContext(BlogContext);
- 
+
   const { t } = useTranslation();
   const {
     getProfileInfo,
@@ -202,17 +202,18 @@ const Home = ({ route }) => {
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-    if (updatedBlog.isPlaying) {
-      const newArray = updatedBlogs?.map(item => {
-        return {
-          ...item,
-          isPlaying: item.msg_id === updatedBlog.msg_id,
-        };
-      });
-      setBlogs(newArray);
-    } else {
-      setBlogs(updatedBlogs);
-    }
+    if (updatedBlogs?.length > 0)
+      if (updatedBlog.isPlaying) {
+        const newArray = updatedBlogs?.map(item => {
+          return {
+            ...item,
+            isPlaying: item.msg_id === updatedBlog.msg_id,
+          };
+        });
+        setBlogs(newArray);
+      } else {
+        setBlogs(updatedBlogs);
+      }
   };
   const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
     const updatedBlogs = [...blogs];
