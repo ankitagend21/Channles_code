@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, { useCallback, useContext, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   BackHandler,
   FlatList,
@@ -88,6 +88,30 @@ function SearchScreen({ route }): React.JSX.Element {
   const [refreshing, setRefreshing] = useState(false);
   const [selectedUser, setSelecteUSer] = useState(null);
   const keyExtractor = (item: LikeInterface) => item.id;
+
+  const wasCategorySelected = useRef(false); // Track if a category was selected when the tab was blurred
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener("blur", () => {
+      if (activeCategoryId) {
+        // alert(activeCategoryId + ' ' + JSON.stringify(navigation))
+        setIsLoading(true)
+        setActiveCategoryId("");
+        setActiveCategoryIndex(-1);
+        setPageNo(0);
+        setMoreCatList([]);
+        setTimeout(() => {
+          setPageNo(1);
+          setRefreshing(false);
+        }, 800);
+      }
+    });
+
+    return unsubscribe;
+  }, [navigation, activeCategoryId, activeCategoryIndex]);
+
+
+
   useEffect(() => {
     setPageNo(1);
     setIsNoMoreRecord(null);

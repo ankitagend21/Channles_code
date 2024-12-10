@@ -460,6 +460,23 @@ const Home = ({ route }) => {
       setRefreshing(false);
     }, 800);
   }
+  useEffect(() => {
+    const unsubscribe = navigation.addListener("blur", () => {
+      if (activeCategoryId) {
+        setActiveCategoryId("");
+        setActiveCategoryIndex(-1);
+        setPageNo(0);
+        setBlogs([]);
+        setTimeout(() => {
+          setPageNo(1);
+        }, 800);
+      }
+    });
+
+    return unsubscribe;
+  }, [navigation, activeCategoryId, activeCategoryIndex]);
+
+
   const handleLoadMoreCat = () => {
     moreCatList?.length > 0 && setPageNo(pageNo + 1);
     // searchKey?.length == 0
