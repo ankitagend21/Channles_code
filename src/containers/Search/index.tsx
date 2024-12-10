@@ -92,9 +92,9 @@ function SearchScreen({ route }): React.JSX.Element {
   const wasCategorySelected = useRef(false); // Track if a category was selected when the tab was blurred
 
   useEffect(() => {
-    const unsubscribe = navigation.addListener("blur", () => {
-      if (activeCategoryId) {
-        // alert(activeCategoryId + ' ' + JSON.stringify(navigation))
+    const unsubscribe = navigation.addListener("tabPress", () => {
+
+      if ( activeCategoryId) {
         setIsLoading(true)
         setActiveCategoryId("");
         setActiveCategoryIndex(-1);
@@ -109,7 +109,6 @@ function SearchScreen({ route }): React.JSX.Element {
 
     return unsubscribe;
   }, [navigation, activeCategoryId, activeCategoryIndex]);
-
 
 
   useEffect(() => {

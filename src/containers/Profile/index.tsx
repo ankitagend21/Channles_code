@@ -1282,7 +1282,7 @@ function Profile({ route }): React.JSX.Element {
     );
   };
   const getCategoryIcon = (type: string) => {
-    return <ProfileIcon category={type} />
+     return <ProfileIcon category={type} />
   };
   const CelebrityProfileDetailsView = () => {
     return (
@@ -1299,7 +1299,13 @@ function Profile({ route }): React.JSX.Element {
               marginBottom: pixelRatioLayoutSize(10),
             }]}>
               <View style={{ flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12) }}>
-                <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+                {<View style={{
+                  ...STYLES.flexRow, 
+                }}>
+                  <Text style={styles.userName2}>{profileInfo?.screen_name} {profileInfo.blog_category}</Text>
+                  {getCategoryIcon(profileInfo.blog_category)}
+                </View>
+                }
                 {!!profileInfo?.about_me && (
                   <Text style={styles.desc2}>
                     {profileInfo?.about_me ?? t('about_not_provided')}

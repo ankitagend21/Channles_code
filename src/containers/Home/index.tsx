@@ -34,7 +34,7 @@ import {
   AppMessageModal,
 } from '../../components';
 import { PNG, ProfilePlaceholder } from '../../assets';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation, useNavigationState } from '@react-navigation/native';
 import {
   BlogContext,
   LoginContext,
@@ -50,6 +50,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const Home = ({ route }) => {
   const { fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome } =
     useContext(BlogContext);
+ 
   const { t } = useTranslation();
   const {
     getProfileInfo,
@@ -246,7 +247,6 @@ const Home = ({ route }) => {
   };
   const reloadBlogs = async (page = pageNo) => {
     setBlogLoader(true);
-
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
@@ -461,8 +461,10 @@ const Home = ({ route }) => {
     }, 800);
   }
   useEffect(() => {
-    const unsubscribe = navigation.addListener("blur", () => {
+    const unsubscribe = navigation.addListener("tabPress", () => {
+
       if (activeCategoryId) {
+        // if (activeCategoryId) {
         setActiveCategoryId("");
         setActiveCategoryIndex(-1);
         setPageNo(0);
@@ -475,6 +477,7 @@ const Home = ({ route }) => {
 
     return unsubscribe;
   }, [navigation, activeCategoryId, activeCategoryIndex]);
+
 
 
   const handleLoadMoreCat = () => {
