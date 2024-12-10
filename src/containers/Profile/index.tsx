@@ -268,17 +268,18 @@ function Profile({ route }): React.JSX.Element {
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-    if (updatedBlog.isPlaying) {
-      const newArray = updatedBlogs?.map(item => {
-        return {
-          ...item,
-          isPlaying: item.msg_id === updatedBlog.msg_id,
-        };
-      });
-      setBlogs(newArray);
-    } else {
-      setBlogs(updatedBlogs);
-    }
+    if (updatedBlogs?.length > 0)
+      if (updatedBlog.isPlaying) {
+        const newArray = updatedBlogs?.map(item => {
+          return {
+            ...item,
+            isPlaying: item.msg_id === updatedBlog.msg_id,
+          };
+        });
+        setBlogs(newArray);
+      } else {
+        setBlogs(updatedBlogs);
+      }
   };
   const getProfile = async () => {
     setProfileLoader(true);
@@ -1282,7 +1283,7 @@ function Profile({ route }): React.JSX.Element {
     );
   };
   const getCategoryIcon = (type: string) => {
-     return <ProfileIcon category={type} />
+    return <ProfileIcon category={type} />
   };
   const CelebrityProfileDetailsView = () => {
     return (
@@ -1300,7 +1301,7 @@ function Profile({ route }): React.JSX.Element {
             }]}>
               <View style={{ flex: 1, flexShrink: 1, paddingRight: pixelRatioLayoutSize(12) }}>
                 {<View style={{
-                  ...STYLES.flexRow, 
+                  ...STYLES.flexRow,
                 }}>
                   <Text style={styles.userName2}>{profileInfo?.screen_name} {profileInfo.blog_category}</Text>
                   {getCategoryIcon(profileInfo.blog_category)}
