@@ -8919,7 +8919,7 @@ __metadata:
     react-native-tab-view: ^3.5.2
     react-native-track-player: ^4.1.1
     react-native-vector-icons: ^10.1.0
-    react-native-video: ^6.4.3
+    react-native-video: ^6.8.2
     react-native-video-cache: ^2.7.4
     react-native-video-controls: ^2.8.1
     react-native-webview: ^13.10.5
@@ -11269,13 +11269,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-video@npm:^6.4.3":
-  version: 6.4.3
-  resolution: "react-native-video@npm:6.4.3"
+"react-native-video@npm:^6.8.2":
+  version: 6.8.2
+  resolution: "react-native-video@npm:6.8.2"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 94ae488505a74c247b847b4fc6afcbfaf0ec0b9adc2a1e19b8637e8c240d4c37e6584ebf368b9dcc6d308c27f6e4e06848181a9dd05ee3a71abb8f3ac786b1f4
+  checksum: a6b8db987f163ecb7a32382f7b185660722c7bd71394de776009c10a180457f813d9c37b4083ab2ec20143ef1fc9d2186ed9f4fdd48eb2142ae85ef8ad4e1cf0
   languageName: node
   linkType: hard
 

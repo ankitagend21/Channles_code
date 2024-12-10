@@ -202,7 +202,7 @@ const Home = ({ route }) => {
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
     );
-    // if (updatedBlogs?.length > 0)
+    if (updatedBlogs?.length > 0)
       if (updatedBlog.isPlaying) {
         const newArray = updatedBlogs?.map(item => {
           return {

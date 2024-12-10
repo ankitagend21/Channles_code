@@ -11,6 +11,7 @@ import {
   Appearance,
 } from 'react-native';
 import styles from './styles';
+
 import {
   Comments,
   Hide,
@@ -62,7 +63,6 @@ import { useTranslation } from 'react-i18next';
 import moment from 'moment';
 import { ActivityIndicator } from 'react-native-paper';
 import convertToCache from "react-native-video-cache";
-
 type BlogProps = {
   containerStyle?: ViewStyle;
   blogItem?: object;
@@ -426,7 +426,7 @@ const Blog = ({
   };
   const handleVideoLoad = (data) => {
     setVideoLoading(false);
-    // console.log('Video Dimensions:', data.naturalSize);
+    console.log('Video Dimensions:', data.naturalSize);
 
   };
   const setProgressValue = (position) => {
@@ -559,34 +559,35 @@ const Blog = ({
               style={{
                 // borderRadius: pixelRatioLayoutSize(8),
                 overflow: 'hidden',
-              }}>
+                width: SIZES.width,
+                height: SIZES.width - pixelRatioLayoutSize(20),
+               }}>
 
               <Video
-                ref={videoRef}
+                key={`video-${blogIndex}`}
+                // ref={videoRef}
 
                 source={{
                   uri: convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
                 paused={playingIndex !== blogIndex}
-
-                // repeat={playingIndex == blogIndex}
+                repeat={playingIndex == blogIndex}
                 muted={unMutedIndex != blogIndex}
                 resizeMode="contain"
-                // key={jsonContent.vid_p}
                 style={{
-                  width: '100%',
+                  width: SIZES.width,
                   height: SIZES.width - pixelRatioLayoutSize(20),
-                  // aspectRatio: 9 / 16 ,
                   backgroundColor: COLORS.Black1,
 
                 }}
-                // controls={true}
                 onProgress={e => {
                   setProgress(Math.floor(e.currentTime));
                 }}
                 onEnd={() => {
+                  console.log(jsonContent.vid_p)
                   setProgress(0)
+                  // videoRef?.current?.seek?.(0)
                 }}
                 onBuffer={() => {
                   return <ActivityIndicator
@@ -599,7 +600,7 @@ const Blog = ({
                 onLoadStart={handleVideoLoadStart}
                 onLoad={handleVideoLoad}
               />
-              {!isVideoLoading && (
+              {/* {!isVideoLoading && (
                 <View
                   style={{
                     position: 'absolute',
@@ -623,14 +624,8 @@ const Blog = ({
                     }
                     style={{}}
                   />
-                  {/* <ActivityIndicator
-                size={"large"}
-                color={COLORS.KPrimary}
-                style={{position:'absolute',alignSelf:'center',}}
-
-                /> */}
-                </View>
-              )}
+            </View>
+          )} */}
             </View>
           ) : (
             <BlurImageLoader
@@ -714,7 +709,7 @@ const Blog = ({
             </TouchableOpacity>
           )
         }
-        {
+        {/* {
           blogItem?.msg_content_type == VIDEO_TYPE && (playingIndex == blogIndex) && (
             <TouchableOpacity
               activeOpacity={1}
@@ -730,59 +725,61 @@ const Blog = ({
               {<Replay />}
             </TouchableOpacity>
           )
-        }
+        } */}
       </View>
-      {!fromLikes && <View style={[STYLES.flexRow, styles.likesContainer]}>
-        <TouchableOpacity
-          activeOpacity={1}
-          onPress={() => {
-            handlePress();
-          }}
-          style={styles.likesCountContainer}>
-          <Animated.View style={[styles.heartContainer, animatedStyle]}>
-            {!!blogItem?.is_self_liked ? (
-              <Liked
-                height={pixelRatioLayoutSize(18)}
-                width={pixelRatioLayoutSize(18)}
-                color={COLORS.KPrimary}
-              />
-            ) : (
-              <Likes
-                height={pixelRatioLayoutSize(18)}
-                width={pixelRatioLayoutSize(18)}
-              />
-            )}
-          </Animated.View>
-          <Text style={[styles.likes]}>
-            {reFormatNumberToShort(blogItem?.like_cnt)}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          activeOpacity={1}
-          onPress={navigateToComments}
-          style={styles.likesCountContainer}>
-          <Comments
-            height={pixelRatioLayoutSize(18)}
-            width={pixelRatioLayoutSize(18)}
-          />
-          <Text style={[styles.likes]}>
-            {reFormatNumberToShort(blogItem?.comment_cnt)}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          activeOpacity={1}
-          onPress={repostBlog}
-          style={[styles.likesCountContainer]}>
-          <Repost
-            height={pixelRatioLayoutSize(18)}
-            width={pixelRatioLayoutSize(18)}
-          />
-          <Text style={[styles.likes]}>
-            {reFormatNumberToShort(blogItem?.shares_cnt)}
-          </Text>
-        </TouchableOpacity>
-        <Text style={[styles.time]}>{blogItem.is_shared ? timeSince(blogItem?.blog_shared_date_long) : timeSince(blogItem?.msg_dt)}</Text>
-      </View>}
+      {
+        !fromLikes && <View style={[STYLES.flexRow, styles.likesContainer]}>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => {
+              handlePress();
+            }}
+            style={styles.likesCountContainer}>
+            <Animated.View style={[styles.heartContainer, animatedStyle]}>
+              {!!blogItem?.is_self_liked ? (
+                <Liked
+                  height={pixelRatioLayoutSize(18)}
+                  width={pixelRatioLayoutSize(18)}
+                  color={COLORS.KPrimary}
+                />
+              ) : (
+                <Likes
+                  height={pixelRatioLayoutSize(18)}
+                  width={pixelRatioLayoutSize(18)}
+                />
+              )}
+            </Animated.View>
+            <Text style={[styles.likes]}>
+              {reFormatNumberToShort(blogItem?.like_cnt)}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={navigateToComments}
+            style={styles.likesCountContainer}>
+            <Comments
+              height={pixelRatioLayoutSize(18)}
+              width={pixelRatioLayoutSize(18)}
+            />
+            <Text style={[styles.likes]}>
+              {reFormatNumberToShort(blogItem?.comment_cnt)}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={repostBlog}
+            style={[styles.likesCountContainer]}>
+            <Repost
+              height={pixelRatioLayoutSize(18)}
+              width={pixelRatioLayoutSize(18)}
+            />
+            <Text style={[styles.likes]}>
+              {reFormatNumberToShort(blogItem?.shares_cnt)}
+            </Text>
+          </TouchableOpacity>
+          <Text style={[styles.time]}>{blogItem.is_shared ? timeSince(blogItem?.blog_shared_date_long) : timeSince(blogItem?.msg_dt)}</Text>
+        </View>
+      }
       <View style={styles.detailsContainer}>
         <View
           style={{
