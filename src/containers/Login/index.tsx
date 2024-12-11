@@ -605,12 +605,16 @@ function Login(): React.JSX.Element {
               width: SIZES.width * 0.9,
               alignSelf: 'center',
               // borderWidth: 1,
-              marginTop: keyboardStatus ? -32 : 0,
+              marginTop: keyboardStatus ? IS_IOS ? -38 : -32 : 0,
               marginBottom: keyboardStatus ? -20 : pixelRatioLayoutSize(40)
             }}
           >
+            {IS_IOS ?
+            <Image source={PNG.LoginBgIOS} style={{height: SIZES.width * 0.6, width: SIZES.width * 0.9}} resizeMode={'contain'} />
+            :
             <LoginBg height={SIZES.width * 0.6}
               width={SIZES.width * 0.9} />
+            }
           </Animated.View>}
           <Text allowFontScaling={false} style={styles.signInTitle}>
             {isResentOTPSent

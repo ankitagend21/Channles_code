@@ -104,6 +104,7 @@ export const PNG = {
   ProfilePlaceholder: require('../assets/img/profile_placeholder.png'),
   ProfileTabDefault: require('../assets/icons/profile/profile_tab_default.png'),
   VerifyIcon: require('../assets/icons/profile/verify.png'),
+  LoginBgIOS: require('../assets/img/login_bg_ios.png'),
 };
 
 export const Animation = {
