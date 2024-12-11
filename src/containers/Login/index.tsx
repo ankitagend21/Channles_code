@@ -555,7 +555,7 @@ function Login(): React.JSX.Element {
 
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <KeyboardAvoidingView style={styles.subContainer1}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'height' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled
       >
@@ -609,11 +609,12 @@ function Login(): React.JSX.Element {
               marginBottom: keyboardStatus ? -20 : pixelRatioLayoutSize(40)
             }}
           >
-            {IS_IOS ?
+            {
+            // IS_IOS ?
             <Image source={PNG.LoginBgIOS} style={{height: SIZES.width * 0.6, width: SIZES.width * 0.9}} resizeMode={'contain'} />
-            :
-            <LoginBg height={SIZES.width * 0.6}
-              width={SIZES.width * 0.9} />
+            // :
+            // <LoginBg height={SIZES.width * 0.6}
+            //   width={SIZES.width * 0.9} />
             }
           </Animated.View>}
           <Text allowFontScaling={false} style={styles.signInTitle}>
