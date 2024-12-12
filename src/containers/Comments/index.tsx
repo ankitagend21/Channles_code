@@ -66,7 +66,6 @@ import AudioRecorderPlayer, {
   AudioSet,
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
-import RNFetchBlob from 'rn-fetch-blob';
 import { BlogContext, LoginContext } from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
 import TrackPlayer, { isPlaying } from 'react-native-track-player';

@@ -411,7 +411,7 @@ const Home = ({ route }) => {
                 ? t('unfollow')
                 : item.follow_status == PENDING
                   ? t('pending')
-                  : t('subscribed')
+                  : t('unsubscribe')
             }
           />
         )}
@@ -524,7 +524,18 @@ const Home = ({ route }) => {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
-
+      {categoryList?.length != 0 ? <View style={{ marginBottom: 8 }}>
+        <CategoryFilter
+          onChange={(index, categoryId) =>
+            onChangeCategory(index, categoryId)
+          }
+          activeItem={activeCategoryIndex}
+          array={categoryList}
+          containerStyle={{ marginTop: pixelRatioLayoutSize(15) }}
+        />
+      </View>
+        : null
+      }
       <FlatList
         ref={blogListRef}
         onScroll={() => {
@@ -553,19 +564,7 @@ const Home = ({ route }) => {
         viewabilityConfig={{
           itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
         }}
-        ListHeaderComponent={
-          categoryList?.length != 0 ? <View style={{ marginBottom: 8 }}>
-            <CategoryFilter
-              onChange={(index, categoryId) =>
-                onChangeCategory(index, categoryId)
-              }
-              activeItem={activeCategoryIndex}
-              array={categoryList}
-              containerStyle={{ marginTop: pixelRatioLayoutSize(15) }}
-            />
-          </View>
-            : null
-        }
+
         ListFooterComponent={
           blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
         }

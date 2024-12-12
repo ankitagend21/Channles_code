@@ -11,6 +11,7 @@ import {
   Appearance,
 } from 'react-native';
 import styles from './styles';
+import CachedVideoPlayer from '../../components/CachedVideoPlayer';
 
 import {
   Comments,
@@ -33,7 +34,7 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import { useNavigation } from '@react-navigation/native';
-import { AudioPlayer, BlurImageLoader, Menu } from '..';
+import { AppLoader, AudioPlayer, BlurImageLoader, Menu } from '..';
 import {
   IMAGE_TYPE,
   FOLLOW,
@@ -58,7 +59,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import TrackPlayer, { useActiveTrack } from 'react-native-track-player';
 import FastImage from '@d11/react-native-fast-image';
-import { reFormatNumberToShort } from '../../../utils';
+import { getVideoFileName, reFormatNumberToShort } from '../../../utils';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment';
 import { ActivityIndicator } from 'react-native-paper';
@@ -560,15 +561,27 @@ const Blog = ({
                 // borderRadius: pixelRatioLayoutSize(8),
                 overflow: 'hidden',
                 width: SIZES.width,
-                height: SIZES.width - pixelRatioLayoutSize(20),
-               }}>
 
+                height: SIZES.width - pixelRatioLayoutSize(20),
+              }}>
+              {/* <CachedVideoPlayer
+                url={jsonContent.vid_p}
+                fileName={`${blogItem?.msg_id}.mp4`}
+                blogIndex={blogIndex}
+                playingIndex={playingIndex}
+                unMutedIndex={unMutedIndex}
+                setProgress={setProgress}
+                handleVideoLoadStart={handleVideoLoadStart}
+                handleVideoLoad={handleVideoLoad}
+              /> */}
               <Video
                 key={`video-${blogIndex}`}
                 // ref={videoRef}
 
                 source={{
-                  uri: convertToCache(jsonContent.vid_p),
+                  uri:
+                   convertToCache(jsonContent.vid_p),
+                  //  convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
                 paused={playingIndex !== blogIndex}
@@ -600,7 +613,7 @@ const Blog = ({
                 onLoadStart={handleVideoLoadStart}
                 onLoad={handleVideoLoad}
               />
-              {/* {!isVideoLoading && (
+              {/* {!!isVideoLoading && (
                 <View
                   style={{
                     position: 'absolute',
@@ -609,8 +622,9 @@ const Blog = ({
                     right: 0,
                     bottom: 0,
                     ...STYLES.alignCenterBoth,
+                    backgroundColor:COLORS.Black
                   }}>
-                  <BlurImageLoader
+                   <BlurImageLoader
                     defaultSource={jsonContent.img?.[0]?.thumb_url}
                     source={
                       jsonContent.img?.[0]?.url
@@ -624,8 +638,8 @@ const Blog = ({
                     }
                     style={{}}
                   />
-            </View>
-          )} */}
+                </View>
+              )} */}
             </View>
           ) : (
             <BlurImageLoader

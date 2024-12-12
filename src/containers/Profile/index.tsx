@@ -1350,7 +1350,7 @@ function Profile({ route }): React.JSX.Element {
                     : !profileInfo.blog_category ||
                       profileInfo.blog_category == 'General'
                       ? t('unfollow')
-                      : t('subscribed')
+                      : t('unsubscribe')
                 }
                 onPress={() => {
                   setFollowLoader(true);
