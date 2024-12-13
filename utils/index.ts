@@ -20,7 +20,7 @@ import {
   SIM_NETOWRK_OPR_NM,
   SIM_OPR_NM,
   SIM_SERIAL_NUM,
-  STAGING_URL,
+  API_DOMAIN,
   VIDEO_TYPE,
   IMAGE_TYPE,
   AUDIO_TYPE,
@@ -259,7 +259,7 @@ export const Api = (
 
       options = {...options, body: formData};
     }
-    const url = `${STAGING_URL}`;
+    const url = `${API_DOMAIN}`;
     console.log(
       'url---> ',
       url,
