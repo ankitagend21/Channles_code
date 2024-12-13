@@ -393,10 +393,23 @@ const Blog = ({
     await setPlayingBlog?.();
     await TrackPlayer.reset();
     try {
-      let duration = await TrackPlayer.getDuration();
+      let duration = await TrackPlayer.getDuration()
+      let jsonContent = null
+      if (blogItem.msg_content_type == IMAGE_TYPE) {
+        jsonContent =
+          blogItem?.msg_content_type == VIDEO_TYPE ||
+            blogItem?.msg_content_type == IMAGE_TYPE
+            ? JSON.parse(blogItem?.msg_content)
+            : null;
+        // jsonContent = {
+        //   ...jsonContent,
+        //   aud: "https://stagingchannels.kirusa.com/vbdownload/b2ff39378db492339e1e501aa652fa9720424ab6beaacbec75486cb97e350e0fc12a6ad6d1c5ae46e04af9ced81b6d1913e994718573b814730e99d4c103799abded5eda1980354c",
+        //   aud_duration: 68
+        // }
+      }
       let track = {
         id: blogItem?.msg_id,
-        url: blogItem?.msg_content,
+        url: blogItem.msg_content_type == IMAGE_TYPE ? jsonContent?.aud : blogItem?.msg_content,
         title: blogItem?.msg_id,
       };
       await TrackPlayer.add(track);
@@ -445,9 +458,15 @@ const Blog = ({
     ? blogItem?.by_profile_picture_thumbnail_URI
     : blogItem?.profile_picture_thumbnail_URI;
   let progressInMinutes = convertSecondsToMinutes(progress);
-  let durationInMinutes = convertSecondsToMinutes(blogItem?.duration);
+  // jsonContent = {
+  //   ...jsonContent,
+  //   aud: "https://stagingchannels.kirusa.com/vbdownload/b2ff39378db492339e1e501aa652fa9720424ab6beaacbec75486cb97e350e0fc12a6ad6d1c5ae46e04af9ced81b6d1913e994718573b814730e99d4c103799abded5eda1980354c",
+  //   aud_duration: 68
+  // }
+  let durationInMinutes = blogItem?.msg_content_type == IMAGE_TYPE && !!jsonContent?.aud ?
+    convertSecondsToMinutes(jsonContent.aud_duration)
+    : convertSecondsToMinutes(blogItem?.duration);
   // playingIndex == blogIndex && !!jsonContent && console.log("VIDEOOO", jsonContent.vid_p)
-
   return (
     <View
       style={[
@@ -536,20 +555,45 @@ const Blog = ({
         }}>
         {blogItem?.msg_content_type == IMAGE_TYPE &&
           jsonContent?.img?.[0]?.url ? (
-          <BlurImageLoader
-            defaultSource={jsonContent.img?.[0]?.thumb_url}
-            source={
-              jsonContent.img?.[0]?.url
-                ? {
-                  uri: jsonContent.img?.[0]?.url,
-                  headers: { Authorization: iv_user_id },
-                  priority: FastImage.priority.high,
-                  cache: FastImage.cacheControl.immutable,
-                }
-                : PNG.BlogPlaceHolder
+          <View>
+            <BlurImageLoader
+              defaultSource={jsonContent.img?.[0]?.thumb_url}
+              source={
+                jsonContent.img?.[0]?.url
+                  ? {
+                    uri: jsonContent.img?.[0]?.url,
+                    headers: { Authorization: iv_user_id },
+                    priority: FastImage.priority.high,
+                    cache: FastImage.cacheControl.immutable,
+                  }
+                  : PNG.BlogPlaceHolder
+              }
+              style={{ ...styles.imageStyle, }}
+            />
+            {
+              (!!jsonContent?.aud) &&
+              <View style={[styles.audioContainer, {
+                marginTop: pixelRatioLayoutSize(12)
+              }]}>
+                <AudioPlayer
+                  durationInMinutes={durationInMinutes}
+                  progressInMinutes={progressInMinutes}
+                  onPositionChange={(position) => {
+                    setProgressValue(position)
+                  }}
+                  key={blogIndex}
+                  item={{
+                    id: blogItem?.msg_id,
+                    url: jsonContent?.aud,
+                    title: blogItem?.msg_id,
+                  }}
+                  type="blog"
+                  onStartTrack={startTrack}
+                  onPauseTrack={pauseTrack}
+                />
+              </View>
             }
-            style={{ ...styles.imageStyle, }}
-          />
+          </View>
         ) : blogItem?.msg_content_type == TEXT_TYPE ? (
           <View style={[styles.textBlogContainer]}>
             <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
@@ -580,7 +624,7 @@ const Blog = ({
 
                 source={{
                   uri:
-                   convertToCache(jsonContent.vid_p),
+                    convertToCache(jsonContent.vid_p),
                   //  convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
@@ -657,7 +701,7 @@ const Blog = ({
               style={styles.imageStyle}
             />
           )
-        ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
+        ) : (blogItem?.msg_content_type == AUDIO_TYPE) ? (
           <View style={styles.audioContainer}>
             <AudioPlayer
               durationInMinutes={durationInMinutes}

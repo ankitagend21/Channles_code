@@ -47,6 +47,7 @@ import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { FlashList } from "@shopify/flash-list"
 const Home = ({ route }) => {
   const { fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome } =
     useContext(BlogContext);
@@ -536,23 +537,23 @@ const Home = ({ route }) => {
       </View>
         : null
       }
-      <FlatList
+      <FlashList
         ref={blogListRef}
         onScroll={() => {
           setScrolling(true);
         }}
 
         showsVerticalScrollIndicator={false}
-
+        removeClippedSubviews={true}
         onMomentumScrollEnd={() => setScrolling(false)}
-        scrollEventThrottle={20}
+        scrollEventThrottle={5}
         nestedScrollEnabled
         data={blogs}
         overScrollMode="never"
-        onEndReached={
-          isNoMoreRecord !== null &&
-          (!isNoMoreRecord && blogs?.length > 0 ? handleLoadMore : null)
-        }
+        onEndReached={() => {
+          return isNoMoreRecord !== null &&
+            (!isNoMoreRecord && blogs?.length > 0 ? handleLoadMore() : null)
+        }}
         onEndReachedThreshold={2.5}
         refreshing={refreshing}
         onRefresh={() => !blogLoader && handleRefresh()}
@@ -566,8 +567,10 @@ const Home = ({ route }) => {
         }}
 
         ListFooterComponent={
-          blogLoader && <AppLoader containerStyle={styles.loaderStyle} />
+          blogLoader ? <AppLoader containerStyle={styles.loaderStyle} /> : null
         }
+        estimatedItemSize={500}
+        estimatedListSize={{ height: SIZES.height, width: SIZES.width - 20 }}
         ListEmptyComponent={EmptyView()}
       />
 

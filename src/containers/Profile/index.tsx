@@ -25,6 +25,7 @@ import {
   Alert,
   Linking,
   Platform,
+  InteractionManager,
 } from 'react-native';
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
 import ImageResizer from '@bam.tech/react-native-image-resizer'
@@ -104,6 +105,7 @@ function Profile({ route }): React.JSX.Element {
     route?.params?.isCelebrity ?? false,
   );
   const [isMediaPickerVisible, setMediaPicker] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
 
   const [followLoader, setFollowLoader] = useState(false);
   const [accountsListingLoader, setAccountsListingLoader] = useState(false);
@@ -402,12 +404,28 @@ function Profile({ route }): React.JSX.Element {
 
 
   };
+
   const navigateToCelebProfile = (blogger_id: any) => {
-    navigation.navigate('CelebProfile', {
+    if (isNavigating) return;
+    setIsNavigating(true);
+
+    navigation.push("CelebProfile", {
       isCelebrity: true,
       blogger_id: blogger_id,
     });
+
+    InteractionManager.runAfterInteractions(() => {
+      setIsNavigating(false);
+    });
   };
+  // const navigateToCelebProfile = (blogger_id: any) => {
+  //   navigation.push('CelebProfile', {
+  // isCelebrity: true,
+  // blogger_id: blogger_id,
+  //     key: `blogger_${blogger_id}`
+
+  //   });
+  // };
   const goToAddNewPost = () => {
     navigation.navigate('AddPost', {
       fromProfile: true,
