@@ -43,6 +43,8 @@
 	<string>We need access to add photos to your photo library</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>The app uses access to your photos and videos to allow you to upload pictures and videos to Post.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>The app uses access to your music files to allow you to upload music files to Post.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Inter-SemiBold.ttf</string>
