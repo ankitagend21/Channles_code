@@ -316,7 +316,6 @@ function AddPost({ route }): React.JSX.Element {
       errorCallback: getPostErrorCallback,
     };
 
-    console.log('postVideo data-->', data);
     postAudioBlog(data);
   };
 
@@ -554,7 +553,7 @@ function AddPost({ route }): React.JSX.Element {
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
-    Platform.OS=='ios'&&  encodeAudio()
+    Platform.OS=='ios'&&  wavEncodeAudio()
   };
 
   const onClosePickerModal = () => {
@@ -690,7 +689,7 @@ function AddPost({ route }): React.JSX.Element {
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
-const encodeAudio=async()=>{
+const wavEncodeAudio=async()=>{
 
      const recordedAudioPath =postAudioData?.uri;
   
@@ -709,6 +708,52 @@ const encodeAudio=async()=>{
     let newAudioFile={
       ...postAudioData,
       uri: wavPath,
+      
+    };
+    setPostAudioData(newAudioFile)
+    } else if (ReturnCode.isCancel(returnCode)) {
+ console.log("Encoding cancelled",returnCode)
+      // CANCEL
+  
+    } else {
+      console.log("Encoding error",returnCode)
+
+      // ERROR
+  
+    }
+  });
+   
+  // const returnCode = await session.getReturnCode();
+  // alert(returnCode)
+  // if (ReturnCode.isSuccess(returnCode)) {
+  //       // const exists = await RNFS.exists(wavFilePath);
+  //       // console.log('exists ', exists);
+  
+  //       // if (exists) {
+  //       //    // do your stuff with the wav audio file
+  //       // }
+  // }
+  
+}
+const opusEncodeAudio=async()=>{
+
+     const recordedAudioPath =postAudioData?.uri;
+  
+     let opusPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.opus`
+ 
+  
+  const command = `-i ${recordedAudioPath} -c:a libopus -b:a 128k ${opusPath}`;
+  
+    await FFmpegKit.execute(command).then(async (session) => {
+    const returnCode = await session.getReturnCode();
+  
+    if (ReturnCode.isSuccess(returnCode)) {
+       // SUCCESS
+       console.log("Encoding success",returnCode)
+
+    let newAudioFile={
+      ...postAudioData,
+      uri: opusPath,
       
     };
     setPostAudioData(newAudioFile)
