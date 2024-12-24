@@ -169,7 +169,7 @@ const Index = ({
     const file = {
       uri: result,
       fileName: filename,
-      type: 'audio/iv',
+      type: 'audio/wav',
     };
     await setAudioFile(file, recordTime);
 
