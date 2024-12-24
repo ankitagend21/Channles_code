@@ -11,6 +11,7 @@ import {
   Appearance,
 } from 'react-native';
 import styles from './styles';
+import RNFetchBlob from 'rn-fetch-blob'
 
 import {
   Comments,
@@ -102,6 +103,8 @@ const Blog = ({
   const navigation = useNavigation();
   const scale = useSharedValue(1);
   const activeTrack = useActiveTrack();
+  
+  const [isDownloading,setIsDownloading] = useState(false);
 
   const { createBlogActivities, updateBlog, followOrUnFollowBlogger } =
     useContext(BlogContext);
@@ -366,7 +369,30 @@ const Blog = ({
     newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
     updateBlog(newBlogItem);
   };
+const playBlogAudio=async(filePath?:string)=>{
+    // if (playbackState != State.Paused) {
+    // await TrackPlayer.reset();
+    // }
+    setPlayingIndex?.("")
+    await setPlayingBlog?.();
+    await TrackPlayer.reset();
+    try {
+      let duration = await TrackPlayer.getDuration();
+      let track = {
+        id: blogItem?.msg_id,
+        url: filePath?filePath:blogItem?.msg_content,
+        title: blogItem?.msg_id,
+      };
+      await TrackPlayer.add(track);
 
+      await TrackPlayer.play();
+      setIsDownloading(false)
+
+    } catch (error) {
+      setIsDownloading(false)
+
+     }
+}
   const getLikesCount = () => {
     // console.log("bloggggggg ", JSON.stringify(blogItem))
     let c = blogItem?.like_cnt - 1;
@@ -385,38 +411,126 @@ const Blog = ({
     resetComments?.(null);
   };
   const startTrack = async () => {
-    // if (playbackState != State.Paused) {
-    // await TrackPlayer.reset();
-    // }
-    setPlayingIndex?.("")
-    await setPlayingBlog?.();
-    await TrackPlayer.reset();
-    try {
-      let duration = await TrackPlayer.getDuration();
-      let track = {
-        id: blogItem?.msg_id,
-        url: blogItem?.msg_content,
-        title: blogItem?.msg_id,
-      };
-      await TrackPlayer.add(track);
+    if(Platform.OS=='ios'){
+      //path to where the audio is being saved
+      let path=RNFetchBlob.fs.dirs.CacheDir+ `/aud_${blogItem?.msg_id}.wav`
+      RNFetchBlob.fs.exists(path)
+      .then(async(exist) => {
+       if(exist){
+         playBlogAudio(path)
+       }
+       else{
+        setIsDownloading(true)
 
-      await TrackPlayer.play();
-    } catch (error) { }
+        RNFetchBlob.config({
+        path : path
+
+      }).fetch('GET', blogItem?.msg_content, {
+        // Authorization : 'Bearer access-token...',
+        // more headers  ..
+        
+      })
+      .then(async(res) => {
+        let status = res.info().status;
+        if(status == 200) {
+          console.log('The file saved to ', res.path())
+          let filePath= res.path();
+playBlogAudio(filePath)
+        } else {
+          setIsDownloading(false)
+
+          alert("This file cannot be played now")
+          // handle other status codes
+        }
+      })
+      // Something went wrong:
+      .catch((errorMessage, statusCode) => {
+        // error handling
+        setIsDownloading(false)
+
+      })
+    }
+      })
+      .catch((er)=>{
+        setIsDownloading(false)
+        alert("This file cannot be played now")
+      })
+    }
+    else{
+   playBlogAudio()
+  }
   };
-  const startTrackRecentComment = async () => {
+  const playCommentAudio=async(filePath?:string)=>{
     await setPlayingBlog?.(true);
     await TrackPlayer.reset();
     try {
       let duration = await TrackPlayer.getDuration();
       let track = {
         id: blogItem?.recent_commenter_blogger_id,
-        url: blogItem?.recent_comment_audio,
+        url: filePath?filePath:blogItem?.recent_comment_audio,
         title: blogItem?.recent_commenter_blogger_id,
       };
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) { }
+      setIsDownloading(false)
+
+    } catch (error) {
+      setIsDownloading(false)
+
+     }
+  }
+  const startTrackRecentComment = async () => {
+     if(Platform.OS=='ios'){
+      //path to where the audio is being saved
+      let path=RNFetchBlob.fs.dirs.CacheDir+ `/aud_${blogItem?.msg_id_blogItem?.recent_comment_date}.wav`
+      RNFetchBlob.fs.exists(path)
+      .then(async(exist) => {
+       if(exist){
+         playCommentAudio(path)
+       }
+       else{
+        setIsDownloading(true)
+
+        RNFetchBlob.config({
+        path : path
+
+      }).fetch('GET', blogItem?.recent_comment_audio, {
+        // Authorization : 'Bearer access-token...',
+        // more headers  ..
+        
+      })
+      .then(async(res) => {
+ 
+        let status = res.info().status;
+        if(status == 200) {
+          console.log('The file saved to ', res.path())
+          let filePath= res.path();
+          playCommentAudio(filePath)
+        } else {
+          setIsDownloading(false)
+
+          alert("This file cannot be played now")
+          // handle other status codes
+        }
+      })
+      // Something went wrong:
+      .catch((errorMessage, statusCode) => {
+        setIsDownloading(false)
+
+        // error handling
+      })
+    }
+      })
+      .catch((er)=>{
+        setIsDownloading(false)
+
+        alert("This file cannot be played now")
+      })
+    }
+    else{
+   playCommentAudio()
+  }
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();
@@ -651,6 +765,7 @@ const Blog = ({
               onPositionChange={(position) => {
                 setProgressValue(position)
               }}
+              isDownloading={isDownloading}
               key={blogIndex}
               item={{
                 id: blogItem?.msg_id,
@@ -966,6 +1081,7 @@ const Blog = ({
                     // durationInMinutes={durationInMinutes}
                     // progressInMinutes={progressInMinutes}
                     key={blogIndex}
+                    isDownloading={isDownloading}
                     item={{
                       id: blogItem?.recent_commenter_blogger_id,
                       url: blogItem?.recent_comment_audio,

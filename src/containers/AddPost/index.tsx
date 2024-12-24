@@ -13,6 +13,8 @@ import React, {
   useCallback,
 } from 'react';
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
+import {FFmpegKit, ReturnCode} from 'ffmpeg-kit-react-native';
+
 import ImageResizer from '@bam.tech/react-native-image-resizer'
 import {
   Image,
@@ -112,7 +114,7 @@ function AddPost({ route }): React.JSX.Element {
   const [postImageData, setPostImageData] = useState({});
   const [postVideoData, setPostVideoData] = useState({});
   const [postAudioData, setPostAudioData] = useState(null);
-  const [thumbnailData, setThumbnailData] = useState(null);
+   const [thumbnailData, setThumbnailData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [pickerModalVisible, setPickerModal] = useState(false);
@@ -305,7 +307,7 @@ function AddPost({ route }): React.JSX.Element {
     postVideoBlog(data);
   };
   const postAudio = () => {
-    setIsLoading(true);
+     setIsLoading(true);
     let data = {
       annotation: postMesage,
       ...postAudioData,
@@ -552,19 +554,22 @@ function AddPost({ route }): React.JSX.Element {
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
+    Platform.OS=='ios'&&  encodeAudio()
   };
 
   const onClosePickerModal = () => {
     setPickerModal(!pickerModalVisible);
   };
   const startTrack = async () => {
+
     // const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
     // console.log('File Size:', stats.size);
     await TrackPlayer.reset();
+    console.log( postAudioData.uri)
     try {
       let track = {
         id: postAudioData.fileName,
-        url: postAudioData.uri,
+        url:  postAudioData.uri,
         title: postAudioData.fileName,
       };
       await TrackPlayer.add(track);
@@ -685,6 +690,53 @@ function AddPost({ route }): React.JSX.Element {
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
+const encodeAudio=async()=>{
+
+     const recordedAudioPath =postAudioData?.uri;
+  
+     let wavPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.wav`
+ 
+  
+  const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+  
+    await FFmpegKit.execute(command).then(async (session) => {
+    const returnCode = await session.getReturnCode();
+  
+    if (ReturnCode.isSuccess(returnCode)) {
+       // SUCCESS
+       console.log("Encoding success",returnCode)
+
+    let newAudioFile={
+      ...postAudioData,
+      uri: wavPath,
+      
+    };
+    setPostAudioData(newAudioFile)
+    } else if (ReturnCode.isCancel(returnCode)) {
+ console.log("Encoding cancelled",returnCode)
+      // CANCEL
+  
+    } else {
+      console.log("Encoding error",returnCode)
+
+      // ERROR
+  
+    }
+  });
+   
+  // const returnCode = await session.getReturnCode();
+  // alert(returnCode)
+  // if (ReturnCode.isSuccess(returnCode)) {
+  //       // const exists = await RNFS.exists(wavFilePath);
+  //       // console.log('exists ', exists);
+  
+  //       // if (exists) {
+  //       //    // do your stuff with the wav audio file
+  //       // }
+  // }
+  
+}
+  
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
@@ -710,7 +762,9 @@ function AddPost({ route }): React.JSX.Element {
       {/* <Text style={{ ...styles.title }}>
         {t("new_post")}</Text> */}
       {
-        <KeyboardAvoidingView style={{ flex: 1 }}>
+        <KeyboardAvoidingView style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
           <ScrollView
             ref={scrollRef}
             style={{ flex: 1 }}
