@@ -762,7 +762,9 @@ const encodeAudio=async()=>{
       {/* <Text style={{ ...styles.title }}>
         {t("new_post")}</Text> */}
       {
-        <KeyboardAvoidingView style={{ flex: 1 }}>
+        <KeyboardAvoidingView style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
           <ScrollView
             ref={scrollRef}
             style={{ flex: 1 }}
