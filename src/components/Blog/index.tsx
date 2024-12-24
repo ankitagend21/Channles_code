@@ -139,6 +139,9 @@ const Blog = ({
   };
   const navigateToComments = async () => {
     setUnMutedIndex('');
+    setPlayingIndex?.("")
+    await setPlayingBlog?.();
+    await TrackPlayer.reset();
     await updateBlog(blogItem);
     navigation.navigate('Comments', {
       blogItem,
@@ -148,6 +151,10 @@ const Blog = ({
   };
   const navigateToLikes = async () => {
     setUnMutedIndex('');
+    setPlayingIndex?.("")
+    await setPlayingBlog?.();
+    await TrackPlayer.reset();
+    
     await updateBlog(blogItem);
     navigation.navigate('Likes', {
       blogIndex,
@@ -483,7 +490,7 @@ playBlogAudio(filePath)
   const startTrackRecentComment = async () => {
      if(Platform.OS=='ios'){
       //path to where the audio is being saved
-      let path=RNFetchBlob.fs.dirs.CacheDir+ `/aud_${blogItem?.msg_id_blogItem?.recent_comment_date}.wav`
+      let path=RNFetchBlob.fs.dirs.CacheDir+ `/aud_${blogItem?.msg_id}_${blogItem?.recent_comment_date}.wav`
       RNFetchBlob.fs.exists(path)
       .then(async(exist) => {
        if(exist){

@@ -46,6 +46,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { UserContext } from '../../../contexts/UserContext';
+import {FFmpegKit, ReturnCode} from 'ffmpeg-kit-react-native';
 import {
   COMMENT_TYPE,
   TEXT_TYPE,
@@ -267,7 +268,45 @@ const Comments = ({ route }) => {
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
+    Platform.OS=='ios'&&  wavEncodeAudio()
+
   };
+  const wavEncodeAudio=async()=>{
+
+    const recordedAudioPath =audioFile?.uri;
+ 
+    let wavPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.wav`
+
+ 
+ const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+ 
+   await FFmpegKit.execute(command).then(async (session) => {
+   const returnCode = await session.getReturnCode();
+ 
+   if (ReturnCode.isSuccess(returnCode)) {
+      // SUCCESS
+      console.log("Encoding success",returnCode)
+
+   let newAudioFile={
+     ...audioFile,
+     uri: wavPath,
+     
+   };
+   setAudioFile(newAudioFile)
+   } else if (ReturnCode.isCancel(returnCode)) {
+console.log("Encoding cancelled",returnCode)
+     // CANCEL
+ 
+   } else {
+     console.log("Encoding error",returnCode)
+
+     // ERROR
+ 
+   }
+ });
+   
+ 
+}
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>

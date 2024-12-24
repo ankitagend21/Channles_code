@@ -57,7 +57,7 @@ import {
   TextInputComponent,
   AppErrorMessage,
 } from '../../components';
-import { Animation, AppName, ArrowBack, LoginBg, PNG } from '../../assets';
+import { Animation, AppName, ArrowBack, LoginBg, LoginBg1,PNG } from '../../assets';
 import { phoneInputValidation, phoneValadation } from '../../../utils/validation';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import { LoginContext } from '../../../contexts';
@@ -609,8 +609,10 @@ function Login(): React.JSX.Element {
               marginBottom: keyboardStatus ? -20 : pixelRatioLayoutSize(40)
             }}
           >
-            <LoginBg height={SIZES.width * 0.6}
-              width={SIZES.width * 0.9} />
+            <Image source={require("../../assets/img/login_bg.png")} style={{height:SIZES.width * 0.6,width:SIZES.width * 0.9}}
+            resizeMode='contain'/>
+            {/* <LoginBg1 height={SIZES.width * 0.6}
+              width={SIZES.width * 0.9} /> */}
           </Animated.View>}
           <Text allowFontScaling={false} style={styles.signInTitle}>
             {isResentOTPSent
