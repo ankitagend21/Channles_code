@@ -498,7 +498,7 @@ function AddPost({ route }): React.JSX.Element {
       if (data.type?.includes('video')) {
         await createThumbnail({
           url: fileUri,
-          timeStamp: 10000,
+          timeStamp: Platform.OS === 'ios' ? 100 : 10000,
         })
           .then(response => {
             let thumbnail = {
