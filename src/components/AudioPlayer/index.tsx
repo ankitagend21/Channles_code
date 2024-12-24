@@ -30,6 +30,7 @@ type AudioPlayerProps = {
   progressInMinutes?: any;
 
   onPositionChange?: Function
+ isDownloading?: boolean
 };
 const AudioPlayer = ({
   item,
@@ -40,7 +41,8 @@ const AudioPlayer = ({
   onStartTrack,
   onPauseTrack,
   type,
-  onPositionChange
+  onPositionChange,
+ isDownloading
 }: AudioPlayerProps) => {
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
@@ -135,7 +137,7 @@ const AudioPlayer = ({
           }
 
         }}>
-        {playbackState == State.Buffering && isPlaying ? (
+        {((playbackState == State.Buffering && isPlaying)||(isPlaying&&isDownloading)) ? (
           <ActivityIndicator />
         ) : playbackState == State.Playing && isPlaying ? (
           <PlayerPause />
