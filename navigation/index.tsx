@@ -9,6 +9,7 @@ import {
   SplashScreen,
   Intro,
   AddPostScreen,
+  ViewMedia,
   ForgotPasswordScreen,
   Home,
   SearchScreen,
@@ -125,6 +126,11 @@ const Navigation = () => {
         options={{ headerShown: false }}
         name="AddPostScreen"
         component={AddPostScreen}
+      />
+      <Stack.Screen
+        options={{ headerShown: false }}
+        name="ViewMedia"
+        component={ViewMedia}
       />
       <Stack.Screen
         options={{ headerShown: false }}

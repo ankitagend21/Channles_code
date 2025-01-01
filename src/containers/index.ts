@@ -14,8 +14,10 @@ import SocialSharing from './SocialSharing';
 import PushNotifications from './PushNotifications';
 import LanguageSettings from './LanguageSettings';
 import Intro from './Intro';
+import ViewMedia from './ViewMedia';
 
 export {
+  ViewMedia,
   SplashScreen,
   LoginScreen,
   ForgotPasswordScreen,

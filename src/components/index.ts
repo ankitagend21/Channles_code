@@ -24,3 +24,4 @@ export {default as CategoryFilter} from './CategoryFilter';
 export {default as ProfileIcon} from './ProfileIcon';
 export {default as FilterModal} from './FilterModal';
 export {default as BlogsSort} from './BlogsSort';
+export {default as MediaViewModal} from './MediaViewModal';

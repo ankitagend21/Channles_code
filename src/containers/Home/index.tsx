@@ -537,7 +537,7 @@ const Home = ({ route }) => {
       </View>
         : null
       }
-      <FlashList
+      <FlatList
         ref={blogListRef}
         onScroll={() => {
           setScrolling(true);
@@ -617,6 +617,7 @@ const Home = ({ route }) => {
           dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
+      
     </SafeAreaView>
   );
 };
