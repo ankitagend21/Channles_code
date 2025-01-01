@@ -79,6 +79,7 @@ type BlogProps = {
   displayHeight?: number;
   isFromProfile?: Function;
   setPlayingIndex?: Function;
+  handleRefresh?: Function;
 };
 
 const Blog = ({
@@ -95,7 +96,7 @@ const Blog = ({
   refresh,
   displayHeight,
   isFromProfile,
-  setPlayingIndex,
+  setPlayingIndex,handleRefresh
 }: BlogProps) => {
   const videoRef = useRef(null);
 
@@ -220,6 +221,7 @@ const Blog = ({
       callback: () => {
         setAppModalMessage(t('successfully_reposted'));
         setAppMessageModalVisibility(true);
+        // handleRefresh?.()
       },
     });
     let newBlogItem = { ...blogItem };
@@ -418,15 +420,19 @@ const playBlogAudio=async(filePath?:string)=>{
     resetComments?.(null);
   };
   const startTrack = async () => {
+
     if(Platform.OS=='ios'){
       //path to where the audio is being saved
       let path=RNFetchBlob.fs.dirs.CacheDir+ `/aud_${blogItem?.msg_id}.wav`
+      
       RNFetchBlob.fs.exists(path)
       .then(async(exist) => {
        if(exist){
+
          playBlogAudio(path)
        }
        else{
+ 
         setIsDownloading(true)
 
         RNFetchBlob.config({
@@ -453,6 +459,7 @@ playBlogAudio(filePath)
       // Something went wrong:
       .catch((errorMessage, statusCode) => {
         // error handling
+        alert(errorMessage)
         setIsDownloading(false)
 
       })
@@ -689,7 +696,8 @@ playBlogAudio(filePath)
                 // ref={videoRef}
 
                 source={{
-                  uri: convertToCache(jsonContent.vid_p),
+                  uri: (jsonContent.vid_p),
+                  // uri: convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
                 paused={playingIndex !== blogIndex}

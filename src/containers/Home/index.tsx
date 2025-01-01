@@ -271,6 +271,7 @@ const Home = ({ route }) => {
       setPlayingIndex={setPlayingIndex}
       setUnMutedIndex={setUnMutedIndex}
       displayHeight={displayHeight}
+      handleRefresh={handleRefresh}
     />
   };
 
@@ -488,7 +489,7 @@ const Home = ({ route }) => {
     //   : filterPeople(pageNo + 1);
   };
   const handleRefresh = () => {
-    setPageNo(0);
+     setPageNo(0);
     setBlogs([]);
     setBeforeBlogId('');
     setRefreshing(true);

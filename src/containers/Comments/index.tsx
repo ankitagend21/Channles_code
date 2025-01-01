@@ -12,6 +12,7 @@ import {
   Platform,
   PermissionsAndroid,
   BackHandler,
+  KeyboardAvoidingView,
 } from 'react-native';
 import React, {
   useCallback,
@@ -433,6 +434,11 @@ console.log("Encoding cancelled",returnCode)
           navigation.goBack()
         }}
       />
+      <KeyboardAvoidingView style={{flex:1}}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
+        enabled
+      >
       <FlatList
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
@@ -585,66 +591,8 @@ console.log("Encoding cancelled",returnCode)
           setAudioFile(file);
         }}
       />
-      {/* <Modal
-        animationIn="slideInUp"
-        animationOut={'slideOutDown'}
-        animationOutTiming={500}
-        isVisible={recordModalVisible}
-        useNativeDriverForBackdrop={true}
-        backdropColor={'rgba(0,0,0,0.3)'}
-        // backdropOpacity={0.8}
-        avoidKeyboard={true}
-        style={{margin: 0, justifyContent: 'flex-end'}}
-        // onBackdropPress={onCloseModal}
-        // onBackButtonPress={onCloseModal}
-      >
-        <View style={styles.modalContainer}>
-          <View style={{...styles.trashContainer}}>
-            <TouchableOpacity
-              onPress={() => {
-                setAudioFile('');
-                onCloseModal();
-              }}
-              style={{padding: 5}}>
-              <Trash />
-            </TouchableOpacity>
-          </View>
-          <View style={{...STYLES.alignCenterBoth, marginTop: -15}}>
-            <Recording />
-            <Text
-              style={{
-                ...styles.recordTimeTxt,
-                marginTop: pixelRatioLayoutSize(10),
-                marginBottom: pixelRatioLayoutSize(2),
-              }}>
-              {recordTime}
-            </Text>
-            {playing && <Wave />}
- 
-            {
-              <TouchableOpacity
-                onPress={() => {
-                  !recordingPaused ? onPauseRecorder() : onResumeRecorder();
-                }}
-                style={{
-                  paddingHorizontal: pixelRatioLayoutSize(8),
-                  marginVertical: pixelRatioLayoutSize(5),
-                }}>
-                {!recordingPaused ? <Pause /> : <Play />}
-              </TouchableOpacity>
-            }
-            <TouchableOpacity
-              onPress={() => {
-                recording ? onStopRecord() : onStartRecord();
-              }}
-              style={{...styles.stopBtn}}>
-              <Text style={{...styles.stopBtnTxt}}>
-                {recording ? 'Stop Recording' : 'Start Recording'}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal> */}
+      
+      </KeyboardAvoidingView>
     </View>
   );
 };

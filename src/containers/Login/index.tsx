@@ -319,7 +319,7 @@ function Login(): React.JSX.Element {
     await requestSimPermission();
   };
   const verifyOTP = () => {
-    Keyboard.dismiss()
+    Keyboard?.dismiss?.()
     let data = {
       pin: code,
       reg_secure_key: regSecureKey,
@@ -481,7 +481,7 @@ function Login(): React.JSX.Element {
     try {
 
       if (phoneValadation(phone)) {
-        Keyboard.dismiss()
+        Keyboard?.dismiss?.()
         setIsloading(true);
         joinUser?.({
           login_id: cc + phone,

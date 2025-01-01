@@ -1303,7 +1303,7 @@ function Profile({ route }): React.JSX.Element {
                 {<View style={{
                   ...STYLES.flexRow,
                 }}>
-                  <Text style={styles.userName2}>{profileInfo?.screen_name} {profileInfo.blog_category}</Text>
+                  <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
                   {getCategoryIcon(profileInfo.blog_category)}
                 </View>
                 }
