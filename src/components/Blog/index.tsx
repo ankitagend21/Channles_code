@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import styles from './styles';
 import CachedVideoPlayer from '../../components/CachedVideoPlayer';
+import RNFetchBlob from 'rn-fetch-blob';
 
 import {
   Comments,
@@ -34,7 +35,13 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import {useNavigation} from '@react-navigation/native';
-import {AppLoader, AudioPlayer, BlurImageLoader, MediaViewModal, Menu} from '..';
+import {
+  AppLoader,
+  AudioPlayer,
+  BlurImageLoader,
+  MediaViewModal,
+  Menu,
+} from '..';
 import {
   IMAGE_TYPE,
   FOLLOW,
@@ -79,6 +86,9 @@ type BlogProps = {
   displayHeight?: number;
   isFromProfile?: Function;
   setPlayingIndex?: Function;
+  handleRefresh?: Function;
+  setMediaViewModalVisibility?: Function;
+  setMediaData?: Function;
 };
 
 const Blog = ({
@@ -96,6 +106,9 @@ const Blog = ({
   displayHeight,
   isFromProfile,
   setPlayingIndex,
+  handleRefresh,
+  setMediaViewModalVisibility,
+  setMediaData,
 }: BlogProps) => {
   const videoRef = useRef<Video>(null);
 
@@ -103,6 +116,8 @@ const Blog = ({
   const navigation = useNavigation();
   const scale = useSharedValue(1);
   const activeTrack = useActiveTrack();
+
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const {createBlogActivities, updateBlog, followOrUnFollowBlogger} =
     useContext(BlogContext);
@@ -116,18 +131,12 @@ const Blog = ({
     message: '',
     callback: () => {},
   });
-  const [mediaData, setMediaData] = useState({
-    url: '',
-    thumbnail: '',
-  });
 
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
   const [appModalMessage, setAppModalMessage] = useState('');
   const [isMuted, setIsMuted] = useState(true);
   const [messageModalVisibility, setAppMessageModalVisibility] =
-    useState(false);
-  const [mediaViewModalVisibility, setMediaViewModalVisibility] =
     useState(false);
 
   const setCaptionVisibility = () => {
@@ -143,6 +152,9 @@ const Blog = ({
   };
   const navigateToComments = async () => {
     setUnMutedIndex('');
+    setPlayingIndex?.('');
+    await setPlayingBlog?.();
+    await TrackPlayer.reset();
     await updateBlog(blogItem);
     navigation.navigate('Comments', {
       blogItem,
@@ -150,16 +162,20 @@ const Blog = ({
       setBlogItem,
     });
   };
-  const navigateToMediaView = async (vidUrl,thumbUrl) => {
+  const navigateToMediaView = async (vidUrl, thumbUrl) => {
     setUnMutedIndex('');
     await updateBlog(blogItem);
     navigation.navigate('ViewMedia', {
       vidUrl,
-      thumbUrl
+      thumbUrl,
     });
   };
   const navigateToLikes = async () => {
     setUnMutedIndex('');
+    setPlayingIndex?.('');
+    await setPlayingBlog?.();
+    await TrackPlayer.reset();
+
     await updateBlog(blogItem);
     navigation.navigate('Likes', {
       blogIndex,
@@ -225,6 +241,7 @@ const Blog = ({
       callback: () => {
         setAppModalMessage(t('successfully_reposted'));
         setAppMessageModalVisibility(true);
+        // handleRefresh?.()
       },
     });
     let newBlogItem = {...blogItem};
@@ -379,7 +396,28 @@ const Blog = ({
     newBlogItem.is_self_liked ? newBlogItem.like_cnt++ : newBlogItem.like_cnt--;
     updateBlog(newBlogItem);
   };
+  const playBlogAudio = async (filePath?: string) => {
+    // if (playbackState != State.Paused) {
+    // await TrackPlayer.reset();
+    // }
+    setPlayingIndex?.('');
+    await setPlayingBlog?.();
+    await TrackPlayer.reset();
+    try {
+      let duration = await TrackPlayer.getDuration();
+      let track = {
+        id: blogItem?.msg_id,
+        url: filePath ? filePath : blogItem?.msg_content,
+        title: blogItem?.msg_id,
+      };
+      await TrackPlayer.add(track);
 
+      await TrackPlayer.play();
+      setIsDownloading(false);
+    } catch (error) {
+      setIsDownloading(false);
+    }
+  };
   const getLikesCount = () => {
     // console.log("bloggggggg ", JSON.stringify(blogItem))
     let c = blogItem?.like_cnt - 1;
@@ -398,54 +436,122 @@ const Blog = ({
     resetComments?.(null);
   };
   const startTrack = async () => {
-    // if (playbackState != State.Paused) {
-    // await TrackPlayer.reset();
-    // }
-    setPlayingIndex?.('');
-    await setPlayingBlog?.();
-    await TrackPlayer.reset();
-    try {
-      let duration = await TrackPlayer.getDuration();
-      let jsonContent = null;
-      if (blogItem.msg_content_type == IMAGE_TYPE) {
-        jsonContent =
-          blogItem?.msg_content_type == VIDEO_TYPE ||
-          blogItem?.msg_content_type == IMAGE_TYPE
-            ? JSON.parse(blogItem?.msg_content)
-            : null;
-        // jsonContent = {
-        //   ...jsonContent,
-        //   aud: "https://stagingchannels.kirusa.com/vbdownload/b2ff39378db492339e1e501aa652fa9720424ab6beaacbec75486cb97e350e0fc12a6ad6d1c5ae46e04af9ced81b6d1913e994718573b814730e99d4c103799abded5eda1980354c",
-        //   aud_duration: 68
-        // }
-      }
-      let track = {
-        id: blogItem?.msg_id,
-        url:
-          blogItem.msg_content_type == IMAGE_TYPE
-            ? jsonContent?.aud
-            : blogItem?.msg_content,
-        title: blogItem?.msg_id,
-      };
-      await TrackPlayer.add(track);
+    if (Platform.OS == 'ios') {
+      //path to where the audio is being saved
+      let path = RNFetchBlob.fs.dirs.CacheDir + `/aud_${blogItem?.msg_id}.wav`;
 
-      await TrackPlayer.play();
-    } catch (error) {}
+      RNFetchBlob.fs
+        .exists(path)
+        .then(async exist => {
+          if (exist) {
+            playBlogAudio(path);
+          } else {
+            setIsDownloading(true);
+
+            RNFetchBlob.config({
+              path: path,
+            })
+              .fetch('GET', blogItem?.msg_content, {
+                // Authorization : 'Bearer access-token...',
+                // more headers  ..
+              })
+              .then(async res => {
+                let status = res.info().status;
+                if (status == 200) {
+                  console.log('The file saved to ', res.path());
+                  let filePath = res.path();
+                  playBlogAudio(filePath);
+                } else {
+                  setIsDownloading(false);
+
+                  alert('This file cannot be played now');
+                  // handle other status codes
+                }
+              })
+              // Something went wrong:
+              .catch((errorMessage, statusCode) => {
+                // error handling
+                alert(errorMessage);
+                setIsDownloading(false);
+              });
+          }
+        })
+        .catch(er => {
+          setIsDownloading(false);
+          alert('This file cannot be played now');
+        });
+    } else {
+      playBlogAudio();
+    }
   };
-  const startTrackRecentComment = async () => {
+  const playCommentAudio = async (filePath?: string) => {
     await setPlayingBlog?.(true);
     await TrackPlayer.reset();
     try {
       let duration = await TrackPlayer.getDuration();
       let track = {
         id: blogItem?.recent_commenter_blogger_id,
-        url: blogItem?.recent_comment_audio,
+        url: filePath ? filePath : blogItem?.recent_comment_audio,
         title: blogItem?.recent_commenter_blogger_id,
       };
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) {}
+      setIsDownloading(false);
+    } catch (error) {
+      setIsDownloading(false);
+    }
+  };
+  const startTrackRecentComment = async () => {
+    if (Platform.OS == 'ios') {
+      //path to where the audio is being saved
+      let path =
+        RNFetchBlob.fs.dirs.CacheDir +
+        `/aud_${blogItem?.msg_id}_${blogItem?.recent_comment_date}.wav`;
+      RNFetchBlob.fs
+        .exists(path)
+        .then(async exist => {
+          if (exist) {
+            playCommentAudio(path);
+          } else {
+            setIsDownloading(true);
+
+            RNFetchBlob.config({
+              path: path,
+            })
+              .fetch('GET', blogItem?.recent_comment_audio, {
+                // Authorization : 'Bearer access-token...',
+                // more headers  ..
+              })
+              .then(async res => {
+                let status = res.info().status;
+                if (status == 200) {
+                  console.log('The file saved to ', res.path());
+                  let filePath = res.path();
+                  playCommentAudio(filePath);
+                } else {
+                  setIsDownloading(false);
+
+                  alert('This file cannot be played now');
+                  // handle other status codes
+                }
+              })
+              // Something went wrong:
+              .catch((errorMessage, statusCode) => {
+                setIsDownloading(false);
+
+                // error handling
+              });
+          }
+        })
+        .catch(er => {
+          setIsDownloading(false);
+
+          alert('This file cannot be played now');
+        });
+    } else {
+      playCommentAudio();
+    }
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();
@@ -455,7 +561,7 @@ const Blog = ({
   };
   const handleVideoLoad = data => {
     setVideoLoading(false);
-   };
+  };
   const setProgressValue = position => {
     if (activeTrack?.id == blogItem?.msg_id) setProgress(Math.floor(position));
   };
@@ -563,23 +669,32 @@ const Blog = ({
         }}>
         {blogItem?.msg_content_type == IMAGE_TYPE &&
         jsonContent?.img?.[0]?.url ? (
-          <View>
-             
-              <BlurImageLoader
-                defaultSource={jsonContent.img?.[0]?.thumb_url}
-                source={
-                  jsonContent.img?.[0]?.url
-                    ? {
-                        uri: jsonContent.img?.[0]?.url,
-                        headers: {Authorization: iv_user_id},
-                        priority: FastImage.priority.high,
-                        cache: FastImage.cacheControl.immutable,
-                      }
-                    : PNG.BlogPlaceHolder
-                }
-                style={{...styles.imageStyle}}
-              />
-             {!!jsonContent?.aud && (
+          <View
+            // onPress={() => {
+            //   setMediaData?.({
+            //     video:
+            //       'https://videos.pexels.com/video-files/3324489/3324489-hd_1080_1920_30fps.mp4',
+            //     thumbnail:
+            //       'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
+            //   });
+            //   setMediaViewModalVisibility?.(true);
+            // }}
+            >
+            <BlurImageLoader
+              defaultSource={jsonContent.img?.[0]?.thumb_url}
+              source={
+                jsonContent.img?.[0]?.url
+                  ? {
+                      uri: jsonContent.img?.[0]?.url,
+                      headers: {Authorization: iv_user_id},
+                      priority: FastImage.priority.high,
+                      cache: FastImage.cacheControl.immutable,
+                    }
+                  : PNG.BlogPlaceHolder
+              }
+              style={{...styles.imageStyle}}
+            />
+            {!!jsonContent?.aud && (
               <View
                 style={[
                   styles.audioContainer,
@@ -616,10 +731,11 @@ const Blog = ({
               activeOpacity={1}
               onPress={() => {
                 // videoRef.current.presentFullscreenPlayer?.()
-                setMediaData({video: jsonContent.vid_p,
-                  thumbnail:jsonContent.img?.[0]?.thumb_url
-                })
-                setMediaViewModalVisibility(true);
+                setMediaData?.({
+                  video: jsonContent.vid_p,
+                  thumbnail: jsonContent.img?.[0]?.thumb_url,
+                });
+                setMediaViewModalVisibility?.(true);
 
                 // navigateToMediaView(jsonContent.vid_p,jsonContent.img?.[0]?.thumb_url);
               }}
@@ -643,10 +759,9 @@ const Blog = ({
               <Video
                 key={`video-${blogIndex}`}
                 ref={videoRef}
-
                 source={{
                   uri: jsonContent.vid_p,
-                  //  convertToCache(jsonContent.vid_p),
+                  // uri: convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
                 paused={playingIndex !== blogIndex}
@@ -663,7 +778,7 @@ const Blog = ({
                 }}
                 // fullscreen={true}
                 onEnd={() => {
-                   setProgress(0);
+                  setProgress(0);
                   // videoRef?.current?.seek?.(0)
                 }}
                 onBuffer={() => {
@@ -723,13 +838,24 @@ const Blog = ({
             />
           )
         ) : blogItem?.msg_content_type == AUDIO_TYPE ? (
-          <View style={styles.audioContainer}>
+          <View
+            //   onPress={() => {
+            //     setMediaData?.({
+            //       video:
+            //       "https://videos.pexels.com/video-files/3324489/3324489-hd_1080_1920_30fps.mp4",
+            //       thumbnail:
+            //         'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
+            //     });
+            //     setMediaViewModalVisibility?.(true);
+            //  }}
+            style={styles.audioContainer}>
             <AudioPlayer
               durationInMinutes={durationInMinutes}
               progressInMinutes={progressInMinutes}
               onPositionChange={position => {
                 setProgressValue(position);
               }}
+              isDownloading={isDownloading}
               key={blogIndex}
               item={{
                 id: blogItem?.msg_id,
@@ -1043,6 +1169,7 @@ const Blog = ({
                     // durationInMinutes={durationInMinutes}
                     // progressInMinutes={progressInMinutes}
                     key={blogIndex}
+                    isDownloading={isDownloading}
                     item={{
                       id: blogItem?.recent_commenter_blogger_id,
                       url: blogItem?.recent_comment_audio,
@@ -1077,13 +1204,6 @@ const Blog = ({
           isModalVisible={messageModalVisibility}
           message={appModalMessage}
         />
-      )}
-      {mediaViewModalVisibility && (
-        <MediaViewModal
-           dismissModal={() => setMediaViewModalVisibility(false)}
-          isModalVisible={mediaViewModalVisibility}
-          mediaData={mediaData}
-         />
       )}
     </View>
   );

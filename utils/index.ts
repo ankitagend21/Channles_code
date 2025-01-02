@@ -20,7 +20,7 @@ import {
   SIM_NETOWRK_OPR_NM,
   SIM_OPR_NM,
   SIM_SERIAL_NUM,
-  STAGING_URL,
+  API_DOMAIN,
   VIDEO_TYPE,
   IMAGE_TYPE,
   AUDIO_TYPE,
@@ -200,6 +200,9 @@ export const getDeviceDensity = () => {
   return densityBucket;
 };
 export const Api = (
+  // url: string,
+  // method: string,
+  // headers: Record<string, string> = {},
   body?: object,
   headers?: {},
   isFormdata?: boolean,
@@ -216,60 +219,59 @@ export const Api = (
         ...headers,
       },
     };
+    let appVersion = await getClientAppVersion();
+    let apiBody = {};
+    let formData = new FormData();
+    if (body) {
+      apiBody = {
+        app_secure_key: APP_SECURE_KEY,
+        client_os: Platform.OS == 'android' ? ANDROID : IOS,
+        client_os_ver: Platform.Version, //CLIENT_OS_VERSION,
+        client_app_ver: appVersion,
+        api_ver: API_VERSION,
+        device_model: DeviceInfo.getModel(),
+        device_mac_addr: await DeviceInfo.getMacAddress(),
+        // device_resolution: await getDeviceResolution(),
+        device_density: getDeviceDensity(),
+        // imei_meid_esn: IMEI_MEID_ESN,
+        // opr_info_edited: OPR_INFO_EDITED,
+        sim_opr_mcc_mnc: 'na',
+        // sim_country_iso: SIM_COUNTRY_ISO,
+        // sim_network_opr_mcc_mnc: SIM_NETWORK_OPR_MCC_MNC,
+        // sim_network_opr_nm: SIM_NETOWRK_OPR_NM,
+        // sim_opr_nm: SIM_OPR_NM,
+        // sim_serial_num: SIM_SERIAL_NUM,
 
-    try {
-      const [appVersion, macAddress] = await Promise.all([
-        getClientAppVersion(),
-        DeviceInfo.getMacAddress(),
-      ]);
+        ...body,
+      };
+      formData.append('data', JSON.stringify(apiBody));
 
-      let apiBody = {};
-      let formData = new FormData();
-
-      if (body) {
-        apiBody = {
-          app_secure_key: APP_SECURE_KEY,
-          client_os: Platform.OS == 'android' ? ANDROID : IOS,
-          client_os_ver: Platform.Version,
-          client_app_ver: appVersion,
-          api_ver: API_VERSION,
-          device_model: DeviceInfo.getModel(),
-          device_mac_addr: macAddress,
-          device_density: getDeviceDensity(),
-          sim_opr_mcc_mnc: 'na',
-          ...body,
-        };
-
-        formData.append('data', JSON.stringify(apiBody));
-
-        if (isFormdata && file) {
-          if (file_type == IMAGE_TYPE) {
-            formData.append('image_file', file);
-          } else if (file_type == VIDEO_TYPE) {
-            formData.append('video_file', file);
-            formData.append('image_file', thumbnail);
-          } else if (file_type == AUDIO_TYPE) {
-            formData.append('audio_file', file);
-          }
+      if (isFormdata && file) {
+        if (file_type == IMAGE_TYPE) {
+          formData.append('image_file', file);
+        } else if (file_type == VIDEO_TYPE) {
+          formData.append('video_file', file);
+          formData.append('image_file', thumbnail);
+        } else if (file_type == AUDIO_TYPE) {
+          formData.append('audio_file', file);
         }
-
-        options = {...options, body: formData};
       }
 
-      const url = `${STAGING_URL}`;
-      console.log(
-        'url---> ',
-        url,
-        ' body--> ',
-        JSON.stringify(apiBody),
-        ' formdata--> ',
-        JSON.stringify(formData),
-      );
-
+      options = {...options, body: formData};
+    }
+    const url = `${API_DOMAIN}`;
+    console.log(
+      'url---> ',
+      url,
+      ' body--> ',
+      JSON.stringify(apiBody),
+      ' formadtaa--> ',
+      JSON.stringify(formData),
+    );
+    try {
       const response = await fetch(url, options);
       const json = await response.json();
       console.log('response-->', JSON.stringify(json));
-
       if (json.status) {
         if (json.status.toUpperCase() === 'ERROR') {
           reject(json.error_reason);
@@ -284,4 +286,3 @@ export const Api = (
       reject(error);
     }
   });
- 

@@ -32,6 +32,7 @@ import {
   SecondaryFilledButton,
   CategoryFilter,
   AppMessageModal,
+  MediaViewModal,
 } from '../../components';
 import { PNG, ProfilePlaceholder } from '../../assets';
 import { useFocusEffect, useNavigation, useNavigationState } from '@react-navigation/native';
@@ -76,6 +77,12 @@ const Home = ({ route }) => {
   const [appModalData, setAppModalData] = useState({
     message: "",
     isVisible: false
+  });
+  const [mediaViewModalVisibility, setMediaViewModalVisibility] =
+  useState(false);
+  const [mediaData, setMediaData] = useState({
+    video: '',
+    thumbnail: '',
   });
   const [selectedUser, setSelecteUSer] = useState(null);
   const [moreCatList, setMoreCatList] = useState([]);
@@ -272,6 +279,10 @@ const Home = ({ route }) => {
       setPlayingIndex={setPlayingIndex}
       setUnMutedIndex={setUnMutedIndex}
       displayHeight={displayHeight}
+      handleRefresh={handleRefresh}
+      setMediaViewModalVisibility={()=>{
+        setMediaViewModalVisibility(true)}}
+      setMediaData={setMediaData}
     />
   };
 
@@ -489,7 +500,7 @@ const Home = ({ route }) => {
     //   : filterPeople(pageNo + 1);
   };
   const handleRefresh = () => {
-    setPageNo(0);
+     setPageNo(0);
     setBlogs([]);
     setBeforeBlogId('');
     setRefreshing(true);
@@ -617,7 +628,13 @@ const Home = ({ route }) => {
           dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
-      
+         {mediaViewModalVisibility && (
+        <MediaViewModal
+          dismissModal={() => setMediaViewModalVisibility(false)}
+          isModalVisible={mediaViewModalVisibility}
+          mediaData={mediaData}
+        />
+      )}
     </SafeAreaView>
   );
 };

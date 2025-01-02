@@ -89,7 +89,13 @@ export {default as ProfileInActive} from '../assets/icons/tab/profile_inactive.s
 export {default as Checked} from '../assets/icons/blog/checked.svg';
 export {default as UnChecked} from '../assets/icons/blog/unchecked.svg';
 export {default as LoginBg} from '../assets/img/login_bg.svg';
+export {default as LoginBg1} from '../assets/img/login_bg1.svg';
 export {default as Replay} from '../assets/icons/blog/replay.svg';
+export {default as MediaPlay} from '../assets/icons/mediaFullView/play.svg';
+export {default as MediaPause} from '../assets/icons/mediaFullView/pause.svg';
+export {default as MediaMute} from '../assets/icons/mediaFullView/muted.svg';
+export {default as MediaUnMute} from '../assets/icons/mediaFullView/unmuted.svg';
+export {default as MediaClose} from '../assets/icons/mediaFullView/close.svg';
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

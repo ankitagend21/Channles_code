@@ -87,7 +87,7 @@ const Index = ({
       Platform.OS === 'android'
         ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'
         }`
-        : `/voice${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'}`;
+        : `voice_${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'}`;
 
     const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
     audioRecorderPlayer.addRecordBackListener(e => {
@@ -169,7 +169,7 @@ const Index = ({
     const file = {
       uri: result,
       fileName: filename,
-      type: 'audio/iv',
+      type: 'audio/wav',
     };
     await setAudioFile(file, recordTime);
 

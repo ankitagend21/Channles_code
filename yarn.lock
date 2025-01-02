@@ -3298,6 +3298,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-native-community/slider@npm:^4.5.5":
+  version: 4.5.5
+  resolution: "@react-native-community/slider@npm:4.5.5"
+  checksum: 8d818e7f505694269bf8009c8c5db89efc3e9bb56054a1835613b6d7431356370bef9ce23d269519163097fe506e3f5420b34ba2c553bf380d1f144277a11942
+  languageName: node
+  linkType: hard
+
 "@react-native-firebase/app@npm:^20.4.0":
   version: 20.4.0
   resolution: "@react-native-firebase/app@npm:20.4.0"
@@ -6854,6 +6861,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ffmpeg-kit-react-native@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "ffmpeg-kit-react-native@npm:6.0.2"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 4175aa6d5cb78cffeb0a833d863b39d1cd7818780d36a02e2c3ba72be0b6e131b93c2dfb219f252148863d509bf6671eaa27e9f77ba59ef22debd955fcfb42e2
+  languageName: node
+  linkType: hard
+
 "file-entry-cache@npm:^6.0.1":
   version: 6.0.1
   resolution: "file-entry-cache@npm:6.0.1"
@@ -8862,6 +8879,7 @@ __metadata:
     "@react-native-async-storage/async-storage": ^1.24.0
     "@react-native-camera-roll/camera-roll": ^7.8.3
     "@react-native-community/netinfo": ^11.3.2
+    "@react-native-community/slider": ^4.5.5
     "@react-native-firebase/app": ^20.4.0
     "@react-native-firebase/messaging": ^20.4.0
     "@react-native-picker/picker": ^2.8.1
@@ -8883,6 +8901,7 @@ __metadata:
     babel-jest: ^29.6.3
     eslint: ^8.19.0
     exifreader: ^4.25.0
+    ffmpeg-kit-react-native: ^6.0.2
     i18next: ^23.15.1
     jest: ^29.6.3
     lottie-react-native: ^6.7.2
@@ -8922,6 +8941,7 @@ __metadata:
     react-native-video: ^6.8.2
     react-native-video-cache: ^2.7.4
     react-native-video-controls: ^2.8.1
+    react-native-video-player: ^0.15.0
     react-native-webview: ^13.10.5
     react-test-renderer: 18.2.0
     rn-fetch-blob: ^0.12.0
@@ -11266,6 +11286,17 @@ __metadata:
     react-native: ">=0.46.0"
     react-native-video: ">=2.0.0"
   checksum: c582acf8fbb3e13f3b00b5a5148a956a09adfbb1d7243671426a77be0665d2ddf5ba5723eb33b44c16d21cad4867b836dcbcee3adbe772a10b1bec9818f4a5e3
+  languageName: node
+  linkType: hard
+
+"react-native-video-player@npm:^0.15.0":
+  version: 0.15.0
+  resolution: "react-native-video-player@npm:0.15.0"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+    react-native-video: ^6.8.0
+  checksum: acd7cc225e437c9737e1e2e668acb8df55665425ccee0b7d7c90ec41f5378f2ca6b95494419b2fa6701cb9f95288fcef1bb416616817ebae252da734e8545028
   languageName: node
   linkType: hard
 

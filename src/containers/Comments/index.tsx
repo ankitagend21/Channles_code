@@ -12,6 +12,7 @@ import {
   Platform,
   PermissionsAndroid,
   BackHandler,
+  KeyboardAvoidingView,
 } from 'react-native';
 import React, {
   useCallback,
@@ -46,6 +47,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { UserContext } from '../../../contexts/UserContext';
+import {FFmpegKit, ReturnCode} from 'ffmpeg-kit-react-native';
 import {
   COMMENT_TYPE,
   TEXT_TYPE,
@@ -266,7 +268,45 @@ const Comments = ({ route }) => {
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
+    Platform.OS=='ios'&&  wavEncodeAudio()
+
   };
+  const wavEncodeAudio=async()=>{
+
+    const recordedAudioPath =audioFile?.uri;
+ 
+    let wavPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.wav`
+
+ 
+ const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+ 
+   await FFmpegKit.execute(command).then(async (session) => {
+   const returnCode = await session.getReturnCode();
+ 
+   if (ReturnCode.isSuccess(returnCode)) {
+      // SUCCESS
+      console.log("Encoding success",returnCode)
+
+   let newAudioFile={
+     ...audioFile,
+     uri: wavPath,
+     
+   };
+   setAudioFile(newAudioFile)
+   } else if (ReturnCode.isCancel(returnCode)) {
+console.log("Encoding cancelled",returnCode)
+     // CANCEL
+ 
+   } else {
+     console.log("Encoding error",returnCode)
+
+     // ERROR
+ 
+   }
+ });
+   
+ 
+}
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
@@ -393,6 +433,11 @@ const Comments = ({ route }) => {
           navigation.goBack()
         }}
       />
+      <KeyboardAvoidingView style={{flex:1}}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
+        enabled
+      >
       <FlatList
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
@@ -545,66 +590,8 @@ const Comments = ({ route }) => {
           setAudioFile(file);
         }}
       />
-      {/* <Modal
-        animationIn="slideInUp"
-        animationOut={'slideOutDown'}
-        animationOutTiming={500}
-        isVisible={recordModalVisible}
-        useNativeDriverForBackdrop={true}
-        backdropColor={'rgba(0,0,0,0.3)'}
-        // backdropOpacity={0.8}
-        avoidKeyboard={true}
-        style={{margin: 0, justifyContent: 'flex-end'}}
-        // onBackdropPress={onCloseModal}
-        // onBackButtonPress={onCloseModal}
-      >
-        <View style={styles.modalContainer}>
-          <View style={{...styles.trashContainer}}>
-            <TouchableOpacity
-              onPress={() => {
-                setAudioFile('');
-                onCloseModal();
-              }}
-              style={{padding: 5}}>
-              <Trash />
-            </TouchableOpacity>
-          </View>
-          <View style={{...STYLES.alignCenterBoth, marginTop: -15}}>
-            <Recording />
-            <Text
-              style={{
-                ...styles.recordTimeTxt,
-                marginTop: pixelRatioLayoutSize(10),
-                marginBottom: pixelRatioLayoutSize(2),
-              }}>
-              {recordTime}
-            </Text>
-            {playing && <Wave />}
- 
-            {
-              <TouchableOpacity
-                onPress={() => {
-                  !recordingPaused ? onPauseRecorder() : onResumeRecorder();
-                }}
-                style={{
-                  paddingHorizontal: pixelRatioLayoutSize(8),
-                  marginVertical: pixelRatioLayoutSize(5),
-                }}>
-                {!recordingPaused ? <Pause /> : <Play />}
-              </TouchableOpacity>
-            }
-            <TouchableOpacity
-              onPress={() => {
-                recording ? onStopRecord() : onStartRecord();
-              }}
-              style={{...styles.stopBtn}}>
-              <Text style={{...styles.stopBtnTxt}}>
-                {recording ? 'Stop Recording' : 'Start Recording'}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal> */}
+      
+      </KeyboardAvoidingView>
     </View>
   );
 };

@@ -8,7 +8,9 @@ import {
   FlatList,
   ViewStyle,
   TextInput,
-} from 'react-native';
+  Platform,
+} from 'react-native';import RNFetchBlob from 'rn-fetch-blob'
+
 import styles from './styles';
 import {
   Comments,
@@ -52,7 +54,7 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) =
   const { t } = useTranslation();
   const [progress, setProgress] = useState(0);
 
-  const startTrack = async () => {
+  const playCommentAudio = async (path?:string) => {
     setPlaying?.(index);
 
     await TrackPlayer.reset();
@@ -61,7 +63,7 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) =
       let duraiton = await TrackPlayer.getDuration();
       let track = {
         id: comment.blogger_activity_id,
-        url: comment.blog_comment_vbc_uri,
+        url: path?path:comment.blog_comment_vbc_uri,
         title: comment.blog_comment_vbc_uri,
       };
       await TrackPlayer.add(track);
@@ -70,6 +72,52 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) =
     } catch (error) {
       // console.log(JSON.stringify(error));
     }
+  }
+  const startTrack = async () => {
+   if(Platform.OS=='ios'){
+ //path to where the audio is being saved
+ let path=RNFetchBlob.fs.dirs.CacheDir+ `/aud_${blogItem?.msg_id}_${comment.blogger_activity_id}_${comment.activity_age}.wav`
+ RNFetchBlob.fs.exists(path)
+ .then(async(exist) => {
+  if(exist){
+     playCommentAudio(path)
+  }
+  else{
+
+   RNFetchBlob.config({
+   path : path
+
+ }).fetch('GET', comment.blog_comment_vbc_uri, {
+   // Authorization : 'Bearer access-token...',
+   // more headers  ..
+   
+ })
+ .then(async(res) => {
+   let status = res.info().status;
+   if(status == 200) {
+     console.log('The file saved to ', res.path())
+     let filePath= res.path();
+playCommentAudio(filePath)
+   } else {
+
+     alert("This file cannot be played now")
+     // handle other status codes
+   }
+ })
+ // Something went wrong:
+ .catch((errorMessage, statusCode) => {
+   // error handling
+
+ })
+}
+ })
+ .catch((er)=>{
+   alert("This file cannot be played now")
+ })
+}
+else{
+    playCommentAudio()
+   }
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();

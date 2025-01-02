@@ -10,8 +10,10 @@ import {
 export const styles = StyleSheet.create({
   iconStyle: {marginRight: pixelRatioLayoutSize(18)},
   container: {
-    backgroundColor: COLORS[50],
-    
+    backgroundColor: COLORS.Black,
+    flex:1,
+    height:'100%',
+    width:'100%'
   },
 
   messageStyle: {

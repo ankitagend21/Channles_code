@@ -14,9 +14,9 @@ import * as Sentry from '@sentry/react-native';
 import { COLORS } from './utils/theme';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-Sentry.init({
-  dsn: 'https://932da3a25c894cad9437772b70afbbf2@glitchtip.inovatrik.com/12',
-});
+// Sentry.init({
+//   dsn: 'https://932da3a25c894cad9437772b70afbbf2@glitchtip.inovatrik.com/12',
+// });
 const App: React.FC = () => {
 
   React.useEffect(() => {
