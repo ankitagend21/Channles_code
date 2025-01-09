@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import {
   Image,
   Keyboard,
@@ -32,6 +32,7 @@ import {
   PRIVACY_POLICY_URL,
   PATENTS_URL,
 } from '../../../utils/constants.json';
+import * as RNLocalize from 'react-native-localize';
 
 import {
   getHash,
@@ -57,25 +58,38 @@ import {
   TextInputComponent,
   AppErrorMessage,
 } from '../../components';
-import { Animation, AppName, ArrowBack, LoginBg, LoginBg1,PNG } from '../../assets';
-import { phoneInputValidation, phoneValadation } from '../../../utils/validation';
-import { CommonActions, useNavigation } from '@react-navigation/native';
-import { LoginContext } from '../../../contexts';
-import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
+import {
+  Animation,
+  AppName,
+  ArrowBack,
+  LoginBg,
+  LoginBg1,
+  PNG,
+} from '../../assets';
+import {phoneInputValidation, phoneValadation} from '../../../utils/validation';
+import {CommonActions, useNavigation} from '@react-navigation/native';
+import {LoginContext} from '../../../contexts';
+import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import OTPTextView from '../../components/OTPInput';
-import { OtpInput } from 'react-native-otp-entry';
-import { useTranslation } from 'react-i18next';
+import {OtpInput} from 'react-native-otp-entry';
+import {useTranslation} from 'react-i18next';
 import SimCardsManager from 'react-native-sim-cards-manager';
 import LottieView from 'lottie-react-native';
-
+import {countryCodes} from '../../../node_modules/react-native-country-codes-picker/constants/countryCodes';
+import {CountryButton, CountryPicker} from 'react-native-country-codes-picker';
+import {
+  isPossiblePhoneNumber,
+  isValidPhoneNumber,
+  validatePhoneNumberLength,
+} from 'libphonenumber-js';
 const IS_IOS = Platform.OS === 'ios';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const navigation = useNavigation();
   const otpRef = useRef();
-  const { HashKeyModule } = NativeModules;
+  const {HashKeyModule} = NativeModules;
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
@@ -103,9 +117,10 @@ function Login(): React.JSX.Element {
     message: '',
   });
   const [code, setCode] = useState('');
-  const [cc, setCC] = useState('91');
-  const [cf, setCF] = useState('🇮🇳');
-  const [cname, setCName] = useState('India');
+  const [cc, setCC] = useState('');
+  const [cCode, setCCode] = useState('');
+  const [cf, setCF] = useState('');
+  const [cname, setCName] = useState('');
   const {
     signIn,
     state,
@@ -117,8 +132,8 @@ function Login(): React.JSX.Element {
   } = useContext(LoginContext);
   const [endTime, setEndTime] = useState<Date | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(59);
-  const { hash, otp, message, timeoutError, stopListener, startListener } =
-    useOtpVerify({ numberOfDigits: 4 });
+  const {hash, otp, message, timeoutError, stopListener, startListener} =
+    useOtpVerify({numberOfDigits: 4});
   const [isListening, setListening] = useState(false);
 
   useEffect(() => {
@@ -135,12 +150,9 @@ function Login(): React.JSX.Element {
       setIsloading(true);
       // setListening(false);
       verifyOTP();
-    }
-    else if (code?.length > 0) {
+    } else if (code?.length > 0) {
       setIsOTPError(false);
-
     }
-
   }, [code]);
 
   useEffect(() => {
@@ -181,9 +193,9 @@ function Login(): React.JSX.Element {
 
         if (
           granted['android.permission.READ_PHONE_STATE'] ===
-          PermissionsAndroid.RESULTS.GRANTED &&
+            PermissionsAndroid.RESULTS.GRANTED &&
           granted['android.permission.READ_PHONE_NUMBERS'] ===
-          PermissionsAndroid.RESULTS.GRANTED
+            PermissionsAndroid.RESULTS.GRANTED
         ) {
           console.log('Both phone state and phone numbers permissions granted');
           getSimcards(1);
@@ -192,32 +204,32 @@ function Login(): React.JSX.Element {
           getSimcards(0);
         }
       }
-    } catch (error) { }
+    } catch (error) {}
   };
   const getSimcards = async (value?: number) => {
     const info = await SimCardsManager.getSimCardsNative();
     const sim =
       !value || info?.length == 0
         ? {
-          opr_info_edited: false,
-          sim_opr_mcc_mnc: 'na',
-          sim_country_iso: '',
-          sim_network_opr_mcc_mnc: '40466',
-          sim_network_opr_nm: '',
-          sim_opr_nm: '',
-          sim_serial_num: '-1',
-        }
+            opr_info_edited: false,
+            sim_opr_mcc_mnc: 'na',
+            sim_country_iso: '',
+            sim_network_opr_mcc_mnc: '40466',
+            sim_network_opr_nm: '',
+            sim_opr_nm: '',
+            sim_serial_num: '-1',
+          }
         : {
-          opr_info_edited: false,
-          sim_opr_mcc_mnc: 'na',
-          sim_country_iso: info?.[1]?.isoCountryCode,
-          sim_network_opr_mcc_mnc: '40466',
-          sim_network_opr_nm: info?.[0]?.carrierName,
-          sim_opr_nm: info?.[0]?.carrierName,
-          sim_serial_num: !!info?.[0]?.simSerialNumber
-            ? info?.[0]?.simSerialNumber
-            : '-1',
-        };
+            opr_info_edited: false,
+            sim_opr_mcc_mnc: 'na',
+            sim_country_iso: info?.[1]?.isoCountryCode,
+            sim_network_opr_mcc_mnc: '40466',
+            sim_network_opr_nm: info?.[0]?.carrierName,
+            sim_opr_nm: info?.[0]?.carrierName,
+            sim_serial_num: !!info?.[0]?.simSerialNumber
+              ? info?.[0]?.simSerialNumber
+              : '-1',
+          };
     setSimInfo(sim);
   };
   const resendSuccessCallback = () => {
@@ -234,11 +246,11 @@ function Login(): React.JSX.Element {
     });
   };
   const handleResendOTP = () => {
-    otpRef.current.clear()
+    otpRef.current.clear();
 
     if (isResendEnabled) {
       setIsResentOTPSent(true);
-      setCode("")
+      setCode('');
       regenerateCode?.({
         reg_secure_key: regSecureKey,
         callback: resendSuccessCallback,
@@ -252,13 +264,13 @@ function Login(): React.JSX.Element {
         await reset();
       } else {
         Alert.alert(
-          t('exit_App'),//'Exit App',
-          t("exit_app_message"),// 'Are you sure you want to exit?',
+          t('exit_App'), //'Exit App',
+          t('exit_app_message'), // 'Are you sure you want to exit?',
           [
-            { text: 'Cancel', style: 'cancel' },
-            { text: 'Exit', onPress: () => BackHandler.exitApp() },
+            {text: 'Cancel', style: 'cancel'},
+            {text: 'Exit', onPress: () => BackHandler.exitApp()},
           ],
-          { cancelable: false }
+          {cancelable: false},
         );
       }
       return true;
@@ -288,7 +300,6 @@ function Login(): React.JSX.Element {
       },
     );
 
-
     if (Platform.OS == 'android') {
       getHash()
         .then(res => {
@@ -304,9 +315,7 @@ function Login(): React.JSX.Element {
       //   }
       // });
     }
-
-
-
+    setCountryWiseCode();
 
     return () => {
       setListening(false);
@@ -318,8 +327,25 @@ function Login(): React.JSX.Element {
   const requestPhonePermission = async () => {
     await requestSimPermission();
   };
+  const setCountryWiseCode = () => {
+    let cc = RNLocalize.getCountry();
+    const selectedCountryItem = countryCodes.find(item => {
+      return item.code == cc;
+    });
+    if (selectedCountryItem) {
+      setCName(selectedCountryItem?.name?.en);
+      setCC(selectedCountryItem?.dial_code?.slice(1));
+      setCCode(selectedCountryItem?.code);
+      setCF(selectedCountryItem?.flag);
+    } else {
+      setCC('');
+      setCCode('IN');
+      setCF('🇮🇳');
+      setCName('India');
+    }
+  };
   const verifyOTP = () => {
-    Keyboard?.dismiss?.()
+    Keyboard?.dismiss?.();
     let data = {
       pin: code,
       reg_secure_key: regSecureKey,
@@ -420,7 +446,7 @@ function Login(): React.JSX.Element {
     navigation.dispatch(
       CommonActions.reset({
         index: 1,
-        routes: [{ name: 'Main' }],
+        routes: [{name: 'Main'}],
       }),
     );
   };
@@ -443,9 +469,9 @@ function Login(): React.JSX.Element {
             text: 'Open Settings',
             onPress: () => Linking.openSettings(),
           },
-          { text: 'Cancel', style: 'cancel' },
+          {text: 'Cancel', style: 'cancel'},
         ],
-        { cancelable: false },
+        {cancelable: false},
       );
     }
   };
@@ -462,6 +488,14 @@ function Login(): React.JSX.Element {
     }
   };
 
+  const formatPhoneNumber = () => {
+    console.log(cCode, phone?.length, isValidPhoneNumber(phone, cCode));
+    if (phone?.length > 3 && isValidPhoneNumber(phone, cCode)) {
+      return false;
+    } else {
+      return true;
+    }
+  };
   const onCloseModal = () => {
     setModalData({
       isVisible: false,
@@ -479,9 +513,8 @@ function Login(): React.JSX.Element {
   };
   const checkValidation = () => {
     try {
-
       if (phoneValadation(phone)) {
-        Keyboard?.dismiss?.()
+        Keyboard?.dismiss?.();
         setIsloading(true);
         joinUser?.({
           login_id: cc + phone,
@@ -497,13 +530,11 @@ function Login(): React.JSX.Element {
           message: t('enter_a_valid_phone_number'),
         });
       }
-    } catch (error) {
-    }
-
+    } catch (error) {}
   };
   const joinSuccessCallback = async (res: any) => {
     setIsloading(false);
-    setCode("")
+    setCode('');
     setRegSecureKey(res.reg_secure_key);
     setIsOTPSent(true);
     startOtpListener(setOtpFromMethod);
@@ -537,10 +568,11 @@ function Login(): React.JSX.Element {
       const maskedPart = '*'.repeat(phoneNumber.length - 5);
       const visiblePart = phoneNumber.slice(-3);
       return `${countryCode} ${maskedPart}${visiblePart}`;
+    } else {
+      return '';
     }
-    else { return "" }
   }
-  const animateImageScale = (toValue) => {
+  const animateImageScale = toValue => {
     Animated.timing(imageScale, {
       toValue,
       duration: 300,
@@ -549,16 +581,15 @@ function Login(): React.JSX.Element {
   };
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
-    : !phone || phone?.length < 7;
+    : formatPhoneNumber(); //!phone || phone?.length < 7;
   return (
     <View style={styles.container}>
-
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <KeyboardAvoidingView style={styles.subContainer1}
+      <KeyboardAvoidingView
+        style={styles.subContainer1}
         behavior={Platform.OS === 'ios' ? 'height' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
-        enabled
-      >
+        enabled>
         {/* <View style={styles.resultView}>
           <Text allowFontScaling={false}style={styles.resultHeader}>Using Hook</Text>
           <Text allowFontScaling={false}style={{color: 'red'}}>Your Hash is: {hash}</Text>
@@ -573,71 +604,76 @@ function Login(): React.JSX.Element {
           overScrollMode="never"
           bounces={false}
           showsVerticalScrollIndicator={false}
-        // contentContainerStyle={{ flexGrow: 1 }}
+          // contentContainerStyle={{ flexGrow: 1 }}
         >
-          {(!isOTPSent && !isResentOTPSent) ?
-            <View
-              style={[
-                styles.headerContainer,
-              ]}>
+          {!isOTPSent && !isResentOTPSent ? (
+            <View style={[styles.headerContainer]}>
               {/* <Image
                 source={PNG.AppLogo}
                 style={styles.logoStyle}
                 resizeMode="contain"
               /> */}
-              <Text style={styles.appNameStyle}>{"Kirusa Channels"}</Text>
+              <Text style={styles.appNameStyle}>{'Kirusa Channels'}</Text>
               {/* <AppName style={styles.appNameStyle} /> */}
             </View>
-            : (
-              <TouchableOpacity
-                onPress={() => {
-                  reset()
-                }}
-                style={{ marginBottom: pixelRatioLayoutSize(24), paddingRight: 6 }}>
-                <ArrowBack />
-              </TouchableOpacity>
-            )
-          }
-          {!isOTPSent && !isOTPSent && <Animated.View
-            style={{
-              transform: [{ scale: imageScale }],
-              height: SIZES.width * 0.6,
-              width: SIZES.width * 0.9,
-              alignSelf: 'center',
-              // borderWidth: 1,
-              marginTop: keyboardStatus ? IS_IOS ? -38 : -32 : 0,
-              marginBottom: keyboardStatus ? -20 : pixelRatioLayoutSize(40)
-            }}
-          >
-            <Image source={require("../../assets/img/login_bg.png")} style={{height:SIZES.width * 0.6,width:SIZES.width * 0.9}}
-            resizeMode='contain'/>
-            {/* <LoginBg1 height={SIZES.width * 0.6}
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                reset();
+              }}
+              style={{marginBottom: pixelRatioLayoutSize(24), paddingRight: 6}}>
+              <ArrowBack />
+            </TouchableOpacity>
+          )}
+          {!isOTPSent && !isOTPSent && (
+            <Animated.View
+              style={{
+                transform: [{scale: imageScale}],
+                height: SIZES.width * 0.6,
+                width: SIZES.width * 0.9,
+                alignSelf: 'center',
+                // borderWidth: 1,
+                marginTop: keyboardStatus ? (IS_IOS ? -38 : -32) : 0,
+                marginBottom: keyboardStatus ? -20 : pixelRatioLayoutSize(40),
+              }}>
+              <Image
+                source={require('../../assets/img/login_bg.png')}
+                style={{height: SIZES.width * 0.6, width: SIZES.width * 0.9}}
+                resizeMode="contain"
+              />
+              {/* <LoginBg1 height={SIZES.width * 0.6}
               width={SIZES.width * 0.9} /> */}
-          </Animated.View>}
+            </Animated.View>
+          )}
           <Text allowFontScaling={false} style={styles.signInTitle}>
             {isResentOTPSent
               ? t('otp_verification')
               : isOTPSent
-                ? t('otp_verification')
-                : t('begin_your_journey')}
+              ? t('otp_verification')
+              : t('begin_your_journey')}
           </Text>
-          {!(isResentOTPSent
-            || isOTPSent) && <Text allowFontScaling={false} style={styles.signInDesc}>
+          {!(isResentOTPSent || isOTPSent) && (
+            <Text allowFontScaling={false} style={styles.signInDesc}>
               {t('login_desc')}
-            </Text>}
+            </Text>
+          )}
           {isResentOTPSent ? (
             <Text allowFontScaling={false} style={styles.resentScreenDesc}>
               {/* {`${t('otp_send_to')} ${phone}   `} */}
-              {`${t('verification_desc')}`} {!!phone && maskPhoneNumber(cc + phone)}
+              {`${t('verification_desc')}`}{' '}
+              {!!phone && maskPhoneNumber(cc + phone)}
             </Text>
           ) : isOTPSent ? (
             <Text allowFontScaling={false} style={styles.signInDesc}>
-              {isListening
-                ? `${t('wait_for_otp')}...`
-                : // "${String(
-                //     timeoutError,
-                //   )}+ ${otp} + ${message} +' +${hash}
-                `${t('verification_desc')} ${!!phone && maskPhoneNumber(cc + phone)}`
+              {
+                isListening
+                  ? `${t('wait_for_otp')}...`
+                  : // "${String(
+                    //     timeoutError,
+                    //   )}+ ${otp} + ${message} +' +${hash}
+                    `${t('verification_desc')} ${
+                      !!phone && maskPhoneNumber(cc + phone)
+                    }`
                 // `${t('an_otp_has_been_sent_to')} ${phone} ${t(
                 //   'for_verification',
                 // )}   `
@@ -658,24 +694,22 @@ function Login(): React.JSX.Element {
           <View style={styles.inputFieldsContainer}>
             {!!isOTPSent ? (
               // !!isListening &&
-              (
-                // <TextInputComponent
-                //   value={code}
-                //   onChangeText={(value) => {
-                //     if (phoneInputValidation(value))
-                //       setCode(value)
-                //   }}
-                //   isValidationCode
-                //   isOTPError={isOTPError}
-                //   title=""
-                //   ref={otpRef}
-                //   phone={phone}
-                //   editable={!isLoading}
-                //   inputFieldContainerStyle={styles.validationContainer}
-                // />
-                <View style={{}}>
-
-                  {/* <OtpInput
+              // <TextInputComponent
+              //   value={code}
+              //   onChangeText={(value) => {
+              //     if (phoneInputValidation(value))
+              //       setCode(value)
+              //   }}
+              //   isValidationCode
+              //   isOTPError={isOTPError}
+              //   title=""
+              //   ref={otpRef}
+              //   phone={phone}
+              //   editable={!isLoading}
+              //   inputFieldContainerStyle={styles.validationContainer}
+              // />
+              <View style={{}}>
+                {/* <OtpInput
                     ref={otpRef}
                     // editable={editable}
                     // defaultValue={value}
@@ -704,53 +738,46 @@ function Login(): React.JSX.Element {
                     // }}
                     keyboardType="numeric"
                   /> */}
-                  <OTPTextView
-                    ref={otpRef}
-                    editable={!isLoading}
-                    defaultValue={code}
-                    inputCount={4}
-                    isOTPError={isOTPError}
-                    offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
-                    tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
-                    containerStyle={styles.otpContainerStyle}
-                    textInputStyle={styles.otpTextStyle}
-                    handleTextChange={(value) => {
-                      if (phoneInputValidation(value))
-                        setCode(value)
-                    }}
-                    onSubmitEditing={(isValid, otp) => {
-                      if (isValid) {
-                        if (phoneInputValidation(otp))
-                          setCode(otp)
-                      } else {
-                        console.error('Invalid OTP');
-                      }
-                    }}
-                    keyboardType="numeric"
-                  />
-                </View>
-              )
+                <OTPTextView
+                  ref={otpRef}
+                  editable={!isLoading}
+                  defaultValue={code}
+                  inputCount={4}
+                  isOTPError={isOTPError}
+                  offTintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+                  tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
+                  containerStyle={styles.otpContainerStyle}
+                  textInputStyle={styles.otpTextStyle}
+                  handleTextChange={value => {
+                    if (phoneInputValidation(value)) setCode(value);
+                  }}
+                  onSubmitEditing={(isValid, otp) => {
+                    if (isValid) {
+                      if (phoneInputValidation(otp)) setCode(otp);
+                    } else {
+                      console.error('Invalid OTP');
+                    }
+                  }}
+                  keyboardType="numeric"
+                />
+              </View>
             ) : (
               <View>
-
-                <Text allowFontScaling={false} style={styles.fieldTitle}>{t("mobile_number")}</Text>
-                <View style={{ ...STYLES.flexRow }}>
+                <Text allowFontScaling={false} style={styles.fieldTitle}>
+                  {t('mobile_number')}
+                </Text>
+                <View style={{...STYLES.flexRow}}>
                   <TextInputComponent
                     editable={!isLoading}
                     isCountryCode
-                    onSubmitEditing={checkValidation}
+                    // onSubmitEditing={checkValidation}
                     value={phone}
-                    onChangeText={(value) => {
-                      if (phoneInputValidation(value))
-                        setPhone(value)
+                    onChangeCountryCode={(cc, ccode, cFlag, cName) => {
+                      setCC(cc);
+                      setCCode(ccode);
+                      setCF(cFlag);
+                      setCName(cName);
                     }}
-                    maxLength={10}
-                    onChangeCountryCode={(cCode, cFlag, cName) => {
-                      setCC(cCode)
-                      setCF(cFlag)
-                      setCName(cName)
-                    }
-                    }
                     // title={t("country_code")}
                     countryCode={cc}
                     flag={cf}
@@ -759,17 +786,15 @@ function Login(): React.JSX.Element {
                   />
                   <TextInputComponent
                     editable={!isLoading}
-
                     // title={t("mobile_number")}
                     isMobile
                     onSubmitEditing={checkValidation}
                     value={phone}
-                    onChangeText={(value) => {
-                      if (phoneInputValidation(value))
-                        setPhone(value)
+                    onChangeText={value => {
+                      if (phoneInputValidation(value)) setPhone(value);
                     }}
-                    maxLength={10}
-                    onChangeCountryCode={setCC}
+                    maxLength={15}
+                    // onChangeCountryCode={setCC}
                     countryCode={cc}
                     inputFieldContainerStyle={[styles.mobileContainer]}
                   />
@@ -778,71 +803,95 @@ function Login(): React.JSX.Element {
             )}
           </View>
 
-
-          {(
+          {
             <PrimaryButton
               isLoading={isLoading}
               disabled={isButtonDisabled}
               onPress={isOTPSent ? verifyOTP : checkValidation}
               title={!isOTPSent ? t('verify') : t('verify_otp')}
-              buttonContainerStyle={[styles.verifyButton, {
-                backgroundColor: isButtonDisabled ? COLORS.grey : COLORS.KPrimary,
-                width: SIZES.width * 0.924,
-                height: pixelRatioLayoutSize(50),
-                marginTop: pixelRatioLayoutSize(32)
-              }]}
-              buttonTextStyle={{ color: COLORS[200] }}
-            />)}
+              buttonContainerStyle={[
+                styles.verifyButton,
+                {
+                  backgroundColor: isButtonDisabled
+                    ? COLORS.grey
+                    : COLORS.KPrimary,
+                  width: SIZES.width * 0.924,
+                  height: pixelRatioLayoutSize(50),
+                  marginTop: pixelRatioLayoutSize(32),
+                },
+              ]}
+              buttonTextStyle={{color: COLORS[200]}}
+            />
+          }
           {!!isOTPSent && (
             <View style={styles.timerContainer}>
-
-              {timeLeft == 0 ? <Text
-                onPress={() => isResendEnabled && handleResendOTP()}
-                style={[
-                  styles.resend,
-                  { color: isResendEnabled ? COLORS.KPrimary : COLORS[400], textAlign: 'center', alignSelf: 'center' },
-                ]}>
-                {t('resend_otp')}
-              </Text> : <Text allowFontScaling={false} style={styles.timer}>{t("resend_otp_desc")} <Text allowFontScaling={false} style={{ color: COLORS.KPrimary }}>{`00:${timeLeft < 10 ? '0' : ''
-                }${timeLeft}`}</Text>
-              </Text>}
+              {timeLeft == 0 ? (
+                <Text
+                  onPress={() => isResendEnabled && handleResendOTP()}
+                  style={[
+                    styles.resend,
+                    {
+                      color: isResendEnabled ? COLORS.KPrimary : COLORS[400],
+                      textAlign: 'center',
+                      alignSelf: 'center',
+                    },
+                  ]}>
+                  {t('resend_otp')}
+                </Text>
+              ) : (
+                <Text allowFontScaling={false} style={styles.timer}>
+                  {t('resend_otp_desc')}{' '}
+                  <Text
+                    allowFontScaling={false}
+                    style={{color: COLORS.KPrimary}}>{`00:${
+                    timeLeft < 10 ? '0' : ''
+                  }${timeLeft}`}</Text>
+                </Text>
+              )}
             </View>
           )}
         </ScrollView>
-        {!keyboardStatus && (!isOTPSent && !isResentOTPSent) &&
-          <View style={{ ...styles.bottomContainer, ...STYLES.alignCenterBoth }}>
-            <View style={{ ...STYLES.flexRow, }}>
-              <Text
-                style={[
-                  styles.terms,
-                ]}>{t('you_agree')}</Text>
-              <TouchableOpacity onPress={() => {
-                Linking.openURL(PRIVACY_POLICY_URL);
-              }}
-                style={{ ...styles.textButton }} activeOpacity={1}>
+        {!keyboardStatus && !isOTPSent && !isResentOTPSent && (
+          <View style={{...styles.bottomContainer, ...STYLES.alignCenterBoth}}>
+            <View style={{...STYLES.flexRow}}>
+              <Text style={[styles.terms]}>{t('you_agree')}</Text>
+              <TouchableOpacity
+                onPress={() => {
+                  Linking.openURL(PRIVACY_POLICY_URL);
+                }}
+                style={{...styles.textButton}}
+                activeOpacity={1}>
                 <Text
                   style={[
-                    styles.terms, { color: COLORS.KPrimary, textDecorationLine: 'underline' },
-                  ]}
-                >
-                  {t('privacy_policy')}</Text>
+                    styles.terms,
+                    {color: COLORS.KPrimary, textDecorationLine: 'underline'},
+                  ]}>
+                  {t('privacy_policy')}
+                </Text>
               </TouchableOpacity>
-              <Text allowFontScaling={false} style={[styles.terms]}> {t("and")}</Text>
-
+              <Text allowFontScaling={false} style={[styles.terms]}>
+                {' '}
+                {t('and')}
+              </Text>
             </View>
-            {!keyboardStatus && <TouchableOpacity onPress={() => {
-              Linking.openURL(TERMS_AND_CONDITONS_URL);
-            }}
-              style={{ ...styles.textButton }} activeOpacity={1}>
-              <Text
-                style={[
-                  styles.terms, { color: COLORS.KPrimary, textDecorationLine: 'underline' },
-                ]}
-              >
-                {t('terms_of_service')}</Text>
-            </TouchableOpacity>}
+            {!keyboardStatus && (
+              <TouchableOpacity
+                onPress={() => {
+                  Linking.openURL(TERMS_AND_CONDITONS_URL);
+                }}
+                style={{...styles.textButton}}
+                activeOpacity={1}>
+                <Text
+                  style={[
+                    styles.terms,
+                    {color: COLORS.KPrimary, textDecorationLine: 'underline'},
+                  ]}>
+                  {t('terms_of_service')}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
-        }
+        )}
       </KeyboardAvoidingView>
 
       <AppErrorMessage

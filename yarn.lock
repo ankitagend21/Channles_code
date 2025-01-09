@@ -8904,6 +8904,7 @@ __metadata:
     ffmpeg-kit-react-native: ^6.0.2
     i18next: ^23.15.1
     jest: ^29.6.3
+    libphonenumber-js: ^1.11.17
     lottie-react-native: ^6.7.2
     moment: ^2.30.1
     npm: ^10.8.3
@@ -8938,10 +8939,7 @@ __metadata:
     react-native-tab-view: ^3.5.2
     react-native-track-player: ^4.1.1
     react-native-vector-icons: ^10.1.0
-    react-native-video: ^6.8.2
-    react-native-video-cache: ^2.7.4
-    react-native-video-controls: ^2.8.1
-    react-native-video-player: ^0.15.0
+    react-native-video: 6.8.2
     react-native-webview: ^13.10.5
     react-test-renderer: 18.2.0
     rn-fetch-blob: ^0.12.0
@@ -9106,6 +9104,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"libphonenumber-js@npm:^1.11.17":
+  version: 1.11.17
+  resolution: "libphonenumber-js@npm:1.11.17"
+  checksum: e469f8cc3085250b9897aa3839bffbdb4af382279fbe026c3efaf8b0b5a8a637a6725a52b70085e0945de970a10981eef76e26cb4519fc2c6cc1eb146d673351
+  languageName: node
+  linkType: hard
+
 "lie@npm:3.1.1":
   version: 3.1.1
   resolution: "lie@npm:3.1.1"
@@ -9197,7 +9202,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.16.4, lodash@npm:^4.17.21":
+"lodash@npm:^4.17.21":
   version: 4.17.21
   resolution: "lodash@npm:4.17.21"
   checksum: eb835a2e51d381e561e508ce932ea50a8e5a68f4ebdd771ea240d3048244a8d13658acbd502cd4829768c56f2e16bdd4340b9ea141297d472517b83868e677f7
@@ -11267,40 +11272,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-video-cache@npm:^2.7.4":
-  version: 2.7.4
-  resolution: "react-native-video-cache@npm:2.7.4"
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-  checksum: 9e737f12ea68de156f45f0d7eecfa9b68bacb8a6131c9d21a5a7289faf01e3ae8dd61e6e2aa3a5f0d02894c40253c6d86aa2c5523f7fa6736a7d819497be7be1
-  languageName: node
-  linkType: hard
-
-"react-native-video-controls@npm:^2.8.1":
-  version: 2.8.1
-  resolution: "react-native-video-controls@npm:2.8.1"
-  dependencies:
-    lodash: ^4.16.4
-  peerDependencies:
-    react-native: ">=0.46.0"
-    react-native-video: ">=2.0.0"
-  checksum: c582acf8fbb3e13f3b00b5a5148a956a09adfbb1d7243671426a77be0665d2ddf5ba5723eb33b44c16d21cad4867b836dcbcee3adbe772a10b1bec9818f4a5e3
-  languageName: node
-  linkType: hard
-
-"react-native-video-player@npm:^0.15.0":
-  version: 0.15.0
-  resolution: "react-native-video-player@npm:0.15.0"
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-    react-native-video: ^6.8.0
-  checksum: acd7cc225e437c9737e1e2e668acb8df55665425ccee0b7d7c90ec41f5378f2ca6b95494419b2fa6701cb9f95288fcef1bb416616817ebae252da734e8545028
-  languageName: node
-  linkType: hard
-
-"react-native-video@npm:^6.8.2":
+"react-native-video@npm:6.8.2":
   version: 6.8.2
   resolution: "react-native-video@npm:6.8.2"
   peerDependencies:

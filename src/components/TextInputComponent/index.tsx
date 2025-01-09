@@ -222,7 +222,8 @@ const index: React.FC<indexProps> = ({
               let cc = item.dial_code.slice(1);
               let cf = item.flag
               let cname = item.name.en
-              cc?.length <= 3 && onChangeCountryCode?.(cc, cf, cname);
+              let ccode = item.code
+              cc?.length <= 3 && onChangeCountryCode?.(cc,ccode, cf, cname);
               setShow(false);
             }}
             style={{
