@@ -13,8 +13,10 @@ import React, { useContext, useEffect, useState } from 'react';
 import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 import {
   AppLoader,
+  AppMessageModal,
   Blog,
   Header,
+  MediaViewModal,
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
@@ -53,7 +55,12 @@ const Likes = ({ route }) => {
   const [selectedBlogger, setSelectedBlogger] = useState(null);
   const [playingIndex, setPlayingIndex] = useState(blogIndex);
   const [unMutedIndex, setUnMutedIndex] = useState(blogIndex);
-
+ const [mediaViewModalVisibility, setMediaViewModalVisibility] =
+  useState(false);
+  const [mediaData, setMediaData] = useState({
+    video: '',
+    thumbnail: '',
+  });
   useEffect(() => {
     fetchLikes(1);
     const backAction = () => {
@@ -254,6 +261,9 @@ const Likes = ({ route }) => {
               unMutedIndex={unMutedIndex}
               playingIndex={playingIndex}
               setUnMutedIndex={setUnMutedIndex}
+              setMediaViewModalVisibility={()=>{
+                setMediaViewModalVisibility(true)}}
+              setMediaData={setMediaData}
             />
             {/* <View style={styles.divider} /> */}
             <View style={styles.likesSectionContainer}>
@@ -275,6 +285,13 @@ const Likes = ({ route }) => {
           dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
+       {mediaViewModalVisibility && (
+          <MediaViewModal
+            dismissModal={() => setMediaViewModalVisibility(false)}
+            isModalVisible={mediaViewModalVisibility}
+            mediaData={mediaData}
+          />
+        )}
     </View>
   );
 };

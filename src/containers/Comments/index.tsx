@@ -30,6 +30,7 @@ import {
   Blog,
   CommentsComponent,
   Header,
+  MediaViewModal
 } from '../../components';
 import {
   Animation,
@@ -47,7 +48,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { UserContext } from '../../../contexts/UserContext';
-import {FFmpegKit, ReturnCode} from 'ffmpeg-kit-react-native';
+import { FFmpegKit, ReturnCode } from 'ffmpeg-kit-react-native';
 import {
   COMMENT_TYPE,
   TEXT_TYPE,
@@ -112,6 +113,12 @@ const Comments = ({ route }) => {
   const [playingIndex, setPlayingIndex] = useState(blogIndex);
   const [unMutedIndex, setUnMutedIndex] = useState(blogIndex);
   const [replyTextLength, setReplyTextLength] = useState(50);
+  const [mediaViewModalVisibility, setMediaViewModalVisibility] =
+    useState(false);
+  const [mediaData, setMediaData] = useState({
+    video: '',
+    thumbnail: '',
+  });
 
   useEffect(() => {
     const backAction = () => {
@@ -268,45 +275,45 @@ const Comments = ({ route }) => {
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
-    Platform.OS=='ios'&&  wavEncodeAudio()
+    Platform.OS == 'ios' && wavEncodeAudio()
 
   };
-  const wavEncodeAudio=async()=>{
+  const wavEncodeAudio = async () => {
 
-    const recordedAudioPath =audioFile?.uri;
- 
-    let wavPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.wav`
+    const recordedAudioPath = audioFile?.uri;
 
- 
- const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
- 
-   await FFmpegKit.execute(command).then(async (session) => {
-   const returnCode = await session.getReturnCode();
- 
-   if (ReturnCode.isSuccess(returnCode)) {
-      // SUCCESS
-      console.log("Encoding success",returnCode)
+    let wavPath = RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.wav`
 
-   let newAudioFile={
-     ...audioFile,
-     uri: wavPath,
-     
-   };
-   setAudioFile(newAudioFile)
-   } else if (ReturnCode.isCancel(returnCode)) {
-console.log("Encoding cancelled",returnCode)
-     // CANCEL
- 
-   } else {
-     console.log("Encoding error",returnCode)
 
-     // ERROR
- 
-   }
- });
-   
- 
-}
+    const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+
+    await FFmpegKit.execute(command).then(async (session) => {
+      const returnCode = await session.getReturnCode();
+
+      if (ReturnCode.isSuccess(returnCode)) {
+        // SUCCESS
+        console.log("Encoding success", returnCode)
+
+        let newAudioFile = {
+          ...audioFile,
+          uri: wavPath,
+
+        };
+        setAudioFile(newAudioFile)
+      } else if (ReturnCode.isCancel(returnCode)) {
+        console.log("Encoding cancelled", returnCode)
+        // CANCEL
+
+      } else {
+        console.log("Encoding error", returnCode)
+
+        // ERROR
+
+      }
+    });
+
+
+  }
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
@@ -399,6 +406,10 @@ console.log("Encoding cancelled",returnCode)
           unMutedIndex={unMutedIndex}
           playingIndex={playingIndex}
           setUnMutedIndex={setUnMutedIndex}
+          setMediaViewModalVisibility={() => {
+            setMediaViewModalVisibility(true)
+          }}
+          setMediaData={setMediaData}
         />
         <View style={styles.commentsSectionContainer}>
           <Text style={[styles.commentsSectionTitle]}>{t('comments')}</Text>
@@ -433,40 +444,40 @@ console.log("Encoding cancelled",returnCode)
           navigation.goBack()
         }}
       />
-      <KeyboardAvoidingView style={{flex:1}}
+      <KeyboardAvoidingView style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled
       >
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        overScrollMode="never"
-        ref={flatlistRef}
-        data={comments}
-        keyExtractor={keyExtractor}
-        renderItem={renderComments}
-        ListEmptyComponent={!commentsLoader && <EmptyView />}
-        ListHeaderComponent={blogItem && headerComponent}
-        ListFooterComponent={
-          commentsLoader && (
-            <AppLoader containerStyle={{ marginTop: pixelRatioLayoutSize(50) }} />
-          )
-        }
-        onEndReached={
-          isNoMoreRecord !== null && (!isNoMoreRecord ? handleLoadMore : null)
-        }
-        onEndReachedThreshold={0.1}
-      />
-      <View
-        style={[
-          styles.bottomContainer,
-          {
-            // height: !!audioFile ? null : pixelRatioLayoutSize(123),
-            // borderWidth:1,
-            backgroundColor: !!audioFile ? COLORS.White : COLORS.White,
-          },
-        ]}>
-        {/* {!audioFile && (
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          overScrollMode="never"
+          ref={flatlistRef}
+          data={comments}
+          keyExtractor={keyExtractor}
+          renderItem={renderComments}
+          ListEmptyComponent={!commentsLoader && <EmptyView />}
+          ListHeaderComponent={blogItem && headerComponent}
+          ListFooterComponent={
+            commentsLoader && (
+              <AppLoader containerStyle={{ marginTop: pixelRatioLayoutSize(50) }} />
+            )
+          }
+          onEndReached={
+            isNoMoreRecord !== null && (!isNoMoreRecord ? handleLoadMore : null)
+          }
+          onEndReachedThreshold={0.1}
+        />
+        <View
+          style={[
+            styles.bottomContainer,
+            {
+              // height: !!audioFile ? null : pixelRatioLayoutSize(123),
+              // borderWidth:1,
+              backgroundColor: !!audioFile ? COLORS.White : COLORS.White,
+            },
+          ]}>
+          {/* {!audioFile && (
           <FlatList
             horizontal
             data={replies}
@@ -476,43 +487,17 @@ console.log("Encoding cancelled",returnCode)
             ListFooterComponent={<View style={styles.repliesFooter} />}
           />
         )} */}
-        <View
-          style={[
-            styles.profileDetailsContainer1,
-            {
-              paddingBottom: 10,
-              backgroundColor: null,
-            },
-          ]}>
-          {profileData?.profile_pic_uri ? (
-            <TouchableOpacity onPress={() => navigateToCelebProfile(null)}>
-              <View style={{
-                height: pixelRatioLayoutSize(40),
-                width: pixelRatioLayoutSize(40),
-                borderRadius: 20,
-                backgroundColor: COLORS.White,
-                ...STYLES.alignCenterBoth,
-                borderWidth: 1.4,
-                borderColor: COLORS.KPrimary,
-                marginRight: pixelRatioLayoutSize(12),
-
-              }}
-              >
-
-                <Image
-                  source={{ uri: profileData?.profile_pic_uri }}
-                  resizeMode="cover"
-                  style={styles.replyProfileImageStyle}
-                />
-              </View>
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity
-              onPress={() => navigateToCelebProfile(null)}
-              style={[
-                styles.replyProfileImageStyle,
-                styles.profileImagePlaceholder,
-                {
+          <View
+            style={[
+              styles.profileDetailsContainer1,
+              {
+                paddingBottom: 10,
+                backgroundColor: null,
+              },
+            ]}>
+            {profileData?.profile_pic_uri ? (
+              <TouchableOpacity onPress={() => navigateToCelebProfile(null)}>
+                <View style={{
                   height: pixelRatioLayoutSize(40),
                   width: pixelRatioLayoutSize(40),
                   borderRadius: 20,
@@ -521,76 +506,108 @@ console.log("Encoding cancelled",returnCode)
                   borderWidth: 1.4,
                   borderColor: COLORS.KPrimary,
                   marginRight: pixelRatioLayoutSize(12),
-                }
-              ]}>
-              <ProfilePlaceholder
-                height={pixelRatioLayoutSize(35)}
-                width={pixelRatioLayoutSize(35)}
-              />
-            </TouchableOpacity>
-          )}
-          {!audioFile && (
-            <View style={styles.inputContainer}>
-              <TextInput
-                editable={!isCreatingComment}
-                value={reply}
-                maxLength={replyTextLength}
-                placeholder={t('add_a_comment')}
-                placeholderTextColor={COLORS[700]}
-                onChangeText={value => {
-                  setReply(value);
+
                 }}
-                style={styles.inputStyle}
-              />
-              <TouchableOpacity
-                onPress={() => {
-                  setRecordModalVisible(true);
-                }}>
-                <Microphone color={COLORS.Black} />
+                >
+
+                  <Image
+                    source={{ uri: profileData?.profile_pic_uri }}
+                    resizeMode="cover"
+                    style={styles.replyProfileImageStyle}
+                  />
+                </View>
               </TouchableOpacity>
-            </View>
-          )}
-          {!!audioFile && (
-            <View style={styles.playerContainer}>
-              <AudioPlayer
-                type="comment"
-                key={'audio_file'}
-                item={{
-                  id: audioFile.fileName,
-                  url: audioFile.uri,
-                  title: audioFile.fileName,
-                }}
-                onStartTrack={startTrack}
-                onPauseTrack={pauseTrack}
-              />
-              {/* <TouchableOpacity
+            ) : (
+              <TouchableOpacity
+                onPress={() => navigateToCelebProfile(null)}
+                style={[
+                  styles.replyProfileImageStyle,
+                  styles.profileImagePlaceholder,
+                  {
+                    height: pixelRatioLayoutSize(40),
+                    width: pixelRatioLayoutSize(40),
+                    borderRadius: 20,
+                    backgroundColor: COLORS.White,
+                    ...STYLES.alignCenterBoth,
+                    borderWidth: 1.4,
+                    borderColor: COLORS.KPrimary,
+                    marginRight: pixelRatioLayoutSize(12),
+                  }
+                ]}>
+                <ProfilePlaceholder
+                  height={pixelRatioLayoutSize(35)}
+                  width={pixelRatioLayoutSize(35)}
+                />
+              </TouchableOpacity>
+            )}
+            {!audioFile && (
+              <View style={styles.inputContainer}>
+                <TextInput
+                  editable={!isCreatingComment}
+                  value={reply}
+                  maxLength={replyTextLength}
+                  placeholder={t('add_a_comment')}
+                  placeholderTextColor={COLORS[700]}
+                  onChangeText={value => {
+                    setReply(value);
+                  }}
+                  style={styles.inputStyle}
+                />
+                <TouchableOpacity
+                  onPress={() => {
+                    setRecordModalVisible(true);
+                  }}>
+                  <Microphone color={COLORS.Black} />
+                </TouchableOpacity>
+              </View>
+            )}
+            {!!audioFile && (
+              <View style={styles.playerContainer}>
+                <AudioPlayer
+                  type="comment"
+                  key={'audio_file'}
+                  item={{
+                    id: audioFile.fileName,
+                    url: audioFile.uri,
+                    title: audioFile.fileName,
+                  }}
+                  onStartTrack={startTrack}
+                  onPauseTrack={pauseTrack}
+                />
+                {/* <TouchableOpacity
                 onPress={() => {
                   setRecordModalVisible(true);
                 }}>
                 <Microphone color={COLORS.Black} />
               </TouchableOpacity> */}
-            </View>
-          )}
-          <TouchableOpacity
-            disabled={isCreatingComment || (!reply && !audioFile)}
-            onPress={() => createComment()}
-            style={[
-              styles.sendButtonCotnainer,
-              { opacity: isCreatingComment || (!reply && !audioFile) ? 0.4 : 1 },
-            ]}>
-            <Send />
-          </TouchableOpacity>
+              </View>
+            )}
+            <TouchableOpacity
+              disabled={isCreatingComment || (!reply && !audioFile)}
+              onPress={() => createComment()}
+              style={[
+                styles.sendButtonCotnainer,
+                { opacity: isCreatingComment || (!reply && !audioFile) ? 0.4 : 1 },
+              ]}>
+              <Send />
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
 
-      <AudioRecordModal
-        recordModalVisible={recordModalVisible}
-        onCloseModal={onCloseModal}
-        setAudioFile={file => {
-          setAudioFile(file);
-        }}
-      />
-      
+        <AudioRecordModal
+          recordModalVisible={recordModalVisible}
+          onCloseModal={onCloseModal}
+          setAudioFile={file => {
+            setAudioFile(file);
+          }}
+        />
+        {mediaViewModalVisibility && (
+          <MediaViewModal
+            dismissModal={() => setMediaViewModalVisibility(false)}
+            isModalVisible={mediaViewModalVisibility}
+            mediaData={mediaData}
+          />
+        )}
       </KeyboardAvoidingView>
     </View>
   );

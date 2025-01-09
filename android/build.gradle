@@ -38,11 +38,10 @@ allprojects {
         mavenLocal()
         google()
         jcenter()
-//         maven {
+         maven {
+            url "$rootDir/../node_modules/react-native-video-cache/android/libs"
 
-            // url "$rootDir/../node_modules/react-native-video-cache/android/libs"
-
-//        }
+        }
     }
 }
 project.ext {

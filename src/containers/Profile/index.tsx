@@ -47,6 +47,7 @@ import {
   BlurImageLoader,
   Header,
   MediaPickerModal,
+  MediaViewModal,
   MenuDrawer,
   PrimaryButton,
   ProfileIcon,
@@ -165,6 +166,12 @@ function Profile({ route }): React.JSX.Element {
   const [imageUploading, setImageUploading] = useState(false);
   const [profileImageData, setProfileImageData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const [mediaViewModalVisibility, setMediaViewModalVisibility] =
+    useState(false);
+  const [mediaData, setMediaData] = useState({
+    video: '',
+    thumbnail: '',
+  });
 
   useEffect(() => {
     if (refreshBlogsInHome) {
@@ -631,6 +638,10 @@ function Profile({ route }): React.JSX.Element {
         playingIndex={playingIndex}
         setUnMutedIndex={setUnMutedIndex}
         refresh={getProfile}
+        setMediaViewModalVisibility={() => {
+          setMediaViewModalVisibility(true)
+        }}
+        setMediaData={setMediaData}
       />
     );
   };
@@ -1626,6 +1637,13 @@ function Profile({ route }): React.JSX.Element {
           </TouchableOpacity>
         )
       }
+      {mediaViewModalVisibility && (
+        <MediaViewModal
+          dismissModal={() => setMediaViewModalVisibility(false)}
+          isModalVisible={mediaViewModalVisibility}
+          mediaData={mediaData}
+        />
+      )}
     </SafeAreaView >
   );
 }

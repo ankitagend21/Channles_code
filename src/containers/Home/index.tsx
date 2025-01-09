@@ -79,7 +79,7 @@ const Home = ({ route }) => {
     isVisible: false
   });
   const [mediaViewModalVisibility, setMediaViewModalVisibility] =
-  useState(false);
+    useState(false);
   const [mediaData, setMediaData] = useState({
     video: '',
     thumbnail: '',
@@ -280,8 +280,9 @@ const Home = ({ route }) => {
       setUnMutedIndex={setUnMutedIndex}
       displayHeight={displayHeight}
       handleRefresh={handleRefresh}
-      setMediaViewModalVisibility={()=>{
-        setMediaViewModalVisibility(true)}}
+      setMediaViewModalVisibility={() => {
+        setMediaViewModalVisibility(true)
+      }}
       setMediaData={setMediaData}
     />
   };
@@ -500,7 +501,7 @@ const Home = ({ route }) => {
     //   : filterPeople(pageNo + 1);
   };
   const handleRefresh = () => {
-     setPageNo(0);
+    setPageNo(0);
     setBlogs([]);
     setBeforeBlogId('');
     setRefreshing(true);
@@ -628,7 +629,7 @@ const Home = ({ route }) => {
           dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
-         {mediaViewModalVisibility && (
+      {mediaViewModalVisibility && (
         <MediaViewModal
           dismissModal={() => setMediaViewModalVisibility(false)}
           isModalVisible={mediaViewModalVisibility}
