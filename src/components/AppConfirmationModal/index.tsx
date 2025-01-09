@@ -29,8 +29,7 @@ const index = ({
       onBackdropPress={dismissModal}
       onBackButtonPress={dismissModal}>
       <View style={styles.container}>
-        {/* <Text style={styles.titleStyle}>{title}</Text> */}
-        <Text style={styles.messageStyle}>{message}</Text>
+         <Text style={styles.messageStyle}>{message}</Text>
         <View style={[styles.buttonContainer]}>
 
           <Text

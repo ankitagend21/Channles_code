@@ -3,7 +3,7 @@ import { View, ActivityIndicator, Text } from 'react-native';
 import Video from 'react-native-video';
 import RNFetchBlob from 'rn-fetch-blob';
 import { AppLoader } from '..';
-import convertToCache from "react-native-video-cache";
+// import convertToCache from "react-native-video-cache";
 
 import { COLORS, pixelRatioLayoutSize, SIZES } from '../../../utils/theme';
 type VideProps = {
@@ -81,7 +81,7 @@ const CachedVideoPlayer = ({
             key={`video-${blogIndex}`}
 
             source={{
-                uri: convertToCache(url)
+                uri: (url)
             }}
             paused={playingIndex !== blogIndex}
             repeat={playingIndex == blogIndex}

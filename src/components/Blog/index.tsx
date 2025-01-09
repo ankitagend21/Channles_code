@@ -70,7 +70,7 @@ import {getVideoFileName, reFormatNumberToShort} from '../../../utils';
 import {useTranslation} from 'react-i18next';
 import moment from 'moment';
 import {ActivityIndicator} from 'react-native-paper';
-import convertToCache from 'react-native-video-cache';
+// import convertToCache from 'react-native-video-cache';
 type BlogProps = {
   containerStyle?: ViewStyle;
   blogItem?: object;
@@ -669,7 +669,7 @@ const Blog = ({
         }}>
         {blogItem?.msg_content_type == IMAGE_TYPE &&
         jsonContent?.img?.[0]?.url ? (
-          <View
+          <View 
             // onPress={() => {
             //   setMediaData?.({
             //     video:
