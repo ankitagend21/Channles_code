@@ -669,17 +669,17 @@ const Blog = ({
         }}>
         {blogItem?.msg_content_type == IMAGE_TYPE &&
         jsonContent?.img?.[0]?.url ? (
-          <View 
-            // onPress={() => {
-            //   setMediaData?.({
-            //     video:
-            //       'https://videos.pexels.com/video-files/3324489/3324489-hd_1080_1920_30fps.mp4',
-            //     thumbnail:
-            //       'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
-            //   });
-            //   setMediaViewModalVisibility?.(true);
-            // }}
-            >
+          <View
+          // onPress={() => {
+          //   setMediaData?.({
+          //     video:
+          //       'https://videos.pexels.com/video-files/3324489/3324489-hd_1080_1920_30fps.mp4',
+          //     thumbnail:
+          //       'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
+          //   });
+          //   setMediaViewModalVisibility?.(true);
+          // }}
+          >
             <BlurImageLoader
               defaultSource={jsonContent.img?.[0]?.thumb_url}
               source={
@@ -728,17 +728,26 @@ const Blog = ({
         ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
           playingIndex == blogIndex ? (
             <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => {
-                // videoRef.current.presentFullscreenPlayer?.()
-                setMediaData?.({
+            activeOpacity={1}
+            onPress={() => {
+              if (blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p) {
+                setUnMutedIndex(null );
+      
+                 setMediaData?.({
                   video: jsonContent.vid_p,
                   thumbnail: jsonContent.img?.[0]?.thumb_url,
                 });
+      
+                // setMediaData?.({
+                //   video:
+                //     'https://videos.pexels.com/video-files/3324489/3324489-hd_1080_1920_30fps.mp4',
+                //   thumbnail:
+                //     'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
+                // });
                 setMediaViewModalVisibility?.(true);
-
-                // navigateToMediaView(jsonContent.vid_p,jsonContent.img?.[0]?.thumb_url);
-              }}
+              }
+      
+             }}
               style={{
                 // borderRadius: pixelRatioLayoutSize(8),
                 overflow: 'hidden',

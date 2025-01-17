@@ -15,7 +15,7 @@ import React, {
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
 import {FFmpegKit, ReturnCode} from 'ffmpeg-kit-react-native';
 
-import ImageResizer from '@bam.tech/react-native-image-resizer'
+import ImageResizer from '@bam.tech/react-native-image-resizer';
 import {
   Image,
   SafeAreaView,
@@ -35,11 +35,16 @@ import {
   Linking,
   Keyboard,
 } from 'react-native';
-import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
-import { CommonActions, useFocusEffect, useNavigation, NavigationAction } from '@react-navigation/native';
+import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
+import {
+  CommonActions,
+  useFocusEffect,
+  useNavigation,
+  NavigationAction,
+} from '@react-navigation/native';
 import Video from 'react-native-video';
 import Modal from 'react-native-modal';
-import { createThumbnail } from 'react-native-create-thumbnail';
+import {createThumbnail} from 'react-native-create-thumbnail';
 import {
   COLORS,
   FONTS,
@@ -49,9 +54,9 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import { CameraRoll } from '@react-native-camera-roll/camera-roll';
+import {CameraRoll} from '@react-native-camera-roll/camera-roll';
 
-import { Camera1, Gallery1, Microphone1, Video1 } from '../../assets';
+import {Camera1, Gallery1, Microphone1, Video1} from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import {
   Header,
@@ -63,19 +68,24 @@ import {
   SecondaryFilledButton,
   AppErrorMessage,
 } from '../../components';
-import { BlogContext, CreateBlogContext, LoginContext, UserContext } from '../../../contexts';
+import {
+  BlogContext,
+  CreateBlogContext,
+  LoginContext,
+  UserContext,
+} from '../../../contexts';
 import {
   getAudioFileName,
   getImageFileName,
   getVideoFileName,
 } from '../../../utils';
-import { AudioPlayer } from '../../components';
+import {AudioPlayer} from '../../components';
 import TrackPlayer from 'react-native-track-player';
-import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 
-function AddPost({ route }): React.JSX.Element {
+function AddPost({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   // const device = useCameraDevice('back', {
   //   physicalDevices: [
@@ -85,12 +95,12 @@ function AddPost({ route }): React.JSX.Element {
   //   ],
   // });
   // alert(JSON.stringify(device))
-  const { t } = useTranslation();
-  const { postTextBlog, postImageBlog, postVideoBlog, postAudioBlog } =
+  const {t} = useTranslation();
+  const {postTextBlog, postImageBlog, postVideoBlog, postAudioBlog} =
     useContext(CreateBlogContext);
-  const { playingTrackId, resetRefresh } = useContext(BlogContext);
-  const { iv_user_id, fetchMediaConfigInfo } = useContext(LoginContext);
-  const { getProfileInfo } = useContext(UserContext);
+  const {playingTrackId, resetRefresh} = useContext(BlogContext);
+  const {iv_user_id, fetchMediaConfigInfo} = useContext(LoginContext);
+  const {getProfileInfo} = useContext(UserContext);
 
   const navigation = useNavigation();
   const scrollRef = useRef(null);
@@ -114,7 +124,7 @@ function AddPost({ route }): React.JSX.Element {
   const [postImageData, setPostImageData] = useState({});
   const [postVideoData, setPostVideoData] = useState({});
   const [postAudioData, setPostAudioData] = useState(null);
-   const [thumbnailData, setThumbnailData] = useState(null);
+  const [thumbnailData, setThumbnailData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [pickerModalVisible, setPickerModal] = useState(false);
@@ -158,7 +168,7 @@ function AddPost({ route }): React.JSX.Element {
     setTextLength(res.text);
     setMediaSize(res.size);
   };
-  const fetchMediaConfigInfoErrorCallback = error => { };
+  const fetchMediaConfigInfoErrorCallback = error => {};
   // useEffect(() => {
   //   const backAction = () => {
   //     resetState();
@@ -208,13 +218,14 @@ function AddPost({ route }): React.JSX.Element {
     return seconds / 60;
   };
   const onPost = async () => {
-    Keyboard.dismiss()
+    Keyboard.dismiss();
     if (isImageAdded || isVideoAdded || isAudioAdded) {
       if (postMesage?.length > textLength?.text_content_annotation) {
         setMessageData({
           isModalVisible: true,
-          message: `${t('caption_length_error')} ${textLength?.text_content_annotation
-            }.`,
+          message: `${t('caption_length_error')} ${
+            textLength?.text_content_annotation
+          }.`,
         });
       } else if (isImageAdded) {
         const fileSize = postImageData.size;
@@ -243,8 +254,7 @@ function AddPost({ route }): React.JSX.Element {
               mediaDuration?.video,
             )} ${t('minutes')}`,
           });
-        }
-        else postVideo();
+        } else postVideo();
       } else if (isAudioAdded) {
         const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
         const fileSize = stats.size;
@@ -262,8 +272,7 @@ function AddPost({ route }): React.JSX.Element {
               mediaDuration?.audio,
             )} ${t('minutes')}`,
           });
-        }
-        else postAudio();
+        } else postAudio();
       }
     } else if (postMesage !== '') {
       postText();
@@ -307,7 +316,7 @@ function AddPost({ route }): React.JSX.Element {
     postVideoBlog(data);
   };
   const postAudio = () => {
-     setIsLoading(true);
+    setIsLoading(true);
     let data = {
       annotation: postMesage,
       ...postAudioData,
@@ -330,19 +339,20 @@ function AddPost({ route }): React.JSX.Element {
       resetState();
       getProfileInfo?.({
         blogger_id: iv_user_id,
-        errorCallback: () => { },
-        callback: () => { },
+        errorCallback: () => {},
+        callback: () => {},
       });
       resetRefresh(true);
       // navigation.navigate("BottomTabs")
 
-
       navigation.dispatch(
         navigation.navigate({
-          name: 'BottomTabs', params: {
-            screen: 'Home'
-          }
-        }));
+          name: 'BottomTabs',
+          params: {
+            screen: 'Home',
+          },
+        }),
+      );
 
       // if (route?.params?.fromProfile) navigation.goBack();
       // else {
@@ -369,9 +379,8 @@ function AddPost({ route }): React.JSX.Element {
       quality: 0.9,
       videoQuality: 'high',
       durationLimit: 300,
-      includeExtra: true
+      includeExtra: true,
     }).then(result => {
-
       console.log('selected image-->', result);
       // const fileSize = result?.assets[0].fileSize;
       // const duration = result?.assets[0].duration;
@@ -402,25 +411,29 @@ function AddPost({ route }): React.JSX.Element {
       quality: 0.9,
       videoQuality: 'high',
       includeExtra: true,
-    }).then(result => {
-      console.log("SELECTED", result)
-      // const fileSize = result?.assets[0].fileSize;
-      // const duration = result?.assets[0].duration;
-      // if (fileSize >= 20000000) {
-      //   alert(`${t("media_size_error")} 20 MB `);
-      // } else if (duration > 300) {
-      //   alert(`${t("media_duration_error")} 5 minutes `);
-      // } else
-      if (!result.didCancel)
-        processImage(result);
-    }).catch((err) => {
-      console.log(err)
-    });
+    })
+      .then(result => {
+        console.log('SELECTED', result);
+        // const fileSize = result?.assets[0].fileSize;
+        // const duration = result?.assets[0].duration;
+        // if (fileSize >= 20000000) {
+        //   alert(`${t("media_size_error")} 20 MB `);
+        // } else if (duration > 300) {
+        //   alert(`${t("media_duration_error")} 5 minutes `);
+        // } else
+        if (!result.didCancel) processImage(result);
+      })
+      .catch(err => {
+        console.log(err);
+      });
   };
-  const correctImageIfNecessary = async (uri, originalWidth, originalHeight) => {
+  const correctImageIfNecessary = async (
+    uri,
+    originalWidth,
+    originalHeight,
+  ) => {
     try {
-
-      const exifData = await ExifReader.load(uri, { expanded: true })
+      const exifData = await ExifReader.load(uri, {expanded: true});
       // const exifData = await fetch(uri)
       //   .then((response) => response.blob())
       //   .then((blob) => ExifReader.load(blob, { expanded: true }));
@@ -428,7 +441,6 @@ function AddPost({ route }): React.JSX.Element {
       // console.log("TAGS", JSON.stringify(exifData))
       if (exifData?.exif?.Orientation) {
         // console.log('EXIF Orientation Detected:', exifData.exif.Orientation.description);
-
 
         const correctedImage = await ImageResizer.createResizedImage(
           uri,
@@ -441,15 +453,15 @@ function AddPost({ route }): React.JSX.Element {
           true,
           {
             mode: 'contain',
-            onlyScaleDown: false
-          }
+            onlyScaleDown: false,
+          },
         )
-          .then((response) => {
+          .then(response => {
             // alert(JSON.stringify(response))
-            return response
+            return response;
           })
-          .catch((err) => {
-            console.log(err)
+          .catch(err => {
+            console.log(err);
           });
 
         return correctedImage.uri;
@@ -475,17 +487,23 @@ function AddPost({ route }): React.JSX.Element {
     setPostVideoData('');
 
     console.log('ImagePicker resL: ', response, mediaFormats);
-    let item = response.assets[0];
-    if (response?.error) {
+    let item = response?.assets?.[0];
+    if (response?.error || response?.errorCode) {
       console.log('ImagePicker Error: ', response?.error);
     } else {
       let fileUri = item?.uri;
       let type = item?.type;
       let fileName = type?.includes('video')
-        ? getVideoFileName(iv_user_id, mediaFormats?.video ?? "mp4")
+        ? getVideoFileName(iv_user_id, mediaFormats?.video ?? 'mp4')
         : getImageFileName(iv_user_id);
 
-      const afterCorrection = type?.includes('video') ? fileUri : await correctImageIfNecessary(fileUri, response.assets[0].width, response.assets[0].height,) //ExifReader.load(fileUri, { expanded: true });
+      const afterCorrection = type?.includes('video')
+        ? fileUri
+        : await correctImageIfNecessary(
+            fileUri,
+            response.assets[0].width,
+            response.assets[0].height,
+          ); //ExifReader.load(fileUri, { expanded: true });
       let data = {
         uri: afterCorrection ?? fileUri,
         type: type,
@@ -508,7 +526,7 @@ function AddPost({ route }): React.JSX.Element {
             setThumbnailData(thumbnail);
             console.log(thumbnail);
           })
-          .catch(err => console.log({ err }));
+          .catch(err => console.log({err}));
 
         setIsVideoAdded(true);
         setPostVideoUrl(fileUri);
@@ -547,28 +565,27 @@ function AddPost({ route }): React.JSX.Element {
     }
   };
 
-  const LoaderView = ({ style }: any) => {
+  const LoaderView = ({style}: any) => {
     return <AppLoader containerStyle={style ?? undefined} />;
   };
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
-    Platform.OS=='ios'&&  wavEncodeAudio()
+    Platform.OS == 'ios' && wavEncodeAudio();
   };
 
   const onClosePickerModal = () => {
     setPickerModal(!pickerModalVisible);
   };
   const startTrack = async () => {
-
     // const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
     // console.log('File Size:', stats.size);
     await TrackPlayer.reset();
-    console.log( postAudioData.uri)
+    console.log(postAudioData.uri);
     try {
       let track = {
         id: postAudioData.fileName,
-        url:  postAudioData.uri,
+        url: postAudioData.uri,
         title: postAudioData.fileName,
       };
       await TrackPlayer.add(track);
@@ -595,8 +612,8 @@ function AddPost({ route }): React.JSX.Element {
           Alert.alert(
             t('camera_permission_alert_title'),
             t('camera_permission_alert_desc'),
-            [{ text: t('ok') }],
-            { cancelable: false },
+            [{text: t('ok')}],
+            {cancelable: false},
           );
 
           console.log('Camera permission denied');
@@ -622,16 +639,17 @@ function AddPost({ route }): React.JSX.Element {
         if (Platform.Version >= 33) {
           permission = PERMISSIONS.ANDROID.READ_MEDIA_IMAGES; // Example, use the one you need
         }
-          
       } else {
         // iOS permission for accessing the photo library
         permission = PERMISSIONS.IOS.PHOTO_LIBRARY;
       }
+      
+
       const status = await check(permission);
 
-      if (status === RESULTS.DENIED) {
+       if (status === RESULTS.DENIED) {
         const result = await request(permission);
-        if (result === RESULTS.GRANTED) {
+        if (result === RESULTS.GRANTED ) {
           console.log('Storage permission granted');
           onClickGallery();
         } else if (result === RESULTS.BLOCKED) {
@@ -646,7 +664,7 @@ function AddPost({ route }): React.JSX.Element {
                 text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              { text: t('cancel'), style: 'cancel' },
+              {text: t('cancel'), style: 'cancel'},
             ],
           );
         } else {
@@ -659,14 +677,20 @@ function AddPost({ route }): React.JSX.Element {
                 text: t('open_settings'),
                 onPress: () => Linking.openSettings(),
               },
-              { text: t('cancel'), style: 'cancel' },
+              {text: t('cancel'), style: 'cancel'},
             ],
-            { cancelable: false },
+            {cancelable: false},
           );
         }
       } else if (status === RESULTS.GRANTED) {
         console.log('Storage permission already granted');
         onClickGallery();
+      } else if (status === RESULTS.LIMITED) {
+        console.log('Storage permission granted as limited');
+        setTimeout(() => {
+          
+          onClickGallery();
+        }, 300);
       } else if (status === RESULTS.BLOCKED) {
         console.log('Storage permission is denied and not requestable anymore');
         Alert.alert(
@@ -677,7 +701,7 @@ function AddPost({ route }): React.JSX.Element {
               text: t('open_settings'),
               onPress: () => Linking.openSettings(),
             },
-            { text: t('cancel'), style: 'cancel' },
+            {text: t('cancel'), style: 'cancel'},
           ],
         );
       }
@@ -689,99 +713,89 @@ function AddPost({ route }): React.JSX.Element {
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
-const wavEncodeAudio=async()=>{
+  const wavEncodeAudio = async () => {
+    const recordedAudioPath = postAudioData?.uri;
 
-     const recordedAudioPath =postAudioData?.uri;
-  
-     let wavPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.wav`
- 
-  
-  const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
-  
-    await FFmpegKit.execute(command).then(async (session) => {
-    const returnCode = await session.getReturnCode();
-  
-    if (ReturnCode.isSuccess(returnCode)) {
-       // SUCCESS
-       console.log("Encoding success",returnCode)
+    let wavPath =
+      RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.wav`;
 
-    let newAudioFile={
-      ...postAudioData,
-      uri: wavPath,
-      
-    };
-    setPostAudioData(newAudioFile)
-    } else if (ReturnCode.isCancel(returnCode)) {
- console.log("Encoding cancelled",returnCode)
-      // CANCEL
-  
-    } else {
-      console.log("Encoding error",returnCode)
+    const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
 
-      // ERROR
-  
-    }
-  });
-   
-  // const returnCode = await session.getReturnCode();
-  // alert(returnCode)
-  // if (ReturnCode.isSuccess(returnCode)) {
-  //       // const exists = await RNFS.exists(wavFilePath);
-  //       // console.log('exists ', exists);
-  
-  //       // if (exists) {
-  //       //    // do your stuff with the wav audio file
-  //       // }
-  // }
-  
-}
-const opusEncodeAudio=async()=>{
+    await FFmpegKit.execute(command).then(async session => {
+      const returnCode = await session.getReturnCode();
 
-     const recordedAudioPath =postAudioData?.uri;
-  
-     let opusPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.opus`
- 
-  
-  const command = `-i ${recordedAudioPath} -c:a libopus -b:a 128k ${opusPath}`;
-  
-    await FFmpegKit.execute(command).then(async (session) => {
-    const returnCode = await session.getReturnCode();
-  
-    if (ReturnCode.isSuccess(returnCode)) {
-       // SUCCESS
-       console.log("Encoding success",returnCode)
+      if (ReturnCode.isSuccess(returnCode)) {
+        // SUCCESS
+        console.log('Encoding success', returnCode);
 
-    let newAudioFile={
-      ...postAudioData,
-      uri: opusPath,
-      
-    };
-    setPostAudioData(newAudioFile)
-    } else if (ReturnCode.isCancel(returnCode)) {
- console.log("Encoding cancelled",returnCode)
-      // CANCEL
-  
-    } else {
-      console.log("Encoding error",returnCode)
+        let newAudioFile = {
+          ...postAudioData,
+          uri: wavPath,
+        };
+        setPostAudioData(newAudioFile);
+      } else if (ReturnCode.isCancel(returnCode)) {
+        console.log('Encoding cancelled', returnCode);
+        // CANCEL
+      } else {
+        console.log('Encoding error', returnCode);
 
-      // ERROR
-  
-    }
-  });
-   
-  // const returnCode = await session.getReturnCode();
-  // alert(returnCode)
-  // if (ReturnCode.isSuccess(returnCode)) {
-  //       // const exists = await RNFS.exists(wavFilePath);
-  //       // console.log('exists ', exists);
-  
-  //       // if (exists) {
-  //       //    // do your stuff with the wav audio file
-  //       // }
-  // }
-  
-}
-  
+        // ERROR
+      }
+    });
+
+    // const returnCode = await session.getReturnCode();
+    // alert(returnCode)
+    // if (ReturnCode.isSuccess(returnCode)) {
+    //       // const exists = await RNFS.exists(wavFilePath);
+    //       // console.log('exists ', exists);
+
+    //       // if (exists) {
+    //       //    // do your stuff with the wav audio file
+    //       // }
+    // }
+  };
+  const opusEncodeAudio = async () => {
+    const recordedAudioPath = postAudioData?.uri;
+
+    let opusPath =
+      RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.opus`;
+
+    const command = `-i ${recordedAudioPath} -c:a libopus -b:a 128k ${opusPath}`;
+
+    await FFmpegKit.execute(command).then(async session => {
+      const returnCode = await session.getReturnCode();
+
+      if (ReturnCode.isSuccess(returnCode)) {
+        // SUCCESS
+        console.log('Encoding success', returnCode);
+
+        let newAudioFile = {
+          ...postAudioData,
+          uri: opusPath,
+        };
+        setPostAudioData(newAudioFile);
+      } else if (ReturnCode.isCancel(returnCode)) {
+        console.log('Encoding cancelled', returnCode);
+        // CANCEL
+      } else {
+        console.log('Encoding error', returnCode);
+
+        // ERROR
+      }
+    });
+
+    // const returnCode = await session.getReturnCode();
+    // alert(returnCode)
+    // if (ReturnCode.isSuccess(returnCode)) {
+    //       // const exists = await RNFS.exists(wavFilePath);
+    //       // console.log('exists ', exists);
+
+    //       // if (exists) {
+    //       //    // do your stuff with the wav audio file
+    //       // }
+    // }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
@@ -795,24 +809,25 @@ const opusEncodeAudio=async()=>{
           primaryButtonPress={() => {
             // !isLoading ? onPost() : null;
           }}
-          disablePrimaryButton={
-            true}
+          disablePrimaryButton={true}
           isLeftIconEnabled={true}
           isRightIconEnabled={false}
           leftButtonPress={() => {
             resetState();
-            navigation.navigate("BottomTabs");
+            navigation.navigate('BottomTabs');
           }}
-        />}
+        />
+      }
       {/* <Text style={{ ...styles.title }}>
         {t("new_post")}</Text> */}
       {
-        <KeyboardAvoidingView style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
+        <KeyboardAvoidingView
+          style={{flex: 1}}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
           <ScrollView
             ref={scrollRef}
-            style={{ flex: 1 }}
+            style={{flex: 1}}
             overScrollMode="never"
             nestedScrollEnabled={true}
             keyboardShouldPersistTaps="handled">
@@ -823,8 +838,8 @@ const opusEncodeAudio=async()=>{
                 multiline
                 ref={inputRef}
                 textAlignVertical="top"
-                onChangeText={(value) => {
-                  setPostMesage(value)
+                onChangeText={value => {
+                  setPostMesage(value);
                 }}
                 maxLength={
                   isAudioAdded || isVideoAdded || isImageAdded
@@ -838,114 +853,120 @@ const opusEncodeAudio=async()=>{
                 placeholderTextColor={COLORS[400]}
               />
             </View>
-            {(isAudioAdded || isImageAdded || isVideoAdded)
+            {isAudioAdded || isImageAdded || isVideoAdded ? (
               // &&
-              //   textLength?.text_content_annotation > 0 
-              ? (
-                <Text style={{ ...styles.charLengthStyle }}>
-                  {textLength?.text_content > 0 && `(${`${postMesage?.length}/${textLength?.text_content_annotation}`})`}
-                </Text>
-              ) : (
-                (
-                  <Text style={{ ...styles.charLengthStyle }}>
-                    {textLength?.text_content > 0 && `(${`${postMesage?.length}/${textLength?.text_content}`})`}
-                  </Text>
-                )
-              )}
+              //   textLength?.text_content_annotation > 0
+              <Text style={{...styles.charLengthStyle}}>
+                {textLength?.text_content > 0 &&
+                  `(${`${postMesage?.length}/${textLength?.text_content_annotation}`})`}
+              </Text>
+            ) : (
+              <Text style={{...styles.charLengthStyle}}>
+                {textLength?.text_content > 0 &&
+                  `(${`${postMesage?.length}/${textLength?.text_content}`})`}
+              </Text>
+            )}
             {((!isAudioAdded && !isImageAdded && !isVideoAdded) ||
               !!recordModalVisible) && (
-                <View style={styles.mediaPickerContainer}>
-                  <TouchableOpacity
-                    activeOpacity={0.9}
-                    disabled={isLoading}
-                    onPress={() => {
-                      setPostAudioData(null)
-                      setIsAudioAdded(false)
-                      checkCameraPermission('photo');
-                    }}
-                    style={styles.buttonContainer}>
-                    <Camera1 />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    activeOpacity={0.9}
-                    disabled={isLoading}
-                    onPress={() => {
-                      setPostAudioData(null)
-                      setIsAudioAdded(false)
-                      checkCameraPermission('video');
-                    }}
-                    style={styles.buttonContainer}>
-                    <Video1 height={25} width={25} />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    activeOpacity={0.9}
-                    disabled={isLoading}
-                    onPress={checkGalleryPermission}
-                    style={styles.buttonContainer}>
-                    <Gallery1 />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    activeOpacity={0.9}
-                    disabled={isLoading}
-                    onPress={() => {
-                      setPostAudioData(null)
-                      setIsAudioAdded(false)
-                      setRecordModalVisible(true);
-                    }}
-                    style={styles.buttonContainer}>
-                    <Microphone1 />
-                  </TouchableOpacity>
-                </View>
-              )}
+              <View style={styles.mediaPickerContainer}>
+                <TouchableOpacity
+                  activeOpacity={0.9}
+                  disabled={isLoading}
+                  onPress={() => {
+                    setPostAudioData(null);
+                    setIsAudioAdded(false);
+                    checkCameraPermission('photo');
+                  }}
+                  style={styles.buttonContainer}>
+                  <Camera1 />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  activeOpacity={0.9}
+                  disabled={isLoading}
+                  onPress={() => {
+                    setPostAudioData(null);
+                    setIsAudioAdded(false);
+                    checkCameraPermission('video');
+                  }}
+                  style={styles.buttonContainer}>
+                  <Video1 height={25} width={25} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  activeOpacity={0.9}
+                  disabled={isLoading}
+                  onPress={checkGalleryPermission}
+                  style={styles.buttonContainer}>
+                  <Gallery1 />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  activeOpacity={0.9}
+                  disabled={isLoading}
+                  onPress={() => {
+                    setPostAudioData(null);
+                    setIsAudioAdded(false);
+                    setRecordModalVisible(true);
+                  }}
+                  style={styles.buttonContainer}>
+                  <Microphone1 />
+                </TouchableOpacity>
+              </View>
+            )}
 
             {!(isAudioAdded && !!postAudioData)
               ? (isImageAdded || isVideoAdded) && (
-                <View style={styles.mediaContainer}>
-                  {
-                    isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
-                      <Image
-                        source={{ uri: postImageUrl }}
-                        style={styles.imageContainer}
-                        resizeMode="contain"
-                      />
-                    ) : isVideoAdded &&
-                      !!postVideoUrl &&
-                      postVideoUrl !== '' ? (
-                      <Video
-                        paused={true}
-                        source={{
-                          uri: postVideoUrl,
-                        }}
-                        // muted={isMuted}
-                        resizeMode="contain"
-                        style={styles.imageContainer}
-                        controls={true}
-                      />
-                    ) : null
-                    // <AddPlaceholder style={styles.addPlaceholder} />
-                  }
-                </View>
-              )
-              : !recordModalVisible && !!isAudioAdded && !!postAudioData && (
-                <View style={styles.playerContainer}>
-                  <AudioPlayer
-                    type={'comment'}
-                    item={{
-                      id: postAudioData.fileName,
-                      url: postAudioData.uri,
-                      title: postAudioData.fileName,
-                    }}
-                    key={postAudioData.fileName}
-                    onStartTrack={startTrack}
-                    onPauseTrack={pauseTrack}
-                  />
-                </View>
-              )}
+                  <View style={styles.mediaContainer}>
+                    {
+                      isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
+                        <Image
+                          source={{uri: postImageUrl}}
+                          style={styles.imageContainer}
+                          resizeMode="contain"
+                        />
+                      ) : isVideoAdded &&
+                        !!postVideoUrl &&
+                        postVideoUrl !== '' ? (
+                        <Video
+                          paused={true}
+                          source={{
+                            uri: postVideoUrl,
+                          }}
+                          // muted={isMuted}
+                          resizeMode="contain"
+                          style={styles.imageContainer}
+                          controls={true}
+                        />
+                      ) : null
+                      // <AddPlaceholder style={styles.addPlaceholder} />
+                    }
+                  </View>
+                )
+              : !recordModalVisible &&
+                !!isAudioAdded &&
+                !!postAudioData && (
+                  <View style={styles.playerContainer}>
+                    <AudioPlayer
+                      type={'comment'}
+                      item={{
+                        id: postAudioData.fileName,
+                        url: postAudioData.uri,
+                        title: postAudioData.fileName,
+                      }}
+                      key={postAudioData.fileName}
+                      onStartTrack={startTrack}
+                      onPauseTrack={pauseTrack}
+                    />
+                  </View>
+                )}
 
             <SecondaryFilledButton
               disabled={
                 isLoading ||
-                !(isImageAdded || isVideoAdded || isAudioAdded || (!!postMesage && postMesage.trim()?.length != 0))
+                !(
+                  isImageAdded ||
+                  isVideoAdded ||
+                  isAudioAdded ||
+                  (!!postMesage && postMesage.trim()?.length != 0)
+                )
               }
               isLoading={isLoading}
               title={isLoading ? `${t('posting')}...` : t('post')}
@@ -1037,7 +1058,7 @@ const opusEncodeAudio=async()=>{
             isModalVisible: false,
           });
         }}
-        containerStyle={{ marginBottom: 20 }}
+        containerStyle={{marginBottom: 20}}
       />
     </SafeAreaView>
   );

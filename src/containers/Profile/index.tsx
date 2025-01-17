@@ -434,6 +434,8 @@ function Profile({ route }): React.JSX.Element {
   //   });
   // };
   const goToAddNewPost = () => {
+    setUnMutedIndex(null);
+    setPlayingIndex?.(null);
     navigation.navigate('AddPost', {
       fromProfile: true,
       handleRefresh: handleRefresh,

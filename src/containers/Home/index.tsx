@@ -288,6 +288,8 @@ const Home = ({ route }) => {
   };
 
   const goToAddNewPost = () => {
+    setUnMutedIndex(null);
+    setPlayingIndex?.(null);
     navigation.navigate('AddPost', {
       fromHome: true,
       handleRefresh: handleRefresh,
