@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Dimensions,
@@ -67,7 +67,7 @@ import {
   ProfileEdit,
   ProfilePlaceholder,
 } from '../../assets';
-import { CommonActions, useNavigation } from '@react-navigation/native';
+import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native';
 import { BlogContext, LoginContext, UserContext } from '../../../contexts';
 import {
   FOLLOW,
@@ -79,7 +79,7 @@ import {
 } from '../../../utils/constants.json';
 import { getImageFileName, reFormatNumberToShort, setUpdatedBlogItem } from '../../../utils';
 import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import FastImage from '@d11/react-native-fast-image';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
@@ -99,7 +99,7 @@ function Profile({ route }): React.JSX.Element {
   } = useContext(UserContext);
   const { resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog } =
     useContext(BlogContext);
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const { iv_user_id, removeStoreData } = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -434,7 +434,20 @@ function Profile({ route }): React.JSX.Element {
 
   //   });
   // };
+  useFocusEffect(
+    useCallback(() => {
+      
+      return async () => {
+        setPlayingIndex(null);
+        setUnMutedIndex(null);
+      };
+    }, [route]),
+  );
+
+  
   const goToAddNewPost = () => {
+    setUnMutedIndex(null);
+    setPlayingIndex?.(null);
     navigation.navigate('AddPost', {
       fromProfile: true,
       handleRefresh: handleRefresh,
@@ -492,17 +505,17 @@ function Profile({ route }): React.JSX.Element {
         {iv_user_id == profileInfo?.user_id ? (
           <View style={[STYLES.alignCenterBoth, { marginHorizontal: pixelRatioLayoutSize(30) }]}>
 
-            <Text style={styles.emptyViewTitle}>{t('no_posts_yet')}</Text>
-            <Text style={styles.emptyViewDesc}>{t('empty_des')}</Text>
+            <Text style={styles.emptyViewTitle}>{translations["no_posts_yet"]}</Text>
+            <Text style={styles.emptyViewDesc}>{translations["empty_des"]}</Text>
           </View>
         ) : (
-          <Text style={styles.emptyViewTitle}>{t('no_posts_yet')}!</Text>
+          <Text style={styles.emptyViewTitle}>{translations["no_posts_yet"]}!</Text>
         )}
         {iv_user_id == profileInfo?.user_id && (
           <Text
             onPress={goToAddNewPost}
             style={{ ...styles.emptyViewButton, }}>
-            {t('create_now')}
+            {translations["create_now"]}
           </Text>
         )}
       </View>
@@ -823,8 +836,8 @@ function Profile({ route }): React.JSX.Element {
               buttonContainerStyle={styles.followButtonStyle}
               title={
                 !item.category_desc || item.category_desc == 'General'
-                  ? t('follow')
-                  : t('subscribe')
+                  ? translations["follow"]
+                  : translations["subscribe"]
               }
             />
           ) : (
@@ -844,10 +857,10 @@ function Profile({ route }): React.JSX.Element {
               buttonContainerStyle={styles.followButtonStyle}
               title={
                 item.follow_status == PENDING
-                  ? t('pending')
+                  ? translations["pending"]
                   : !item.category_desc || item.category_desc == 'General'
-                    ? t('unfollow')
-                    : t('unsubscribe')
+                    ? translations["unfollow"]
+                    : translations["unsubscribe"]
               }
             />
           )
@@ -873,9 +886,9 @@ function Profile({ route }): React.JSX.Element {
           onClickCamera(type);
         } else {
           Alert.alert(
-            t('camera_permission_alert_title'),
-            t('camera_permission_alert_desc'),
-            [{ text: t('ok') }],
+            translations["camera_permission_alert_title"],
+            translations["camera_permission_alert_desc"],
+            [{ text: translations["ok"] }],
             { cancelable: false },
           );
 
@@ -1028,27 +1041,27 @@ function Profile({ route }): React.JSX.Element {
             'Storage permission is denied and not requestable anymore',
           );
           Alert.alert(
-            t('permission_required'),
-            t('storage_permission_alert_desc'),
+            translations["permission_required"],
+            translations["storage_permission_alert_desc"],
             [
               {
-                text: t('open_settings'),
+                text: translations["open_settings"],
                 onPress: () => Linking.openSettings(),
               },
-              { text: t('cancel'), style: 'cancel' },
+              { text: translations["cancel"], style: 'cancel' },
             ],
           );
         } else {
           console.log('Storage permission denied');
           Alert.alert(
-            t('gallery_permission_alert_title'),
-            t('gallery_permission_alert_desc'),
+            translations["gallery_permission_alert_title"],
+            translations["gallery_permission_alert_desc"],
             [
               {
-                text: t('open_settings'),
+                text: translations["open_settings"],
                 onPress: () => Linking.openSettings(),
               },
-              { text: t('cancel'), style: 'cancel' },
+              { text: translations["cancel"], style: 'cancel' },
             ],
             { cancelable: false },
           );
@@ -1059,14 +1072,14 @@ function Profile({ route }): React.JSX.Element {
       } else if (status === RESULTS.BLOCKED) {
         console.log('Storage permission is denied and not requestable anymore');
         Alert.alert(
-          t('permission_required'),
-          t('storage_permission_alert_desc'),
+          translations["permission_required"],
+          translations["storage_permission_alert_desc"],
           [
             {
-              text: t('open_settings'),
+              text: translations["open_settings"],
               onPress: () => Linking.openSettings(),
             },
-            { text: t('cancel'), style: 'cancel' },
+            { text: translations["cancel"], style: 'cancel' },
           ],
         );
       }
@@ -1079,13 +1092,13 @@ function Profile({ route }): React.JSX.Element {
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder height={100} width={100} />
         <Text style={styles.emptyViewTitle}>
-          {title?.toLowerCase() == t('followers').toLowerCase()
+          {title?.toLowerCase() == translations["followers"].toLowerCase()
             ? bloggerId == iv_user_id
-              ? t('followers_placeholder_1')
-              : `${profileInfo?.screen_name} ${t('followers_placeholder_2')}`
+              ? translations["followers_placeholder_1"]
+              : `${profileInfo?.screen_name} ${translations["followers_placeholder_2"]}`
             : bloggerId == iv_user_id
-              ? t('following_placeholder_1')
-              : `${t('when')} ${profileInfo?.screen_name} ${t('following_placeholder_2')}`}
+              ? translations["following_placeholder_1"]
+              : `${translations["when"]} ${profileInfo?.screen_name} ${translations["following_placeholder_2"]}`}
         </Text>
       </View>
     );
@@ -1183,10 +1196,10 @@ function Profile({ route }): React.JSX.Element {
                 :
                 <>
                   <Text style={styles.desc3}>
-                    {t('add_brief_intro')}
+                    {translations["add_brief_intro"]}
                   </Text>
                   <Text onPress={goToEditProfile} style={styles.desc4}>
-                    {t('add_now')}
+                    {translations["add_now"]}
                   </Text>
                 </>
               }
@@ -1249,7 +1262,7 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{t('posts')}{`  `}
+            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
               {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
           </TouchableOpacity>
@@ -1276,7 +1289,7 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{t('following')}{` `}
+            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
               {profileInfo?.following_cnt
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
@@ -1302,7 +1315,7 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{t('followers')}{` `}
+            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
               {profileInfo?.follower_cnt
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
@@ -1339,7 +1352,7 @@ function Profile({ route }): React.JSX.Element {
                 }
                 {!!profileInfo?.about_me && (
                   <Text style={styles.desc2}>
-                    {profileInfo?.about_me ?? t('about_not_provided')}
+                    {profileInfo?.about_me ?? translations["about_not_provided"]}
                   </Text>
                 )}
               </View>
@@ -1376,11 +1389,11 @@ function Profile({ route }): React.JSX.Element {
               <SecondaryOutlinedButton
                 title={
                   profileInfo.follow_status == PENDING
-                    ? t('pending')
+                    ? translations["pending"]
                     : !profileInfo.blog_category ||
                       profileInfo.blog_category == 'General'
-                      ? t('unfollow')
-                      : t('unsubscribe')
+                      ? translations["unfollow"]
+                      : translations["unsubscribe"]
                 }
                 onPress={() => {
                   setFollowLoader(true);
@@ -1396,8 +1409,8 @@ function Profile({ route }): React.JSX.Element {
                 title={
                   !profileInfo.blog_category ||
                     profileInfo.blog_category == 'General'
-                    ? t('follow')
-                    : t('subscribe')
+                    ? translations["follow"]
+                    : translations["subscribe"]
                 }
                 onPress={() => {
                   setFollowLoader(true);
@@ -1422,7 +1435,7 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{t('posts')}{`  `}
+            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
               {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
           </TouchableOpacity>
@@ -1435,7 +1448,7 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{t('following')}{` `}
+            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
               {profileInfo?.following_cnt
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
@@ -1449,7 +1462,7 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{t('followers')}{` `}
+            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
               {profileInfo?.follower_cnt
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
@@ -1483,7 +1496,7 @@ function Profile({ route }): React.JSX.Element {
       ]}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       {!!profileInfo && <Header
-        title={t('profile')}
+        title={translations["profile"]}
         // isCelebrity && profileInfo?.user_id != iv_user_id
         //   ? 'Celebrity Profile'
         //   : 'Profile'
@@ -1609,7 +1622,7 @@ function Profile({ route }): React.JSX.Element {
             onPress={goToAddNewPost}
             style={[
               styles.buttonContainer,
-              t('post')?.length > 4 && {
+              translations["post"]?.length > 4 && {
                 width: pixelRatioLayoutSize(60),
                 left: -14,
               },
@@ -1619,18 +1632,18 @@ function Profile({ route }): React.JSX.Element {
               style={{
                 ...styles.addButtonText,
               }}>
-              {t('post')}
+              {translations["post"]}
             </Text>
             <Image
               source={require('../../assets/img/add_bg.png')}
               resizeMode="contain"
               style={{
                 height:
-                  t('post')?.length > 4
+                  translations["post"]?.length > 4
                     ? pixelRatioLayoutSize(300)
                     : pixelRatioLayoutSize(200),
                 width:
-                  t('post')?.length > 4
+                  translations["post"]?.length > 4
                     ? pixelRatioLayoutSize(135)
                     : pixelRatioLayoutSize(120),
                 position: 'absolute',

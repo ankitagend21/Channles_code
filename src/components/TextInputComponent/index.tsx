@@ -25,7 +25,7 @@ import {
   CountryPicker,
   CountryList,
 } from 'react-native-country-codes-picker';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
@@ -72,7 +72,7 @@ const index: React.FC<indexProps> = ({
   ...props
 }) => {
   const [show, setShow] = useState(false);
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   return (
     <View style={[inputFieldContainerStyle]}>
       {!!title && (
@@ -112,7 +112,7 @@ const index: React.FC<indexProps> = ({
                 }
               ]}
               returnKeyType="go"
-              placeholder={t('enter_mobile_number')}
+              placeholder={translations["enter_mobile_number"]}
               placeholderTextColor={COLORS.grey}
               onSubmitEditing={onSubmitEditing}
               {...props}

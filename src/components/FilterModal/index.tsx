@@ -2,7 +2,7 @@ import {View, TouchableOpacity, Text} from 'react-native';
 import React from 'react';
 import {styles} from './styles';
 import Modal from 'react-native-modal';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import {Picker} from '@react-native-picker/picker';
 import {ArrowDown} from '../../assets';
 import {COLORS, FONTS, pixelRatioLayoutSize} from '../../../utils/theme';
@@ -23,7 +23,7 @@ const index = ({
   dismissModal,
   filterAccounts,
 }: indexProps) => {
-  const {t} = useTranslation();
+    const { translations } = useTranslation();
   return (
     <Modal
       animationIn="slideInUp"
@@ -35,14 +35,14 @@ const index = ({
       <View style={styles.container}>
         <View style={styles.divider} />
         <View style={styles.inputFieldContainer}>
-          <Text style={styles.mainTitle}>{t('filter')}</Text>
+          <Text style={styles.mainTitle}>{translations["filter"]}</Text>
 
           <View>
-            <Text style={styles.fieldTitle}>{t('categories')}</Text>
+            <Text style={styles.fieldTitle}>{translations["categories"]}</Text>
             <View style={{...styles.pickrCotnainer}}>
               <Picker
                 mode="dropdown"
-                placeholder={t('select')}
+                placeholder={translations["select"]}
                 selectedValue={selectedValue}
                 style={{
                   width: '100%',
@@ -55,8 +55,8 @@ const index = ({
                 }}>
                 <Picker.Item
                   style={{color: COLORS[400]}}
-                  label={t('select')}
-                  value={t('select')}
+                  label={translations["select"]}
+                  value={translations["select"]}
                 />
                 {data?.map((item, index) => {
                   return (

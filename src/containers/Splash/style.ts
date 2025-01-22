@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     ...STYLES.alignCenterBoth,
-    backgroundColor: COLORS.KPrimary,
+    backgroundColor: COLORS.White,
   },
   sectionTitle: {
     fontSize: 24,

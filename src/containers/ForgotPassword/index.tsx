@@ -28,16 +28,16 @@ import {
 } from 'react-native/Libraries/NewAppScreen';
 import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 function ForgotPassword(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const {t} = useTranslation();
+    const { translations } = useTranslation();
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
 
-      <Text style={styles.logoText}>{t('forgot_pwd')}</Text>
+      <Text style={styles.logoText}>{translations["forgot_pwd"]}</Text>
     </SafeAreaView>
   );
 }

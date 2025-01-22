@@ -4,11 +4,11 @@ import styles from './styles';
 import {PNG} from '../../assets';
 import {PrimaryButton} from '..';
 import {NetworkContext} from '../../../contexts';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 const NoNetwork = () => {
   const {triggerRefresh} = useContext(NetworkContext);
-  const {t} = useTranslation();
+    const { translations } = useTranslation();
 
   return (
     <View style={styles.container}>
@@ -18,13 +18,13 @@ const NoNetwork = () => {
           style={styles.placeholderImage}
           resizeMode="contain"
         />
-        <Text style={styles.placeholderText}>{t('no_connection')}</Text>
-        <Text style={styles.placeholderDesc}>{t('no_connection_desc')}</Text>
+        <Text style={styles.placeholderText}>{translations["no_connection"]}</Text>
+        <Text style={styles.placeholderDesc}>{translations["no_connection_desc"]}</Text>
         <PrimaryButton
           onPress={() => {
             triggerRefresh?.();
           }}
-          title={t('try_again')}
+          title={translations["try_again"]}
           buttonTextStyle={styles.buttonText}
           buttonContainerStyle={styles.buttonContainer}
         />

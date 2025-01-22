@@ -5,19 +5,22 @@ import {
   StatusBar,
   BackHandler,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { ArrowBack, Tick } from '../../assets';
 import { AppMessageModal, Header } from '../../components';
 import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales } from 'react-native-localize';
+import { UserContext } from '../../../contexts';
 
 const LanguageSettings = () => {
   const { t, i18n } = useTranslation();
   const navigation = useNavigation();
+  const { fetchLangugaes } = useContext(UserContext);
+
   const [messageData, setMessageData] = useState({
     isVisible: false,
     message: '',
@@ -42,7 +45,7 @@ const LanguageSettings = () => {
     i18n.changeLanguage(langT).then(res => {
       // setMessageData({
       //   isVisible: true,
-      //   message: t('app_language_changed'),
+      //   message: translations["app_language_changed"],
       // });
     });
     setLangArray(langT);
@@ -54,22 +57,15 @@ const LanguageSettings = () => {
     });
     setLanguages(array);
   };
-  const getLocalLanguage = async () => {
-    let languageTag = await AsyncStorage.getItem('languageTag');
-    if (!!languageTag) {
-      setLangArray(languageTag);
-    } else {
-      const deviceLanguage = getLocales()[0];
-      const language =
-        deviceLanguage.languageTag.includes('en') ||
-          deviceLanguage.languageTag.includes('fr')
-          ? deviceLanguage.languageTag
-          : 'en';
-      setLangArray(language);
-    }
+  const getServerSupportedLanguages = async () => {
+    fetchLangugaes({
+      callback: (res) => { 
+        console.log("ddddd ",JSON.stringify(res))
+      }
+    })
   };
   useEffect(() => {
-    getLocalLanguage();
+    getServerSupportedLanguages();
     const backAction = () => {
       navigation.goBack();
       return true;
@@ -85,7 +81,7 @@ const LanguageSettings = () => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={t('language_settings')}
+        title={translations["language_settings"]}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}

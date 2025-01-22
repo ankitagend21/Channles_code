@@ -45,7 +45,7 @@ import {
   Trash,
   Wave,
 } from '../../assets';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { UserContext } from '../../../contexts/UserContext';
 import { FFmpegKit, ReturnCode } from 'ffmpeg-kit-react-native';
@@ -72,7 +72,7 @@ import AudioRecorderPlayer, {
 import { BlogContext, LoginContext } from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
 import TrackPlayer, { isPlaying, useActiveTrack } from 'react-native-track-player';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 const Comments = ({ route }) => {
   const activeTrack = useActiveTrack();
@@ -87,7 +87,7 @@ const Comments = ({ route }) => {
 
   const navigation = useNavigation();
 
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const { blogIndex } = route.params;
 
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
@@ -323,9 +323,9 @@ const Comments = ({ route }) => {
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
-        <Text style={styles.emptyViewTitle}>{t('no_comments_yet')}</Text>
+        <Text style={styles.emptyViewTitle}>{translations["no_comments_yet"]}</Text>
         <Text style={{ ...styles.emptyViewDesc }}>
-          {t('comments_placeholder_desc')}
+          {translations["comments_placeholder_desc"]}
         </Text>
       </View>
     );
@@ -397,6 +397,15 @@ const Comments = ({ route }) => {
   const goback = async () => {
     navigation.goBack();
   };
+  useFocusEffect(
+    useCallback(() => {
+      
+      return async () => {
+        setPlayingIndex(null);
+        setUnMutedIndex(null);
+      };
+    }, [route]),
+  );
   const headerComponent = useMemo(() => {
     return (
       <>
@@ -418,7 +427,7 @@ const Comments = ({ route }) => {
           setMediaData={setMediaData}
         />
         <View style={styles.commentsSectionContainer}>
-          <Text style={[styles.commentsSectionTitle]}>{t('comments')}</Text>
+          <Text style={[styles.commentsSectionTitle]}>{translations["comments"]}</Text>
           {/* Filter buttons and other UI elements */}
         </View>
       </>
@@ -465,7 +474,7 @@ const Comments = ({ route }) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={t('comments')}
+        title={translations["comments"]}
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -575,7 +584,7 @@ const Comments = ({ route }) => {
                   editable={!isCreatingComment}
                   value={reply}
                   maxLength={replyTextLength}
-                  placeholder={t('add_a_comment')}
+                  placeholder={translations["add_a_comment"]}
                   placeholderTextColor={COLORS[700]}
                   onChangeText={value => {
                     setReply(value);

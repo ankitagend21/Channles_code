@@ -25,14 +25,14 @@ import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { UserContext } from '../../../contexts';
 import { emailValadation } from '../../../utils/validation';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 const AccountSettings = ({ route }) => {
   const { updateProfileInfo, getProfileInfo, profileData } =
     useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
 
   const [username, setUsername] = useState('');
   const [nickname, setNickname] = useState('');
@@ -75,12 +75,12 @@ const AccountSettings = ({ route }) => {
     if (!email || !username || !nickname) {
       setModalData({
         isVisible: true,
-        message: `${t('please_enter_all_fields')}.`,
+        message: `${translations["please_enter_all_fields"]}.`,
       });
     } else if (!emailValadation(email)) {
       setModalData({
         isVisible: true,
-        message: `${t('please_enter_a_valid_email')}`,
+        message: `${translations["please_enter_a_valid_email"]}`,
       });
     } else {
       setIsSaving(true);
@@ -106,7 +106,7 @@ const AccountSettings = ({ route }) => {
   };
   const errorCallback = (error: any) => {
     let message =
-      error == 'Handle Already Exists' ? `${t('nich_name_taken')}.` : error;
+      error == 'Handle Already Exists' ? `${translations["nich_name_taken"]}.` : error;
     setModalData({ isVisible: true, message: message });
     setIsSaving(false);
   };
@@ -122,9 +122,9 @@ const AccountSettings = ({ route }) => {
     return (
       <View style={styles.profileCotaniner1}>
         <View style={styles.contentContainer}>
-          <Text style={styles.titleText}>{t('name')}</Text>
+          <Text style={styles.titleText}>{translations["name"]}</Text>
           <TextInput
-            placeholder={t('name')}
+            placeholder={translations["name"]}
             editable={enableEdit}
             onChangeText={n => setUsername(n)}
             defaultValue={username}
@@ -137,10 +137,10 @@ const AccountSettings = ({ route }) => {
 
           <Text
             style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(26) }}>
-            {t('nick_name')}
+            {translations["nick_name"]}
           </Text>
           <TextInput
-            placeholder={t('nick_name')}
+            placeholder={translations["nick_name"]}
             editable={enableEdit}
             onChangeText={nname => setNickname(nname)}
             defaultValue={nickname}
@@ -152,10 +152,10 @@ const AccountSettings = ({ route }) => {
 
           <Text
             style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(26) }}>
-            {t('email')}
+            {translations["email"]}
           </Text>
           <TextInput
-            placeholder={t('email')}
+            placeholder={translations["email"]}
             editable={enableEdit}
             onChangeText={em => setEmail(em)}
             defaultValue={email}
@@ -181,14 +181,14 @@ const AccountSettings = ({ route }) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={enableEdit ? '' : t('account_settings')}
+        title={enableEdit ? '' : translations["account_settings"]}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         isRightIconEnabled
         LeftIcon={ArrowBack}
         PrimaryButtonIcon={enableEdit ? null : Pencil}
         primaryButtonTitle={
-          enableEdit ? (isSaving ? `${t('saving')}...` : t('save')) : ''
+          enableEdit ? (isSaving ? `${translations["saving"]}...` : translations["save"]) : ''
         }
         primaryButtonPress={enableEdit ? onSave : setEdit}
         leftButtonPress={() => {

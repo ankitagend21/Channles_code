@@ -45,7 +45,7 @@ import NetInfo from '@react-native-community/netinfo';
 import { BlurImageLoader, NoNetwork } from '../src/components';
 import { NetworkContext, UserContext } from '../contexts';
 import FastImage from "@d11/react-native-fast-image";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../contexts/TranslationContext';
 import TrackPlayer from 'react-native-track-player';
 
 const Stack = createStackNavigator();
@@ -164,7 +164,7 @@ const BottomTabs = () => {
   const { profileData } = useContext(UserContext);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
-  const { t } = useTranslation();
+  const { translations } = useTranslation();
   useEffect(() => {
     const keyboardDidShow = () => setKeyboardVisible(true);
     const keyboardDidHide = () => setKeyboardVisible(false);
@@ -215,7 +215,7 @@ const BottomTabs = () => {
           component={Home}
           listeners={{
             focus: async () => {
-               await TrackPlayer.reset();
+              await TrackPlayer.reset();
             },
           }}
           options={{
@@ -225,7 +225,7 @@ const BottomTabs = () => {
               focused ? (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <HomeActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("home")}</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["home"]}</Text>
                   {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   /> */}
@@ -233,7 +233,7 @@ const BottomTabs = () => {
               ) : (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <HomeInActive width={70} height={30} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{t("home")}</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["home"]}</Text>
                 </View>
               ),
           }}
@@ -249,7 +249,7 @@ const BottomTabs = () => {
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <SearchActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("search")}</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["search"]}</Text>
                   {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   /> */}
@@ -257,13 +257,13 @@ const BottomTabs = () => {
               ) : (
                 <View style={STYLES.alignCenterBoth}>
                   <SearchInActive width={70} height={30} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{t("search")}</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["search"]}</Text>
                 </View>
               ),
           }}
           listeners={{
             focus: async () => {
-               await TrackPlayer.reset();
+              await TrackPlayer.reset();
             },
           }}
         />
@@ -278,12 +278,12 @@ const BottomTabs = () => {
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <PostActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("post")}</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["post"]}</Text>
                 </View>
               ) : (
                 <View style={STYLES.alignCenterBoth}>
                   <PostInActive width={30} height={30} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{t("post")}</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["post"]}</Text>
                 </View>
               ),
           }}
@@ -327,7 +327,7 @@ const BottomTabs = () => {
               //         />
               //       )}
               //     </View>
-              //     <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8 }}>{t("profile")}</Text>
+              //     <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8 }}>{translations["profile"]}</Text>
               //   </View>
               // );
 
@@ -358,7 +358,7 @@ const BottomTabs = () => {
                       />
                     )}
                   </View>
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("profile")}</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["profile"]}</Text>
                 </View>
               );
 
@@ -393,7 +393,7 @@ const BottomTabs = () => {
                         style={{ height: 28, width: 28, tintColor: COLORS.Black }} tintColor={COLORS.Black} />
                     )}
                   </View>
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{t("profile")}</Text>
+                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["profile"]}</Text>
                 </View>
               );
               return focused ? (
@@ -414,7 +414,7 @@ const BottomTabs = () => {
           }}
           listeners={{
             focus: async () => {
-               await TrackPlayer.reset();
+              await TrackPlayer.reset();
             },
           }}
         />

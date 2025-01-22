@@ -33,7 +33,7 @@ import {
   FOLLOW,
 } from '../../../utils/constants.json';
 import { LoginContext, UserContext } from '../../../contexts';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 const Accounts = ({ route }) => {
   const isDarkMode = useColorScheme() === 'dark';
@@ -45,7 +45,7 @@ const Accounts = ({ route }) => {
     fetchFollowingList,
     getProfileInfo,
   } = useContext(UserContext);
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const { iv_user_id } = useContext(LoginContext);
   const { title, bloggerId, bloggerName } = route?.params;
   const [accountsLoader, setAccountsLoader] = useState(true); const [appModalData, setAppModalData] = useState({
@@ -108,7 +108,7 @@ const Accounts = ({ route }) => {
   };
   const fetchAccounts = async (page = pageNo) => {
     setAccountsLoader(true);
-    title?.toLowerCase() == t('followers').toLowerCase()
+    title?.toLowerCase() == translations["followers"].toLowerCase()
       ? fetchFollowerList?.({
         page: page,
         blogger_id: !!bloggerId ? bloggerId : iv_user_id,
@@ -128,13 +128,13 @@ const Accounts = ({ route }) => {
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder />
         <Text style={styles.emptyViewTitle}>
-          {title?.toLowerCase() == t('followers').toLowerCase()
+          {title?.toLowerCase() == translations["followers"].toLowerCase()
             ? bloggerId == iv_user_id
-              ? t('followers_placeholder_1')
-              : `${bloggerName} ${t('followers_placeholder_2')}`
+              ? translations["followers_placeholder_1"]
+              : `${bloggerName} ${translations["followers_placeholder_2"]}`
             : bloggerId == iv_user_id
-              ? t('following_placeholder_1')
-              : `${t('when')} ${bloggerName} ${t('following_placeholder_2')}`}
+              ? translations["following_placeholder_1"]
+              : `${translations["when"]} ${bloggerName} ${translations["following_placeholder_2"]}`}
         </Text>
       </View>
     );
@@ -217,8 +217,8 @@ const Accounts = ({ route }) => {
               buttonContainerStyle={styles.followButtonStyle}
               title={
                 !item.category_desc || item.category_desc == 'General'
-                  ? t('follow')
-                  : t('subscribe')
+                  ? translations["follow"]
+                  : translations["subscribe"]
               }
             />
           ) : (
@@ -238,10 +238,10 @@ const Accounts = ({ route }) => {
               buttonContainerStyle={styles.followButtonStyle}
               title={
                 item.follow_status == PENDING
-                  ? t('pending')
+                  ? translations["pending"]
                   : !item.category_desc || item.category_desc == 'General'
-                    ? t('unfollow')
-                    : t('unsubscribe')
+                    ? translations["unfollow"]
+                    : translations["unsubscribe"]
               }
             />
           )
@@ -254,7 +254,7 @@ const Accounts = ({ route }) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={title ?? t('follower')}
+        title={title ?? translations["follower"]}
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}

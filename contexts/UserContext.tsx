@@ -12,6 +12,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   FETCH_USR_FOLLOWER,
   GET_CATEGORY_INFO,
+  GET_LANGUAGE_DETAILS,
   FETCH_USR_FOLLOWING,
   UPDATE_PROFILE_INFO,
   GET_PROFILE_INFO,
@@ -35,6 +36,7 @@ import { LoginContext } from './LoginContext';
 export interface UserContextValue {
   // myContext: () => {signin: (data: any) => Promise<void>};
   getProfileInfo?: any;
+  fetchLanguages?: any;
   fetchFollowerList?: any;
   followOrUnFollowBlogger?: any;
   state: any;
@@ -319,6 +321,34 @@ export const UserProvider = ({ children }: any) => {
             dispatch({
               type: `${types.GET_CATEGORIES}_${types.SUCCESS}`,
               value: res.category_list,
+            });
+          }
+        } catch (error) {
+          errorCallback?.();
+          logError('fetchmore category blog error' + error);
+        }
+      },
+      fetchLanguages: async (data: any) => {
+        let callback = data?.callback;
+        delete data.callback;
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
+        try {
+          const res = await Api({
+            device_id: iv_user_device_id
+              ? iv_user_device_id
+              : await getDeviceUniqueId(),
+            cmd: GET_LANGUAGE_DETAILS,
+            iv_user_id: iv_user_id,
+            user_secure_key: user_secure_key,
+            ...data,
+          });
+
+          if (!!res?.language_list) {
+            callback?.(res)
+            dispatch({
+              type: `${types.GET_LANGUAGES}_${types.SUCCESS}`,
+              value: res.language_list,
             });
           }
         } catch (error) {

@@ -35,10 +35,10 @@ import { AppLogo, IntroBg, PNG } from '../../assets';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import { PrimaryButton } from '../../components';
 import { LoginContext } from '../../../contexts';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 function Intro(props: any) {
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [desc, setDesc] = useState('');
@@ -79,10 +79,10 @@ function Intro(props: any) {
             style={{ height: 90, width: 90, alignSelf: 'center', marginTop: -90 }}
             resizeMode="contain"
           />
-          <Text style={styles.sectionTitle}>{t('welcome_to')} <Text style={{ color: COLORS.KPrimary }}>Kirusa Channels</Text></Text>
+          <Text style={styles.sectionTitle}>{translations["welcome_to"]} <Text style={{ color: COLORS.KPrimary }}>Kirusa Channels</Text></Text>
 
           <IntroBg style={{ marginTop: '10%' }} />
-          {/* <Text style={styles.sectionTitle}>{t('intro_title')}</Text> */}
+          {/* <Text style={styles.sectionTitle}>{translations["intro_title"]}</Text> */}
           <Text style={styles.sectionDesc}>{desc}</Text>
         </View>
 
@@ -93,7 +93,7 @@ function Intro(props: any) {
           style={styles.buttonStyle}
         >
           <Text style={styles.buttonTextStyle
-          }>{t('get_started')}</Text>
+          }>{translations["get_started"]}</Text>
 
         </TouchableOpacity>
       </View>

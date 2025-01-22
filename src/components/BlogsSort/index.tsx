@@ -5,7 +5,7 @@ import { Bin, Checked, Close, Hide, More, Options, Report, Sort, Tick, UnChecked
 import styles from './styles';
 import { COLORS } from '../../../utils/theme';
 import { TEXT_TYPE, AUDIO_TYPE } from '../../../utils/constants.json';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 type SortingProps = {
   setTabSelected?: (index: string) => void
   selectedItem?: number
@@ -14,7 +14,7 @@ const SortComponent = ({
   setTabSelected,
   selectedItem = 0
 }: SortingProps) => {
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const [visible, setVisible] = React.useState(false);
 
   const openMenu = () => {
@@ -46,7 +46,7 @@ const SortComponent = ({
               closeMenu();
               setTabSelected?.(1)
             }}
-            title={t('latest')}
+            title={translations["latest"]}
             leadingIcon={((selectedItem == 0) || (selectedItem == 1)) ? Checked : UnChecked}
             titleStyle={styles.titleStyle}
           />
@@ -58,7 +58,7 @@ const SortComponent = ({
               setTabSelected?.(2)
             }}
             leadingIcon={(selectedItem) == 2 ? Checked : UnChecked}
-            title={t('oldest')}
+            title={translations["oldest"]}
             titleStyle={styles.titleStyle}
           />
         )}

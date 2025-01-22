@@ -5,7 +5,7 @@ import { Bin, Hide, More, Options, Report, UnFollow } from '../../assets';
 import styles from './styles';
 import { COLORS } from '../../../utils/theme';
 import { TEXT_TYPE, AUDIO_TYPE } from '../../../utils/constants.json';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 type MenuProps = {
   icons: any;
   follow?: () => void;
@@ -24,7 +24,7 @@ const MenuComponent = ({
   deleteBlog,
   type = '',
 }: MenuProps) => {
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const [visible, setVisible] = React.useState(false);
 
   const openMenu = () => {
@@ -63,7 +63,7 @@ const MenuComponent = ({
               closeMenu();
               follow?.();
             }}
-            title={t('subscribe')}
+            title={translations["subscribe"]}
             titleStyle={styles.titleStyle}
           />
         )}
@@ -74,7 +74,7 @@ const MenuComponent = ({
               closeMenu();
               unFollow?.();
             }}
-            title={t('unfollow')}
+            title={translations["unfollow"]}
             titleStyle={styles.titleStyle}
           />
         )}
@@ -85,7 +85,7 @@ const MenuComponent = ({
               closeMenu();
               report?.();
             }}
-            title={t('report')}
+            title={translations["report"]}
             titleStyle={styles.titleStyle}
           />
         )}
@@ -96,7 +96,7 @@ const MenuComponent = ({
               closeMenu();
               hide?.();
             }}
-            title={t('hide')}
+            title={translations["hide"]}
             titleStyle={styles.titleStyle}
           />
         )}
@@ -107,7 +107,7 @@ const MenuComponent = ({
               closeMenu();
               deleteBlog?.();
             }}
-            title={t('delete')}
+            title={translations["delete"]}
             titleStyle={styles.titleStyle}
             
           />

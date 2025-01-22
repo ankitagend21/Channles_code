@@ -46,14 +46,14 @@ import {
 import { getDeviceUniqueId, setUpdatedBlogItem } from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FlashList } from "@shopify/flash-list"
 const Home = ({ route }) => {
   const { fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome } =
     useContext(BlogContext);
 
-  const { t } = useTranslation();
+  const { translations } = useTranslation();
   const {
     getProfileInfo,
     followOrUnFollowBlogger,
@@ -108,19 +108,10 @@ const Home = ({ route }) => {
   }, []);
   useFocusEffect(
     useCallback(() => {
-      // alert(blogs.length + ' ' + activeCategoryId)
-      // if (activeCategoryId != "") {
-      //   setPageNo(0);
-      //   setActiveCategoryId("")
-      //   setActiveCategoryIndex(-1)
-      //   setTimeout(() => {
-      //     setBlogLoader(true);
-      //     setBeforeBlogId("")
-      //     setBlogs([]);
-      //     setPageNo(1);
-      //   }, 300)
-      // }
+
       return async () => {
+        setPlayingIndex(null);
+        setUnMutedIndex(null);
       };
     }, [route]),
   );
@@ -171,6 +162,8 @@ const Home = ({ route }) => {
         setActiveCategoryId("")
         setActiveCategoryIndex(-1)
         setBeforeBlogId("")
+        setUnMutedIndex(null)
+        setPlayingIndex(null)
         setBlogs([]);
         setPageNo(1);
       }, 300);
@@ -288,6 +281,8 @@ const Home = ({ route }) => {
   };
 
   const goToAddNewPost = () => {
+    setUnMutedIndex(null);
+    setPlayingIndex?.(null);
     navigation.navigate('AddPost', {
       fromHome: true,
       handleRefresh: handleRefresh,
@@ -323,7 +318,7 @@ const Home = ({ route }) => {
     setFollowLoader(false);
     setAppModalData({
       isVisible: true,
-      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
+      message: action == FOLLOW ? translations["subscribe_error_message"] : translations["unsubscribe_error_message"]
     })
   };
 
@@ -405,8 +400,8 @@ const Home = ({ route }) => {
             disabled={followLoader}
             title={
               !item.category_desc || item.category_desc == 'General'
-                ? t('follow')
-                : t('subscribe')
+                ? translations["follow"]
+                : translations["subscribe"]
             }
           />
         ) : (
@@ -421,10 +416,10 @@ const Home = ({ route }) => {
             disabled={followLoader || item.follow_status == PENDING}
             title={
               !item.category_desc || item.category_desc == 'General'
-                ? t('unfollow')
+                ? translations["unfollow"]
                 : item.follow_status == PENDING
-                  ? t('pending')
-                  : t('unsubscribe')
+                  ? translations["pending"]
+                  : translations["unsubscribe"]
             }
           />
         )}
@@ -434,7 +429,7 @@ const Home = ({ route }) => {
   const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
-        {moreCatList?.length > 0 && <Text style={styles.followLabel}>{t('subscribe')}</Text>}
+        {moreCatList?.length > 0 && <Text style={styles.followLabel}>{translations["subscribe"]}</Text>}
         <FlatList
           onScroll={() => {
             setScrolling(true);
@@ -525,6 +520,8 @@ const Home = ({ route }) => {
     setPageNo(0);
     setBlogLoader(true);
     setBlogs([]);
+    setUnMutedIndex(null)
+    setPlayingIndex(null)
     // setActiveCategoryIndex(index);
     setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
     setTimeout(() => {
@@ -591,7 +588,7 @@ const Home = ({ route }) => {
           onPress={goToAddNewPost}
           style={[
             styles.buttonContainer,
-            t('post')?.length > 4 && {
+            translations["post"]?.length > 4 && {
               width: pixelRatioLayoutSize(60),
               left: -14,
             },
@@ -601,19 +598,18 @@ const Home = ({ route }) => {
             onPress={goToAddNewPost}
             style={{
               ...styles.addButtonText,
-            }}>
-            {t('post')}
+            }}>{translations['unsubscribe']}
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}
             resizeMode="contain"
             style={{
               height:
-                t('post')?.length > 4
+                translations["post"]?.length > 4
                   ? pixelRatioLayoutSize(300)
                   : pixelRatioLayoutSize(200),
               width:
-                t('post')?.length > 4
+                translations["post"]?.length > 4
                   ? pixelRatioLayoutSize(135)
                   : pixelRatioLayoutSize(120),
               position: 'absolute',

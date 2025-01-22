@@ -28,11 +28,11 @@ import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { LoginContext, UserContext } from '../../../contexts';
 import messaging from '@react-native-firebase/messaging';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 const PushNotifications = ({ route }) => {
   const isDarkMode = useColorScheme() === 'dark';
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const navigation = useNavigation();
   const [granted, setGranted] = useState(false);
   const [loader, setLoader] = useState(false);
@@ -258,7 +258,7 @@ const PushNotifications = ({ route }) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={t('push_notification')}
+        title={translations["push_notification"]}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -269,7 +269,7 @@ const PushNotifications = ({ route }) => {
 
       <View style={styles.subContainer}>
         <View style={styles.labelContainer}>
-          <Text style={styles.label}>{t('allow_push_notification')}</Text>
+          <Text style={styles.label}>{translations["allow_push_notification"]}</Text>
           <Switch
             trackColor={{ false: COLORS[200], true: COLORS.Blue1 }}
             thumbColor={granted ? COLORS.White : COLORS.Blue1}

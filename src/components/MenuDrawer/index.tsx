@@ -34,7 +34,7 @@ import {
   PATENTS_URL,
 } from '../../../utils/constants.json';
 import { SlideInLeft } from 'react-native-reanimated';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 type MenuDrawerProps = {
   toggleDrawer?: () => void;
@@ -42,12 +42,12 @@ type MenuDrawerProps = {
   signOut?: () => void;
 };
 const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) => {
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const navigation = useNavigation();
   const [drawerItems, setDrawerItems] = useState([
     {
       id: 0,
-      name: t('T&C'),
+      name: translations["T&C"],
       icon: Terms,
       onPress: () => {
         toggleDrawer?.();
@@ -56,7 +56,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
     },
     {
       id: 1,
-      name: t('settings'),
+      name: translations["settings"],
       icon: Gear,
       onPress: () => {
         setSettingsExpanded();
@@ -65,7 +65,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
       subItems: [
         {
           id: 0,
-          name: t('account_setting'),
+          name: translations["account_setting"],
           icon: Account,
           onPress: () => {
             toggleDrawer?.();
@@ -74,7 +74,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
         },
         {
           id: 1,
-          name: t('social_sharing'),
+          name: translations["social_sharing"],
           icon: Share,
           onPress: () => {
             toggleDrawer?.();
@@ -83,7 +83,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
         },
         {
           id: 2,
-          name: t('push_notifications'),
+          name: translations["push_notifications"],
           icon: Bell,
           onPress: () => {
             toggleDrawer?.();
@@ -93,7 +93,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
         },
         {
           id: 2,
-          name: t('language_settings'),
+          name: translations["language_settings"],
           icon: LanguageSettings,
           onPress: () => {
             toggleDrawer?.();
@@ -105,7 +105,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
     },
     {
       id: 2,
-      name: t('privacy_policy'),
+      name: translations["privacy_policy"],
       icon: Privacy,
       onPress: () => {
         toggleDrawer?.();
@@ -114,7 +114,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
     },
     {
       id: 3,
-      name: t('patents'),
+      name: translations["patents"],
       icon: Patents,
       onPress: () => {
         toggleDrawer?.();
@@ -123,7 +123,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
     },
     {
       id: 4,
-      name: t('sign_out'),
+      name: translations["sign_out"],
       icon: Logout,
       onPress: () => {
         toggleDrawer?.();

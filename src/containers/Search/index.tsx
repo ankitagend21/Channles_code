@@ -57,18 +57,20 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { SearchContext, UserContext } from '../../../contexts';
 import { PanGestureHandler, State } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import { ActivityIndicator } from 'react-native-paper';
 import FastImage from '@d11/react-native-fast-image';
 
 function SearchScreen({ route }): React.JSX.Element {
+  const videoRef = useRef(null);
+
   const { bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList } =
     useContext(SearchContext);
   const { followOrUnFollowBlogger, getProfileInfo, categoriesList } =
     useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const [isScrolling, setScrolling] = useState(false);
   const [appModalData, setAppModalData] = useState({
     message: "",
@@ -93,8 +95,7 @@ function SearchScreen({ route }): React.JSX.Element {
 
   useEffect(() => {
     const unsubscribe = navigation.addListener("tabPress", () => {
-
-      if ( activeCategoryId) {
+       if ( activeCategoryId) {
         setIsLoading(true)
         setActiveCategoryId("");
         setActiveCategoryIndex(-1);
@@ -112,6 +113,7 @@ function SearchScreen({ route }): React.JSX.Element {
 
 
   useEffect(() => {
+   
     setPageNo(1);
     setIsNoMoreRecord(null);
     const backAction = () => {
@@ -347,8 +349,8 @@ function SearchScreen({ route }): React.JSX.Element {
             buttonContainerStyle={styles.followButtonStyle}
             title={
               !item.category_desc || item.category_desc == 'General'
-                ? t('follow')
-                : t('subscribe')
+                ? translations["follow"]
+                : translations["subscribe"]
             }
           />
         ) : (
@@ -364,10 +366,10 @@ function SearchScreen({ route }): React.JSX.Element {
             buttonContainerStyle={styles.followButtonStyle}
             title={item?.follow_status + ' ' +
               item?.follow_status == PENDING
-              ? t('pending')
+              ? translations["pending"]
               : !item.category_desc || item.category_desc == 'General'
-                ? t('unfollow')
-                : t('unsubscribe')
+                ? translations["unfollow"]
+                : translations["unsubscribe"]
 
             }
           />
@@ -415,7 +417,7 @@ function SearchScreen({ route }): React.JSX.Element {
     return (
       <View style={{ ...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5), paddingBottom: 130 }}>
         {/* {moreCatList?.length > 0 && (
-          <Text style={styles.followLabel}>{t('subscribe')}</Text>
+          <Text style={styles.followLabel}>{translations["subscribe"]}</Text>
         )} */}
         <FlatList
           showsVerticalScrollIndicator={false}
@@ -450,10 +452,10 @@ function SearchScreen({ route }): React.JSX.Element {
                 /> */}
                 <NoResult style={{ marginBottom: pixelRatioLayoutSize(15) }} />
                 <Text style={styles.placeholderTitleStyle}>
-                  {t('no_user_found')}
+                  {translations["no_user_found"]}
                 </Text>
                 <Text style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
-                  {t('search_similar_words')}
+                  {translations["search_similar_words"]}
                 </Text>
               </View>
             )
@@ -479,7 +481,7 @@ function SearchScreen({ route }): React.JSX.Element {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       {/* <Header
-        title={t('search')}
+        title={translations["search"]}
         isTitleCenterAligned={true}
         containerStyle={styles.headerContainerStyle}
       /> */}
@@ -582,13 +584,13 @@ function SearchScreen({ route }): React.JSX.Element {
                   /> */}
                   <NoResult style={{ marginBottom: pixelRatioLayoutSize(15) }} />
                   <Text style={styles.placeholderTitleStyle}>
-                    {t('no_user_found')}
+                    {translations["no_user_found"]}
                   </Text>
                   <Text style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
-                    {t('search_similar_words')}
+                    {translations["search_similar_words"]}
                   </Text>
                   {/* <Text style={styles.placeholderTitleStyle}>
-                    {t('no_user_found')}
+                    {translations["no_user_found"]}
                   </Text> */}
                 </View>
               )
@@ -621,7 +623,7 @@ function SearchScreen({ route }): React.JSX.Element {
             onPress={goToAddNewPost}
             style={[
               styles.buttonContainer,
-              t('post')?.length > 4 && {
+              translations["post"]?.length > 4 && {
                 width: pixelRatioLayoutSize(60),
                 left: -14,
               },
@@ -632,18 +634,18 @@ function SearchScreen({ route }): React.JSX.Element {
               style={{
                 ...styles.addButtonText,
               }}>
-              {t('post')}
+              {translations["post"]}
             </Text>
             <Image
               source={require('../../assets/img/add_bg.png')}
               resizeMode="contain"
               style={{
                 height:
-                  t('post')?.length > 4
+                  translations["post"]?.length > 4
                     ? pixelRatioLayoutSize(300)
                     : pixelRatioLayoutSize(200),
                 width:
-                  t('post')?.length > 4
+                  translations["post"]?.length > 4
                     ? pixelRatioLayoutSize(135)
                     : pixelRatioLayoutSize(120),
                 position: 'absolute',

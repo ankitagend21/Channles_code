@@ -13,7 +13,7 @@ import {
 } from '../../assets';
 import styles from './styles';
 import {COLORS} from '../../../utils/theme';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 type MenuProps = {
   icons?: any;
@@ -24,7 +24,7 @@ type MenuProps = {
 
 const PostMenu = ({icons, openCamera, openGallery, openVideo}: MenuProps) => {
   const [visible, setVisible] = React.useState(false);
-  const {t} = useTranslation();
+    const { translations } = useTranslation();
   const openMenu = () => setVisible(true);
   const closeMenu = () => setVisible(false);
 
@@ -50,7 +50,7 @@ const PostMenu = ({icons, openCamera, openGallery, openVideo}: MenuProps) => {
             closeMenu();
             openCamera?.();
           }}
-          title={t('camera')}
+          title={translations["camera"]}
           titleStyle={styles.titleStyle}
         />
 
@@ -60,7 +60,7 @@ const PostMenu = ({icons, openCamera, openGallery, openVideo}: MenuProps) => {
             closeMenu();
             openVideo?.();
           }}
-          title={t('video')}
+          title={translations["video"]}
           titleStyle={styles.titleStyle}
         />
 
@@ -70,7 +70,7 @@ const PostMenu = ({icons, openCamera, openGallery, openVideo}: MenuProps) => {
             closeMenu();
             openGallery?.();
           }}
-          title={t('gallery')}
+          title={translations["gallery"]}
           titleStyle={styles.titleStyle}
         />
       </Menu>

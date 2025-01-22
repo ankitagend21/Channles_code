@@ -72,7 +72,7 @@ import {LoginContext} from '../../../contexts';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import OTPTextView from '../../components/OTPInput';
 import {OtpInput} from 'react-native-otp-entry';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import SimCardsManager from 'react-native-sim-cards-manager';
 import LottieView from 'lottie-react-native';
 import {countryCodes} from '../../../node_modules/react-native-country-codes-picker/constants/countryCodes';
@@ -86,7 +86,7 @@ const IS_IOS = Platform.OS === 'ios';
 
 function Login(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const {t} = useTranslation();
+    const { translations } = useTranslation();
   const navigation = useNavigation();
   const otpRef = useRef();
   const {HashKeyModule} = NativeModules;
@@ -241,7 +241,7 @@ function Login(): React.JSX.Element {
       isVisible: true,
       message:
         res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
-          ? `${t('you_have_reached_maximum_limit')}.`
+          ? `${translations["you_have_reached_maximum_limit"]}.`
           : res,
     });
   };
@@ -264,8 +264,8 @@ function Login(): React.JSX.Element {
         await reset();
       } else {
         Alert.alert(
-          t('exit_App'), //'Exit App',
-          t('exit_app_message'), // 'Are you sure you want to exit?',
+          translations["exit_App"], //'Exit App',
+          translations["exit_app_message"], // 'Are you sure you want to exit?',
           [
             {text: 'Cancel', style: 'cancel'},
             {text: 'Exit', onPress: () => BackHandler.exitApp()},
@@ -527,7 +527,7 @@ function Login(): React.JSX.Element {
       } else {
         setModalData({
           isVisible: true,
-          message: t('enter_a_valid_phone_number'),
+          message: translations["enter_a_valid_phone_number"],
         });
       }
     } catch (error) {}
@@ -550,7 +550,7 @@ function Login(): React.JSX.Element {
       isVisible: true,
       message:
         res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
-          ? `${t('you_have_reached_maximum_limit')}.`
+          ? `${translations["you_have_reached_maximum_limit"]}.`
           : res,
     });
   };
@@ -647,34 +647,34 @@ function Login(): React.JSX.Element {
           )}
           <Text allowFontScaling={false} style={styles.signInTitle}>
             {isResentOTPSent
-              ? t('otp_verification')
+              ? translations["otp_verification"]
               : isOTPSent
-              ? t('otp_verification')
-              : t('begin_your_journey')}
+              ? translations["otp_verification"]
+              : translations["begin_your_journey"]}
           </Text>
           {!(isResentOTPSent || isOTPSent) && (
             <Text allowFontScaling={false} style={styles.signInDesc}>
-              {t('login_desc')}
+              {translations["login_desc"]}
             </Text>
           )}
           {isResentOTPSent ? (
             <Text allowFontScaling={false} style={styles.resentScreenDesc}>
-              {/* {`${t('otp_send_to')} ${phone}   `} */}
-              {`${t('verification_desc')}`}{' '}
+              {/* {`${translations["otp_send_to"]} ${phone}   `} */}
+              {`${translations["verification_desc"]}`}{' '}
               {!!phone && maskPhoneNumber(cc + phone)}
             </Text>
           ) : isOTPSent ? (
             <Text allowFontScaling={false} style={styles.signInDesc}>
               {
                 isListening
-                  ? `${t('wait_for_otp')}...`
+                  ? `${translations["wait_for_otp"]}...`
                   : // "${String(
                     //     timeoutError,
                     //   )}+ ${otp} + ${message} +' +${hash}
-                    `${t('verification_desc')} ${
+                    `${translations["verification_desc"]} ${
                       !!phone && maskPhoneNumber(cc + phone)
                     }`
-                // `${t('an_otp_has_been_sent_to')} ${phone} ${t(
+                // `${translations["an_otp_has_been_sent_to"]} ${phone} ${t(
                 //   'for_verification',
                 // )}   `
               }
@@ -683,7 +683,7 @@ function Login(): React.JSX.Element {
                   onPress={reset}
                   disabled={isLoading}
                   style={styles.editNumberLabel}>
-                  {t('relogin')}
+                  {translations["relogin"]}
                 </Text>
               )} */}
             </Text>
@@ -764,7 +764,7 @@ function Login(): React.JSX.Element {
             ) : (
               <View>
                 <Text allowFontScaling={false} style={styles.fieldTitle}>
-                  {t('mobile_number')}
+                  {translations["mobile_number"]}
                 </Text>
                 <View style={{...STYLES.flexRow}}>
                   <TextInputComponent
@@ -808,7 +808,7 @@ function Login(): React.JSX.Element {
               isLoading={isLoading}
               disabled={isButtonDisabled}
               onPress={isOTPSent ? verifyOTP : checkValidation}
-              title={!isOTPSent ? t('verify') : t('verify_otp')}
+              title={!isOTPSent ? translations["verify"] : translations["verify_otp"]}
               buttonContainerStyle={[
                 styles.verifyButton,
                 {
@@ -836,11 +836,11 @@ function Login(): React.JSX.Element {
                       alignSelf: 'center',
                     },
                   ]}>
-                  {t('resend_otp')}
+                  {translations["resend_otp"]}
                 </Text>
               ) : (
                 <Text allowFontScaling={false} style={styles.timer}>
-                  {t('resend_otp_desc')}{' '}
+                  {translations["resend_otp_desc"]}{' '}
                   <Text
                     allowFontScaling={false}
                     style={{color: COLORS.KPrimary}}>{`00:${
@@ -854,7 +854,7 @@ function Login(): React.JSX.Element {
         {!keyboardStatus && !isOTPSent && !isResentOTPSent && (
           <View style={{...styles.bottomContainer, ...STYLES.alignCenterBoth}}>
             <View style={{...STYLES.flexRow}}>
-              <Text style={[styles.terms]}>{t('you_agree')}</Text>
+              <Text style={[styles.terms]}>{translations["you_agree"]}</Text>
               <TouchableOpacity
                 onPress={() => {
                   Linking.openURL(PRIVACY_POLICY_URL);
@@ -866,12 +866,12 @@ function Login(): React.JSX.Element {
                     styles.terms,
                     {color: COLORS.KPrimary, textDecorationLine: 'underline'},
                   ]}>
-                  {t('privacy_policy')}
+                  {translations["privacy_policy"]}
                 </Text>
               </TouchableOpacity>
               <Text allowFontScaling={false} style={[styles.terms]}>
                 {' '}
-                {t('and')}
+                {translations["and"]}
               </Text>
             </View>
             {!keyboardStatus && (
@@ -886,7 +886,7 @@ function Login(): React.JSX.Element {
                     styles.terms,
                     {color: COLORS.KPrimary, textDecorationLine: 'underline'},
                   ]}>
-                  {t('terms_of_service')}
+                  {translations["terms_of_service"]}
                 </Text>
               </TouchableOpacity>
             )}

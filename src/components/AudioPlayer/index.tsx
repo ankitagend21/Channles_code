@@ -1,9 +1,9 @@
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
-import React, { memo, useContext, useEffect, useState } from 'react';
-import { Pause, Play, PlayerPause, Wave } from '../../assets';
+import {View, Text, TouchableOpacity, Platform} from 'react-native';
+import React, {memo, useContext, useEffect, useState} from 'react';
+import {Pause, Play, PlayerPause, Wave} from '../../assets';
 import styles from './styles';
 import AudioRecorderPlayer from 'react-native-audio-recorder-player';
-import { COLORS, FONTS, pixelRatioLayoutSize } from '../../../utils/theme';
+import {COLORS, FONTS, pixelRatioLayoutSize} from '../../../utils/theme';
 import TrackPlayer, {
   State,
   Event,
@@ -12,9 +12,9 @@ import TrackPlayer, {
   useProgress,
   useActiveTrack,
 } from 'react-native-track-player';
-import { ActivityIndicator } from 'react-native-paper';
-import { BlogContext } from '../../../contexts';
-import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import {ActivityIndicator} from 'react-native-paper';
+import {BlogContext} from '../../../contexts';
+import Animated, {useAnimatedStyle, withTiming} from 'react-native-reanimated';
 
 const url = 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3';
 const url2 = 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3';
@@ -29,24 +29,24 @@ type AudioPlayerProps = {
   durationInMinutes?: any;
   progressInMinutes?: any;
 
-  onPositionChange?: Function
- isDownloading?: boolean
+  onPositionChange?: Function;
+  isDownloading?: boolean;
 };
 const AudioPlayer = ({
   item,
   key,
-  durationInMinutes = "00:00",
+  durationInMinutes = '00:00',
   fromCommentScreen = false,
-  progressInMinutes = "00:00",
+  progressInMinutes = '00:00',
   onStartTrack,
   onPauseTrack,
   type,
   onPositionChange,
- isDownloading
+  isDownloading,
 }: AudioPlayerProps) => {
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
-  const { position, duration } = useProgress();
+  const {position, duration} = useProgress();
   const [rate, setRate] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [metering, setMetering] = useState([
@@ -103,9 +103,9 @@ const AudioPlayer = ({
   };
   useEffect(() => {
     if (position >= 0) {
-      onPositionChange?.(position)
+      onPositionChange?.(position);
     }
-  }, [position])
+  }, [position]);
   const playbackState = usePlaybackState()?.state;
   const progress = isNaN(position / duration) ? 0 : position / duration;
   const activeTrack = useActiveTrack();
@@ -115,29 +115,31 @@ const AudioPlayer = ({
     left:
       !isPlaying || !position || !duration
         ? 0
-        : withTiming(`${progress * 100}%`, { duration: 300 }),
+        : withTiming(`${progress * 100}%`, {duration: 300}),
   }));
 
   return (
     <View
       key={key}
       style={
-        fromCommentScreen ? styles.audioContainer2 : type == 'comment' ? [styles.audioContainer] : styles.audioContainer1
+        fromCommentScreen
+          ? styles.audioContainer2
+          : type == 'comment'
+          ? [styles.audioContainer]
+          : styles.audioContainer1
       }>
       <TouchableOpacity
         disabled={playbackState == State.Buffering}
         style={styles.playButtonStyle}
         onPress={async () => {
-          if (playbackState == State.Playing && isPlaying)
-            onPauseTrack?.()
+          if (playbackState == State.Playing && isPlaying) onPauseTrack?.();
           else {
-            setRate(1)
-            await TrackPlayer.setRate(1)
-            onStartTrack?.();
+            setRate(1);
+            await TrackPlayer.setRate(1);
+            onStartTrack?.(item);
           }
-
         }}>
-        {((playbackState == State.Buffering && isPlaying)||(isPlaying&&isDownloading)) ? (
+        {(playbackState == State.Buffering && isPlaying) || isDownloading ? (
           <ActivityIndicator />
         ) : playbackState == State.Playing && isPlaying ? (
           <PlayerPause />
@@ -148,16 +150,27 @@ const AudioPlayer = ({
           style={[
             styles.duration,
             type == 'comment' && {
-              ...FONTS.Roboto_500_8
-            }
+              ...FONTS.Roboto_500_8,
+            },
           ]}>
           {
             // playbackState == State.Buffering && isPlaying ? "" :
-            !!progressInMinutes && progressInMinutes != "00:00" ? progressInMinutes
-              : !!durationInMinutes && durationInMinutes != "00:00" ? durationInMinutes
-                : ""
+            !!progressInMinutes && progressInMinutes != '00:00'
+              ? progressInMinutes
+              : !!durationInMinutes && durationInMinutes != '00:00'
+              ? durationInMinutes
+              : ''
           }
         </Text>
+        {/* <Text
+          style={[
+            styles.duration,
+            type == 'comment' && {
+              ...FONTS.Roboto_500_8
+            }
+          ]}>
+         {isPlaying.toString()}
+        </Text> */}
       </TouchableOpacity>
       <View style={styles.playbackContainer}>
         {/* <View style={styles.playbackBackground} /> */}
@@ -169,9 +182,9 @@ const AudioPlayer = ({
             styles.wave,
             type == 'blog'
               ? {
-                gap: pixelRatioLayoutSize(4.5),
-              }
-              : { gap: pixelRatioLayoutSize(3) },
+                  gap: pixelRatioLayoutSize(4.5),
+                }
+              : {gap: pixelRatioLayoutSize(3)},
           ]}>
           {metering?.map((db, index) => (
             <View
@@ -188,8 +201,8 @@ const AudioPlayer = ({
                     isPlaying && progress > index / metering?.length
                       ? COLORS.KPrimary
                       : type == 'comment'
-                        ? COLORS[300]
-                        : COLORS[300],
+                      ? COLORS[300]
+                      : COLORS[300],
                 },
               ]}
             />
@@ -205,7 +218,9 @@ const AudioPlayer = ({
           toggleRate();
         }}
         style={
-          fromCommentScreen ? styles.speedContollerContainer1 : type == 'comment'
+          fromCommentScreen
+            ? styles.speedContollerContainer1
+            : type == 'comment'
             ? styles.speedContollerContainer
             : styles.speedContollerContainer1
         }>

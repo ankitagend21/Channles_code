@@ -11,7 +11,7 @@ import {
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import { LoginContext, UserContext } from '../../../contexts';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 type indexProps = {
   title?: string;
   isAppHeader?: boolean;
@@ -50,7 +50,7 @@ const index = ({
 }: indexProps) => {
   const { iv_user_id } = useContext(LoginContext);
   const { profileData } = useContext(UserContext);
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
 
   const navigation = useNavigation();
 
@@ -109,7 +109,7 @@ const index = ({
             onPress={primaryButtonPress}
             style={[
               styles.postButtonTitle,
-              primaryButtonTitle.includes(t('post'))
+              primaryButtonTitle.includes(translations["post"])
                 ? FONTS.Poppins_600_18
                 : FONTS.Poppins_600_14,
               {

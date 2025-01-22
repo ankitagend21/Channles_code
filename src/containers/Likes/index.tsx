@@ -9,7 +9,7 @@ import {
   Image,
   BackHandler,
 } from 'react-native';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 import {
   AppLoader,
@@ -21,7 +21,7 @@ import {
   SecondaryOutlinedButton,
 } from '../../components';
 import { ArrowBack, PNG, ProfilePlaceholder } from '../../assets';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { BlogContext, LoginContext, UserContext } from '../../../contexts';
 import {
@@ -30,10 +30,10 @@ import {
   FOLLOW,
   PENDING,
 } from '../../../utils/constants.json';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 const Likes = ({ route }) => {
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const { fetchBlogActivities, updatedBlog } = useContext(BlogContext);
   const { followOrUnFollowBlogger, getProfileInfo } = useContext(UserContext);
   const { iv_user_id } = useContext(LoginContext);
@@ -197,8 +197,8 @@ const Likes = ({ route }) => {
               buttonContainerStyle={styles.followButtonStyle}
               title={
                 !item.category_desc || item.category_desc == 'General'
-                  ? t('follow')
-                  : t('subscribe')
+                  ? translations["follow"]
+                  : translations["subscribe"]
               }
             />
           ) : (
@@ -212,10 +212,10 @@ const Likes = ({ route }) => {
               buttonContainerStyle={styles.followButtonStyle}
               title={
                 item.follow_status == PENDING
-                  ? t('pending')
+                  ? translations["pending"]
                   : !item.category_desc || item.category_desc == 'General'
-                    ? t('unfollow')
-                    : t('unsubscribe')
+                    ? translations["unfollow"]
+                    : translations["unsubscribe"]
               }
             />
           ))}
@@ -230,6 +230,15 @@ const Likes = ({ route }) => {
     setPageNo(1);
     setRefreshing(false);
   };
+  useFocusEffect(
+    useCallback(() => {
+      
+      return async () => {
+        setPlayingIndex(null);
+        setUnMutedIndex(null);
+      };
+    }, [route]),
+  );
   const goback = async () => {
     navigation.goBack();
   };
@@ -237,7 +246,7 @@ const Likes = ({ route }) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={t('likes')}
+        title={translations["likes"]}
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
@@ -267,7 +276,7 @@ const Likes = ({ route }) => {
             />
             {/* <View style={styles.divider} /> */}
             <View style={styles.likesSectionContainer}>
-              <Text style={[styles.likesSectionTitle]}>{t('likes')}</Text>
+              <Text style={[styles.likesSectionTitle]}>{translations["likes"]}</Text>
             </View>
           </>
         }

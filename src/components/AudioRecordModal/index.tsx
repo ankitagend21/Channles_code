@@ -29,7 +29,7 @@ import RNFetchBlob from 'rn-fetch-blob';
 import { getAudioFileName } from '../../../utils';
 import { LoginContext } from '../../../contexts';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import LottieView from 'lottie-react-native';
 import { activateKeepAwake, deactivateKeepAwake } from '@sayem314/react-native-keep-awake';
 
@@ -47,7 +47,7 @@ const Index = ({
   setTime,
   mediaFormat,
 }: RecorderProps) => {
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const audioRecorderPlayer = useRef(new AudioRecorderPlayer()).current; //new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
@@ -108,9 +108,9 @@ const Index = ({
   }
   const showPermissionDeniedAlert = () => {
     Alert.alert(
-      t('audio_permission_alert_title'),
-      t('audio_permission_alert_desc'),
-      [{ text: t('ok') }],
+      translations["audio_permission_alert_title"],
+      translations["audio_permission_alert_desc"],
+      [{ text: translations["ok"] }],
       { cancelable: false },
     );
   };
@@ -273,10 +273,10 @@ const Index = ({
             style={{ ...styles.stopBtn }}>
             <Text style={{ ...styles.stopBtnTxt }}>
               {recordingPaused || recording
-                ? t('stop_recording')
+                ? translations["stop_recording"]
                 : recordTime != '00:00'
-                  ? t('record_again')
-                  : t('start_recording')}
+                  ? translations["record_again"]
+                  : translations["start_recording"]}
             </Text>
           </TouchableOpacity>
         </View>

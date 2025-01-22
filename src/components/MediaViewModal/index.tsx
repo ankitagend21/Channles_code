@@ -41,17 +41,17 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
     setCurrentTime(data.currentTime);
   };
 
-  
+
   const onLoadStart = useCallback(() => {
     setLoading(true);
   }, []);
 
   const onLoad = useCallback((data) => {
-     setLoading(false);
+    setLoading(false);
     setDuration(data.duration);
   }, []);
 
-  const onBuffer = useCallback(({isBuffering}) => {
+  const onBuffer = useCallback(({ isBuffering }) => {
     setLoading(isBuffering);
   }, []);
   const onError = useCallback((e) => {
@@ -98,7 +98,7 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
               source={{
                 uri: mediaData.video,
               }}
-             
+
               resizeMode="contain"
               style={{ flex: 1 }}
               muted={isMuted}
@@ -113,8 +113,8 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
               // }}
               onLoadStart={onLoadStart}
               onLoad={onLoad}
-               onBuffer={onBuffer}
-               onError={onError}
+              onBuffer={onBuffer}
+              onError={onError}
             />
           </View>
           {isLoading && (

@@ -36,12 +36,12 @@ import { styles } from './styles';
 import { LoginContext, UserContext } from '../../../contexts';
 import { getImageFileName } from '../../../utils';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 const EditProfile = ({ route }) => {
   const { updateProfileInfo, uploadProfilePic, profileData } =
     useContext(UserContext);
-  const { t } = useTranslation();
+    const { translations } = useTranslation();
   const { iv_user_id } = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
@@ -264,9 +264,9 @@ const EditProfile = ({ route }) => {
         </View> */}
 
         <View style={styles.contentContainer}>
-          <Text style={styles.titleText}>{t('name')}</Text>
+          <Text style={styles.titleText}>{translations["name"]}</Text>
           <TextInput
-            placeholder={t('name')}
+            placeholder={translations["name"]}
             maxLength={20}
             onChangeText={n => setUsername(n)}
             defaultValue={username}
@@ -276,10 +276,10 @@ const EditProfile = ({ route }) => {
 
           <Text
             style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(20) }}>
-            {t('about')}
+            {translations["about"]}
           </Text>
           <TextInput
-            placeholder={t('about')}
+            placeholder={translations["about"]}
             multiline={true}
             onChangeText={abt => {
               abt?.length <= 255 && setAbout(abt);
@@ -293,7 +293,7 @@ const EditProfile = ({ route }) => {
 
         <View style={{ marginTop: pixelRatioLayoutSize(20) }}>
           <TouchableOpacity onPress={onSave} style={styles.saveBtn}>
-            <Text style={styles.saveBtnText}>{t('save')}</Text>
+            <Text style={styles.saveBtnText}>{translations["save"]}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -319,9 +319,9 @@ const EditProfile = ({ route }) => {
           onClickCamera(type);
         } else {
           Alert.alert(
-            t('camera_permission_alert_title'),
-            t('camera_permission_alert_desc'),
-            [{ text: t('ok') }],
+            translations["camera_permission_alert_title"],
+            translations["camera_permission_alert_desc"],
+            [{ text: translations["ok"] }],
             { cancelable: false },
           );
 
@@ -364,27 +364,27 @@ const EditProfile = ({ route }) => {
             'Storage permission is denied and not requestable anymore',
           );
           Alert.alert(
-            t('permission_required'),
-            t('storage_permission_alert_desc'),
+            translations["permission_required"],
+            translations["storage_permission_alert_desc"],
             [
               {
-                text: t('open_settings'),
+                text: translations["open_settings"],
                 onPress: () => Linking.openSettings(),
               },
-              { text: t('cancel'), style: 'cancel' },
+              { text: translations["cancel"], style: 'cancel' },
             ],
           );
         } else {
           console.log('Storage permission denied');
           Alert.alert(
-            t('gallery_permission_alert_title'),
-            t('gallery_permission_alert_desc'),
+            translations["gallery_permission_alert_title"],
+            translations["gallery_permission_alert_desc"],
             [
               {
-                text: t('open_settings'),
+                text: translations["open_settings"],
                 onPress: () => Linking.openSettings(),
               },
-              { text: t('cancel'), style: 'cancel' },
+              { text: translations["cancel"], style: 'cancel' },
             ],
             { cancelable: false },
           );
@@ -395,14 +395,14 @@ const EditProfile = ({ route }) => {
       } else if (status === RESULTS.BLOCKED) {
         console.log('Storage permission is denied and not requestable anymore');
         Alert.alert(
-          t('permission_required'),
-          t('storage_permission_alert_desc'),
+          translations["permission_required"],
+          translations["storage_permission_alert_desc"],
           [
             {
-              text: t('open_settings'),
+              text: translations["open_settings"],
               onPress: () => Linking.openSettings(),
             },
-            { text: t('cancel'), style: 'cancel' },
+            { text: translations["cancel"], style: 'cancel' },
           ],
         );
       }
@@ -415,7 +415,7 @@ const EditProfile = ({ route }) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={t('edit_profile')}
+        title={translations["edit_profile"]}
         isTitleCenterAligned={true}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
