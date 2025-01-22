@@ -9,7 +9,7 @@ import {
   Image,
   BackHandler,
 } from 'react-native';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 import {
   AppLoader,
@@ -21,7 +21,7 @@ import {
   SecondaryOutlinedButton,
 } from '../../components';
 import { ArrowBack, PNG, ProfilePlaceholder } from '../../assets';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { BlogContext, LoginContext, UserContext } from '../../../contexts';
 import {
@@ -230,6 +230,15 @@ const Likes = ({ route }) => {
     setPageNo(1);
     setRefreshing(false);
   };
+  useFocusEffect(
+    useCallback(() => {
+      
+      return async () => {
+        setPlayingIndex(null);
+        setUnMutedIndex(null);
+      };
+    }, [route]),
+  );
   const goback = async () => {
     navigation.goBack();
   };

@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, {useContext, useRef, useState} from 'react';
 import {
   Image,
   StyleSheet,
@@ -9,7 +9,8 @@ import {
   ViewStyle,
   TextInput,
   Platform,
-} from 'react-native';import RNFetchBlob from 'rn-fetch-blob'
+} from 'react-native';
+import RNFetchBlob from 'rn-fetch-blob';
 
 import styles from './styles';
 import {
@@ -23,7 +24,7 @@ import {
   Repost,
   Send,
 } from '../../assets';
-import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {
   IMAGE_TYPE,
   VIDEO_TYPE,
@@ -34,13 +35,13 @@ import {
   Waveform,
   type IWaveformRef,
 } from '@simform_solutions/react-native-audio-waveform';
-import { Play } from '../../assets';
-import { AudioPlayer } from '..';
-import { BlogContext } from '../../../contexts';
-import TrackPlayer, { State, usePlaybackState } from 'react-native-track-player';
-import { useNavigation } from '@react-navigation/native';
+import {Play} from '../../assets';
+import {AudioPlayer} from '..';
+import {BlogContext} from '../../../contexts';
+import TrackPlayer, {State, usePlaybackState} from 'react-native-track-player';
+import {useNavigation} from '@react-navigation/native';
 import moment from 'moment';
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 type indexProps = {
   comment?: object;
   index?: number;
@@ -48,22 +49,29 @@ type indexProps = {
   blogItem?: object;
 };
 
-const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) => {
+const index: React.FC<indexProps> = ({
+  comment,
+  setPlaying,
+  index,
+  blogItem,
+}) => {
   const audioRef = useRef<IWaveformRef>(null);
   const navigation = useNavigation();
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [progress, setProgress] = useState(0);
+  const [selectedTrackId, setSelectedTrackId] = useState('');
+  const [isDownloading, setIsDownloading] = useState(false);
 
-  const playCommentAudio = async (path?:string) => {
+  const playCommentAudio = async (path?: string) => {
     setPlaying?.(index);
-
+    setSelectedTrackId('');
     await TrackPlayer.reset();
 
     try {
       let duraiton = await TrackPlayer.getDuration();
       let track = {
         id: comment.blogger_activity_id,
-        url: path?path:comment.blog_comment_vbc_uri,
+        url: path ? path : comment.blog_comment_vbc_uri,
         title: comment.blog_comment_vbc_uri,
       };
       await TrackPlayer.add(track);
@@ -72,52 +80,58 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) =
     } catch (error) {
       // console.log(JSON.stringify(error));
     }
-  }
-  const startTrack = async () => {
-   if(Platform.OS=='ios'){
- //path to where the audio is being saved
- let path=RNFetchBlob.fs.dirs.CacheDir+ `/aud_${blogItem?.msg_id}_${comment.blogger_activity_id}_${comment.activity_age}.wav`
- RNFetchBlob.fs.exists(path)
- .then(async(exist) => {
-  if(exist){
-     playCommentAudio(path)
-  }
-  else{
+  };
+  const startTrack = async item => {
+    setIsDownloading(true);
+    setSelectedTrackId(item.id);
 
-   RNFetchBlob.config({
-   path : path
+    if (Platform.OS == 'ios') {
+      //path to where the audio is being saved
+      let path =
+        RNFetchBlob.fs.dirs.CacheDir +
+        `/aud_${blogItem?.msg_id}_${comment.blogger_activity_id}_${comment.activity_age}.wav`;
+      RNFetchBlob.fs
+        .exists(path)
+        .then(async exist => {
+          if (exist) {
+            playCommentAudio(path);
+          } else {
+            RNFetchBlob.config({
+              path: path,
+            })
+              .fetch('GET', comment.blog_comment_vbc_uri, {
+                // Authorization : 'Bearer access-token...',
+                // more headers  ..
+              })
+              .then(async res => {
+                let status = res.info().status;
+                if (status == 200) {
+                  console.log('The file saved to ', res.path());
+                  let filePath = res.path();
+                  playCommentAudio(filePath);
+                } else {
+                  setIsDownloading(false);
 
- }).fetch('GET', comment.blog_comment_vbc_uri, {
-   // Authorization : 'Bearer access-token...',
-   // more headers  ..
-   
- })
- .then(async(res) => {
-   let status = res.info().status;
-   if(status == 200) {
-     console.log('The file saved to ', res.path())
-     let filePath= res.path();
-playCommentAudio(filePath)
-   } else {
+                  alert('This file cannot be played now');
+                  // handle other status codes
+                }
+              })
+              // Something went wrong:
+              .catch((errorMessage, statusCode) => {
+                setIsDownloading(false);
 
-     alert("This file cannot be played now")
-     // handle other status codes
-   }
- })
- // Something went wrong:
- .catch((errorMessage, statusCode) => {
-   // error handling
+                // error handling
+              });
+          }
+        })
+        .catch(er => {
+          setIsDownloading(false);
 
- })
-}
- })
- .catch((er)=>{
-   alert("This file cannot be played now")
- })
-}
-else{
-    playCommentAudio()
-   }
+          alert('This file cannot be played now');
+        });
+    } else {
+      playCommentAudio();
+    }
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();
@@ -129,28 +143,30 @@ else{
     });
   };
   const timeSince = (timestamp: number, type?: string) => {
-    if (type == "comment") {
+    if (type == 'comment') {
       if (/^\d+$/.test(timestamp.toString())) {
         return `${moment(timestamp).format('MMM DD, YYYY')}`;
-      }
-      else return timestamp
+      } else return timestamp;
     }
-    if (timestamp.toString().includes('ago') || timestamp.toString().includes('UTC')) {
+    if (
+      timestamp.toString().includes('ago') ||
+      timestamp.toString().includes('UTC')
+    ) {
       return timestamp;
     }
     const now = Date.now();
     const secondsPast = (now - timestamp) / 1000;
     if (secondsPast < 60) {
-      return `${Math.round(secondsPast)}s ${t("ago")}`;
+      return `${Math.round(secondsPast)}s ${t('ago')}`;
     }
     if (secondsPast < 3600) {
-      return `${Math.round(secondsPast / 60)}m ${t("ago")}`;
+      return `${Math.round(secondsPast / 60)}m ${t('ago')}`;
     }
     if (secondsPast < 86400) {
-      return `${Math.round(secondsPast / 3600)}h ${t("ago")}`;
+      return `${Math.round(secondsPast / 3600)}h ${t('ago')}`;
     }
     if (secondsPast < 604800) {
-      return `${Math.round(secondsPast / 86400)}d ${t("ago")}`;
+      return `${Math.round(secondsPast / 86400)}d ${t('ago')}`;
     }
     // if (secondsPast < 2592000) {
     //   return `${Math.round(secondsPast / 604800)}w ${t("ago")}`;
@@ -164,10 +180,9 @@ else{
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
       console.log('Seconds cannot be negative');
-      return "00:00"
-    }
-    else if (seconds == 0) {
-      return `00:00`
+      return '00:00';
+    } else if (seconds == 0) {
+      return `00:00`;
     }
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
@@ -178,12 +193,12 @@ else{
   let progressInMinutes = convertSecondsToMinutes(progress);
   let durationInMinutes = convertSecondsToMinutes(comment?.comments_duration);
   return (
-    <View style={{ borderBottomWidth: 0.5, borderColor: COLORS.grey1, }}>
+    <View style={{borderBottomWidth: 0.5, borderColor: COLORS.grey1}}>
       <View
         style={[
           styles.profileDetailsContainer,
           comment.comments_type == AUDIO_TYPE && {
-            alignItems: 'center '
+            alignItems: 'center ',
           },
           {
             marginTop:
@@ -208,8 +223,7 @@ else{
                 borderWidth: 1.4,
                 borderColor: COLORS.KPrimary,
                 marginRight: pixelRatioLayoutSize(12),
-
-              }
+              },
             ]}>
             <ProfilePlaceholder
               height={pixelRatioLayoutSize(22)}
@@ -223,20 +237,19 @@ else{
             onPress={() => {
               navigateToCelebProfile(comment.blogger_id);
             }}>
-            <View style={{
-              height: pixelRatioLayoutSize(32),
-              width: pixelRatioLayoutSize(32),
-              borderRadius: 16,
-              backgroundColor: COLORS.White,
-              ...STYLES.alignCenterBoth,
-              borderWidth: 1.4,
-              borderColor: COLORS.KPrimary,
-              marginRight: pixelRatioLayoutSize(12),
-
-            }}>
-
+            <View
+              style={{
+                height: pixelRatioLayoutSize(32),
+                width: pixelRatioLayoutSize(32),
+                borderRadius: 16,
+                backgroundColor: COLORS.White,
+                ...STYLES.alignCenterBoth,
+                borderWidth: 1.4,
+                borderColor: COLORS.KPrimary,
+                marginRight: pixelRatioLayoutSize(12),
+              }}>
               <Image
-                source={{ uri: comment.profile_picture_thumbnail_URI }}
+                source={{uri: comment.profile_picture_thumbnail_URI}}
                 resizeMode="cover"
                 style={styles.commentProfileImageStyle}
               />
@@ -246,16 +259,16 @@ else{
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
             <Text style={[styles.name]}>{comment.blogger_display_name}</Text>
-
           </View>
 
           {comment.comments_type == TEXT_TYPE && (
             <Text style={[styles.comment]}>{comment.comments}</Text>
           )}
-          {comment.comments_type == TEXT_TYPE &&
+          {comment.comments_type == TEXT_TYPE && (
             <Text style={[styles.commentPostedTime]}>
               {timeSince(comment.activity_age)}
-            </Text>}
+            </Text>
+          )}
         </View>
 
         {/* <TouchableOpacity style={styles.likesCountContainer}>
@@ -267,28 +280,34 @@ else{
           <Text style={[styles.likes]}>{comment?.like_cnt}</Text>
         </TouchableOpacity> */}
       </View>
-      {
-        comment.comments_type == AUDIO_TYPE && (
-          <AudioPlayer
-            // durationInMinutes={durationInMinutes}
-            // progressInMinutes={progressInMinutes}
-            type="comment"
-            fromCommentScreen={true}
-            key={comment?.blogger_activity_id}
-            item={{
-              id: comment.blogger_activity_id,
-              url: comment.blog_comment_vbc_uri,
-              title: comment.blog_comment_vbc_uri,
-            }}
-            onStartTrack={startTrack}
-            onPauseTrack={pauseTrack}
-          />
-        )
-      }
-      {comment.comments_type == AUDIO_TYPE &&
-        <Text style={[styles.commentPostedTime, { marginRight: pixelRatioLayoutSize(20) }]}>
+      {comment.comments_type == AUDIO_TYPE && (
+        <AudioPlayer
+          isDownloading={
+            selectedTrackId == comment?.blogger_activity_id && isDownloading
+          }
+          // durationInMinutes={durationInMinutes}
+          // progressInMinutes={progressInMinutes}
+          type="comment"
+          fromCommentScreen={true}
+          key={comment?.blogger_activity_id}
+          item={{
+            id: comment.blogger_activity_id,
+            url: comment.blog_comment_vbc_uri,
+            title: comment.blog_comment_vbc_uri,
+          }}
+          onStartTrack={startTrack}
+          onPauseTrack={pauseTrack}
+        />
+      )}
+      {comment.comments_type == AUDIO_TYPE && (
+        <Text
+          style={[
+            styles.commentPostedTime,
+            {marginRight: pixelRatioLayoutSize(20)},
+          ]}>
           {comment.activity_age}
-        </Text>}
+        </Text>
+      )}
     </View>
   );
 };

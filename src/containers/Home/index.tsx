@@ -102,25 +102,16 @@ const Home = ({ route }) => {
     setPageNo(1);
     // reloadBlogs(1);
 
-    return async () => {
+     return async () => {
       await TrackPlayer.reset();
     };
   }, []);
   useFocusEffect(
     useCallback(() => {
-      // alert(blogs.length + ' ' + activeCategoryId)
-      // if (activeCategoryId != "") {
-      //   setPageNo(0);
-      //   setActiveCategoryId("")
-      //   setActiveCategoryIndex(-1)
-      //   setTimeout(() => {
-      //     setBlogLoader(true);
-      //     setBeforeBlogId("")
-      //     setBlogs([]);
-      //     setPageNo(1);
-      //   }, 300)
-      // }
+      
       return async () => {
+        setPlayingIndex(null);
+        setUnMutedIndex(null);
       };
     }, [route]),
   );
@@ -171,6 +162,8 @@ const Home = ({ route }) => {
         setActiveCategoryId("")
         setActiveCategoryIndex(-1)
         setBeforeBlogId("")
+        setUnMutedIndex(null)
+        setPlayingIndex(null)
         setBlogs([]);
         setPageNo(1);
       }, 300);
@@ -478,7 +471,7 @@ const Home = ({ route }) => {
   }
   useEffect(() => {
     const unsubscribe = navigation.addListener("tabPress", () => {
-
+ 
       if (activeCategoryId) {
         // if (activeCategoryId) {
         setActiveCategoryId("");
@@ -527,6 +520,8 @@ const Home = ({ route }) => {
     setPageNo(0);
     setBlogLoader(true);
     setBlogs([]);
+    setUnMutedIndex(null)
+    setPlayingIndex(null)
     // setActiveCategoryIndex(index);
     setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
     setTimeout(() => {

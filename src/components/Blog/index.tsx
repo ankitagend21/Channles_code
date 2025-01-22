@@ -117,6 +117,7 @@ const Blog = ({
   const scale = useSharedValue(1);
   const activeTrack = useActiveTrack();
 
+  const [selectedTrackId, setSelectedTrackId] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
 
   const {createBlogActivities, updateBlog, followOrUnFollowBlogger} =
@@ -151,9 +152,14 @@ const Blog = ({
     refresh?.();
   };
   const navigateToComments = async () => {
+    setProgress(0);
+
     setUnMutedIndex('');
     setPlayingIndex?.('');
+    setSelectedTrackId('');
+
     await setPlayingBlog?.();
+
     await TrackPlayer.reset();
     await updateBlog(blogItem);
     navigation.navigate('Comments', {
@@ -163,6 +169,8 @@ const Blog = ({
     });
   };
   const navigateToMediaView = async (vidUrl, thumbUrl) => {
+    setProgress(0);
+
     setUnMutedIndex('');
     await updateBlog(blogItem);
     navigation.navigate('ViewMedia', {
@@ -171,8 +179,12 @@ const Blog = ({
     });
   };
   const navigateToLikes = async () => {
+    setProgress(0);
+
     setUnMutedIndex('');
     setPlayingIndex?.('');
+    setSelectedTrackId('');
+
     await setPlayingBlog?.();
     await TrackPlayer.reset();
 
@@ -295,8 +307,11 @@ const Blog = ({
       },
     });
   };
+
   const deleteBlog = async () => {
     if (activeTrack?.id == blogItem?.msg_id) {
+      setSelectedTrackId('');
+
       await TrackPlayer.reset();
     }
     setConfirmationModal({
@@ -319,6 +334,8 @@ const Blog = ({
   };
   const navigateToCelebProfile = async () => {
     setUnMutedIndex('');
+    setProgress(0);
+
     await updateBlog(blogItem);
     navigation.navigate('CelebProfile', {
       isCelebrity: true,
@@ -401,6 +418,8 @@ const Blog = ({
     // await TrackPlayer.reset();
     // }
     setPlayingIndex?.('');
+    setSelectedTrackId('');
+
     await setPlayingBlog?.();
     await TrackPlayer.reset();
     try {
@@ -435,8 +454,10 @@ const Blog = ({
     updateBlog(bItem);
     resetComments?.(null);
   };
-  const startTrack = async () => {
-    if (Platform.OS == 'ios') {
+  const startTrack = async item => {
+    setIsDownloading(true);
+    setSelectedTrackId(item.id);
+     if (Platform.OS == 'ios') {
       //path to where the audio is being saved
       let path = RNFetchBlob.fs.dirs.CacheDir + `/aud_${blogItem?.msg_id}.wav`;
 
@@ -446,8 +467,6 @@ const Blog = ({
           if (exist) {
             playBlogAudio(path);
           } else {
-            setIsDownloading(true);
-
             RNFetchBlob.config({
               path: path,
             })
@@ -486,6 +505,7 @@ const Blog = ({
   };
   const playCommentAudio = async (filePath?: string) => {
     await setPlayingBlog?.(true);
+    setSelectedTrackId('');
     await TrackPlayer.reset();
     try {
       let duration = await TrackPlayer.getDuration();
@@ -502,7 +522,10 @@ const Blog = ({
       setIsDownloading(false);
     }
   };
-  const startTrackRecentComment = async () => {
+  const startTrackRecentComment = async item => {
+    setIsDownloading(true);
+    setSelectedTrackId(item.id);
+
     if (Platform.OS == 'ios') {
       //path to where the audio is being saved
       let path =
@@ -514,8 +537,6 @@ const Blog = ({
           if (exist) {
             playCommentAudio(path);
           } else {
-            setIsDownloading(true);
-
             RNFetchBlob.config({
               path: path,
             })
@@ -538,6 +559,8 @@ const Blog = ({
               })
               // Something went wrong:
               .catch((errorMessage, statusCode) => {
+                setIsDownloading(false);
+
                 setIsDownloading(false);
 
                 // error handling
@@ -703,6 +726,9 @@ const Blog = ({
                   },
                 ]}>
                 <AudioPlayer
+                  isDownloading={
+                    selectedTrackId == blogItem?.msg_id && isDownloading
+                  }
                   durationInMinutes={durationInMinutes}
                   progressInMinutes={progressInMinutes}
                   onPositionChange={position => {
@@ -728,26 +754,28 @@ const Blog = ({
         ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
           playingIndex == blogIndex ? (
             <TouchableOpacity
-            activeOpacity={1}
-            onPress={() => {
-              if (blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p) {
-                setUnMutedIndex(null );
-      
-                 setMediaData?.({
-                  video: jsonContent.vid_p,
-                  thumbnail: jsonContent.img?.[0]?.thumb_url,
-                });
-      
-                // setMediaData?.({
-                //   video:
-                //     'https://videos.pexels.com/video-files/3324489/3324489-hd_1080_1920_30fps.mp4',
-                //   thumbnail:
-                //     'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
-                // });
-                setMediaViewModalVisibility?.(true);
-              }
-      
-             }}
+              activeOpacity={1}
+              onPress={() => {
+                if (
+                  blogItem?.msg_content_type == VIDEO_TYPE &&
+                  jsonContent?.vid_p
+                ) {
+                  setUnMutedIndex(null);
+
+                  setMediaData?.({
+                    video: jsonContent.vid_p,
+                    thumbnail: jsonContent.img?.[0]?.thumb_url,
+                  });
+
+                  // setMediaData?.({
+                  //   video:
+                  //     'https://videos.pexels.com/video-files/3324489/3324489-hd_1080_1920_30fps.mp4',
+                  //   thumbnail:
+                  //     'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
+                  // });
+                  setMediaViewModalVisibility?.(true);
+                }
+              }}
               style={{
                 // borderRadius: pixelRatioLayoutSize(8),
                 overflow: 'hidden',
@@ -864,7 +892,9 @@ const Blog = ({
               onPositionChange={position => {
                 setProgressValue(position);
               }}
-              isDownloading={isDownloading}
+              isDownloading={
+                selectedTrackId == blogItem?.msg_id && isDownloading
+              }
               key={blogIndex}
               item={{
                 id: blogItem?.msg_id,
@@ -1178,7 +1208,10 @@ const Blog = ({
                     // durationInMinutes={durationInMinutes}
                     // progressInMinutes={progressInMinutes}
                     key={blogIndex}
-                    isDownloading={isDownloading}
+                    isDownloading={
+                      selectedTrackId ==
+                        blogItem?.recent_commenter_blogger_id && isDownloading
+                    }
                     item={{
                       id: blogItem?.recent_commenter_blogger_id,
                       url: blogItem?.recent_comment_audio,

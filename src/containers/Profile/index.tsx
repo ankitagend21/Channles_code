@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Dimensions,
@@ -66,7 +66,7 @@ import {
   ProfileEdit,
   ProfilePlaceholder,
 } from '../../assets';
-import { CommonActions, useNavigation } from '@react-navigation/native';
+import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native';
 import { BlogContext, LoginContext, UserContext } from '../../../contexts';
 import {
   FOLLOW,
@@ -433,6 +433,17 @@ function Profile({ route }): React.JSX.Element {
 
   //   });
   // };
+  useFocusEffect(
+    useCallback(() => {
+      
+      return async () => {
+        setPlayingIndex(null);
+        setUnMutedIndex(null);
+      };
+    }, [route]),
+  );
+
+  
   const goToAddNewPost = () => {
     setUnMutedIndex(null);
     setPlayingIndex?.(null);

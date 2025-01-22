@@ -45,7 +45,7 @@ import {
   Trash,
   Wave,
 } from '../../assets';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { UserContext } from '../../../contexts/UserContext';
 import { FFmpegKit, ReturnCode } from 'ffmpeg-kit-react-native';
@@ -391,6 +391,15 @@ const Comments = ({ route }) => {
   const goback = async () => {
     navigation.goBack();
   };
+  useFocusEffect(
+    useCallback(() => {
+      
+      return async () => {
+        setPlayingIndex(null);
+        setUnMutedIndex(null);
+      };
+    }, [route]),
+  );
   const headerComponent = useMemo(() => {
     return (
       <>

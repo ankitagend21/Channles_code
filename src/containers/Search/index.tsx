@@ -62,6 +62,8 @@ import { ActivityIndicator } from 'react-native-paper';
 import FastImage from '@d11/react-native-fast-image';
 
 function SearchScreen({ route }): React.JSX.Element {
+  const videoRef = useRef(null);
+
   const { bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList } =
     useContext(SearchContext);
   const { followOrUnFollowBlogger, getProfileInfo, categoriesList } =
@@ -93,8 +95,7 @@ function SearchScreen({ route }): React.JSX.Element {
 
   useEffect(() => {
     const unsubscribe = navigation.addListener("tabPress", () => {
-
-      if ( activeCategoryId) {
+       if ( activeCategoryId) {
         setIsLoading(true)
         setActiveCategoryId("");
         setActiveCategoryIndex(-1);
@@ -112,6 +113,7 @@ function SearchScreen({ route }): React.JSX.Element {
 
 
   useEffect(() => {
+   
     setPageNo(1);
     setIsNoMoreRecord(null);
     const backAction = () => {

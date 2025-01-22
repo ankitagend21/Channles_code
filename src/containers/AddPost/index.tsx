@@ -86,6 +86,8 @@ import RNFetchBlob from 'rn-fetch-blob';
 import {useTranslation} from 'react-i18next';
 
 function AddPost({route}): React.JSX.Element {
+  const videoRef = useRef(null);
+
   const isDarkMode = useColorScheme() === 'dark';
   // const device = useCameraDevice('back', {
   //   physicalDevices: [
@@ -190,6 +192,7 @@ function AddPost({route}): React.JSX.Element {
   //   };
   // }, []);
   const resetState = () => {
+    videoRef?.current?.pause?.();
     setMediaFormats(null);
     setTextLength(null);
     setMediaSize(null);
@@ -643,13 +646,12 @@ function AddPost({route}): React.JSX.Element {
         // iOS permission for accessing the photo library
         permission = PERMISSIONS.IOS.PHOTO_LIBRARY;
       }
-      
 
       const status = await check(permission);
 
-       if (status === RESULTS.DENIED) {
+      if (status === RESULTS.DENIED) {
         const result = await request(permission);
-        if (result === RESULTS.GRANTED ) {
+        if (result === RESULTS.GRANTED) {
           console.log('Storage permission granted');
           onClickGallery();
         } else if (result === RESULTS.BLOCKED) {
@@ -688,7 +690,6 @@ function AddPost({route}): React.JSX.Element {
       } else if (status === RESULTS.LIMITED) {
         console.log('Storage permission granted as limited');
         setTimeout(() => {
-          
           onClickGallery();
         }, 300);
       } else if (status === RESULTS.BLOCKED) {
@@ -820,6 +821,7 @@ function AddPost({route}): React.JSX.Element {
       }
       {/* <Text style={{ ...styles.title }}>
         {t("new_post")}</Text> */}
+         
       {
         <KeyboardAvoidingView
           style={{flex: 1}}
@@ -866,6 +868,7 @@ function AddPost({route}): React.JSX.Element {
                   `(${`${postMesage?.length}/${textLength?.text_content}`})`}
               </Text>
             )}
+            
             {((!isAudioAdded && !isImageAdded && !isVideoAdded) ||
               !!recordModalVisible) && (
               <View style={styles.mediaPickerContainer}>
@@ -911,7 +914,7 @@ function AddPost({route}): React.JSX.Element {
                 </TouchableOpacity>
               </View>
             )}
-
+           
             {!(isAudioAdded && !!postAudioData)
               ? (isImageAdded || isVideoAdded) && (
                   <View style={styles.mediaContainer}>
@@ -926,6 +929,7 @@ function AddPost({route}): React.JSX.Element {
                         !!postVideoUrl &&
                         postVideoUrl !== '' ? (
                         <Video
+                          ref={videoRef}
                           paused={true}
                           source={{
                             uri: postVideoUrl,
