@@ -27,6 +27,7 @@ import {
   Platform,
   InteractionManager,
 } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
 import ImageResizer from '@bam.tech/react-native-image-resizer'
 
@@ -177,7 +178,7 @@ function Profile({ route }): React.JSX.Element {
     if (refreshBlogsInHome) {
       setBlogs([]);
       setPageNo(0);
-      setBlogLoader(true);
+      // setBlogLoader(true);
       setTimeout(() => {
         setPageNo(1);
       }, 300);
@@ -338,7 +339,7 @@ function Profile({ route }): React.JSX.Element {
   const getBlogs = async (page: number = pageNo) => {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
 
-    setBlogLoader(true);
+    // setBlogLoader(true);
     console.log("PROFLEI FETCH",)
 
     fetchBlogs?.({
@@ -508,7 +509,7 @@ function Profile({ route }): React.JSX.Element {
     );
   };
   const setTabSelected = (index: string) => {
-    setBlogLoader(true);
+    // setBlogLoader(true);
     setPageNo(0);
     setBlogs([]);
     let tabs = [...tabItems];
@@ -712,7 +713,7 @@ function Profile({ route }): React.JSX.Element {
           viewabilityConfig={{
             itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
           }}
-        // onEndReachedThreshold={0.5}
+        // onEndReachedThreshold={2.5}
         // // refreshing={refreshing}
         // // onRefresh={handleRefresh}
         // onScroll={() => {
@@ -1535,7 +1536,8 @@ function Profile({ route }): React.JSX.Element {
       {!!profileLoader && !profileInfo ? (
         <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />
       ) : (
-        <FlatList data={[1]}
+        <FlashList
+          data={[1]}
           refreshing={refreshing}
           onRefresh={handleRefresh}
           ListHeaderComponent={() => getListingHeader()}
@@ -1550,7 +1552,7 @@ function Profile({ route }): React.JSX.Element {
               )}
             </>
           }}
-          onEndReachedThreshold={0.5}
+          onEndReachedThreshold={2.5}
           // refreshing={refreshing}
           // onRefresh={handleRefresh}
           onScroll={() => {
@@ -1560,13 +1562,14 @@ function Profile({ route }): React.JSX.Element {
           scrollEventThrottle={20}
           overScrollMode="never"
           onEndReached={() => {
-
             if (activeMainTab == 'posts' &&
               blogs?.length > 0 &&
               pageNo > 0 &&
               isNoMoreRecord != null &&
-              !blogLoader) {
+              !blogLoader
+            ) {
               if (!isNoMoreRecord) {
+                console.log("triggered")
                 handleLoadMore()
               }
             }

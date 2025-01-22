@@ -1,79 +1,69 @@
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import {
   View,
   Text,
-  ViewStyle,
   TouchableOpacity,
-  SafeAreaView,
-  StatusBar,
-  Image,
+  Dimensions,
 } from 'react-native';
-import React, { useEffect, useState, useRef } from 'react';
-import Slider from '@react-native-community/slider';
-
-import { styles } from './styles';
 import Modal from 'react-native-modal';
-import {
-  Alert,
-  MediaClose,
-  MediaMute,
-  MediaPause,
-  MediaPlay,
-  PNG,
-  MediaUnMute,
-  Play,
-} from '../../assets';
-import BlurImageLoader from '../BlurImageLoader';
 import Video from 'react-native-video';
-import { COLORS, FONTS, SIZES, STYLES } from '../../../utils/theme';
+import { MediaClose, MediaMute, MediaPause, MediaPlay, MediaUnMute, PNG } from '../../assets';
 import FastImage from '@d11/react-native-fast-image';
+import { COLORS, FONTS, SIZES, STYLES } from '../../../utils/theme';
 import { AppLoader } from '..';
-type MediaViewModalProps = {
-  isModalVisible: boolean;
-  mediaData: object;
-  dismissModal?: () => void;
-};
-const MediaViewModal = ({
-  isModalVisible = false,
+import Slider from '@react-native-community/slider';
+import { styles } from './styles';
+const { height, width } = Dimensions.get('window');
 
-  mediaData,
-  dismissModal,
-}: MediaViewModalProps) => {
-  const videRef = useRef<Video>(null);
-  const [showControls, setShowControls] = useState(false); // State to toggle visibility of top/bottom controls
-
-  const [isLoading, setLoading] = useState(false);
+const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
+  const videRef = useRef(null);
+  const [showControls, setShowControls] = useState(true);
   const [isMuted, setMuted] = useState(true);
-  const [isPlaying, setPlaynig] = useState(true);
+  const [isPlaying, setPlaying] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [isLoading, setLoading] = useState(false);
 
   useEffect(() => {
-    videRef?.current?.setVolume?.(0);
-  }, []);
+    if (isModalVisible) {
+      setPlaying(true);
+      videRef?.current?.setVolume?.(0);
+    } else {
+      setPlaying(false);
+      videRef.current?.pause?.();
+    }
+  }, [isModalVisible]);
   const toggleControls = () => {
-    setShowControls(prev => !prev); // Toggle the visibility of controls
+    setShowControls(prev => !prev);
   };
 
   const onProgress = data => {
     setCurrentTime(data.currentTime);
   };
 
-  const onLoad = data => {
-    setLoading(false);
+  
+  const onLoadStart = useCallback(() => {
+    setLoading(true);
+  }, []);
+
+  const onLoad = useCallback((data) => {
+     setLoading(false);
     setDuration(data.duration);
-  };
+  }, []);
+
+  const onBuffer = useCallback(({isBuffering}) => {
+    setLoading(isBuffering);
+  }, []);
+  const onError = useCallback((e) => {
+    console.log(e);
+  }, []);
+
   const onSliderValueChange = value => {
-    // Seek to the new time on the video
+    // seeek to the new time on the video
     if (videRef.current) {
       videRef.current.seek(value);
     }
   };
-
-  useEffect(() => {
-    // if (videRef.current) {
-    //   videRef.current.seek(currentTime);
-    // }
-  }, [currentTime]);
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
       console.log('Seconds cannot be negative');
@@ -87,185 +77,192 @@ const MediaViewModal = ({
       .toString()
       .padStart(2, '0')}`;
   };
-  return (
-    !!isModalVisible && <Modal
-      animationIn="zoomIn"
-      animationOut={'zoomOut'}
-      isVisible={isModalVisible}
-      onBackButtonPress={dismissModal}
-      onBackdropPress={dismissModal}
-      backdropOpacity={0}
-      style={{ margin: 0, justifyContent: 'flex-end' }}>
-      <TouchableOpacity
-        activeOpacity={1}
-        onPress={toggleControls}
-        style={[styles.container]}>
-        <View
-          style={{ height: SIZES.height * .5, width: SIZES.width }}
-        >
-          <Video
-            ref={videRef}
-            source={{
-              uri: mediaData.video,
-            }}
-            onBuffer={() => {
-              // setLoading(true);
-            }}
-            resizeMode="contain"
-            style={{ flex: 1 }}
-            controls={false}
-            fullscreen={true}
-            repeat={true}
-            onProgress={onProgress}
-            onLoad={onLoad}
-          />
-        </View>
 
-        {!!isLoading && (
-          <View
-            style={{
-              position: 'absolute',
-              right: 0,
-              left: 0,
-              top: 0,
-              bottom: 0,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <Image
-              defaultSource={mediaData.thumbnail}
-              source={
-                mediaData.thumbnail
-                  ? {
-                    uri: mediaData.thumbnail,
-                    headers: { Authorization: 'someAuthToken' },
-                    priority: FastImage.priority.high,
-                    cache: FastImage.cacheControl.immutable,
-                  }
-                  : PNG.BlogPlaceHolder
-              }
-              style={{
-                height: '100%',
-                width: '100%',
+  return (
+    isModalVisible && (
+      <Modal
+        animationIn="zoomIn"
+        animationOut="zoomOut"
+        isVisible={isModalVisible}
+        onBackButtonPress={dismissModal}
+        onBackdropPress={dismissModal}
+        backdropOpacity={0}
+        style={{ margin: 0, justifyContent: 'flex-end' }}>
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={toggleControls}
+          style={styles.container}>
+          <View style={{ height: height, width: width }}>
+            <Video
+              ref={videRef}
+              source={{
+                uri: mediaData.video,
               }}
-            />
-            <AppLoader
-              containerStyle={{ position: 'absolute', alignSelf: 'center' }}
+             
+              resizeMode="contain"
+              style={{ flex: 1 }}
+              muted={isMuted}
+              paused={!isPlaying}
+              // fullscreen={true}
+              repeat={true}
+              onProgress={onProgress}
+              // onLoad={onLoad}
+              // onLoadStart={() => setLoading(true)}
+              // onBuffer={() => {
+              //   // setLoading(true);
+              // }}
+              onLoadStart={onLoadStart}
+              onLoad={onLoad}
+               onBuffer={onBuffer}
+               onError={onError}
             />
           </View>
-        )}
-      </TouchableOpacity>
-      {showControls && (
-        <View
-          style={{
-            paddingHorizontal: 12,
-            justifyContent: 'space-between',
-            position: 'absolute',
-            right: 0,
-            bottom: 0,
-            left: 0,
-            paddingTop: 20,
-            paddingBottom: 20,
-          }}>
+          {isLoading && (
+            <View
+              style={{
+                position: 'absolute',
+                right: 0,
+                left: 0,
+                top: 0,
+                bottom: 0,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+              <FastImage
+                defaultSource={mediaData.thumbnail}
+                source={
+                  mediaData.thumbnail
+                    ? {
+                      uri: mediaData.thumbnail,
+                      headers: { Authorization: 'someAuthToken' },
+                      priority: FastImage.priority.high,
+                      cache: FastImage.cacheControl.immutable,
+                    }
+                    : PNG.BlogPlaceHolder
+                }
+                style={{
+                  height: '100%',
+                  width: '100%',
+                }}
+              />
+              <AppLoader
+                containerStyle={{ position: 'absolute', alignSelf: 'center' }}
+              />
+            </View>
+          )}
+        </TouchableOpacity>
+        {showControls && (
           <View
             style={{
-              backgroundColor: COLORS.Black,
-              opacity: 0.4,
+              paddingHorizontal: 12,
+              justifyContent: 'space-between',
               position: 'absolute',
               right: 0,
-              left: 0,
-              top: 0,
               bottom: 0,
-            }}
-          />
-          <TouchableOpacity
-            onPress={() => {
-              if (isMuted) {
-                videRef.current?.setVolume(1);
-              } else {
-                videRef.current?.setVolume(0);
-              }
-              setMuted(!isMuted);
-            }}
-            style={{ padding: 8, alignSelf: 'flex-end' }}>
-            {!!isMuted ? <MediaMute /> : <MediaUnMute />}
-          </TouchableOpacity>
-          <View style={{ ...STYLES.flexRow, justifyContent: 'space-between' }}>
+              left: 0,
+              paddingTop: 20,
+              paddingBottom: 20,
+            }}>
+            <View
+              style={{
+                backgroundColor: COLORS.Black,
+                opacity: 0.4,
+                position: 'absolute',
+                right: 0,
+                left: 0,
+                top: 0,
+                bottom: 0,
+              }}
+            />
+            <TouchableOpacity
+              onPress={() => {
+                if (isMuted) {
+                  videRef.current?.setVolume(1);
+                } else {
+                  videRef.current?.setVolume(0);
+                }
+                setMuted(!isMuted);
+              }}
+              style={{ padding: 8, alignSelf: 'flex-end' }}>
+              {isMuted ? <MediaMute /> : <MediaUnMute />}
+            </TouchableOpacity>
+            <View style={{ ...STYLES.flexRow, justifyContent: 'space-between' }}>
+              <TouchableOpacity
+                activeOpacity={1}
+                onPress={() => {
+                  if (!isPlaying) videRef.current.pause();
+                  else videRef.current.resume();
+                  setPlaying(!isPlaying);
+                }}
+                style={{
+                  padding: 8,
+                }}>
+                {isPlaying ? <MediaPause /> : <MediaPlay />}
+              </TouchableOpacity>
+              <Slider
+                tapToSeek={true}
+                style={{ width: '78%', height: 40 }}
+                minimumValue={0}
+                maximumValue={duration}
+                value={currentTime}
+                onValueChange={onSliderValueChange}
+                thumbTintColor={'transparent'}
+                minimumTrackTintColor={COLORS.KPrimary}
+                maximumTrackTintColor={COLORS.White}
+              />
+              <Text
+                style={{
+                  color: COLORS.White,
+                  ...FONTS.Roboto_500_12,
+                  textAlign: 'right',
+                }}>
+                {convertSecondsToMinutes(Math.floor(currentTime))}
+              </Text>
+            </View>
+          </View>
+        )}
+        {showControls && (
+          <View
+            style={{
+              ...STYLES.flexRow,
+              paddingHorizontal: 12,
+              // justifyContent: 'space-between',
+              position: 'absolute',
+              right: 0,
+              top: 0,
+              left: 0,
+              paddingTop: 40,
+              paddingBottom: 10,
+              justifyContent: 'flex-end',
+            }}>
+            <View
+              style={{
+                backgroundColor: COLORS.Black,
+                opacity: 0.4,
+                position: 'absolute',
+                right: 0,
+                left: 0,
+                top: 0,
+                bottom: 0,
+              }}
+            />
             <TouchableOpacity
               activeOpacity={1}
               onPress={() => {
-                if (!isPlaying) videRef.current.pause();
-                else videRef.current.resume();
-                setPlaynig(!isPlaying);
+                dismissModal?.();
               }}
               style={{
-                padding: 8,
+                height: 30,
+                width: 30,
+                ...STYLES.alignCenterBoth,
+                alignSelf: 'flex-end',
               }}>
-              {isPlaying ? <MediaPause /> : <MediaPlay />}
+              <MediaClose color={COLORS.White} />
             </TouchableOpacity>
-            <Slider
-              tapToSeek={true}
-              style={{ width: '78%', height: 40 }}
-              minimumValue={0}
-              maximumValue={duration}
-              value={currentTime}
-              onValueChange={onSliderValueChange}
-              thumbTintColor={'transparent'}
-              minimumTrackTintColor={COLORS.KPrimary}
-              maximumTrackTintColor={COLORS.White}
-            />
-            <Text
-              style={{
-                color: COLORS.White,
-                ...FONTS.Roboto_500_12,
-                textAlign: 'right',
-              }}>
-              {convertSecondsToMinutes(Math.floor(currentTime))}
-            </Text>
           </View>
-        </View>
-      )}
-      {showControls && (
-        <View
-          style={{
-            ...STYLES.flexRow,
-            paddingHorizontal: 12,
-            // justifyContent: 'space-between',
-            position: 'absolute',
-            right: 0,
-            top: 0,
-            left: 0,
-            paddingTop: 40,
-            paddingBottom: 10,
-            justifyContent: 'flex-end',
-          }}>
-          <View
-            style={{
-              backgroundColor: COLORS.Black,
-              opacity: 0.4,
-              position: 'absolute',
-              right: 0,
-              left: 0,
-              top: 0,
-              bottom: 0,
-            }}
-          />
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={() => {
-              dismissModal?.();
-            }}
-            style={{
-              height: 30,
-              width: 30,
-              ...STYLES.alignCenterBoth,
-              alignSelf: 'flex-end',
-            }}>
-            <MediaClose color={COLORS.White} />
-          </TouchableOpacity>
-        </View>
-      )}
-    </Modal>
+        )}
+      </Modal>
+    )
   );
 };
 

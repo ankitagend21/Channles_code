@@ -549,7 +549,7 @@ const Home = ({ route }) => {
       </View>
         : null
       }
-      <FlatList
+      <FlashList
         ref={blogListRef}
         onScroll={() => {
           setScrolling(true);
