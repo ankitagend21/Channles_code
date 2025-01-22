@@ -1,10 +1,3 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
 import React, {
   useState,
   useRef,
@@ -13,7 +6,7 @@ import React, {
   useCallback,
 } from 'react';
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
-import {FFmpegKit, ReturnCode} from 'ffmpeg-kit-react-native';
+import { FFmpegKit, ReturnCode } from 'ffmpeg-kit-react-native';
 
 import ImageResizer from '@bam.tech/react-native-image-resizer'
 import {
@@ -70,13 +63,14 @@ import {
   getVideoFileName,
 } from '../../../utils';
 import { AudioPlayer } from '../../components';
-import TrackPlayer from 'react-native-track-player';
+import TrackPlayer, { useActiveTrack } from 'react-native-track-player';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
 import { useTranslation } from 'react-i18next';
 
 function AddPost({ route }): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+  const activeTrack = useActiveTrack();
+
   // const device = useCameraDevice('back', {
   //   physicalDevices: [
   //     'ultra-wide-angle-camera',
@@ -105,6 +99,8 @@ function AddPost({ route }): React.JSX.Element {
   const [mediaSize, setMediaSize] = useState({});
   const [mediaDuration, setMediaDuration] = useState({});
   const [recordTime, setRecordTime] = useState(0);
+  const [progress, setProgress] = useState(0);
+
   const [postMesage, setPostMesage] = useState('');
   const [postImageUrl, setPostImageUrl] = useState('');
   const [postVideoUrl, setPostVideoUrl] = useState('');
@@ -114,7 +110,7 @@ function AddPost({ route }): React.JSX.Element {
   const [postImageData, setPostImageData] = useState({});
   const [postVideoData, setPostVideoData] = useState({});
   const [postAudioData, setPostAudioData] = useState(null);
-   const [thumbnailData, setThumbnailData] = useState(null);
+  const [thumbnailData, setThumbnailData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [pickerModalVisible, setPickerModal] = useState(false);
@@ -145,6 +141,24 @@ function AddPost({ route }): React.JSX.Element {
       };
     }, [navigation, route]),
   );
+  const setProgressValue = position => {
+    if (activeTrack?.id == postAudioData.fileName) setProgress(Math.floor(position));
+  };
+
+  const convertSecondsToMinutes = (seconds: number) => {
+    if (seconds < 0) {
+      console.log('Seconds cannot be negative');
+      return '00:00';
+    } else if (seconds == 0) {
+      return `00:00`;
+    }
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds
+      .toString()
+      .padStart(2, '0')}`;
+  };
+
   const fetchMediaConfigs = () => {
     fetchMediaConfigInfo({
       callback: fetchMediaConfigInfoCallback,
@@ -307,7 +321,7 @@ function AddPost({ route }): React.JSX.Element {
     postVideoBlog(data);
   };
   const postAudio = () => {
-     setIsLoading(true);
+    setIsLoading(true);
     let data = {
       annotation: postMesage,
       ...postAudioData,
@@ -553,7 +567,7 @@ function AddPost({ route }): React.JSX.Element {
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
-    Platform.OS=='ios'&&  wavEncodeAudio()
+    Platform.OS == 'ios' && wavEncodeAudio()
   };
 
   const onClosePickerModal = () => {
@@ -564,11 +578,11 @@ function AddPost({ route }): React.JSX.Element {
     // const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
     // console.log('File Size:', stats.size);
     await TrackPlayer.reset();
-    console.log( postAudioData.uri)
+    console.log(postAudioData.uri)
     try {
       let track = {
         id: postAudioData.fileName,
-        url:  postAudioData.uri,
+        url: postAudioData.uri,
         title: postAudioData.fileName,
       };
       await TrackPlayer.add(track);
@@ -622,7 +636,7 @@ function AddPost({ route }): React.JSX.Element {
         if (Platform.Version >= 33) {
           permission = PERMISSIONS.ANDROID.READ_MEDIA_IMAGES; // Example, use the one you need
         }
-          
+
       } else {
         // iOS permission for accessing the photo library
         permission = PERMISSIONS.IOS.PHOTO_LIBRARY;
@@ -689,99 +703,105 @@ function AddPost({ route }): React.JSX.Element {
   const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
-const wavEncodeAudio=async()=>{
+  const wavEncodeAudio = async () => {
 
-     const recordedAudioPath =postAudioData?.uri;
-  
-     let wavPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.wav`
- 
-  
-  const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
-  
+    const recordedAudioPath = postAudioData?.uri;
+
+    let wavPath = RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.wav`
+
+
+    const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+
     await FFmpegKit.execute(command).then(async (session) => {
-    const returnCode = await session.getReturnCode();
-  
-    if (ReturnCode.isSuccess(returnCode)) {
-       // SUCCESS
-       console.log("Encoding success",returnCode)
+      const returnCode = await session.getReturnCode();
 
-    let newAudioFile={
-      ...postAudioData,
-      uri: wavPath,
-      
-    };
-    setPostAudioData(newAudioFile)
-    } else if (ReturnCode.isCancel(returnCode)) {
- console.log("Encoding cancelled",returnCode)
-      // CANCEL
-  
-    } else {
-      console.log("Encoding error",returnCode)
+      if (ReturnCode.isSuccess(returnCode)) {
+        // SUCCESS
+        console.log("Encoding success", returnCode)
 
-      // ERROR
-  
-    }
-  });
-   
-  // const returnCode = await session.getReturnCode();
-  // alert(returnCode)
-  // if (ReturnCode.isSuccess(returnCode)) {
-  //       // const exists = await RNFS.exists(wavFilePath);
-  //       // console.log('exists ', exists);
-  
-  //       // if (exists) {
-  //       //    // do your stuff with the wav audio file
-  //       // }
-  // }
-  
-}
-const opusEncodeAudio=async()=>{
+        let newAudioFile = {
+          ...postAudioData,
+          uri: wavPath,
 
-     const recordedAudioPath =postAudioData?.uri;
-  
-     let opusPath=RNFetchBlob.fs.dirs.CacheDir+ `/${Date.now()}recordedAudio.opus`
- 
-  
-  const command = `-i ${recordedAudioPath} -c:a libopus -b:a 128k ${opusPath}`;
-  
+        };
+        setPostAudioData(newAudioFile)
+      } else if (ReturnCode.isCancel(returnCode)) {
+        console.log("Encoding cancelled", returnCode)
+        // CANCEL
+
+      } else {
+        console.log("Encoding error", returnCode)
+
+        // ERROR
+
+      }
+    });
+
+    // const returnCode = await session.getReturnCode();
+    // alert(returnCode)
+    // if (ReturnCode.isSuccess(returnCode)) {
+    //       // const exists = await RNFS.exists(wavFilePath);
+    //       // console.log('exists ', exists);
+
+    //       // if (exists) {
+    //       //    // do your stuff with the wav audio file
+    //       // }
+    // }
+
+  }
+  const opusEncodeAudio = async () => {
+
+    const recordedAudioPath = postAudioData?.uri;
+
+    let opusPath = RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.opus`
+
+
+    const command = `-i ${recordedAudioPath} -c:a libopus -b:a 128k ${opusPath}`;
+
     await FFmpegKit.execute(command).then(async (session) => {
-    const returnCode = await session.getReturnCode();
-  
-    if (ReturnCode.isSuccess(returnCode)) {
-       // SUCCESS
-       console.log("Encoding success",returnCode)
+      const returnCode = await session.getReturnCode();
 
-    let newAudioFile={
-      ...postAudioData,
-      uri: opusPath,
-      
-    };
-    setPostAudioData(newAudioFile)
-    } else if (ReturnCode.isCancel(returnCode)) {
- console.log("Encoding cancelled",returnCode)
-      // CANCEL
-  
-    } else {
-      console.log("Encoding error",returnCode)
+      if (ReturnCode.isSuccess(returnCode)) {
+        // SUCCESS
+        console.log("Encoding success", returnCode)
 
-      // ERROR
-  
-    }
-  });
-   
-  // const returnCode = await session.getReturnCode();
-  // alert(returnCode)
-  // if (ReturnCode.isSuccess(returnCode)) {
-  //       // const exists = await RNFS.exists(wavFilePath);
-  //       // console.log('exists ', exists);
-  
-  //       // if (exists) {
-  //       //    // do your stuff with the wav audio file
-  //       // }
-  // }
-  
-}
-  
+        let newAudioFile = {
+          ...postAudioData,
+          uri: opusPath,
+
+        };
+        setPostAudioData(newAudioFile)
+      } else if (ReturnCode.isCancel(returnCode)) {
+        console.log("Encoding cancelled", returnCode)
+        // CANCEL
+
+      } else {
+        console.log("Encoding error", returnCode)
+
+        // ERROR
+
+      }
+    });
+
+    // const returnCode = await session.getReturnCode();
+    // alert(returnCode)
+    // if (ReturnCode.isSuccess(returnCode)) {
+    //       // const exists = await RNFS.exists(wavFilePath);
+    //       // console.log('exists ', exists);
+
+    //       // if (exists) {
+    //       //    // do your stuff with the wav audio file
+    //       // }
+    // }
+
+  }
+  /**
+      * Audio file timer
+      */
+  let progressInMinutes = convertSecondsToMinutes(progress);
+  let durationInMinutes =
+    recordTime ? convertSecondsToMinutes(recordTime)
+      : "00:00";
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
@@ -808,8 +828,8 @@ const opusEncodeAudio=async()=>{
         {t("new_post")}</Text> */}
       {
         <KeyboardAvoidingView style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
           <ScrollView
             ref={scrollRef}
             style={{ flex: 1 }}
@@ -929,11 +949,16 @@ const opusEncodeAudio=async()=>{
               : !recordModalVisible && !!isAudioAdded && !!postAudioData && (
                 <View style={styles.playerContainer}>
                   <AudioPlayer
+                    durationInMinutes={durationInMinutes}
+                    progressInMinutes={progressInMinutes}
                     type={'comment'}
                     item={{
                       id: postAudioData.fileName,
                       url: postAudioData.uri,
                       title: postAudioData.fileName,
+                    }}
+                    onPositionChange={position => {
+                      setProgressValue(position);
                     }}
                     key={postAudioData.fileName}
                     onStartTrack={startTrack}

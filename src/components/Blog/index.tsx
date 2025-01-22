@@ -133,6 +133,7 @@ const Blog = ({
   });
 
   const [progress, setProgress] = useState(0);
+  const [commentProgress, setCommentProgress] = useState(0);
   const [visible, setVisible] = useState(false);
   const [appModalMessage, setAppModalMessage] = useState('');
   const [isMuted, setIsMuted] = useState(true);
@@ -565,6 +566,9 @@ const Blog = ({
   const setProgressValue = position => {
     if (activeTrack?.id == blogItem?.msg_id) setProgress(Math.floor(position));
   };
+  const setCommentProgressValue = position => {
+    if (activeTrack?.id == blogItem?.recent_commenter_blogger_id) setCommentProgress(Math.floor(position));
+  };
 
   let jsonContent =
     blogItem?.msg_content_type == VIDEO_TYPE ||
@@ -575,16 +579,21 @@ const Blog = ({
     ? blogItem?.by_profile_picture_thumbnail_URI
     : blogItem?.profile_picture_thumbnail_URI;
   let progressInMinutes = convertSecondsToMinutes(progress);
-  // jsonContent = {
-  //   ...jsonContent,
-  //   aud: "https://stagingchannels.kirusa.com/vbdownload/b2ff39378db492339e1e501aa652fa9720424ab6beaacbec75486cb97e350e0fc12a6ad6d1c5ae46e04af9ced81b6d1913e994718573b814730e99d4c103799abded5eda1980354c",
-  //   aud_duration: 68
-  // }
+
   let durationInMinutes =
-    blogItem?.msg_content_type == IMAGE_TYPE && !!jsonContent?.aud
+    blogItem?.recent_comment_type == TEXT_TYPE && !!jsonContent?.aud
       ? convertSecondsToMinutes(jsonContent.aud_duration)
       : convertSecondsToMinutes(blogItem?.duration);
-  // playingIndex == blogIndex && !!jsonContent && console.log("VIDEOOO", jsonContent.vid_p)
+
+  /**
+   * Comment timer
+   */
+  let commentProgressInMinutes = convertSecondsToMinutes(commentProgress);
+  let commentDurationInMinutes =
+    blogItem?.recent_comment_type == AUDIO_TYPE && !!blogItem?.recent_comment_duration
+      ? convertSecondsToMinutes(blogItem?.recent_comment_duration)
+      : "00:00";
+
   return (
     <View
       style={[
@@ -905,12 +914,12 @@ const Blog = ({
                 },
               ]}>
               {`${blogItem.msg_content_type == VIDEO_TYPE &&
-                  playingIndex == blogIndex &&
-                  progress > 0 &&
-                  progress != durationInMinutes &&
-                  progressInMinutes <= durationInMinutes
-                  ? progressInMinutes + '/'
-                  : ''
+                playingIndex == blogIndex &&
+                progress > 0 &&
+                progress != durationInMinutes &&
+                progressInMinutes <= durationInMinutes
+                ? progressInMinutes + '/'
+                : ''
                 }${durationInMinutes} ${t('mins')}`}
             </Text>
           </View>
@@ -1179,14 +1188,17 @@ const Blog = ({
               ) : (
                 <View style={{}}>
                   <AudioPlayer
-                    // durationInMinutes={durationInMinutes}
-                    // progressInMinutes={progressInMinutes}
+                    durationInMinutes={commentDurationInMinutes}
+                    progressInMinutes={commentProgressInMinutes}
                     key={blogIndex}
                     isDownloading={isDownloading}
                     item={{
                       id: blogItem?.recent_commenter_blogger_id,
                       url: blogItem?.recent_comment_audio,
                       title: blogItem?.recent_commenter_blogger_id,
+                    }}
+                    onPositionChange={position => {
+                      setCommentProgressValue(position);
                     }}
                     type="comment"
                     onStartTrack={startTrackRecentComment}

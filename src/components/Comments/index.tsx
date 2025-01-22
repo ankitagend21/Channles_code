@@ -9,7 +9,7 @@ import {
   ViewStyle,
   TextInput,
   Platform,
-} from 'react-native';import RNFetchBlob from 'rn-fetch-blob'
+} from 'react-native'; import RNFetchBlob from 'rn-fetch-blob'
 
 import styles from './styles';
 import {
@@ -37,7 +37,7 @@ import {
 import { Play } from '../../assets';
 import { AudioPlayer } from '..';
 import { BlogContext } from '../../../contexts';
-import TrackPlayer, { State, usePlaybackState } from 'react-native-track-player';
+import TrackPlayer, { State, useActiveTrack, usePlaybackState } from 'react-native-track-player';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
 import { useTranslation } from 'react-i18next';
@@ -52,72 +52,85 @@ const index: React.FC<indexProps> = ({ comment, setPlaying, index, blogItem }) =
   const audioRef = useRef<IWaveformRef>(null);
   const navigation = useNavigation();
   const { t } = useTranslation();
-  const [progress, setProgress] = useState(0);
+  const [commentProgress, setCommentProgress] = useState(0);
+  const activeTrack = useActiveTrack();
+  const [isDownloading, setIsDownloading] = useState(false);
 
-  const playCommentAudio = async (path?:string) => {
+  const setCommentProgressValue = position => {
+    if (activeTrack?.id == comment.blogger_activity_id) setCommentProgress(Math.floor(position));
+  };
+  const playCommentAudio = async (path?: string) => {
     setPlaying?.(index);
-
     await TrackPlayer.reset();
-
     try {
       let duraiton = await TrackPlayer.getDuration();
       let track = {
         id: comment.blogger_activity_id,
-        url: path?path:comment.blog_comment_vbc_uri,
+        url: path ? path : comment.blog_comment_vbc_uri,
         title: comment.blog_comment_vbc_uri,
       };
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
+      setIsDownloading(false);
+
     } catch (error) {
+      setIsDownloading(false);
+
       // console.log(JSON.stringify(error));
     }
   }
   const startTrack = async () => {
-   if(Platform.OS=='ios'){
- //path to where the audio is being saved
- let path=RNFetchBlob.fs.dirs.CacheDir+ `/aud_${blogItem?.msg_id}_${comment.blogger_activity_id}_${comment.activity_age}.wav`
- RNFetchBlob.fs.exists(path)
- .then(async(exist) => {
-  if(exist){
-     playCommentAudio(path)
-  }
-  else{
+    setIsDownloading(true);
 
-   RNFetchBlob.config({
-   path : path
+    if (Platform.OS == 'ios') {
+      //path to where the audio is being saved
+      let path = RNFetchBlob.fs.dirs.CacheDir + `/aud_${blogItem?.msg_id}_${comment.blogger_activity_id}_${comment.activity_age}.wav`
+      RNFetchBlob.fs.exists(path)
+        .then(async (exist) => {
+          if (exist) {
+            playCommentAudio(path)
+          }
+          else {
 
- }).fetch('GET', comment.blog_comment_vbc_uri, {
-   // Authorization : 'Bearer access-token...',
-   // more headers  ..
-   
- })
- .then(async(res) => {
-   let status = res.info().status;
-   if(status == 200) {
-     console.log('The file saved to ', res.path())
-     let filePath= res.path();
-playCommentAudio(filePath)
-   } else {
+            RNFetchBlob.config({
+              path: path
 
-     alert("This file cannot be played now")
-     // handle other status codes
-   }
- })
- // Something went wrong:
- .catch((errorMessage, statusCode) => {
-   // error handling
+            }).fetch('GET', comment.blog_comment_vbc_uri, {
+              // Authorization : 'Bearer access-token...',
+              // more headers  ..
 
- })
-}
- })
- .catch((er)=>{
-   alert("This file cannot be played now")
- })
-}
-else{
-    playCommentAudio()
-   }
+            })
+              .then(async (res) => {
+                let status = res.info().status;
+                if (status == 200) {
+                  console.log('The file saved to ', res.path())
+                  let filePath = res.path();
+                  playCommentAudio(filePath)
+                } else {
+                  setIsDownloading(false);
+
+                  alert("This file cannot be played now")
+                  // handle other status codes
+                }
+              })
+              // Something went wrong:
+              .catch((errorMessage, statusCode) => {
+                // error handling
+                setIsDownloading(false);
+
+              })
+          }
+        })
+        .catch((er) => {
+          setIsDownloading(false);
+
+          alert("This file cannot be played now")
+        })
+    }
+    else {
+      playCommentAudio()
+    }
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();
@@ -164,10 +177,9 @@ else{
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
       console.log('Seconds cannot be negative');
-      return "00:00"
-    }
-    else if (seconds == 0) {
-      return `00:00`
+      return '00:00';
+    } else if (seconds == 0) {
+      return `00:00`;
     }
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
@@ -175,8 +187,9 @@ else{
       .toString()
       .padStart(2, '0')}`;
   };
-  let progressInMinutes = convertSecondsToMinutes(progress);
+  let progressInMinutes = convertSecondsToMinutes(commentProgress);
   let durationInMinutes = convertSecondsToMinutes(comment?.comments_duration);
+  console.log("comment?.comments_duration", comment?.comments_duration)
   return (
     <View style={{ borderBottomWidth: 0.5, borderColor: COLORS.grey1, }}>
       <View
@@ -270,9 +283,14 @@ else{
       {
         comment.comments_type == AUDIO_TYPE && (
           <AudioPlayer
-            // durationInMinutes={durationInMinutes}
-            // progressInMinutes={progressInMinutes}
+            durationInMinutes={durationInMinutes}
+            progressInMinutes={progressInMinutes}
             type="comment"
+            isDownloading={isDownloading}
+
+            onPositionChange={position => {
+              setCommentProgressValue(position);
+            }}
             fromCommentScreen={true}
             key={comment?.blogger_activity_id}
             item={{

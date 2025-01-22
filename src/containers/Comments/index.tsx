@@ -71,10 +71,12 @@ import AudioRecorderPlayer, {
 } from 'react-native-audio-recorder-player';
 import { BlogContext, LoginContext } from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
-import TrackPlayer, { isPlaying } from 'react-native-track-player';
+import TrackPlayer, { isPlaying, useActiveTrack } from 'react-native-track-player';
 import { useTranslation } from 'react-i18next';
 
 const Comments = ({ route }) => {
+  const activeTrack = useActiveTrack();
+
   const { fetchMediaConfigInfo } = useContext(LoginContext);
   const { profileData, getProfileInfo } = useContext(UserContext);
   const { fetchBlogActivities, createBlogActivities, updateBlog, updatedBlog } =
@@ -83,7 +85,6 @@ const Comments = ({ route }) => {
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
-  const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
 
   const { t } = useTranslation();
@@ -98,6 +99,8 @@ const Comments = ({ route }) => {
   const [isCreatingComment, setIsCreatingComment] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState(1);
+  const [commentProgress, setCommentProgress] = useState(0);
+
   const [replies, setReplies] = useState([
     { message: 'hi' },
     { message: 'hello' },
@@ -106,6 +109,8 @@ const Comments = ({ route }) => {
     { message: 'welcome' },
   ]);
   const [audioFile, setAudioFile] = useState('');
+  const [recordTime, setRecordTime] = useState(0);
+
   const [reply, setReply] = useState('');
   const [comments, setCommets] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
@@ -194,6 +199,7 @@ const Comments = ({ route }) => {
       item.recent_comment_date = recent_comment.activity_age;
       item.recent_comment_type = recent_comment.comments_type;
       item.recent_comment_audio = recent_comment.blog_comment_vbc_uri;
+      item.recent_comment_duration = recordTime;
       item.recent_commenter_blogger_id = recent_comment.blogger_id;
       item.recent_commenter_profile_pic =
         recent_comment.profile_picture_thumbnail_URI;
@@ -235,7 +241,7 @@ const Comments = ({ route }) => {
         comment_type: AUDIO_TYPE,
         file: audioFile,
         comment_type: AUDIO_TYPE,
-        // duration: 3,
+        duration: recordTime,
         msg_format: 'opus',
       };
     }
@@ -432,6 +438,29 @@ const Comments = ({ route }) => {
       blogger_id: blogger_id,
     });
   };
+  const setCommentProgressValue = position => {
+    if (activeTrack?.id == audioFile.fileName) setCommentProgress(Math.floor(position));
+  };
+  const convertSecondsToMinutes = (seconds: number) => {
+    if (seconds < 0) {
+      console.log('Seconds cannot be negative');
+      return '00:00';
+    } else if (seconds == 0) {
+      return `00:00`;
+    }
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds
+      .toString()
+      .padStart(2, '0')}`;
+  };
+  /**
+     * Comment timer
+     */
+  let progressInMinutes = convertSecondsToMinutes(commentProgress);
+  let durationInMinutes =
+    recordTime ? convertSecondsToMinutes(recordTime)
+      : "00:00";
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
@@ -445,7 +474,7 @@ const Comments = ({ route }) => {
         }}
       />
       <KeyboardAvoidingView style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled
       >
@@ -564,6 +593,11 @@ const Comments = ({ route }) => {
             {!!audioFile && (
               <View style={styles.playerContainer}>
                 <AudioPlayer
+                  durationInMinutes={durationInMinutes}
+                  progressInMinutes={progressInMinutes}
+                  onPositionChange={position => {
+                    setCommentProgressValue(position);
+                  }}
                   type="comment"
                   key={'audio_file'}
                   item={{
@@ -597,6 +631,7 @@ const Comments = ({ route }) => {
         <AudioRecordModal
           recordModalVisible={recordModalVisible}
           onCloseModal={onCloseModal}
+          setTime={time => setRecordTime(time)}
           setAudioFile={file => {
             setAudioFile(file);
           }}
