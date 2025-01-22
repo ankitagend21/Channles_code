@@ -72,7 +72,7 @@ const index: React.FC<indexProps> = ({
   ...props
 }) => {
   const [show, setShow] = useState(false);
-    const { translations } = useTranslation();
+  const { translations } = useTranslation();
   return (
     <View style={[inputFieldContainerStyle]}>
       {!!title && (
@@ -187,7 +187,7 @@ const index: React.FC<indexProps> = ({
       <CountryPicker
         show={show}
         lang={'en'}
-        inputPlaceholder={t("search_country_code")}
+        inputPlaceholder={translations["search_country_code"]}
         inputPlaceholderTextColor={COLORS.grey}
         excludedCountries={[
           'AS',
@@ -223,7 +223,7 @@ const index: React.FC<indexProps> = ({
               let cf = item.flag
               let cname = item.name.en
               let ccode = item.code
-              cc?.length <= 3 && onChangeCountryCode?.(cc,ccode, cf, cname);
+              cc?.length <= 3 && onChangeCountryCode?.(cc, ccode, cf, cname);
               setShow(false);
             }}
             style={{
@@ -282,7 +282,7 @@ const index: React.FC<indexProps> = ({
             marginLeft: 0
           },
         }}
-        searchMessage={t("country_code_error_message")}
+        searchMessage={translations["country_code_error_message"]}
         pickerButtonOnPress={item => {
           let cc = item.dial_code.slice(1);
           let cf = item.flag

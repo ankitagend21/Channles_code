@@ -598,7 +598,7 @@ const Home = ({ route }) => {
             onPress={goToAddNewPost}
             style={{
               ...styles.addButtonText,
-            }}>{translations['unsubscribe']}
+            }}>{translations['post']}
           </Text>
           <Image
             source={require('../../assets/img/add_bg.png')}

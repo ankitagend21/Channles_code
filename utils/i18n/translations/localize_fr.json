@@ -81,6 +81,7 @@
   "enter_a_valid_phone_number": "Entrez un numéro de téléphone valide",
   "successfully_reposted": "Republié avec succès",
   "post_has_been_hidden": "La publication a été masquée",
+  "post_has_been_reported": "Le message a été signalé",
   "post_has_been_deleted": "L’article a été supprimé",
   "account_settings": "Paramètres du compte",
   "saving": "Épargne",
@@ -126,6 +127,7 @@
   "storage_permission_alert_desc": "Un accès au stockage est requis pour cette fonctionnalité. Veuillez l’activer dans les paramètres de l’application.",
   "open_settings": "Ouvrez les paramètres",
   "cancel": "Annuler",
+  "resposted": "Republié",
   "app_language_changed": "La langue de l’application a été modifiée",
   "permission_required": "Autorisation requise",
   "categories": "Catégories",
@@ -152,7 +154,6 @@
   "enter_mobile_number": "Entrez le numéro de portable",
   "resend_otp_desc": "Vous ne l’avez pas reçu ? Renvoyer le code dans",
   "otp_verification": "Vérification OTP",
-
   "search_country_code": "Rechercher l’indicatif du pays",
   "comments_placeholder_desc": "Soyez le premier à partager vos réflexions ou à entamer une conversation !",
   "view_all_comments": "Voir tous les commentaires",

@@ -17,52 +17,49 @@ import { getLocales } from 'react-native-localize';
 import { UserContext } from '../../../contexts';
 
 const LanguageSettings = () => {
-  const { t, i18n } = useTranslation();
+  const { translations, setLanguage, availableLanguages, currentLanguage } = useTranslation();
   const navigation = useNavigation();
-  const { fetchLangugaes } = useContext(UserContext);
 
   const [messageData, setMessageData] = useState({
     isVisible: false,
     message: '',
   });
   const [languages, setLanguages] = useState([
-    {
-      id: 1,
-      name: 'English',
-      languageTag: 'en',
-      isEnabled: false,
-    },
-    {
-      id: 2,
-      name: 'French',
-      languageTag: 'fr',
-      isEnabled: false,
-    },
+
   ]);
   const changeLanguage = async (langIndex: number) => {
-    let langT = languages[langIndex].languageTag;
-    await AsyncStorage.setItem('languageTag', langT);
-    i18n.changeLanguage(langT).then(res => {
-      // setMessageData({
-      //   isVisible: true,
-      //   message: translations["app_language_changed"],
-      // });
-    });
-    setLangArray(langT);
+    let langC = languages[langIndex].languageCode;
+    setLanguage(langC);
+    setLangArray(langC);
   };
-  const setLangArray = (languageTag: string) => {
-    let array = [...languages];
+  const setLangArray = (languageCode: string, languagesArray?: any) => {
+    let array = languagesArray ? [...languagesArray] : [...languages];
     array?.map(item => {
-      item.isEnabled = languageTag.includes(item.languageTag);
+      item.isEnabled = languageCode.includes(item.languageCode);
     });
     setLanguages(array);
   };
+  // const setLangArray = (languageTag: string) => {
+  //   let array = [...languages];
+  //   array?.map(item => {
+  //     item.isEnabled = languageTag.includes(item.languageTag);
+  //   });
+  //   setLanguages(array);
+  // };
   const getServerSupportedLanguages = async () => {
-    fetchLangugaes({
-      callback: (res) => { 
-        console.log("ddddd ",JSON.stringify(res))
+    let langs = availableLanguages
+    let finalLangArray = []
+    langs.map((item, index) => {
+      let l = {
+        id: index + 1,
+        name: item.lang_name,
+        languageCode: item.lang_code,
+        isEnabled: false,
       }
+      finalLangArray.push(l)
     })
+    // setLanguages(finalLangArray);
+    setLangArray(currentLanguage, finalLangArray)
   };
   useEffect(() => {
     getServerSupportedLanguages();

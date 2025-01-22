@@ -171,13 +171,13 @@ const index: React.FC<indexProps> = ({
       return `${Math.round(secondsPast / 86400)}d ${translations["ago"]}`;
     }
     // if (secondsPast < 2592000) {
-    //   return `${Math.round(secondsPast / 604800)}w ${t("ago")}`;
+    //   return `${Math.round(secondsPast / 604800)}w ${translations["ago"]}`;
     // }
     return `${moment(timestamp).format('MMM DD, YYYY')}`;
     // if (secondsPast < 31536000) {
-    //   return `${Math.round(secondsPast / 2592000)}mo ${t("ago")}`;
+    //   return `${Math.round(secondsPast / 2592000)}mo ${translations["ago"]}`;
     // }
-    // return `${Math.round(secondsPast / 31536000)}y ${t("ago")}`;
+    // return `${Math.round(secondsPast / 31536000)}y ${translations["ago"]}`;
   };
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {

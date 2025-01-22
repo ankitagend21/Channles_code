@@ -33,7 +33,7 @@ import {
 import { useTranslation } from '../../../contexts/TranslationContext';
 
 const Likes = ({ route }) => {
-    const { translations } = useTranslation();
+  const { translations } = useTranslation();
   const { fetchBlogActivities, updatedBlog } = useContext(BlogContext);
   const { followOrUnFollowBlogger, getProfileInfo } = useContext(UserContext);
   const { iv_user_id } = useContext(LoginContext);
@@ -55,8 +55,8 @@ const Likes = ({ route }) => {
   const [selectedBlogger, setSelectedBlogger] = useState(null);
   const [playingIndex, setPlayingIndex] = useState(blogIndex);
   const [unMutedIndex, setUnMutedIndex] = useState(blogIndex);
- const [mediaViewModalVisibility, setMediaViewModalVisibility] =
-  useState(false);
+  const [mediaViewModalVisibility, setMediaViewModalVisibility] =
+    useState(false);
   const [mediaData, setMediaData] = useState({
     video: '',
     thumbnail: '',
@@ -116,7 +116,7 @@ const Likes = ({ route }) => {
     setFollowLoader(false);
     setAppModalData({
       isVisible: true,
-      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
+      message: action == FOLLOW ? translations["subscribe_error_message"] : translations["unsubscribe_error_message"]
     })
   };
   const keyExtractor = (item: LikeInterface) => item?.id;
@@ -232,7 +232,7 @@ const Likes = ({ route }) => {
   };
   useFocusEffect(
     useCallback(() => {
-      
+
       return async () => {
         setPlayingIndex(null);
         setUnMutedIndex(null);
@@ -270,8 +270,9 @@ const Likes = ({ route }) => {
               unMutedIndex={unMutedIndex}
               playingIndex={playingIndex}
               setUnMutedIndex={setUnMutedIndex}
-              setMediaViewModalVisibility={()=>{
-                setMediaViewModalVisibility(true)}}
+              setMediaViewModalVisibility={() => {
+                setMediaViewModalVisibility(true)
+              }}
               setMediaData={setMediaData}
             />
             {/* <View style={styles.divider} /> */}
@@ -294,13 +295,13 @@ const Likes = ({ route }) => {
           dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
-       {mediaViewModalVisibility && (
-          <MediaViewModal
-            dismissModal={() => setMediaViewModalVisibility(false)}
-            isModalVisible={mediaViewModalVisibility}
-            mediaData={mediaData}
-          />
-        )}
+      {mediaViewModalVisibility && (
+        <MediaViewModal
+          dismissModal={() => setMediaViewModalVisibility(false)}
+          isModalVisible={mediaViewModalVisibility}
+          mediaData={mediaData}
+        />
+      )}
     </View>
   );
 };

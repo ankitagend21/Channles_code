@@ -269,11 +269,10 @@ const Comments = ({ route }) => {
     return (
       <TouchableOpacity
         onPress={() => {
-          setReply(t(item.message));
-          // setReply((prev) => prev +t(item.message)); // Append clicked text
+          setReply(translations[item.message]);
         }}
         style={styles.replyMessageStyleContainer}>
-        <Text style={styles.replyMessageStyle}>{t(item.message)}</Text>
+        <Text style={styles.replyMessageStyle}>{translations[item.message]}</Text>
       </TouchableOpacity>
     );
   };

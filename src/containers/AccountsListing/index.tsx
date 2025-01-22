@@ -153,7 +153,7 @@ const Accounts = ({ route }) => {
     setFollowLoading(false);
     setAppModalData({
       isVisible: true,
-      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
+      message: action == FOLLOW ? translations["subscribe_error_message"] : translations["unsubscribe_error_message"]
     })
   };
   const navigateToCelebProfile = (blogger_id: any) => {

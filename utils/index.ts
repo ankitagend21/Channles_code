@@ -39,6 +39,7 @@ import DeviceInfo from 'react-native-device-info';
 import {sanitizedUniqueId} from './validation';
 import Aes from 'react-native-aes-crypto';
 import {Buffer} from 'buffer';
+import {useTranslation} from '../contexts/TranslationContext';
 global.Buffer = Buffer;
 
 export const generateAppHash = async (packageName, sha256Fingerprint) => {
@@ -211,11 +212,14 @@ export const Api = (
   thumbnail?: object,
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
+    // const {currentLanguage} = useTranslation();
+
     let options: RequestInit = {
       method: 'POST',
       headers: {
         accept: 'application/json',
         'Content-Type': 'multipart/form-data',
+        // 'Accept-Language': 'fr',
         ...headers,
       },
     };

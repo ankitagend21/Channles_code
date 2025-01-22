@@ -91,7 +91,7 @@ function AddPost({ route }): React.JSX.Element {
   //   ],
   // });
   // alert(JSON.stringify(device))
-    const { translations } = useTranslation();
+  const { translations } = useTranslation();
   const { postTextBlog, postImageBlog, postVideoBlog, postAudioBlog } =
     useContext(CreateBlogContext);
   const { playingTrackId, resetRefresh } = useContext(BlogContext);
@@ -412,9 +412,7 @@ function AddPost({ route }): React.JSX.Element {
       //   const roundedUpToNext = Math.ceil(megabytes / 20) * 20;
       //   alert(megabytes + ' ' + roundedUpToNext);
 
-      //   alert(`${t("media_size_error")} ${roundedUpToNext} MB `);
       // } else if (duration > 300) {
-      //   alert(`${t("media_duration_error")} 5 minutes `);
       // } else
       processImage(result);
     });
@@ -433,9 +431,7 @@ function AddPost({ route }): React.JSX.Element {
         // const fileSize = result?.assets[0].fileSize;
         // const duration = result?.assets[0].duration;
         // if (fileSize >= 20000000) {
-        //   alert(`${t("media_size_error")} 20 MB `);
         // } else if (duration > 300) {
-        //   alert(`${t("media_duration_error")} 5 minutes `);
         // } else
         if (!result.didCancel) processImage(result);
       })
@@ -839,8 +835,6 @@ function AddPost({ route }): React.JSX.Element {
           }}
         />
       }
-      {/* <Text style={{ ...styles.title }}>
-        {t("new_post")}</Text> */}
 
       {
         <KeyboardAvoidingView

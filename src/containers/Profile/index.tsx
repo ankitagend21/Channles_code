@@ -99,7 +99,7 @@ function Profile({ route }): React.JSX.Element {
   } = useContext(UserContext);
   const { resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog } =
     useContext(BlogContext);
-    const { translations } = useTranslation();
+  const { translations } = useTranslation();
   const { iv_user_id, removeStoreData } = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
@@ -436,7 +436,7 @@ function Profile({ route }): React.JSX.Element {
   // };
   useFocusEffect(
     useCallback(() => {
-      
+
       return async () => {
         setPlayingIndex(null);
         setUnMutedIndex(null);
@@ -444,7 +444,7 @@ function Profile({ route }): React.JSX.Element {
     }, [route]),
   );
 
-  
+
   const goToAddNewPost = () => {
     setUnMutedIndex(null);
     setPlayingIndex?.(null);
@@ -543,67 +543,6 @@ function Profile({ route }): React.JSX.Element {
       setBlogs([]);
     }
   }, [pageNo]);
-
-  // const renderTabItems = ({ item, index }) => {
-  //   const w = (SIZES.width - 20) * 0.33;
-  //   return (
-  //     // profileInfo?.user_id == iv_user_id ? (
-  //     //   item.isSelected ? (
-  //     //     <SecondaryOutlinedButton
-  //     //       title={item.title}
-  //     //       onPress={() => {
-  //     //         setTabSelected(index);
-  //     //       }}
-  //     //       buttonContainerStyle={styles.menuButtonStyle1}
-  //     //       buttonTextStyle={styles.secondaryButtonText}
-  //     //     />
-  //     //   ) : (
-  //     //     <PrimaryButton
-  //     //       onPress={() => {
-  //     //         setTabSelected(index);
-  //     //       }}
-  //     //       title={item.title}
-  //     //       buttonContainerStyle={styles.menuButtonStyle2}
-  //     //       buttonTextStyle={styles.primaryButtonText}
-  //     //     />
-  //     //   )
-  //     // ) : (
-  //     <View
-  //       style={{
-  //         width: w,
-  //       }}>
-  //       <TouchableOpacity
-  //         onPress={() => {
-  //           setTabSelected(index);
-  //         }}
-  //         style={[
-  //           styles.menuButton,
-  //           {
-  //             flex: 1,
-  //             alignSelf:
-  //               index == 0
-  //                 ? 'flex-start'
-  //                 : index == tabItems?.length - 1
-  //                   ? 'flex-end'
-  //                   : 'center',
-  //           },
-  //         ]}>
-  //         <Text style={styles.tabTitle}>{t(item.title)}</Text>
-  //         {item.isSelected && (
-  //           <View
-  //             style={[
-  //               styles.activeBorder,
-  //               {
-  //                 width: index == 0 ? w * 0.2 : w * 0.4,
-  //               },
-  //             ]}
-  //           />
-  //         )}
-  //       </TouchableOpacity>
-  //     </View>
-  //     // );
-  //   );
-  // };
   const followSuccessCallback = () => {
     getProfile();
     fetchFollowingList?.({
@@ -633,7 +572,7 @@ function Profile({ route }): React.JSX.Element {
         setFollowLoader(false);
         setAppModalData({
           isVisible: true,
-          message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
+          message: action == FOLLOW ? translations["subscribe_error_message"] : translations["unsubscribe_error_message"]
         });
       },
     });
@@ -691,7 +630,7 @@ function Profile({ route }): React.JSX.Element {
         )}
         {activeMainTab == 'posts' &&
           <View style={[STYLES.flexRow, { marginHorizontal: 20, marginVertical: 16 }]}>
-            <Text style={styles.sortBy}>{t("sort_by")}</Text>
+            <Text style={styles.sortBy}>{translations["sort_by"]}</Text>
             <BlogsSort
               setTabSelected={setTabSelected}
               selectedItem={tabItems.findIndex((item,) => item.isSelected)}
@@ -752,7 +691,7 @@ function Profile({ route }): React.JSX.Element {
     setFollowLoading(false);
     setAppModalData({
       isVisible: true,
-      message: action == FOLLOW ? t("subscribe_error_message") : t("unsubscribe_error_message")
+      message: action == FOLLOW ? translations["subscribe_error_message"] : translations["unsubscribe_error_message"]
     })
   };
   const FollowersList = () => {
@@ -774,7 +713,7 @@ function Profile({ route }): React.JSX.Element {
 
               activeOpacity={1}
               style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
-              <Text style={styles.seeAll}>{t("see_all")}</Text>
+              <Text style={styles.seeAll}>{translations["see_all"]}</Text>
             </TouchableOpacity>}
           renderItem={renderAccountItem}
         />
@@ -1121,7 +1060,7 @@ function Profile({ route }): React.JSX.Element {
 
               activeOpacity={1}
               style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
-              <Text style={styles.seeAll}>{t("see_all")}</Text>
+              <Text style={styles.seeAll}>{translations["see_all"]}</Text>
             </TouchableOpacity>}
           renderItem={renderAccountItem}
         />
