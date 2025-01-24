@@ -40,6 +40,7 @@ import {sanitizedUniqueId} from './validation';
 import Aes from 'react-native-aes-crypto';
 import {Buffer} from 'buffer';
 import {useTranslation} from '../contexts/TranslationContext';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 global.Buffer = Buffer;
 
 export const generateAppHash = async (packageName, sha256Fingerprint) => {
@@ -212,14 +213,14 @@ export const Api = (
   thumbnail?: object,
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
-    // const {currentLanguage} = useTranslation();
+    const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
 
     let options: RequestInit = {
       method: 'POST',
       headers: {
         accept: 'application/json',
         'Content-Type': 'multipart/form-data',
-        // 'Accept-Language': 'fr',
+        'Accept-Language': cachedLanguage??"en",
         ...headers,
       },
     };

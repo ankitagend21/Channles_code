@@ -32,6 +32,7 @@ import { LoginContext } from './LoginContext';
 export interface BlogContextValue {
   state: any;
   refreshBlogsInHome: boolean;
+  setUnMutedBlogIndex: boolean;
   updatedBlog: any;
   resetBlogs: () => Promise<void>;
   fetchBlogs: (data?: any) => Promise<void>;
@@ -54,6 +55,13 @@ export const BlogProvider = ({ children }: any) => {
     useContext(LoginContext);
   const myContext = useMemo(() => {
     return {
+      setUnMutedBlogIndex: async (data: any) => {
+        dispatch({
+          type: `${types.SET_UNMUTED_INDEX}_${types.SUCCESS}`,
+          value: {unMutedIndex:data },
+        });
+        
+      },
       resetRefresh: async (data: any) => {
         dispatch({
           type: `${types.RESET_REFRESH_HOME}_${types.SUCCESS}`,

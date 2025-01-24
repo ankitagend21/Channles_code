@@ -9,8 +9,8 @@ import {
   Image,
   BackHandler,
 } from 'react-native';
-import React, { useCallback, useContext, useEffect, useState } from 'react';
-import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
+import React, {useCallback, useContext, useEffect, useState} from 'react';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {
   AppLoader,
   AppMessageModal,
@@ -20,28 +20,29 @@ import {
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
-import { ArrowBack, PNG, ProfilePlaceholder } from '../../assets';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { styles } from './styles';
-import { BlogContext, LoginContext, UserContext } from '../../../contexts';
+import {ArrowBack, PNG, ProfilePlaceholder} from '../../assets';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {styles} from './styles';
+import {BlogContext, LoginContext, UserContext} from '../../../contexts';
 import {
   LIKE_TYPE,
   UNFOLLOW,
   FOLLOW,
   PENDING,
 } from '../../../utils/constants.json';
-import { useTranslation } from '../../../contexts/TranslationContext';
+import {useTranslation} from '../../../contexts/TranslationContext';
 
-const Likes = ({ route }) => {
-  const { translations } = useTranslation();
-  const { fetchBlogActivities, updatedBlog } = useContext(BlogContext);
-  const { followOrUnFollowBlogger, getProfileInfo } = useContext(UserContext);
-  const { iv_user_id } = useContext(LoginContext);
+const Likes = ({route}) => {
+  const {translations} = useTranslation();
+  const {fetchBlogActivities, setUnMutedBlogIndex, updatedBlog} =
+    useContext(BlogContext);
+  const {followOrUnFollowBlogger, getProfileInfo} = useContext(UserContext);
+  const {iv_user_id} = useContext(LoginContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [appModalData, setAppModalData] = useState({
-    message: "",
-    isVisible: false
+    message: '',
+    isVisible: false,
   });
   const [likesLoader, setLikesLoader] = useState(false);
   const [followLoader, setFollowLoader] = useState(false);
@@ -116,8 +117,11 @@ const Likes = ({ route }) => {
     setFollowLoader(false);
     setAppModalData({
       isVisible: true,
-      message: action == FOLLOW ? translations["subscribe_error_message"] : translations["unsubscribe_error_message"]
-    })
+      message:
+        action == FOLLOW
+          ? translations['subscribe_error_message']
+          : translations['unsubscribe_error_message'],
+    });
   };
   const keyExtractor = (item: LikeInterface) => item?.id;
   const followBlogger = (type, blogger_id) => {
@@ -135,25 +139,28 @@ const Likes = ({ route }) => {
       blogger_id: blogger_id,
     });
   };
-  const renderLikes = ({ item, index }) => {
+  const renderLikes = ({item, index}) => {
     return (
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={() => navigateToCelebProfile(item.blogger_id)}
         style={styles.profileDetailsContainer}>
         {item.profile_picture_thumbnail_URI ? (
-          <View style={[{
-            height: pixelRatioLayoutSize(40),
-            width: pixelRatioLayoutSize(40),
-            borderRadius: 20,
-            backgroundColor: COLORS.White,
-            ...STYLES.alignCenterBoth,
-            borderWidth: 1.4,
-            borderColor: COLORS.KPrimary, marginRight: pixelRatioLayoutSize(12),
-
-          }]}>
+          <View
+            style={[
+              {
+                height: pixelRatioLayoutSize(40),
+                width: pixelRatioLayoutSize(40),
+                borderRadius: 20,
+                backgroundColor: COLORS.White,
+                ...STYLES.alignCenterBoth,
+                borderWidth: 1.4,
+                borderColor: COLORS.KPrimary,
+                marginRight: pixelRatioLayoutSize(12),
+              },
+            ]}>
             <Image
-              source={{ uri: item.profile_picture_thumbnail_URI }}
+              source={{uri: item.profile_picture_thumbnail_URI}}
               resizeMode="cover"
               style={styles.likeProfileImageStyle}
             />
@@ -170,9 +177,9 @@ const Likes = ({ route }) => {
                 backgroundColor: COLORS.White,
                 ...STYLES.alignCenterBoth,
                 borderWidth: 1.4,
-                borderColor: COLORS.KPrimary, marginRight: pixelRatioLayoutSize(12),
-
-              }
+                borderColor: COLORS.KPrimary,
+                marginRight: pixelRatioLayoutSize(12),
+              },
             ]}>
             <ProfilePlaceholder
               height={pixelRatioLayoutSize(27)}
@@ -197,8 +204,8 @@ const Likes = ({ route }) => {
               buttonContainerStyle={styles.followButtonStyle}
               title={
                 !item.category_desc || item.category_desc == 'General'
-                  ? translations["follow"]
-                  : translations["subscribe"]
+                  ? translations['follow']
+                  : translations['subscribe']
               }
             />
           ) : (
@@ -212,10 +219,10 @@ const Likes = ({ route }) => {
               buttonContainerStyle={styles.followButtonStyle}
               title={
                 item.follow_status == PENDING
-                  ? translations["pending"]
+                  ? translations['pending']
                   : !item.category_desc || item.category_desc == 'General'
-                    ? translations["unfollow"]
-                    : translations["unsubscribe"]
+                  ? translations['unfollow']
+                  : translations['unsubscribe']
               }
             />
           ))}
@@ -232,10 +239,10 @@ const Likes = ({ route }) => {
   };
   useFocusEffect(
     useCallback(() => {
-
       return async () => {
         setPlayingIndex(null);
         setUnMutedIndex(null);
+        setUnMutedBlogIndex(null);
       };
     }, [route]),
   );
@@ -246,12 +253,12 @@ const Likes = ({ route }) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={translations["likes"]}
+        title={translations['likes']}
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}
         leftButtonPress={() => {
-          navigation.goBack()
+          navigation.goBack();
         }}
       />
 
@@ -265,19 +272,21 @@ const Likes = ({ route }) => {
             <Blog
               blogItem={blogItem}
               blogIndex={blogIndex}
-              setBlogItem={() => { }}
+              setBlogItem={() => {}}
               refresh={goback}
               unMutedIndex={unMutedIndex}
               playingIndex={playingIndex}
               setUnMutedIndex={setUnMutedIndex}
               setMediaViewModalVisibility={() => {
-                setMediaViewModalVisibility(true)
+                setMediaViewModalVisibility(true);
               }}
               setMediaData={setMediaData}
             />
             {/* <View style={styles.divider} /> */}
             <View style={styles.likesSectionContainer}>
-              <Text style={[styles.likesSectionTitle]}>{translations["likes"]}</Text>
+              <Text style={[styles.likesSectionTitle]}>
+                {translations['likes']}
+              </Text>
             </View>
           </>
         }
@@ -292,7 +301,7 @@ const Likes = ({ route }) => {
         <AppMessageModal
           message={appModalData?.message}
           isModalVisible={appModalData.isVisible}
-          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
+          dismissModal={() => setAppModalData({isVisible: false, message: ''})}
         />
       )}
       {mediaViewModalVisibility && (

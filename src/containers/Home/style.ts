@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     overflow: 'hidden',
     // borderWidth:2,
-    bottom: pixelRatioLayoutSize(44),
+    bottom: pixelRatioLayoutSize(50),
     left: -pixelRatioLayoutSize(20),
     borderBottomEndRadius: 9,
     borderBottomStartRadius: 9,

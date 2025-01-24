@@ -43,7 +43,7 @@ import {
 import { styles } from './styles';
 import NetInfo from '@react-native-community/netinfo';
 import { BlurImageLoader, NoNetwork } from '../src/components';
-import { NetworkContext, UserContext } from '../contexts';
+import { BlogContext, NetworkContext, UserContext } from '../contexts';
 import FastImage from "@d11/react-native-fast-image";
 import { useTranslation } from '../contexts/TranslationContext';
 import TrackPlayer from 'react-native-track-player';
@@ -162,6 +162,8 @@ const Navigation = () => {
 };
 const BottomTabs = () => {
   const { profileData } = useContext(UserContext);
+  const { setUnMutedBlogIndex } = useContext(BlogContext);
+
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
   const { translations } = useTranslation();
@@ -216,6 +218,7 @@ const BottomTabs = () => {
           listeners={{
             focus: async () => {
               await TrackPlayer.reset();
+              setUnMutedBlogIndex(null)
             },
           }}
           options={{
@@ -264,6 +267,8 @@ const BottomTabs = () => {
           listeners={{
             focus: async () => {
               await TrackPlayer.reset();
+              setUnMutedBlogIndex(null)
+
             },
           }}
         />
@@ -415,6 +420,8 @@ const BottomTabs = () => {
           listeners={{
             focus: async () => {
               await TrackPlayer.reset();
+              setUnMutedBlogIndex(null)
+
             },
           }}
         />

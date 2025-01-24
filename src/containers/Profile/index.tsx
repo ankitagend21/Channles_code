@@ -97,7 +97,7 @@ function Profile({ route }): React.JSX.Element {
     fetchFollowingList,
     uploadProfilePic
   } = useContext(UserContext);
-  const { resetBlogs, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog } =
+  const { resetBlogs,setUnMutedBlogIndex, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog } =
     useContext(BlogContext);
   const { translations } = useTranslation();
   const { iv_user_id, removeStoreData } = useContext(LoginContext);
@@ -290,6 +290,9 @@ function Profile({ route }): React.JSX.Element {
       } else {
         setBlogs(updatedBlogs);
       }
+      else{
+        setBlogs([])
+      }
   };
   const getProfile = async () => {
     setProfileLoader(true);
@@ -416,6 +419,7 @@ function Profile({ route }): React.JSX.Element {
   const navigateToCelebProfile = (blogger_id: any) => {
     if (isNavigating) return;
     setIsNavigating(true);
+    setUnMutedBlogIndex(null)
 
     navigation.push("CelebProfile", {
       isCelebrity: true,
@@ -440,6 +444,8 @@ function Profile({ route }): React.JSX.Element {
       return async () => {
         setPlayingIndex(null);
         setUnMutedIndex(null);
+        setUnMutedBlogIndex(null)
+
       };
     }, [route]),
   );
@@ -448,6 +454,8 @@ function Profile({ route }): React.JSX.Element {
   const goToAddNewPost = () => {
     setUnMutedIndex(null);
     setPlayingIndex?.(null);
+    setUnMutedBlogIndex(null)
+
     navigation.navigate('AddPost', {
       fromProfile: true,
       handleRefresh: handleRefresh,
@@ -1068,6 +1076,8 @@ function Profile({ route }): React.JSX.Element {
     );
   };
   const goToEditProfile = () => {
+    setUnMutedBlogIndex(null)
+
     navigation.navigate('EditProfile', {
       handleRefresh: () => {
         setProfileImgUrl("")
@@ -1098,6 +1108,8 @@ function Profile({ route }): React.JSX.Element {
     });
   };
   const navigateToAccounts = (title: string) => {
+    setUnMutedBlogIndex(null)
+
     navigation.navigate('AccountsListing', {
       title: title,
       bloggerId: bloggerId,
@@ -1558,38 +1570,44 @@ function Profile({ route }): React.JSX.Element {
       {
         !isScrolling && iv_user_id == profileInfo?.user_id && (
           <TouchableOpacity
-            onPress={goToAddNewPost}
-            style={[
-              styles.buttonContainer,
-              translations["post"]?.length > 4 && {
-                width: pixelRatioLayoutSize(60),
-                left: -14,
-              },
-            ]}>
-            <Text
-              allowFontScaling={false}
-              style={{
-                ...styles.addButtonText,
-              }}>
-              {translations["post"]}
-            </Text>
-            <Image
-              source={require('../../assets/img/add_bg.png')}
-              resizeMode="contain"
-              style={{
-                height:
-                  translations["post"]?.length > 4
-                    ? pixelRatioLayoutSize(300)
-                    : pixelRatioLayoutSize(200),
-                width:
-                  translations["post"]?.length > 4
-                    ? pixelRatioLayoutSize(135)
-                    : pixelRatioLayoutSize(120),
-                position: 'absolute',
-                opacity: 0.9,
-              }}
-            />
-          </TouchableOpacity>
+          activeOpacity={1}
+          onPress={goToAddNewPost}
+          style={[
+            styles.buttonContainer,
+
+          ]}>
+          <Image
+            source={require('../../assets/img/add_bg.png')}
+            resizeMode="contain"
+            style={{
+              width: pixelRatioLayoutSize(SIZES.width * 0.4),
+              height: pixelRatioLayoutSize(SIZES.width * 0.4),
+              // height: "100%",
+              // // translations["subscribe"]?.length > 4
+              // //   ? pixelRatioLayoutSize(300)
+              // //   : pixelRatioLayoutSize(200),
+              // width: "100%",
+              // // translations["subscribe"]?.length > 4
+              // //   ? pixelRatioLayoutSize(135)
+              // //   : pixelRatioLayoutSize(120),
+              position: 'absolute',
+              // right: 0,
+              // top: 0,
+              // left: 0,
+              // bottom: 0,
+              opacity: 0.9,
+            }}
+          />
+          <Text
+            allowFontScaling={false}
+            // onPress={goToAddNewPost}
+            numberOfLines={1}
+            ellipsizeMode='tail'
+            style={{
+              ...styles.addButtonText,
+            }}>{translations['post']}</Text>
+
+        </TouchableOpacity>
         )
       }
       {mediaViewModalVisibility && (

@@ -16,6 +16,7 @@ export interface BlogState {
   updatedBlog?: any;
   currentActiveTrack?: any;
   refreshBlogsInHome?: boolean;
+  unMutedBlogIndex?: number;
   // other state properties
 }
 
@@ -54,6 +55,8 @@ export const appReducer = (state: BlogState, action: BlogAction): BlogState => {
       return {...state, currentActiveTrack: action.value?.track};
     case `${types.RESET_REFRESH_HOME}_${types.SUCCESS}`:
       return {...state, refreshBlogsInHome: action.value?.refresh};
+    case `${types.SET_UNMUTED_INDEX}_${types.SUCCESS}`:
+      return {...state, unMutedBlogIndex: action.value?.unMutedIndex};
 
     default:
       return state;

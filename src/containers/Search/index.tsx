@@ -620,38 +620,43 @@ function SearchScreen({ route }): React.JSX.Element {
       {
         !isScrolling && (
           <TouchableOpacity
+          activeOpacity={1}
             onPress={goToAddNewPost}
             style={[
               styles.buttonContainer,
-              translations["post"]?.length > 4 && {
-                width: pixelRatioLayoutSize(60),
-                left: -14,
-              },
+
             ]}>
-            <Text
-              allowFontScaling={false}
-              onPress={goToAddNewPost}
-              style={{
-                ...styles.addButtonText,
-              }}>
-              {translations["post"]}
-            </Text>
             <Image
               source={require('../../assets/img/add_bg.png')}
               resizeMode="contain"
               style={{
-                height:
-                  translations["post"]?.length > 4
-                    ? pixelRatioLayoutSize(300)
-                    : pixelRatioLayoutSize(200),
-                width:
-                  translations["post"]?.length > 4
-                    ? pixelRatioLayoutSize(135)
-                    : pixelRatioLayoutSize(120),
+                width: pixelRatioLayoutSize(SIZES.width * 0.4),
+                height: pixelRatioLayoutSize(SIZES.width * 0.4),
+                // height: "100%",
+                // // translations["subscribe"]?.length > 4
+                // //   ? pixelRatioLayoutSize(300)
+                // //   : pixelRatioLayoutSize(200),
+                // width: "100%",
+                // // translations["subscribe"]?.length > 4
+                // //   ? pixelRatioLayoutSize(135)
+                // //   : pixelRatioLayoutSize(120),
                 position: 'absolute',
+                // right: 0,
+                // top: 0,
+                // left: 0,
+                // bottom: 0,
                 opacity: 0.9,
               }}
             />
+            <Text
+              allowFontScaling={false}
+              // onPress={goToAddNewPost}
+              numberOfLines={1}
+              ellipsizeMode='tail'
+              style={{
+                ...styles.addButtonText,
+              }}>{translations['post']}</Text>
+
           </TouchableOpacity>
         )
       }

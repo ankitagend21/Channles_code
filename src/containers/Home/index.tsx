@@ -17,11 +17,11 @@ import {
   Animated,
   BackHandler,
 } from 'react-native';
-import { PanGestureHandler, State } from 'react-native-gesture-handler';
-import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
-import { FOLLOW, UNFOLLOW, PENDING } from '../../../utils/constants.json';
-import { useColorScheme } from 'react-native';
-import { COLORS, pixelRatioLayoutSize, SIZES } from '../../../utils/theme';
+import {PanGestureHandler, State} from 'react-native-gesture-handler';
+import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
+import {FOLLOW, UNFOLLOW, PENDING} from '../../../utils/constants.json';
+import {useColorScheme} from 'react-native';
+import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 import styles from './style';
 import {
   Menu,
@@ -34,8 +34,12 @@ import {
   AppMessageModal,
   MediaViewModal,
 } from '../../components';
-import { PNG, ProfilePlaceholder } from '../../assets';
-import { useFocusEffect, useNavigation, useNavigationState } from '@react-navigation/native';
+import {PNG, ProfilePlaceholder} from '../../assets';
+import {
+  useFocusEffect,
+  useNavigation,
+  useNavigationState,
+} from '@react-navigation/native';
 import {
   BlogContext,
   LoginContext,
@@ -43,41 +47,46 @@ import {
   SearchContext,
   UserContext,
 } from '../../../contexts';
-import { getDeviceUniqueId, setUpdatedBlogItem } from '../../../utils';
+import {getDeviceUniqueId, setUpdatedBlogItem} from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
-import { useTranslation } from '../../../contexts/TranslationContext';
+import {useTranslation} from '../../../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { FlashList } from "@shopify/flash-list"
+import {FlashList} from '@shopify/flash-list';
 import LinearGradientSVG from '../../components/LinearGradientSvg';
-const Home = ({ route }) => {
-  const { fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome } =
-    useContext(BlogContext);
+const Home = ({route}) => {
+  const {
+    fetchBlogs,
+    setUnMutedBlogIndex,
+    updatedBlog,
+    resetRefresh,
+    refreshBlogsInHome,
+  } = useContext(BlogContext);
 
-  const { translations } = useTranslation();
+  const {translations} = useTranslation();
   const {
     getProfileInfo,
     followOrUnFollowBlogger,
     fetchCategories,
     categoriesList,
   } = useContext(UserContext);
-  const { fetchExploreList } = useContext(SearchContext);
-  const { refreshKey } = useContext(NetworkContext);
-  const { state } = useContext(LoginContext);
+  const {fetchExploreList} = useContext(SearchContext);
+  const {refreshKey} = useContext(NetworkContext);
+  const {state} = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(-1);
-  const [activeCategoryId, setActiveCategoryId] = useState("");
+  const [activeCategoryId, setActiveCategoryId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isNoMoreRecord, setIsNoMoreRecord] = useState(null);
   const [nextBlogId, setNextBlogId] = useState('');
   const [beforeBlogId, setBeforeBlogId] = useState('');
   const [categoryList, setCategoryList] = useState([]);
-  const blogListRef = useRef(null)
+  const blogListRef = useRef(null);
   const [followLoader, setFollowLoader] = useState(false);
   const [appModalData, setAppModalData] = useState({
-    message: "",
-    isVisible: false
+    message: '',
+    isVisible: false,
   });
   const [mediaViewModalVisibility, setMediaViewModalVisibility] =
     useState(false);
@@ -97,7 +106,7 @@ const Home = ({ route }) => {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   const [aspectRatios, setAspectRatios] = useState({});
   useEffect(() => {
-    getLocalCategories()
+    getLocalCategories();
     fetchCategories({});
     getProfileInfo?.();
     setPageNo(1);
@@ -109,36 +118,36 @@ const Home = ({ route }) => {
   }, []);
   useFocusEffect(
     useCallback(() => {
-
       return async () => {
         setPlayingIndex(null);
         setUnMutedIndex(null);
+        setUnMutedBlogIndex(null)
+
       };
     }, [route]),
   );
   useEffect(() => {
-    if (!!playingIndex && playingIndex != "") {
-      resetTrackPlayer()
+    if (!!playingIndex && playingIndex != '') {
+      resetTrackPlayer();
     }
   }, [playingIndex]);
   const resetTrackPlayer = async () => {
-    await TrackPlayer.reset()
-  }
+    await TrackPlayer.reset();
+  };
   useEffect(() => {
     if (categoriesList?.length > 0) {
-      setCategoryList(categoriesList)
-      setCategoryInLocal()
-
+      setCategoryList(categoriesList);
+      setCategoryInLocal();
     }
-  }, [categoriesList])
+  }, [categoriesList]);
   const setCategoryInLocal = async () => {
-    await AsyncStorage.setItem("categories", JSON.stringify(categoriesList))
-  }
+    await AsyncStorage.setItem('categories', JSON.stringify(categoriesList));
+  };
   const getLocalCategories = async () => {
-    let catListString = await AsyncStorage.getItem("categories")
-    let catListJSON = JSON.parse(catListString)
-    setCategoryList(catListJSON)
-  }
+    let catListString = await AsyncStorage.getItem('categories');
+    let catListJSON = JSON.parse(catListString);
+    setCategoryList(catListJSON);
+  };
   useFocusEffect(
     useCallback(() => {
       console.log('HomeScreen: Adding back handler');
@@ -160,11 +169,13 @@ const Home = ({ route }) => {
       setPageNo(0);
       setTimeout(() => {
         setBlogLoader(true);
-        setActiveCategoryId("")
-        setActiveCategoryIndex(-1)
-        setBeforeBlogId("")
-        setUnMutedIndex(null)
-        setPlayingIndex(null)
+        setActiveCategoryId('');
+        setActiveCategoryIndex(-1);
+        setBeforeBlogId('');
+        setUnMutedIndex(null);
+        setPlayingIndex(null);
+        setUnMutedBlogIndex(null)
+
         setBlogs([]);
         setPageNo(1);
       }, 300);
@@ -177,13 +188,13 @@ const Home = ({ route }) => {
     }
   }, [pageNo]);
 
-  const onViewableItemsChanged = useRef(({ viewableItems }) => {
+  const onViewableItemsChanged = useRef(({viewableItems}) => {
     if (viewableItems.length === 0) return; // Early exit if no viewable items
 
     const currentItem = viewableItems.find(item => item.isViewable);
 
     if (currentItem) {
-      const { index } = currentItem;
+      const {index} = currentItem;
 
       if (playingIndex !== index) {
         setPlayingIndex(index);
@@ -216,6 +227,9 @@ const Home = ({ route }) => {
       } else {
         setBlogs(updatedBlogs);
       }
+    else {
+      setBlogs([]);
+    }
   };
   const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
     const updatedBlogs = [...blogs];
@@ -225,19 +239,18 @@ const Home = ({ route }) => {
     setBlogs(updatedBlogs);
   };
   const successCallback = (no_more_record, before_blog_id, res) => {
-
     resetRefresh(false);
     setIsNoMoreRecord(no_more_record);
     setBeforeBlogId(before_blog_id);
     setBlogs(pageNo === 1 ? res : [...blogs, ...res]);
     setBlogLoader(false);
     setRefreshing(false);
-    pageNo == 1 && blogListRef?.current?.scrollToOffset?.({ offset: 0, animated: true });
+    pageNo == 1 &&
+      blogListRef?.current?.scrollToOffset?.({offset: 0, animated: true});
 
     if (pageNo == 1 && res?.length == 0) {
       fetchMoreCat(1);
     }
-
   };
 
   const blogFetchErrorCallback = () => {
@@ -256,34 +269,42 @@ const Home = ({ route }) => {
       category_id: !!activeCategoryId ? activeCategoryId : undefined,
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
-      last_blog_id: activeCategoryId ? beforeBlogId ? beforeBlogId : undefined : undefined,
+      last_blog_id: activeCategoryId
+        ? beforeBlogId
+          ? beforeBlogId
+          : undefined
+        : undefined,
       errorCallback: blogFetchErrorCallback,
       callback: successCallback,
     });
   };
 
-  const renderBlogs = ({ item, index }) => {
+  const renderBlogs = ({item, index}) => {
     const displayHeight = SIZES.width - 40;
-    return <Blog
-      blogItem={item}
-      blogIndex={index}
-      setBlogItem={setUpdatedBlogs}
-      unMutedIndex={unMutedIndex}
-      playingIndex={playingIndex}
-      setPlayingIndex={setPlayingIndex}
-      setUnMutedIndex={setUnMutedIndex}
-      displayHeight={displayHeight}
-      handleRefresh={handleRefresh}
-      setMediaViewModalVisibility={() => {
-        setMediaViewModalVisibility(true)
-      }}
-      setMediaData={setMediaData}
-    />
+    return (
+      <Blog
+        blogItem={item}
+        blogIndex={index}
+        setBlogItem={setUpdatedBlogs}
+        unMutedIndex={unMutedIndex}
+        playingIndex={playingIndex}
+        setPlayingIndex={setPlayingIndex}
+        setUnMutedIndex={setUnMutedIndex}
+        displayHeight={displayHeight}
+        handleRefresh={handleRefresh}
+        setMediaViewModalVisibility={() => {
+          setMediaViewModalVisibility(true);
+        }}
+        // refresh={handleRefresh}
+        setMediaData={setMediaData}
+      />
+    );
   };
 
   const goToAddNewPost = () => {
     setUnMutedIndex(null);
     setPlayingIndex?.(null);
+    setUnMutedBlogIndex(null)
     navigation.navigate('AddPost', {
       fromHome: true,
       handleRefresh: handleRefresh,
@@ -291,6 +312,8 @@ const Home = ({ route }) => {
   };
   const keyExtractor = (item: LikeInterface) => item.id;
   const navigateToCelebProfile = (blogger_id: any) => {
+    setUnMutedBlogIndex(null)
+
     navigation.push('CelebProfile', {
       isCelebrity: true,
       blogger_id: blogger_id,
@@ -302,8 +325,8 @@ const Home = ({ route }) => {
       list[index].follow_status == FOLLOW
         ? UNFOLLOW
         : list[index].follow_status == PENDING
-          ? PENDING
-          : FOLLOW;
+        ? PENDING
+        : FOLLOW;
     setMoreCatList(list);
   };
   const followSuccessCallback = async () => {
@@ -319,8 +342,11 @@ const Home = ({ route }) => {
     setFollowLoader(false);
     setAppModalData({
       isVisible: true,
-      message: action == FOLLOW ? translations["subscribe_error_message"] : translations["unsubscribe_error_message"]
-    })
+      message:
+        action == FOLLOW
+          ? translations['subscribe_error_message']
+          : translations['unsubscribe_error_message'],
+    });
   };
 
   const fetchMoreCat = (page = pageNo) => {
@@ -332,13 +358,13 @@ const Home = ({ route }) => {
 
     fetchExploreList({
       category_id: !!activeCategoryId ? activeCategoryId : -1,
-      category_profile_cnt: page == 1 ? 0 : ((page - 1) * 25) + 1,
+      category_profile_cnt: page == 1 ? 0 : (page - 1) * 25 + 1,
       page_no: page,
       callback: fetchExploreListSuccess,
       errorCallback: fetchExploreListError,
     });
   };
-  const fetchExploreListError = res => { };
+  const fetchExploreListError = res => {};
   const fetchExploreListSuccess = (no_more_record, array) => {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsNoMoreRecord(no_more_record);
@@ -366,12 +392,17 @@ const Home = ({ route }) => {
           navigateToCelebProfile(item.blogger_id);
         }}
         style={styles.profileDetailsContainer}>
-        <View style={{
-          borderWidth: 1.4, borderColor: COLORS.KPrimary, borderRadius: 50, padding: 0.1, marginRight: pixelRatioLayoutSize(13),
-        }}>
+        <View
+          style={{
+            borderWidth: 1.4,
+            borderColor: COLORS.KPrimary,
+            borderRadius: 50,
+            padding: 0.1,
+            marginRight: pixelRatioLayoutSize(13),
+          }}>
           {item?.profile_picture_thumbnail_URI ? (
             <Image
-              source={{ uri: item?.profile_picture_thumbnail_URI }}
+              source={{uri: item?.profile_picture_thumbnail_URI}}
               resizeMode="cover"
               defaultSource={PNG.ProfilePlaceholder}
               fadeDuration={300}
@@ -379,7 +410,10 @@ const Home = ({ route }) => {
             />
           ) : (
             <View
-              style={[styles.ProfileImageStyle, styles.profileImagePlaceholder]}>
+              style={[
+                styles.ProfileImageStyle,
+                styles.profileImagePlaceholder,
+              ]}>
               <ProfilePlaceholder
                 height={pixelRatioLayoutSize(39)}
                 width={pixelRatioLayoutSize(39)}
@@ -401,8 +435,8 @@ const Home = ({ route }) => {
             disabled={followLoader}
             title={
               !item.category_desc || item.category_desc == 'General'
-                ? translations["follow"]
-                : translations["subscribe"]
+                ? translations['follow']
+                : translations['subscribe']
             }
           />
         ) : (
@@ -417,10 +451,10 @@ const Home = ({ route }) => {
             disabled={followLoader || item.follow_status == PENDING}
             title={
               !item.category_desc || item.category_desc == 'General'
-                ? translations["unfollow"]
+                ? translations['unfollow']
                 : item.follow_status == PENDING
-                  ? translations["pending"]
-                  : translations["unsubscribe"]
+                ? translations['pending']
+                : translations['unsubscribe']
             }
           />
         )}
@@ -430,7 +464,9 @@ const Home = ({ route }) => {
   const FollowList = () => {
     return (
       <View style={styles.followListContainer}>
-        {moreCatList?.length > 0 && <Text style={styles.followLabel}>{translations["subscribe"]}</Text>}
+        {moreCatList?.length > 0 && (
+          <Text style={styles.followLabel}>{translations['subscribe']}</Text>
+        )}
         <FlatList
           onScroll={() => {
             setScrolling(true);
@@ -443,7 +479,7 @@ const Home = ({ route }) => {
           keyExtractor={keyExtractor}
           overScrollMode="never"
           ListFooterComponent={
-            <View style={{ height: pixelRatioLayoutSize(90), width: '100%' }} />
+            <View style={{height: pixelRatioLayoutSize(90), width: '100%'}} />
           }
           removeClippedSubviews
           maxToRenderPerBatch={10}
@@ -469,13 +505,12 @@ const Home = ({ route }) => {
       setPageNo(1);
       setRefreshing(false);
     }, 800);
-  }
+  };
   useEffect(() => {
-    const unsubscribe = navigation.addListener("tabPress", () => {
-
+    const unsubscribe = navigation.addListener('tabPress', () => {
       if (activeCategoryId) {
         // if (activeCategoryId) {
-        setActiveCategoryId("");
+        setActiveCategoryId('');
         setActiveCategoryIndex(-1);
         setPageNo(0);
         setBlogs([]);
@@ -487,8 +522,6 @@ const Home = ({ route }) => {
 
     return unsubscribe;
   }, [navigation, activeCategoryId, activeCategoryIndex]);
-
-
 
   const handleLoadMoreCat = () => {
     moreCatList?.length > 0 && setPageNo(pageNo + 1);
@@ -516,13 +549,15 @@ const Home = ({ route }) => {
   };
   const onChangeCategory = (index, categoryId) => {
     // setActiveCategoryId(categoryId);
-    setBeforeBlogId("")
-    setActiveCategoryId(index == activeCategoryIndex ? "" : categoryId);
+    setBeforeBlogId('');
+    setActiveCategoryId(index == activeCategoryIndex ? '' : categoryId);
     setPageNo(0);
     setBlogLoader(true);
     setBlogs([]);
-    setUnMutedIndex(null)
-    setPlayingIndex(null)
+    setUnMutedIndex(null);
+    setUnMutedBlogIndex(null)
+
+    setPlayingIndex(null);
     // setActiveCategoryIndex(index);
     setActiveCategoryIndex(index == activeCategoryIndex ? -1 : index);
     setTimeout(() => {
@@ -535,24 +570,23 @@ const Home = ({ route }) => {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
-      {categoryList?.length != 0 ? <View style={{ marginBottom: 8 }}>
-        <CategoryFilter
-          onChange={(index, categoryId) =>
-            onChangeCategory(index, categoryId)
-          }
-          activeItem={activeCategoryIndex}
-          array={categoryList}
-          containerStyle={{ marginTop: pixelRatioLayoutSize(15) }}
-        />
-      </View>
-        : null
-      }
+      {categoryList?.length != 0 ? (
+        <View style={{marginBottom: 8}}>
+          <CategoryFilter
+            onChange={(index, categoryId) =>
+              onChangeCategory(index, categoryId)
+            }
+            activeItem={activeCategoryIndex}
+            array={categoryList}
+            containerStyle={{marginTop: pixelRatioLayoutSize(15)}}
+          />
+        </View>
+      ) : null}
       <FlatList
         ref={blogListRef}
         onScroll={() => {
           setScrolling(true);
         }}
-
         showsVerticalScrollIndicator={false}
         removeClippedSubviews={true}
         onMomentumScrollEnd={() => setScrolling(false)}
@@ -561,8 +595,10 @@ const Home = ({ route }) => {
         data={blogs}
         overScrollMode="never"
         onEndReached={() => {
-          return isNoMoreRecord !== null &&
+          return (
+            isNoMoreRecord !== null &&
             (!isNoMoreRecord && blogs?.length > 0 ? handleLoadMore() : null)
+          );
         }}
         onEndReachedThreshold={2.5}
         refreshing={refreshing}
@@ -575,62 +611,58 @@ const Home = ({ route }) => {
         viewabilityConfig={{
           itemVisiblePercentThreshold: 80, // Trigger when 80% of the item is visible
         }}
-
         ListFooterComponent={
           blogLoader ? <AppLoader containerStyle={styles.loaderStyle} /> : null
         }
         estimatedItemSize={500}
-        estimatedListSize={{ height: SIZES.height, width: SIZES.width - 20 }}
+        estimatedListSize={{height: SIZES.height, width: SIZES.width - 20}}
         ListEmptyComponent={EmptyView()}
       />
 
-      {
-        !isScrolling &&
-        (
-          <TouchableOpacity
-            onPress={goToAddNewPost}
-            style={[
-              styles.buttonContainer,
-
-            ]}>
-            <Image
-              source={require('../../assets/img/add_bg.png')}
-              resizeMode="contain"
-              style={{
-                width: pixelRatioLayoutSize(SIZES.width * 0.4),
-                height: pixelRatioLayoutSize(SIZES.width * 0.4),
-                // height: "100%",
-                // // translations["subscribe"]?.length > 4
-                // //   ? pixelRatioLayoutSize(300)
-                // //   : pixelRatioLayoutSize(200),
-                // width: "100%",
-                // // translations["subscribe"]?.length > 4
-                // //   ? pixelRatioLayoutSize(135)
-                // //   : pixelRatioLayoutSize(120),
-                position: 'absolute',
-                // right: 0,
-                // top: 0,
-                // left: 0,
-                // bottom: 0,
-                opacity: 0.9,
-              }}
-            />
-            <Text
-              allowFontScaling={false}
-              onPress={goToAddNewPost}
-              numberOfLines={1}
-              ellipsizeMode='tail'
-              style={{
-                ...styles.addButtonText,
-              }}>{translations['post']}</Text>
-
-          </TouchableOpacity>
-        )}
+      {!isScrolling && (
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={goToAddNewPost}
+          style={[styles.buttonContainer]}>
+          <Image
+            source={require('../../assets/img/add_bg.png')}
+            resizeMode="contain"
+            style={{
+              width: pixelRatioLayoutSize(SIZES.width * 0.4),
+              height: pixelRatioLayoutSize(SIZES.width * 0.4),
+              // height: "100%",
+              // // translations["subscribe"]?.length > 4
+              // //   ? pixelRatioLayoutSize(300)
+              // //   : pixelRatioLayoutSize(200),
+              // width: "100%",
+              // // translations["subscribe"]?.length > 4
+              // //   ? pixelRatioLayoutSize(135)
+              // //   : pixelRatioLayoutSize(120),
+              position: 'absolute',
+              // right: 0,
+              // top: 0,
+              // left: 0,
+              // bottom: 0,
+              opacity: 0.9,
+            }}
+          />
+          <Text
+            allowFontScaling={false}
+            // onPress={goToAddNewPost}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+            style={{
+              ...styles.addButtonText,
+            }}>
+            {translations['post']}
+          </Text>
+        </TouchableOpacity>
+      )}
       {!!appModalData.isVisible && (
         <AppMessageModal
           message={appModalData?.message}
           isModalVisible={appModalData.isVisible}
-          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
+          dismissModal={() => setAppModalData({isVisible: false, message: ''})}
         />
       )}
       {mediaViewModalVisibility && (
