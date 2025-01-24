@@ -600,6 +600,7 @@ function Profile({ route }): React.JSX.Element {
         setUnMutedIndex={setUnMutedIndex}
         refresh={getProfile}
         setMediaViewModalVisibility={() => {
+          setUnMutedBlogIndex(null)
           setMediaViewModalVisibility(true)
         }}
         setMediaData={setMediaData}

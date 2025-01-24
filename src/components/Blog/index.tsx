@@ -589,7 +589,7 @@ const Blog = ({
       playCommentAudio();
     }
   };
-   const pauseTrack = async () => {
+  const pauseTrack = async () => {
     await TrackPlayer.pause();
   };
   const handleVideoLoadStart = () => {
@@ -679,7 +679,8 @@ const Blog = ({
             <Text style={[styles.name]}>
               {blogItem?.by_blogger_display_name
                 ? blogItem?.by_blogger_display_name
-                : blogItem?.blogger_display_name}
+                : blogItem?.blogger_display_name}{' '}
+              {unMutedBlogIndex} {unMutedIndex} {playingIndex}
             </Text>
             {blogItem?.is_shared && (
               <Text style={styles.repostedLabel}>
@@ -819,7 +820,10 @@ const Blog = ({
                 }}
                 paused={playingIndex !== blogIndex}
                 repeat={playingIndex == blogIndex}
-                muted={unMutedBlogIndex==null&&unMutedIndex != blogIndex}
+                muted={
+                  unMutedBlogIndex == null ||
+                  (unMutedBlogIndex != blogIndex && unMutedIndex != blogIndex)
+                }
                 resizeMode="contain"
                 style={{
                   width: SIZES.width,

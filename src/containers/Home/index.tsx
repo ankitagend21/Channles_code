@@ -121,8 +121,7 @@ const Home = ({route}) => {
       return async () => {
         setPlayingIndex(null);
         setUnMutedIndex(null);
-        setUnMutedBlogIndex(null)
-
+        setUnMutedBlogIndex(null);
       };
     }, [route]),
   );
@@ -174,7 +173,7 @@ const Home = ({route}) => {
         setBeforeBlogId('');
         setUnMutedIndex(null);
         setPlayingIndex(null);
-        setUnMutedBlogIndex(null)
+        setUnMutedBlogIndex(null);
 
         setBlogs([]);
         setPageNo(1);
@@ -202,6 +201,7 @@ const Home = ({route}) => {
     } else if (playingIndex !== null) {
       setPlayingIndex(null);
     }
+    setUnMutedBlogIndex(null);
   });
 
   useEffect(() => {
@@ -293,6 +293,7 @@ const Home = ({route}) => {
         displayHeight={displayHeight}
         handleRefresh={handleRefresh}
         setMediaViewModalVisibility={() => {
+          setUnMutedBlogIndex(null)
           setMediaViewModalVisibility(true);
         }}
         // refresh={handleRefresh}
@@ -304,7 +305,7 @@ const Home = ({route}) => {
   const goToAddNewPost = () => {
     setUnMutedIndex(null);
     setPlayingIndex?.(null);
-    setUnMutedBlogIndex(null)
+    setUnMutedBlogIndex(null);
     navigation.navigate('AddPost', {
       fromHome: true,
       handleRefresh: handleRefresh,
@@ -312,7 +313,7 @@ const Home = ({route}) => {
   };
   const keyExtractor = (item: LikeInterface) => item.id;
   const navigateToCelebProfile = (blogger_id: any) => {
-    setUnMutedBlogIndex(null)
+    setUnMutedBlogIndex(null);
 
     navigation.push('CelebProfile', {
       isCelebrity: true,
@@ -555,7 +556,7 @@ const Home = ({route}) => {
     setBlogLoader(true);
     setBlogs([]);
     setUnMutedIndex(null);
-    setUnMutedBlogIndex(null)
+    setUnMutedBlogIndex(null);
 
     setPlayingIndex(null);
     // setActiveCategoryIndex(index);
