@@ -49,6 +49,7 @@ import TrackPlayer from 'react-native-track-player';
 import { useTranslation } from '../../../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FlashList } from "@shopify/flash-list"
+import LinearGradientSVG from '../../components/LinearGradientSvg';
 const Home = ({ route }) => {
   const { fetchBlogs, updatedBlog, resetRefresh, refreshBlogsInHome } =
     useContext(BlogContext);
@@ -546,7 +547,7 @@ const Home = ({ route }) => {
       </View>
         : null
       }
-      <FlashList
+      <FlatList
         ref={blogListRef}
         onScroll={() => {
           setScrolling(true);
@@ -572,7 +573,7 @@ const Home = ({ route }) => {
         keyExtractor={(item, index) => index.toString()}
         onViewableItemsChanged={onViewableItemsChanged.current}
         viewabilityConfig={{
-          itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
+          itemVisiblePercentThreshold: 80, // Trigger when 80% of the item is visible
         }}
 
         ListFooterComponent={
@@ -583,41 +584,48 @@ const Home = ({ route }) => {
         ListEmptyComponent={EmptyView()}
       />
 
-      {!isScrolling && (
-        <TouchableOpacity
-          onPress={goToAddNewPost}
-          style={[
-            styles.buttonContainer,
-            translations["post"]?.length > 4 && {
-              width: pixelRatioLayoutSize(60),
-              left: -14,
-            },
-          ]}>
-          <Text
-            allowFontScaling={false}
+      {
+        !isScrolling &&
+        (
+          <TouchableOpacity
             onPress={goToAddNewPost}
-            style={{
-              ...styles.addButtonText,
-            }}>{translations['post']}
-          </Text>
-          <Image
-            source={require('../../assets/img/add_bg.png')}
-            resizeMode="contain"
-            style={{
-              height:
-                translations["post"]?.length > 4
-                  ? pixelRatioLayoutSize(300)
-                  : pixelRatioLayoutSize(200),
-              width:
-                translations["post"]?.length > 4
-                  ? pixelRatioLayoutSize(135)
-                  : pixelRatioLayoutSize(120),
-              position: 'absolute',
-              opacity: 0.9,
-            }}
-          />
-        </TouchableOpacity>
-      )}
+            style={[
+              styles.buttonContainer,
+
+            ]}>
+            <Image
+              source={require('../../assets/img/add_bg.png')}
+              resizeMode="contain"
+              style={{
+                width: pixelRatioLayoutSize(SIZES.width * 0.4),
+                height: pixelRatioLayoutSize(SIZES.width * 0.4),
+                // height: "100%",
+                // // translations["subscribe"]?.length > 4
+                // //   ? pixelRatioLayoutSize(300)
+                // //   : pixelRatioLayoutSize(200),
+                // width: "100%",
+                // // translations["subscribe"]?.length > 4
+                // //   ? pixelRatioLayoutSize(135)
+                // //   : pixelRatioLayoutSize(120),
+                position: 'absolute',
+                // right: 0,
+                // top: 0,
+                // left: 0,
+                // bottom: 0,
+                opacity: 0.9,
+              }}
+            />
+            <Text
+              allowFontScaling={false}
+              onPress={goToAddNewPost}
+              numberOfLines={1}
+              ellipsizeMode='tail'
+              style={{
+                ...styles.addButtonText,
+              }}>{translations['post']}</Text>
+
+          </TouchableOpacity>
+        )}
       {!!appModalData.isVisible && (
         <AppMessageModal
           message={appModalData?.message}

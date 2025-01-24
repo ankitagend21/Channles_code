@@ -3,6 +3,7 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
+  SIZES,
   STYLES,
 } from '../../../utils/theme';
 
@@ -53,19 +54,7 @@ const styles = StyleSheet.create({
     color: COLORS[900],
     marginLeft: pixelRatioLayoutSize(12),
   },
-  buttonContainer: {
-    height: pixelRatioLayoutSize(80),
-    width: pixelRatioLayoutSize(34),
-    position: 'absolute',
-    overflow: 'hidden',
-    // borderWidth:2,
-    bottom: 44,
-    left: -4,
-    borderTopRightRadius: 9,
-    borderBottomRightRadius: 9,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+
   innerContainer: {
     flex: 1,
     borderRadius: 10,
@@ -132,12 +121,39 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     opacity: 1,
   },
+
+  buttonContainer: {
+    // paddingHorizontal: 20,
+    // paddingVertical: 20,
+    maxWidth: pixelRatioLayoutSize(SIZES.height * 0.1),
+    maxHeight: pixelRatioLayoutSize(SIZES.width * 0.1),
+    minWidth: pixelRatioLayoutSize(SIZES.height * 0.08),
+    minHeight: pixelRatioLayoutSize(SIZES.width * 0.1),
+    position: 'absolute',
+    overflow: 'hidden',
+    // borderWidth:2,
+    bottom: pixelRatioLayoutSize(44),
+    left: -pixelRatioLayoutSize(20),
+    borderBottomEndRadius: 9,
+    borderBottomStartRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.White,
+    transform: [{rotate: '270deg'}],
+
+    // backgroundColor: 'red',
+  },
   addButtonText: {
     ...FONTS.Poppins_500_14,
     color: COLORS[25],
-    marginBottom: 12,
-    transform: [{rotate: '270deg'}],
+    // marginBottom: 10,
+    marginHorizontal: 4,
+    marginVertical: 1,
+
+    // transform: [{rotate: '270deg'}],
     zIndex: 100,
+    flexShrink: 1,
     opacity: 1,
   },
 });

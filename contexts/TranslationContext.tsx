@@ -138,7 +138,8 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
 const useTranslation = (): TranslationContextType => {
   const context = useContext(TranslationContext);
   if (!context) {
-    throw new Error('useTranslation must be used within a TranslationProvider');
+    // throw new Error('useTranslation must be used within a TranslationProvider');
+    return null;
   }
   return context;
 };

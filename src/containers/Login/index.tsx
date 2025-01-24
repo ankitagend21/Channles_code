@@ -89,7 +89,8 @@ function Login(): React.JSX.Element {
   const { translations } = useTranslation();
   const navigation = useNavigation();
   const otpRef = useRef();
-  const { HashKeyModule } = NativeModules;
+  const { LocaleModule, HashKeyModule } = NativeModules;
+
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
@@ -204,7 +205,8 @@ function Login(): React.JSX.Element {
           getSimcards(0);
         }
       }
-    } catch (error) { }
+    } catch (error) {
+    }
   };
   const getSimcards = async (value?: number) => {
     const info = await SimCardsManager.getSimCardsNative();
@@ -284,7 +286,11 @@ function Login(): React.JSX.Element {
   }, [isOTPSent, isResentOTPSent]);
 
   useEffect(() => {
+
+    setCountryWiseCode();
+
     requestPhonePermission();
+
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
       () => {
@@ -292,6 +298,7 @@ function Login(): React.JSX.Element {
         animateImageScale(0.6);
       },
     );
+
     const keyboardDidHideListener = Keyboard.addListener(
       'keyboardDidHide',
       () => {
@@ -300,10 +307,13 @@ function Login(): React.JSX.Element {
       },
     );
 
+
     if (Platform.OS == 'android') {
+
       getHash()
         .then(res => {
-          console.log(res);
+
+          console.log('fffff ', res);
           setHashFromMethod(res);
         })
         .catch(console.log);
@@ -314,8 +324,8 @@ function Login(): React.JSX.Element {
       //     console.log('Hash key retrieved:', hashKey);
       //   }
       // });
+      getLocales()
     }
-    setCountryWiseCode();
 
     return () => {
       setListening(false);
@@ -324,11 +334,22 @@ function Login(): React.JSX.Element {
       keyboardDidHideListener.remove();
     };
   }, []);
+  const getLocales = async () => {
+    try {
+      const locale = await LocaleModule.getDeviceLocale();
+      console.log('Device Locale:  ', locale);
+      return locale;
+    } catch (error) {
+      console.error('Error fetching locale:', error);
+    }
+  }
   const requestPhonePermission = async () => {
     await requestSimPermission();
   };
   const setCountryWiseCode = () => {
+    const { I18nManager } = NativeModules;
     let cc = RNLocalize.getCountry();
+
     const selectedCountryItem = countryCodes.find(item => {
       return item.code == cc;
     });

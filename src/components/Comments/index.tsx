@@ -37,7 +37,7 @@ import {
 import { Play } from '../../assets';
 import { AudioPlayer } from '..';
 import { BlogContext } from '../../../contexts';
-import TrackPlayer, { State, usePlaybackState } from 'react-native-track-player';
+import TrackPlayer, { State, useActiveTrack, usePlaybackState } from 'react-native-track-player';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
 import { useTranslation } from '../../../contexts/TranslationContext';
@@ -54,10 +54,12 @@ const index: React.FC<indexProps> = ({
   index,
   blogItem,
 }) => {
+  const activeTrack = useActiveTrack();
+
   const audioRef = useRef<IWaveformRef>(null);
   const navigation = useNavigation();
-    const { translations } = useTranslation();
-  const [progress, setProgress] = useState(0);
+  const { translations } = useTranslation();
+  const [commentProgress, setCommentProgress] = useState(0);
   const [selectedTrackId, setSelectedTrackId] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -68,7 +70,7 @@ const index: React.FC<indexProps> = ({
     try {
       let duraiton = await TrackPlayer.getDuration();
       let track = {
-        id: comment.blogger_activity_id,
+        id: `${blogItem?.msg_id}_${comment.blogger_activity_id}`,
         url: path ? path : comment.blog_comment_vbc_uri,
         title: comment.blog_comment_vbc_uri,
       };
@@ -192,9 +194,12 @@ const index: React.FC<indexProps> = ({
       .toString()
       .padStart(2, '0')}`;
   };
+  const setCommentProgressValue = position => {
+    if (activeTrack?.id == `${blogItem?.msg_id}_${comment.blogger_activity_id}`) setCommentProgress(Math.floor(position));
+  };
   let progressInMinutes = convertSecondsToMinutes(commentProgress);
-  let durationInMinutes = convertSecondsToMinutes(comment?.comments_duration);
-  console.log("comment?.comments_duration", comment?.comments_duration)
+  let durationInMinutes = convertSecondsToMinutes(comment?.comments_duration ? comment?.comments_duration : 0);
+  // console.log("comment?.comments_duration", comment?.comments_duration)
   return (
     <View style={{ borderBottomWidth: 0.5, borderColor: COLORS.grey1 }}>
       <View
@@ -290,15 +295,15 @@ const index: React.FC<indexProps> = ({
             progressInMinutes={progressInMinutes}
             type="comment"
             isDownloading={
-              selectedTrackId == comment?.blogger_activity_id && isDownloading
+              selectedTrackId == `${blogItem?.msg_id}_${comment.blogger_activity_id}` && isDownloading
             }
             onPositionChange={position => {
               setCommentProgressValue(position);
             }}
             fromCommentScreen={true}
-            key={comment?.blogger_activity_id}
+            key={`${blogItem?.msg_id}_${comment.blogger_activity_id}`}
             item={{
-              id: comment.blogger_activity_id,
+              id: `${blogItem?.msg_id}_${comment.blogger_activity_id}`,
               url: comment.blog_comment_vbc_uri,
               title: comment.blog_comment_vbc_uri,
             }}

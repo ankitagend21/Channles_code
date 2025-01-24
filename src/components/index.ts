@@ -25,3 +25,4 @@ export {default as ProfileIcon} from './ProfileIcon';
 export {default as FilterModal} from './FilterModal';
 export {default as BlogsSort} from './BlogsSort';
 export {default as MediaViewModal} from './MediaViewModal';
+export {default as AddPostButton} from './AddPostButton';

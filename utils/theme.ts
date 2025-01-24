@@ -8,7 +8,9 @@ const guidelineBaseHeight = 812;
 
 const pixelRatioLayoutSize = (size: number) =>
   PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
-const pixelRatioFontSize = (size: number) => size / PixelRatio.getFontScale();
+const pixelRatioFontSize = (size: number) => {
+  console.log(size +' ' + PixelRatio.getFontScale())
+  return size * PixelRatio.getFontScale()};
 const scale = (size: number) => (width / guidelineBaseWidth) * size;
 const verticalScale = (size: number) => (height / guidelineBaseHeight) * size;
 const moderateScale = (size: number, factor = 0.5) =>
