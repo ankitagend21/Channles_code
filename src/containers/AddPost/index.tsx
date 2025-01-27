@@ -47,7 +47,6 @@ import {
   STYLES,
 } from '../../../utils/theme';
 import styles from './style';
-import { CameraRoll } from '@react-native-camera-roll/camera-roll';
 
 import { Camera1, Gallery1, Microphone1, Video1 } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
@@ -77,8 +76,12 @@ import TrackPlayer, { useActiveTrack, } from 'react-native-track-player';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
 import { useTranslation } from '../../../contexts/TranslationContext';
+import { Waveform, type IWaveformRef } from '@simform_solutions/react-native-audio-waveform';
+
 
 function AddPost({ route }): React.JSX.Element {
+  const waveRef = useRef<IWaveformRef>(null);
+
   const videoRef = useRef(null);
 
   const activeTrack = useActiveTrack();
@@ -205,7 +208,9 @@ function AddPost({ route }): React.JSX.Element {
   //     backHandler.remove();
   //   };
   // }, []);
-  const resetState = () => {
+  const resetState = async () => {
+    await TrackPlayer.reset();
+
     videoRef?.current?.pause?.();
     setMediaFormats(null);
     setTextLength(null);

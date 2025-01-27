@@ -220,7 +220,7 @@ export const Api = (
       headers: {
         accept: 'application/json',
         'Content-Type': 'multipart/form-data',
-        'Accept-Language': cachedLanguage??"en",
+        'Accept-Language': cachedLanguage ?? 'en',
         ...headers,
       },
     };
@@ -283,6 +283,31 @@ export const Api = (
         } else if (json.status?.toLowerCase() == 'ok') {
           resolve(json);
         }
+      } else {
+        resolve(json);
+      }
+    } catch (error) {
+      logError(error);
+      reject(error);
+    }
+  });
+
+export const FetchIPApi = (): Promise<any> =>
+  new Promise(async (resolve, reject) => {
+    let options: RequestInit = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+    };
+
+    try {
+      const response = await fetch('https://ipapi.co/json');
+      const json = await response.json();
+      console.log('IP API response-->', JSON.stringify(json), options);
+      if (json.error) {
+        reject(json.reason);
       } else {
         resolve(json);
       }

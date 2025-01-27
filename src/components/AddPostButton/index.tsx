@@ -12,39 +12,30 @@ const index = ({ goToAddNewPost }: ButtonProps) => {
 
     return (
         <TouchableOpacity
+            activeOpacity={1}
             onPress={goToAddNewPost}
-            style={[
-                styles.buttonContainer,
-
-                // translations["post"]?.length > 4 && {
-                //     width: SIZES.width * 0.8,// pixelRatioLayoutSize(60),
-                //     left: -14,
-                // },
-            ]}>
-            <Text
-                allowFontScaling={false}
-                onPress={goToAddNewPost}
-                style={{
-                    ...styles.addButtonText,
-                }}>
-                {translations["post"]}
-            </Text>
-            {/* <Image
+            style={[styles.buttonContainer]}>
+            <Image
                 source={require('../../assets/img/add_bg.png')}
                 resizeMode="contain"
                 style={{
-                    height:
-                        translations["post"]?.length > 4
-                            ? pixelRatioLayoutSize(300)
-                            : pixelRatioLayoutSize(200),
-                    width:
-                        translations["post"]?.length > 4
-                            ? pixelRatioLayoutSize(135)
-                            : pixelRatioLayoutSize(120),
+                    width: pixelRatioLayoutSize(SIZES.width * 0.4),
+                    height: pixelRatioLayoutSize(SIZES.width * 0.4),
+
                     position: 'absolute',
+
                     opacity: 0.9,
                 }}
-            /> */}
+            />
+            <Text
+                allowFontScaling={false}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+                style={{
+                    ...styles.addButtonText,
+                }}>
+                {translations['post']}
+            </Text>
         </TouchableOpacity>
     )
 }

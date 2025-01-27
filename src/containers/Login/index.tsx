@@ -33,6 +33,11 @@ import {
   PATENTS_URL,
 } from '../../../utils/constants.json';
 import * as RNLocalize from 'react-native-localize';
+import DeviceCountry, {
+  TYPE_TELEPHONY,
+  TYPE_CONFIGURATION,
+  TYPE_ANY,
+} from 'react-native-device-country';
 
 import {
   getHash,
@@ -82,6 +87,7 @@ import {
   isValidPhoneNumber,
   validatePhoneNumberLength,
 } from 'libphonenumber-js';
+import { FetchIPApi } from '../../../utils';
 const IS_IOS = Platform.OS === 'ios';
 
 function Login(): React.JSX.Element {
@@ -335,21 +341,34 @@ function Login(): React.JSX.Element {
     };
   }, []);
   const getLocales = async () => {
-    try {
-      const locale = await LocaleModule.getDeviceLocale();
-      console.log('Device Locale:  ', locale);
-      return locale;
-    } catch (error) {
-      console.error('Error fetching locale:', error);
-    }
+
+    // try {
+    //   const locale = await LocaleModule.getDeviceLocale();
+    //   console.log('Device Locale:  ', locale);
+    //   return locale;
+    // } catch (error) {
+    //   console.error('Error fetching locale:', error);
+    // }
   }
   const requestPhonePermission = async () => {
     await requestSimPermission();
   };
-  const setCountryWiseCode = () => {
+  const setCountryWiseCode = async () => {
     const { I18nManager } = NativeModules;
-    let cc = RNLocalize.getCountry();
+    let cc = ""
+    if (Platform.OS == 'ios') cc = RNLocalize.getCountry();
+    else {
+      await DeviceCountry.getCountryCode(TYPE_CONFIGURATION)
+        .then((result) => {
+          console.log(result);
 
+          cc = result.code
+        })
+        .catch((e) => {
+          console.log(e);
+        });
+    }
+ 
     const selectedCountryItem = countryCodes.find(item => {
       return item.code == cc;
     });

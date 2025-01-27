@@ -33,6 +33,7 @@ import {
 } from '../../../utils/theme';
 import styles from './style';
 import {
+  AddPostButton,
   AppLoader,
   AppMessageModal,
   CategoryFilter,
@@ -70,7 +71,7 @@ function SearchScreen({ route }): React.JSX.Element {
     useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-    const { translations } = useTranslation();
+  const { translations } = useTranslation();
   const [isScrolling, setScrolling] = useState(false);
   const [appModalData, setAppModalData] = useState({
     message: "",
@@ -95,7 +96,7 @@ function SearchScreen({ route }): React.JSX.Element {
 
   useEffect(() => {
     const unsubscribe = navigation.addListener("tabPress", () => {
-       if ( activeCategoryId) {
+      if (activeCategoryId) {
         setIsLoading(true)
         setActiveCategoryId("");
         setActiveCategoryIndex(-1);
@@ -113,7 +114,7 @@ function SearchScreen({ route }): React.JSX.Element {
 
 
   useEffect(() => {
-   
+
     setPageNo(1);
     setIsNoMoreRecord(null);
     const backAction = () => {
@@ -619,45 +620,9 @@ function SearchScreen({ route }): React.JSX.Element {
 
       {
         !isScrolling && (
-          <TouchableOpacity
-          activeOpacity={1}
-            onPress={goToAddNewPost}
-            style={[
-              styles.buttonContainer,
-
-            ]}>
-            <Image
-              source={require('../../assets/img/add_bg.png')}
-              resizeMode="contain"
-              style={{
-                width: pixelRatioLayoutSize(SIZES.width * 0.4),
-                height: pixelRatioLayoutSize(SIZES.width * 0.4),
-                // height: "100%",
-                // // translations["subscribe"]?.length > 4
-                // //   ? pixelRatioLayoutSize(300)
-                // //   : pixelRatioLayoutSize(200),
-                // width: "100%",
-                // // translations["subscribe"]?.length > 4
-                // //   ? pixelRatioLayoutSize(135)
-                // //   : pixelRatioLayoutSize(120),
-                position: 'absolute',
-                // right: 0,
-                // top: 0,
-                // left: 0,
-                // bottom: 0,
-                opacity: 0.9,
-              }}
-            />
-            <Text
-              allowFontScaling={false}
-              // onPress={goToAddNewPost}
-              numberOfLines={1}
-              ellipsizeMode='tail'
-              style={{
-                ...styles.addButtonText,
-              }}>{translations['post']}</Text>
-
-          </TouchableOpacity>
+          <AddPostButton
+            goToAddNewPost={goToAddNewPost}
+          />
         )
       }
 
