@@ -17,11 +17,11 @@ import {
   Animated,
   BackHandler,
 } from 'react-native';
-import {PanGestureHandler, State} from 'react-native-gesture-handler';
-import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
-import {FOLLOW, UNFOLLOW, PENDING} from '../../../utils/constants.json';
-import {useColorScheme} from 'react-native';
-import {COLORS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
+import { PanGestureHandler, State } from 'react-native-gesture-handler';
+import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
+import { FOLLOW, UNFOLLOW, PENDING } from '../../../utils/constants.json';
+import { useColorScheme } from 'react-native';
+import { COLORS, pixelRatioLayoutSize, SIZES } from '../../../utils/theme';
 import styles from './style';
 import {
   Menu,
@@ -33,8 +33,9 @@ import {
   CategoryFilter,
   AppMessageModal,
   MediaViewModal,
+  AddPostButton,
 } from '../../components';
-import {PNG, ProfilePlaceholder} from '../../assets';
+import { PNG, ProfilePlaceholder } from '../../assets';
 import {
   useFocusEffect,
   useNavigation,
@@ -47,14 +48,14 @@ import {
   SearchContext,
   UserContext,
 } from '../../../contexts';
-import {getDeviceUniqueId, setUpdatedBlogItem} from '../../../utils';
+import { getDeviceUniqueId, setUpdatedBlogItem } from '../../../utils';
 import Search from '../Search';
 import TrackPlayer from 'react-native-track-player';
-import {useTranslation} from '../../../contexts/TranslationContext';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {FlashList} from '@shopify/flash-list';
+import { FlashList } from '@shopify/flash-list';
 import LinearGradientSVG from '../../components/LinearGradientSvg';
-const Home = ({route}) => {
+const Home = ({ route }) => {
   const {
     fetchBlogs,
     setUnMutedBlogIndex,
@@ -63,16 +64,16 @@ const Home = ({route}) => {
     refreshBlogsInHome,
   } = useContext(BlogContext);
 
-  const {translations} = useTranslation();
+  const { translations } = useTranslation();
   const {
     getProfileInfo,
     followOrUnFollowBlogger,
     fetchCategories,
     categoriesList,
   } = useContext(UserContext);
-  const {fetchExploreList} = useContext(SearchContext);
-  const {refreshKey} = useContext(NetworkContext);
-  const {state} = useContext(LoginContext);
+  const { fetchExploreList } = useContext(SearchContext);
+  const { refreshKey } = useContext(NetworkContext);
+  const { state } = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
   const [pageNo, setPageNo] = useState(0);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(-1);
@@ -187,13 +188,13 @@ const Home = ({route}) => {
     }
   }, [pageNo]);
 
-  const onViewableItemsChanged = useRef(({viewableItems}) => {
+  const onViewableItemsChanged = useRef(({ viewableItems }) => {
     if (viewableItems.length === 0) return; // Early exit if no viewable items
 
     const currentItem = viewableItems.find(item => item.isViewable);
 
     if (currentItem) {
-      const {index} = currentItem;
+      const { index } = currentItem;
 
       if (playingIndex !== index) {
         setPlayingIndex(index);
@@ -246,7 +247,7 @@ const Home = ({route}) => {
     setBlogLoader(false);
     setRefreshing(false);
     pageNo == 1 &&
-      blogListRef?.current?.scrollToOffset?.({offset: 0, animated: true});
+      blogListRef?.current?.scrollToOffset?.({ offset: 0, animated: true });
 
     if (pageNo == 1 && res?.length == 0) {
       fetchMoreCat(1);
@@ -279,7 +280,7 @@ const Home = ({route}) => {
     });
   };
 
-  const renderBlogs = ({item, index}) => {
+  const renderBlogs = ({ item, index }) => {
     const displayHeight = SIZES.width - 40;
     return (
       <Blog
@@ -326,8 +327,8 @@ const Home = ({route}) => {
       list[index].follow_status == FOLLOW
         ? UNFOLLOW
         : list[index].follow_status == PENDING
-        ? PENDING
-        : FOLLOW;
+          ? PENDING
+          : FOLLOW;
     setMoreCatList(list);
   };
   const followSuccessCallback = async () => {
@@ -365,7 +366,7 @@ const Home = ({route}) => {
       errorCallback: fetchExploreListError,
     });
   };
-  const fetchExploreListError = res => {};
+  const fetchExploreListError = res => { };
   const fetchExploreListSuccess = (no_more_record, array) => {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsNoMoreRecord(no_more_record);
@@ -403,7 +404,7 @@ const Home = ({route}) => {
           }}>
           {item?.profile_picture_thumbnail_URI ? (
             <Image
-              source={{uri: item?.profile_picture_thumbnail_URI}}
+              source={{ uri: item?.profile_picture_thumbnail_URI }}
               resizeMode="cover"
               defaultSource={PNG.ProfilePlaceholder}
               fadeDuration={300}
@@ -454,8 +455,8 @@ const Home = ({route}) => {
               !item.category_desc || item.category_desc == 'General'
                 ? translations['unfollow']
                 : item.follow_status == PENDING
-                ? translations['pending']
-                : translations['unsubscribe']
+                  ? translations['pending']
+                  : translations['unsubscribe']
             }
           />
         )}
@@ -480,7 +481,7 @@ const Home = ({route}) => {
           keyExtractor={keyExtractor}
           overScrollMode="never"
           ListFooterComponent={
-            <View style={{height: pixelRatioLayoutSize(90), width: '100%'}} />
+            <View style={{ height: pixelRatioLayoutSize(90), width: '100%' }} />
           }
           removeClippedSubviews
           maxToRenderPerBatch={10}
@@ -572,14 +573,14 @@ const Home = ({route}) => {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
       {categoryList?.length != 0 ? (
-        <View style={{marginBottom: 8}}>
+        <View style={{ marginBottom: 8 }}>
           <CategoryFilter
             onChange={(index, categoryId) =>
               onChangeCategory(index, categoryId)
             }
             activeItem={activeCategoryIndex}
             array={categoryList}
-            containerStyle={{marginTop: pixelRatioLayoutSize(15)}}
+            containerStyle={{ marginTop: pixelRatioLayoutSize(15) }}
           />
         </View>
       ) : null}
@@ -616,54 +617,20 @@ const Home = ({route}) => {
           blogLoader ? <AppLoader containerStyle={styles.loaderStyle} /> : null
         }
         estimatedItemSize={500}
-        estimatedListSize={{height: SIZES.height, width: SIZES.width - 20}}
+        estimatedListSize={{ height: SIZES.height, width: SIZES.width - 20 }}
         ListEmptyComponent={EmptyView()}
       />
 
       {!isScrolling && (
-        <TouchableOpacity
-          activeOpacity={1}
-          onPress={goToAddNewPost}
-          style={[styles.buttonContainer]}>
-          <Image
-            source={require('../../assets/img/add_bg.png')}
-            resizeMode="contain"
-            style={{
-              width: pixelRatioLayoutSize(SIZES.width * 0.4),
-              height: pixelRatioLayoutSize(SIZES.width * 0.4),
-              // height: "100%",
-              // // translations["subscribe"]?.length > 4
-              // //   ? pixelRatioLayoutSize(300)
-              // //   : pixelRatioLayoutSize(200),
-              // width: "100%",
-              // // translations["subscribe"]?.length > 4
-              // //   ? pixelRatioLayoutSize(135)
-              // //   : pixelRatioLayoutSize(120),
-              position: 'absolute',
-              // right: 0,
-              // top: 0,
-              // left: 0,
-              // bottom: 0,
-              opacity: 0.9,
-            }}
-          />
-          <Text
-            allowFontScaling={false}
-            // onPress={goToAddNewPost}
-            numberOfLines={1}
-            ellipsizeMode="tail"
-            style={{
-              ...styles.addButtonText,
-            }}>
-            {translations['post']}
-          </Text>
-        </TouchableOpacity>
+        <AddPostButton
+          goToAddNewPost={goToAddNewPost}
+        />
       )}
       {!!appModalData.isVisible && (
         <AppMessageModal
           message={appModalData?.message}
           isModalVisible={appModalData.isVisible}
-          dismissModal={() => setAppModalData({isVisible: false, message: ''})}
+          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
       {mediaViewModalVisibility && (

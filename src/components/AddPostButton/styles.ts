@@ -1,27 +1,35 @@
 import {StyleSheet} from 'react-native';
-import {COLORS, FONTS, pixelRatioLayoutSize} from '../../../utils/theme';
+import {COLORS, FONTS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 
 export default StyleSheet.create({
   buttonContainer: {
-    paddingHorizontal: 4,
-    paddingVertical: 4,
+    maxWidth: pixelRatioLayoutSize(SIZES.height * 0.1),
+    maxHeight: pixelRatioLayoutSize(SIZES.width * 0.1),
+    minWidth: pixelRatioLayoutSize(SIZES.height * 0.08),
+    minHeight: pixelRatioLayoutSize(SIZES.width * 0.1),
     position: 'absolute',
     overflow: 'hidden',
     // borderWidth:2,
-    bottom: 44,
-    left: -4,
-    borderTopRightRadius: 9,
-    borderBottomRightRadius: 9,
+    bottom: pixelRatioLayoutSize(50),
+    left: -pixelRatioLayoutSize(20),
+    borderBottomEndRadius: 9,
+    borderBottomStartRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'red',
+    borderWidth: 1,
+    borderColor: COLORS.White,
+    transform: [{rotate: '270deg'}],
   },
   addButtonText: {
     ...FONTS.Poppins_500_14,
     color: COLORS[25],
-    // marginBottom: 12,
-    transform: [{rotate: '270deg'}],
+    // marginBottom: 10,
+    marginHorizontal: 4,
+    marginVertical: 1,
+
+    // transform: [{rotate: '270deg'}],
     zIndex: 100,
+    flexShrink: 1,
     opacity: 1,
   },
 });

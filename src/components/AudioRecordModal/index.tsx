@@ -47,7 +47,7 @@ const Index = ({
   setTime,
   mediaFormat,
 }: RecorderProps) => {
-    const { translations } = useTranslation();
+  const { translations } = useTranslation();
   const audioRecorderPlayer = useRef(new AudioRecorderPlayer()).current; //new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
 
@@ -89,7 +89,7 @@ const Index = ({
         }`
         : `voice_${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'}`;
 
-    const uri = await audioRecorderPlayer.startRecorder(path, audioSet);
+    const uri = await audioRecorderPlayer.startRecorder(path, audioSet, true);
     audioRecorderPlayer.addRecordBackListener(e => {
       let time = audioRecorderPlayer
         .mmssss(Math.floor(e.currentPosition))
@@ -177,7 +177,7 @@ const Index = ({
   useEffect(() => {
     const handleAppStateChange = async (nextAppState) => {
       if (nextAppState === 'inactive' || nextAppState === 'background') {
-         recording && onStopRecord()
+        recording && onStopRecord()
       }
     };
 
