@@ -17,7 +17,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: COLORS.White,
+    borderColor: COLORS.KPrimary,
     transform: [{rotate: '270deg'}],
   },
   addButtonText: {

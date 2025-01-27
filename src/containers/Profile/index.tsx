@@ -1569,8 +1569,9 @@ function Profile({ route }): React.JSX.Element {
         isVisible={isMediaPickerVisible}
         onCloseModal={onCloseModal}
       />
+      {console.log(iv_user_id + ' ' + profileInfo?.user_id)}
       {
-        !isScrolling && iv_user_id == profileInfo?.user_id && (
+        !isScrolling && iv_user_id == profileInfo?.user_id && !isCelebrity && (
           <AddPostButton
             goToAddNewPost={goToAddNewPost}
           />

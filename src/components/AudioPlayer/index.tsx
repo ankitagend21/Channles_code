@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity, Platform } from 'react-native';
-import React, { memo, useContext, useEffect, useState } from 'react';
+import React, { memo, useContext, useEffect, useRef, useState } from 'react';
 import { Pause, Play, PlayerPause, Wave } from '../../assets';
 import styles from './styles';
 import AudioRecorderPlayer from 'react-native-audio-recorder-player';
@@ -15,6 +15,7 @@ import TrackPlayer, {
 import { ActivityIndicator } from 'react-native-paper';
 import { BlogContext } from '../../../contexts';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import { Waveform, type IWaveformRef } from '@simform_solutions/react-native-audio-waveform';
 
 const url = 'https://samplelib.com/lib/preview/mp3/sample-9s.mp3';
 const url2 = 'https://samplelib.com/lib/preview/mp3/sample-15s.mp3';
@@ -31,6 +32,7 @@ type AudioPlayerProps = {
 
   onPositionChange?: Function;
   isDownloading?: boolean;
+  gap?: number;
 };
 const AudioPlayer = ({
   item,
@@ -43,7 +45,10 @@ const AudioPlayer = ({
   type,
   onPositionChange,
   isDownloading,
+  gap,
 }: AudioPlayerProps) => {
+  const waveformRef = useRef<IWaveformRef>(null);
+  const audioFilePath = require('../../../src/assets/audio.mp3');
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
   const { position, duration } = useProgress();
@@ -115,7 +120,7 @@ const AudioPlayer = ({
         ? 0
         : withTiming(`${progress * 100}%`, { duration: 300 }),
   }));
-  console.log(progress)
+  console.log(position)
   return (
     <View
       key={key}
@@ -178,33 +183,40 @@ const AudioPlayer = ({
         <View
           style={[
             styles.wave,
-            type == 'blog'
-              ? {
-                gap: pixelRatioLayoutSize(6),
-              }
-              : { gap: pixelRatioLayoutSize(4.8) },
+            gap ? { gap: gap } :
+              type == 'blog'
+                ? {
+                  gap: pixelRatioLayoutSize(4.8),
+                }
+                : { gap: pixelRatioLayoutSize(4.8) },
           ]}>
-          {metering?.map((db, index) => (
-            <View
-              style={[
-                styles.waveLine,
-                {
-                  width:
-                    type == 'comment'
-                      ? pixelRatioLayoutSize(3)
-                      : pixelRatioLayoutSize(0),
 
-                  height: db,
-                  backgroundColor:
-                    isPlaying && (progress != 0) && progress + 0.05 > index / metering?.length
-                      ? COLORS.KPrimary
-                      : type == 'comment'
-                        ? COLORS[300]
-                        : COLORS[300],
-                },
-              ]}
-            />
-          ))}
+          {metering?.map((db, index) => {
+            const partitionDuration = duration / metering.length;
+            const positionInPartition = Math.floor(position / partitionDuration) + 1;
+            const isCovered = positionInPartition >= index;
+
+            return (
+              <View
+                key={index}
+                style={[
+                  styles.waveLine,
+                  {
+                    width:
+                      type == 'comment'
+                        ? pixelRatioLayoutSize(3)
+                        : pixelRatioLayoutSize(0),
+
+                    height: db,
+                    backgroundColor:
+                      isPlaying && isCovered ? COLORS.KPrimary : type === 'comment' ? COLORS[300] : COLORS[300], // Change color based on the position
+                  },
+                ]}
+              />
+            );
+          })}
+
+
         </View>
         {/* <Animated.View
           style={[styles.playbackIndicator, animatedIndicatorStyle]}
@@ -224,7 +236,7 @@ const AudioPlayer = ({
         }>
         <Text style={styles.speedContol}>{`${rate}x`}</Text>
       </TouchableOpacity>
-    </View>
+    </View >
   );
 };
 export default memo(AudioPlayer);
