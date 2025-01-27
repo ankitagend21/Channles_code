@@ -193,7 +193,7 @@ const AudioPlayer = ({
 
           {metering?.map((db, index) => {
             const partitionDuration = duration / metering.length;
-            const positionInPartition = Math.floor(position / partitionDuration) + 1;
+            const positionInPartition = Math.ceil((position) / partitionDuration) ;
             const isCovered = positionInPartition >= index;
 
             return (

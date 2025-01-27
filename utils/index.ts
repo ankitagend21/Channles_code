@@ -299,6 +299,7 @@ export const FetchIPApi = (): Promise<any> =>
       headers: {
         accept: 'application/json',
         'Content-Type': 'application/json',
+        "User-Agent":"Mozilla/5.0 (Linux; U; Android 2.2; en-gb; Nexus One Build/FRF50) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1"
       },
     };
 

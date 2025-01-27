@@ -6,6 +6,7 @@
  */
 
 import React, { useContext, useEffect, useRef, useState } from 'react';
+import { WebView } from "react-native-webview"
 import {
   Image,
   Keyboard,
@@ -330,7 +331,7 @@ function Login(): React.JSX.Element {
       //     console.log('Hash key retrieved:', hashKey);
       //   }
       // });
-      getLocales()
+      // getLocales()
     }
 
     return () => {
@@ -353,22 +354,26 @@ function Login(): React.JSX.Element {
   const requestPhonePermission = async () => {
     await requestSimPermission();
   };
-  const setCountryWiseCode = async () => {
+  const setCountryWiseCode = async (countryCodeFromIP?: string) => {
     const { I18nManager } = NativeModules;
     let cc = ""
     if (Platform.OS == 'ios') cc = RNLocalize.getCountry();
     else {
-      await DeviceCountry.getCountryCode(TYPE_CONFIGURATION)
-        .then((result) => {
-          console.log(result);
+      if (countryCodeFromIP) {
+        cc = countryCodeFromIP
+      } else {
+        await DeviceCountry.getCountryCode(TYPE_CONFIGURATION)
+          .then((result) => {
+            console.log(result);
 
-          cc = result.code
-        })
-        .catch((e) => {
-          console.log(e);
-        });
+            cc = result.code
+          })
+          .catch((e) => {
+            console.log(e);
+          });
+      }
     }
- 
+
     const selectedCountryItem = countryCodes.find(item => {
       return item.code == cc;
     });
@@ -619,12 +624,42 @@ function Login(): React.JSX.Element {
       useNativeDriver: false, // For scale animation, native driver is supported but not required
     }).start();
   };
+  const handleWebViewMessage = (event) => {
+    try {
+      const data = JSON.parse(event.nativeEvent.data);
+      setCountryWiseCode(data.country_code)
+      // Save the response to the state
+    } catch (error) {
+      console.error('Error parsing WebView message:', error);
+    }
+  };
+
+
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
     : formatPhoneNumber(); //!phone || phone?.length < 7;
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      <WebView
+        source={{ uri: 'https://ipapi.co/json' }}
+        style={{ height: 0, width: 0 }}
+        onMessage={handleWebViewMessage}
+        injectedJavaScript={`
+          (function() {
+            fetch(window.location.href)
+              .then(response => response.json())
+              .then(data => {
+                window.ReactNativeWebView.postMessage(JSON.stringify(data));
+              })
+              .catch(error => {
+                window.ReactNativeWebView.postMessage(JSON.stringify({ error: error.message }));
+              });
+          })();
+        `}
+      />
+
+
       <KeyboardAvoidingView
         style={styles.subContainer1}
         behavior={Platform.OS === 'ios' ? 'height' : 'height'}
@@ -937,4 +972,4 @@ function Login(): React.JSX.Element {
   );
 }
 
-export default Login;
+export default Login; 
