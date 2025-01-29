@@ -60,7 +60,7 @@ export const BlogProvider = ({ children }: any) => {
           type: `${types.SET_UNMUTED_INDEX}_${types.SUCCESS}`,
           value: {unMutedIndex:data },
         });
-        
+
       },
       resetRefresh: async (data: any) => {
         dispatch({

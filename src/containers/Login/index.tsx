@@ -6,7 +6,6 @@
  */
 
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { WebView } from "react-native-webview"
 import {
   Image,
   Keyboard,
@@ -89,19 +88,19 @@ import {
   validatePhoneNumberLength,
 } from 'libphonenumber-js';
 import { FetchIPApi } from '../../../utils';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const IS_IOS = Platform.OS === 'ios';
 
-function Login(): React.JSX.Element {
+function Login({ route }): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
-  const { translations } = useTranslation();
   const navigation = useNavigation();
   const otpRef = useRef();
   const { LocaleModule, HashKeyModule } = NativeModules;
-
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
   const imageScale = useRef(new Animated.Value(1)).current;
+  const { translations, setLanguage, availableLanguages, currentLanguage } = useTranslation();
 
   const [keyboardStatus, setKeyboardStatus] = useState(false);
   const [simInfo, setSimInfo] = useState({
@@ -116,6 +115,7 @@ function Login(): React.JSX.Element {
   const [isOTPSent, setIsOTPSent] = useState(false);
   const [isResentOTPSent, setIsResentOTPSent] = useState(false);
   const [isLoading, setIsloading] = useState(false);
+  const [isLoadingCountryCode, setLoadingCountryCode] = useState(false);
   const [regSecureKey, setRegSecureKey] = useState('');
   const [isResendEnabled, setIsResendEnabled] = useState(false);
   const [isOTPError, setIsOTPError] = useState(false);
@@ -355,23 +355,10 @@ function Login(): React.JSX.Element {
     await requestSimPermission();
   };
   const setCountryWiseCode = async (countryCodeFromIP?: string) => {
-    const { I18nManager } = NativeModules;
     let cc = ""
-    if (Platform.OS == 'ios') cc = RNLocalize.getCountry();
+    if (Platform.OS == 'ios') cc = RNLocalize.getCountry()
     else {
-      if (countryCodeFromIP) {
-        cc = countryCodeFromIP
-      } else {
-        await DeviceCountry.getCountryCode(TYPE_CONFIGURATION)
-          .then((result) => {
-            console.log(result);
-
-            cc = result.code
-          })
-          .catch((e) => {
-            console.log(e);
-          });
-      }
+      cc = route.params.cCode
     }
 
     const selectedCountryItem = countryCodes.find(item => {
@@ -624,41 +611,24 @@ function Login(): React.JSX.Element {
       useNativeDriver: false, // For scale animation, native driver is supported but not required
     }).start();
   };
-  const handleWebViewMessage = (event) => {
-    try {
-      const data = JSON.parse(event.nativeEvent.data);
-      setCountryWiseCode(data.country_code)
-      // Save the response to the state
-    } catch (error) {
-      console.error('Error parsing WebView message:', error);
+
+  const onCountryCodeChanged = async (cc, ccode, cFlag, cName) => {
+    const countryLang = availableLanguages.find((lang) => lang.country_code == cc);
+    if (countryLang) {
+      setLanguage(countryLang.lang_code);
     }
-  };
-
-
+ 
+    setCC(cc);
+    setCCode(ccode);
+    setCF(cFlag);
+    setCName(cName);
+  }
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
     : formatPhoneNumber(); //!phone || phone?.length < 7;
   return (
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <WebView
-        source={{ uri: 'https://ipapi.co/json' }}
-        style={{ height: 0, width: 0 }}
-        onMessage={handleWebViewMessage}
-        injectedJavaScript={`
-          (function() {
-            fetch(window.location.href)
-              .then(response => response.json())
-              .then(data => {
-                window.ReactNativeWebView.postMessage(JSON.stringify(data));
-              })
-              .catch(error => {
-                window.ReactNativeWebView.postMessage(JSON.stringify({ error: error.message }));
-              });
-          })();
-        `}
-      />
-
 
       <KeyboardAvoidingView
         style={styles.subContainer1}
@@ -841,14 +811,13 @@ function Login(): React.JSX.Element {
                 <View style={{ ...STYLES.flexRow }}>
                   <TextInputComponent
                     editable={!isLoading}
+                    // isLoadingCountryCode={!isLoadingCountryCode}
+
                     isCountryCode
                     // onSubmitEditing={checkValidation}
                     value={phone}
                     onChangeCountryCode={(cc, ccode, cFlag, cName) => {
-                      setCC(cc);
-                      setCCode(ccode);
-                      setCF(cFlag);
-                      setCName(cName);
+                      onCountryCodeChanged(cc, ccode, cFlag, cName)
                     }}
                     countryCode={cc}
                     flag={cf}

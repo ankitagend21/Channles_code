@@ -8,7 +8,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import styles from './styles';
-import { ArrowDown, Eye, Tick } from '../../assets';
+import { Animation, ArrowDown, Eye, Tick } from '../../assets';
 import {
   COLORS,
   FONTS,
@@ -26,6 +26,8 @@ import {
   CountryList,
 } from 'react-native-country-codes-picker';
 import { useTranslation } from '../../../contexts/TranslationContext';
+import LottieView from 'lottie-react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type indexProps = {
   inputFieldContainerStyle?: ViewStyle;
@@ -47,6 +49,7 @@ type indexProps = {
   editable?: boolean;
   onSubmitEditing?: any;
   onSubmitEditingOTP?: any;
+  isLoadingCountryCode?: boolean;
 };
 
 const index: React.FC<indexProps> = ({
@@ -69,6 +72,7 @@ const index: React.FC<indexProps> = ({
   countryCode,
   onSubmitEditing,
   onSubmitEditingOTP,
+  isLoadingCountryCode,
   ...props
 }) => {
   const [show, setShow] = useState(false);
@@ -78,23 +82,45 @@ const index: React.FC<indexProps> = ({
       {!!title && (
         <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
       )}
-      {!!isCountryCode ? <TouchableOpacity
-        disabled={!editable}
-        onPress={() => setShow(true)}
-        style={[styles.inputContainer1, STYLES.flexRow]}>
+      {!!isCountryCode ? isLoadingCountryCode ? <LottieView source={Animation.AnimatedLoader}
+        autoPlay
+        loop
+        style={{ minWidth: '24%', height: 50 }}
+        colorFilters={[
+          {
+            keypath: 'Shape Layer 1',
+            color: COLORS.KPrimary,
+          },
+          {
+            keypath: 'Shape Layer 2',
+            color: COLORS.KPrimary,
+          },
+          {
+            keypath: 'Shape Layer 3',
+            color: COLORS.KPrimary,
+          },
+          {
+            keypath: 'Shape Layer 4',
+            color: COLORS.KPrimary,
+          },
+        ]} />
+        : <TouchableOpacity
+          disabled={!editable}
+          onPress={() => setShow(true)}
+          style={[styles.inputContainer1, STYLES.flexRow]}>
 
-        <Text
-          style={[
-            styles.countryCode,
+          <Text
+            style={[
+              styles.countryCode,
 
-            {
-              ...FONTS.Roboto_600_12,
-              color: COLORS[900],
-            }
-          ]}
-        >{flag}  +{countryCode}</Text>
-        <ArrowDown style={styles.iconStyle} />
-      </TouchableOpacity> :
+              {
+                ...FONTS.Roboto_600_12,
+                color: COLORS[900],
+              }
+            ]}
+          >{flag}  +{countryCode}</Text>
+          <ArrowDown style={styles.iconStyle} />
+        </TouchableOpacity> :
         !!isMobile ? (
 
           <View style={[styles.inputContainer1]}>
@@ -218,12 +244,13 @@ const index: React.FC<indexProps> = ({
         itemTemplate={({ item }) => {
           console.log(JSON.stringify(props))
           return <TouchableOpacity
-            onPress={() => {
+            onPress={async() => {
               let cc = item.dial_code.slice(1);
               let cf = item.flag
               let cname = item.name.en
               let ccode = item.code
               cc?.length <= 3 && onChangeCountryCode?.(cc, ccode, cf, cname);
+              await AsyncStorage.setItem("user_cc", ccode)
               setShow(false);
             }}
             style={{

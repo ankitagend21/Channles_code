@@ -12,6 +12,7 @@ type TranslationData = {
 
 type LanguageData = {
   lang_code: string;
+  country_code: string;
   lang_name: string;
   lang_data: TranslationData;
 };
@@ -51,46 +52,44 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
 
   const fetchAndInitializeTranslations = async (defaultLangCode: string, cachedLanguage: any) => {
     try {
+      // const localLng = getLocales()[0].languageTag?.split('-')[0];
+      const selectedLanguage = defaultLangCode;
+      loadTranslations(selectedLanguage);
 
       const response = await Api({
         device_id: await getDeviceUniqueId(),
         cmd: GET_LANGUAGE_DETAILS,
       });
-      let data = response.language_list
+
+      let data = response.language_list;
 
       if (data && Array.isArray(data)) {
-
-
         const languages = data.map((lang: LanguageData) => ({
           lang_code: lang.lang_code,
+          country_code: lang.country_code,
           lang_name: lang.lang_name,
         }));
         setAvailableLanguages(languages);
 
-        const localLng = getLocales()[0].languageTag?.split('-')[0];
-        const languageExists = languages.some((lang) => lang.lang_code === localLng);
+        // const languageExists = languages.some((lang) => lang.lang_code === selectedLanguage);
+        // const finalLangCode = languageExists ? selectedLanguage : defaultLangCode;
+
         for (const lang of data) {
+          const langFilePath = `${LANG_DIR}/${lang.lang_code}.json`;
 
-          const filePath = `${LANG_DIR}/${lang.lang_code}.json`;
+          const langFileExists = await RNFetchBlob.fs.exists(langFilePath);
 
+          if (langFileExists) {
+            const existingLangData = await RNFetchBlob.fs.readFile(langFilePath, 'utf8');
+            const parsedExistingData = JSON.parse(existingLangData);
+            const updatedData = { ...parsedExistingData, ...lang.lang_data };
 
-          const fileExists = await RNFetchBlob.fs.exists(filePath);
-          if (fileExists) {
-
-            const existingData = await RNFetchBlob.fs.readFile(filePath, 'utf8');
-            const parsedExistingData = JSON.parse(existingData);
-
-
-            const updatedData = {
-              ...parsedExistingData,
-              ...lang.lang_data,
-            };
-            await RNFetchBlob.fs.writeFile(filePath, JSON.stringify(updatedData), 'utf8');
+            await RNFetchBlob.fs.writeFile(langFilePath, JSON.stringify(updatedData), 'utf8');
           } else {
-            await RNFetchBlob.fs.writeFile(filePath, JSON.stringify(lang.lang_data), 'utf8');
+            await RNFetchBlob.fs.writeFile(langFilePath, JSON.stringify(lang.lang_data), 'utf8');
           }
         }
-        const selectedLanguage = cachedLanguage || (languageExists ? localLng : defaultLangCode)
+
         loadTranslations(selectedLanguage);
       }
     } catch (error) {
@@ -138,7 +137,6 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
 const useTranslation = (): TranslationContextType => {
   const context = useContext(TranslationContext);
   if (!context) {
-    // throw new Error('useTranslation must be used within a TranslationProvider');
     return null;
   }
   return context;

@@ -550,8 +550,10 @@ const Home = ({ route }) => {
   const handleLoadMore = () => {
     setPageNo(pageNo + 1);
   };
-  const onChangeCategory = (index, categoryId) => {
+  const onChangeCategory = async (index, categoryId) => {
     // setActiveCategoryId(categoryId);
+     TrackPlayer.reset()
+
     setBeforeBlogId('');
     setActiveCategoryId(index == activeCategoryIndex ? '' : categoryId);
     setPageNo(0);

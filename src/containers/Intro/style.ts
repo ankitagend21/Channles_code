@@ -23,13 +23,23 @@ const styles = StyleSheet.create({
   },
   subContainer: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    ...STYLES.alignCenterBoth,
+  },
+  subContainer1: {
+    flex: 1,
+    ...STYLES.alignCenterBoth,
+    position: 'absolute',
+    right: 0,
+    left: 0,
+    top: 0,
+    bottom: 0,
   },
   container: {
     paddingHorizontal: pixelRatioLayoutSize(29),
     flex: 1,
-    ...STYLES.alignCenterBoth,
+    // backgroundColor:'red',
+
+    // ...STYLES.alignCenterBoth,
     backgroundColor: COLORS.White,
   },
   sectionTitle: {
@@ -48,7 +58,7 @@ const styles = StyleSheet.create({
     color: COLORS.grey,
     ...FONTS.Roboto_500_14,
     textAlign: 'center',
-    marginHorizontal:pixelRatioLayoutSize(20)
+    marginHorizontal: pixelRatioLayoutSize(20),
   },
 });
 export default styles;

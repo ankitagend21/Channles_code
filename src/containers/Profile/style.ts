@@ -36,12 +36,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(15),
     marginBottom: pixelRatioLayoutSize(15),
     paddingLeft: pixelRatioLayoutSize(18),
+    
   },
   likeProfileImageStyle: {
     height: pixelRatioLayoutSize(41),
     width: pixelRatioLayoutSize(41),
     borderRadius: 40,
-    marginRight: pixelRatioLayoutSize(13),
   },
   buttonContainer: {
     // paddingHorizontal: 20,

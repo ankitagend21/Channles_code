@@ -87,6 +87,7 @@ import FastImage from '@d11/react-native-fast-image';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { ActivityIndicator } from 'react-native-paper';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 function Profile({ route }): React.JSX.Element {
   const {
     getProfileInfo,
@@ -320,6 +321,7 @@ function Profile({ route }): React.JSX.Element {
     res: any,
   ) => {
     try {
+      // alert(no_more_record+' ' +res?.length)
       setBeforeBlogId(before_blog_id);
       setBlogs(pageNo == 1 ? res : [...blogs, ...res]);
       setBlogLoader(false);
@@ -346,7 +348,18 @@ function Profile({ route }): React.JSX.Element {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
 
     // setBlogLoader(true);
-    console.log("PROFLEI FETCH",)
+    console.log("PROFLEI bb FETCH", JSON.stringify({
+      before_blog_id:
+        page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
+      blogger_id:
+
+        !!bloggerId ? bloggerId : iv_user_id,
+      fetch_self: bloggerId == iv_user_id || profileInfo.user_id == iv_user_id,
+      type: isCelebrity ? 'celeb_blog' : 'user_blog',
+      dt_sort_order: !!order_type ? order_type : undefined,
+      page_no: page,
+      fetch_profile_posted: true,
+    }))
 
     fetchBlogs?.({
       before_blog_id:
@@ -486,7 +499,7 @@ function Profile({ route }): React.JSX.Element {
     setRefreshing(true);
     setBeforeBlogId('');
     setTimeout(() => {
-      getProfile();
+      // getProfile();
       setPageNo(1);
       setRefreshing(false);
     }, 300);
@@ -746,21 +759,42 @@ function Profile({ route }): React.JSX.Element {
         }]}>
         {
           item.profile_picture_thumbnail_URI ? (
-            <Image
-              source={{ uri: item.profile_picture_thumbnail_URI }}
-              resizeMode="cover"
-              defaultSource={PNG.ProfilePlaceholder}
-              style={styles.likeProfileImageStyle}
-            />
+            <View style={{
+              ...STYLES.alignCenterBoth, borderColor: '#f63955',
+              borderWidth: 1, borderRadius: 30, padding: 1,
+              marginRight: pixelRatioLayoutSize(13),
+
+            }}>
+              <FastImage
+                source={{
+                  uri: item.profile_picture_thumbnail_URI,
+                  headers: { Authorization: 'someAuthToken' },
+                  priority: FastImage.priority.normal,
+                }}
+                style={styles.likeProfileImageStyle}
+              />
+              {/* <Image
+                source={{ uri: item.profile_picture_thumbnail_URI }}
+                resizeMode="cover"
+                defaultSource={PNG.ProfilePlaceholder}
+                style={styles.likeProfileImageStyle}
+              /> */}
+            </View>
           ) : (
             <View
               style={[
                 styles.likeProfileImageStyle,
                 styles.profileImagePlaceholder,
+                {
+                  ...STYLES.alignCenterBoth, borderColor: '#f63955',
+                  borderWidth: 1, borderRadius: 30, padding: 1,
+                  marginRight: pixelRatioLayoutSize(13),
+                }
               ]}>
               <ProfilePlaceholder
-                height={pixelRatioLayoutSize(39)}
-                width={pixelRatioLayoutSize(39)}
+                height={pixelRatioLayoutSize(30)}
+                width={pixelRatioLayoutSize(30)}
+                color={COLORS[400]}
               />
             </View>
           )
@@ -1098,11 +1132,16 @@ function Profile({ route }): React.JSX.Element {
   };
 
   const signoutCallback = async () => {
+    let savedCountryCode = await AsyncStorage.getItem("user_cc");
     await removeStoreData();
     navigation.dispatch(
       CommonActions.reset({
         index: 1,
-        routes: [{ name: 'Login' }],
+        routes: [{
+          name: 'Login', params: {
+            cCode: savedCountryCode
+          }
+        }],
       }),
     );
   };
@@ -1519,10 +1558,13 @@ function Profile({ route }): React.JSX.Element {
       {!!profileLoader && !profileInfo ? (
         <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />
       ) : (
-        <FlashList
+        <FlatList
           data={[1]}
           refreshing={refreshing}
-          onRefresh={handleRefresh}
+          onRefresh={() => {
+            getProfile()
+            handleRefresh()
+          }}
           ListHeaderComponent={() => getListingHeader()}
           renderItem={() => {
             return <>
@@ -1545,6 +1587,7 @@ function Profile({ route }): React.JSX.Element {
           scrollEventThrottle={20}
           overScrollMode="never"
           onEndReached={() => {
+            // alert("end")
             if (activeMainTab == 'posts' &&
               blogs?.length > 0 &&
               pageNo > 0 &&
