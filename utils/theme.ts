@@ -1,4 +1,9 @@
 import {Dimensions, PixelRatio} from 'react-native';
+import {
+  scale as SCALE,
+  verticalScale as VERTICALSCALE,
+  moderateScale as MODERATESCALE,
+} from 'react-native-size-matters';
 
 const {width, height} = Dimensions.get('window');
 
@@ -9,12 +14,16 @@ const guidelineBaseHeight = 812;
 const pixelRatioLayoutSize = (size: number) =>
   PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
 const pixelRatioFontSize = (size: number) => {
-  console.log(size +' ' + PixelRatio.getFontScale())
-  return size * PixelRatio.getFontScale()};
-const scale = (size: number) => (width / guidelineBaseWidth) * size;
-const verticalScale = (size: number) => (height / guidelineBaseHeight) * size;
-const moderateScale = (size: number, factor = 0.5) =>
-  size + (scale(size) - size) * factor;
+  console.log(size + ' ' + PixelRatio.getFontScale());
+  return size * PixelRatio.getFontScale();
+};
+const scale = (size: number) => SCALE(size);
+const verticalScale = (size: number) => VERTICALSCALE(size);
+const moderateScale = (size: number, factor = 0.5) => MODERATESCALE(size);
+// const scale = (size: number) => (width / guidelineBaseWidth) * size;
+// const verticalScale = (size: number) => (height / guidelineBaseHeight) * size;
+// const moderateScale = (size: number, factor = 0.5) =>
+//   size + (scale(size) - size) * factor;
 export {
   pixelRatioLayoutSize,
   pixelRatioFontSize,
@@ -232,7 +241,7 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Poppins_300,
     lineHeight: pixelRatioFontSize(15),
   },
-  
+
   Roboto_600_36: {
     fontSize: pixelRatioFontSize(36),
     fontFamily: FONTFAMILY.Roboto_600,

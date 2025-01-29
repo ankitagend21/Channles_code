@@ -16,6 +16,7 @@ import {
   Image,
   Animated,
   BackHandler,
+  PixelRatio,
 } from 'react-native';
 import { PanGestureHandler, State } from 'react-native-gesture-handler';
 import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';

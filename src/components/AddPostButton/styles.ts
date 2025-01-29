@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {PixelRatio, StyleSheet} from 'react-native';
 import {COLORS, FONTS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
 
 export default StyleSheet.create({
@@ -11,7 +11,7 @@ export default StyleSheet.create({
     overflow: 'hidden',
     // borderWidth:2,
     bottom: pixelRatioLayoutSize(50),
-    left: -pixelRatioLayoutSize(20),
+    left: -pixelRatioLayoutSize(14),
     borderBottomEndRadius: 9,
     borderBottomStartRadius: 9,
     alignItems: 'center',

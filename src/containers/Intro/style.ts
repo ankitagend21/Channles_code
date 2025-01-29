@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
     color: COLORS.grey,
     ...FONTS.Roboto_500_14,
     textAlign: 'center',
+    marginHorizontal:pixelRatioLayoutSize(20)
   },
 });
 export default styles;

@@ -120,7 +120,6 @@ const AudioPlayer = ({
         ? 0
         : withTiming(`${progress * 100}%`, { duration: 300 }),
   }));
-  console.log(position)
   return (
     <View
       key={key}
@@ -193,7 +192,7 @@ const AudioPlayer = ({
 
           {metering?.map((db, index) => {
             const partitionDuration = duration / metering.length;
-            const positionInPartition = Math.ceil((position) / partitionDuration) ;
+            const positionInPartition = Math.ceil((position) / partitionDuration);
             const isCovered = positionInPartition >= index;
 
             return (

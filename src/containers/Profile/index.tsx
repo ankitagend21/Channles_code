@@ -26,6 +26,7 @@ import {
   Linking,
   Platform,
   InteractionManager,
+  PixelRatio,
 } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
@@ -48,6 +49,7 @@ import {
   BlogsSort,
   BlurImageLoader,
   Header,
+  MarQueeText,
   MediaPickerModal,
   MediaViewModal,
   MenuDrawer,
@@ -1138,7 +1140,6 @@ function Profile({ route }): React.JSX.Element {
               }}>
                 <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
                 {getCategoryIcon(profileInfo.blog_category)}
-
               </View>
               }
               {!!profileInfo?.about_me ? (
@@ -1215,9 +1216,11 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
-              {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
-            </Text>
+            <MarQueeText>
+              <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
+                {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
+              </Text>
+            </MarQueeText>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -1242,11 +1245,14 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
-              {profileInfo?.following_cnt
-                ? reFormatNumberToShort(profileInfo?.following_cnt)
-                : 0}
-            </Text>
+            <MarQueeText>
+
+              <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
+                {profileInfo?.following_cnt
+                  ? reFormatNumberToShort(profileInfo?.following_cnt)
+                  : 0}
+              </Text>
+            </MarQueeText>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => {
@@ -1268,11 +1274,14 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
-              {profileInfo?.follower_cnt
-                ? reFormatNumberToShort(profileInfo?.follower_cnt)
-                : 0}
-            </Text>
+            <MarQueeText>
+
+              <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
+                {profileInfo?.follower_cnt
+                  ? reFormatNumberToShort(profileInfo?.follower_cnt)
+                  : 0}
+              </Text>
+            </MarQueeText>
           </TouchableOpacity>
         </View>
       </View>
@@ -1380,7 +1389,6 @@ function Profile({ route }): React.JSX.Element {
         </>
 
 
-
         <View style={styles.profileDetailsContainer2}>
           <TouchableOpacity
             onPress={() => setActiveMainTab("posts")}
@@ -1388,9 +1396,12 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
-              {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
-            </Text>
+            <MarQueeText>
+
+              <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
+                {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
+              </Text>
+            </MarQueeText>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -1401,11 +1412,14 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
-              {profileInfo?.following_cnt
-                ? reFormatNumberToShort(profileInfo?.following_cnt)
-                : 0}
-            </Text>
+            <MarQueeText>
+
+              <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
+                {profileInfo?.following_cnt
+                  ? reFormatNumberToShort(profileInfo?.following_cnt)
+                  : 0}
+              </Text>
+            </MarQueeText>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setActiveMainTab("followers")}
@@ -1415,11 +1429,14 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
-              {profileInfo?.follower_cnt
-                ? reFormatNumberToShort(profileInfo?.follower_cnt)
-                : 0}
-            </Text>
+            <MarQueeText>
+
+              <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
+                {profileInfo?.follower_cnt
+                  ? reFormatNumberToShort(profileInfo?.follower_cnt)
+                  : 0}
+              </Text>
+            </MarQueeText>
           </TouchableOpacity>
         </View>
       </View>
@@ -1569,7 +1586,6 @@ function Profile({ route }): React.JSX.Element {
         isVisible={isMediaPickerVisible}
         onCloseModal={onCloseModal}
       />
-      {console.log(iv_user_id + ' ' + profileInfo?.user_id)}
       {
         !isScrolling && iv_user_id == profileInfo?.user_id && !isCelebrity && (
           <AddPostButton

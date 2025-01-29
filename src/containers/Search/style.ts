@@ -130,7 +130,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.WhiteSmoke3,
     borderRadius: 18,
     paddingHorizontal: pixelRatioLayoutSize(14),
-    height: pixelRatioLayoutSize(47),
+    paddingVertical: pixelRatioLayoutSize(0),
+    // height: pixelRatioLayoutSize(47),
     ...STYLES.flexRow,
   },
   filterContainer: {
@@ -156,6 +157,7 @@ const styles = StyleSheet.create({
     flex: 1,
     ...FONTS.Poppins_400_14,
     color: COLORS[600],
+    // borderWidth:1,
     marginLeft: pixelRatioLayoutSize(16),
   },
   searchListContainer: {
@@ -192,7 +194,7 @@ const styles = StyleSheet.create({
     marginBottom: pixelRatioLayoutSize(20),
     paddingLeft: pixelRatioLayoutSize(16),
   },
-  
+
   buttonContainer: {
     // paddingHorizontal: 20,
     // paddingVertical: 20,
