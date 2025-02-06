@@ -9,7 +9,7 @@ type LoaderProps = {
 const Loader = ({ containerStyle }: LoaderProps) => {
   return (
     <View style={[styles.containerStyle, containerStyle]}>
-      <ActivityIndicator size={'large'} color={COLORS[200]} />
+      <ActivityIndicator size={'small'} color={COLORS[200]} />
     </View>
   );
 };

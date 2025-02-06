@@ -4,7 +4,6 @@ import { PixelRatio } from 'react-native';
 
 const MarqueeComponent = ({ children }) => {
     if (PixelRatio.get() < 3) {
-
         return (
             children
         );

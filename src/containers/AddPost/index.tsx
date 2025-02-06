@@ -42,9 +42,7 @@ import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
-  scale,
   SIZES,
-  STYLES,
 } from '../../../utils/theme';
 import styles from './style';
 
@@ -52,11 +50,9 @@ import { Camera1, Gallery1, Microphone1, Video1 } from '../../assets';
 // import { TextInput } from 'react-native-gesture-handler';
 import {
   Header,
-  PostMenu,
   AppLoader,
   AudioRecordModal,
   MediaPickerModal,
-  PrimaryButton,
   SecondaryFilledButton,
   AppErrorMessage,
 } from '../../components';
@@ -117,6 +113,7 @@ function AddPost({ route }): React.JSX.Element {
   const [progress, setProgress] = useState(0);
 
   const [postMesage, setPostMesage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const [postImageUrl, setPostImageUrl] = useState('');
   const [postVideoUrl, setPostVideoUrl] = useState('');
   const [isImageAdded, setIsImageAdded] = useState(false);
@@ -345,13 +342,18 @@ function AddPost({ route }): React.JSX.Element {
       callback: getPostCallback,
       errorCallback: getPostErrorCallback,
     };
-
     postAudioBlog(data);
   };
 
-  const getPostErrorCallback = async (imgRes: any) => {
+  const getPostErrorCallback = async (error: any) => {
     setIsLoading(false);
+    console.log("UT_LOG::: Error ON CALL BACK" + error);
+    setMessageData({
+      isModalVisible: true,
+      message:error+"",
+    });
   };
+
   const getPostCallback = async (imgRes: any) => {
     // console.log('imgRes', imgRes);
     setIsLoading(false);
@@ -1008,6 +1010,18 @@ function AddPost({ route }): React.JSX.Element {
                 ...FONTS.Inter_600_16,
               }}
             />
+
+    <AppErrorMessage
+        message={messageData.message}
+        isModalVisible={messageData.isModalVisible}
+        dismissModal={() => {
+          setMessageData({
+            message: '',
+            isModalVisible: false,
+          });
+        }}
+        containerStyle={{ marginBottom: 20 }}
+      />
           </ScrollView>
         </KeyboardAvoidingView>
       }

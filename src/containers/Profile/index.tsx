@@ -40,6 +40,7 @@ import {
   SIZES,
   STYLES,
 } from '../../../utils/theme';
+
 import styles from './style';
 import {
   AddPostButton,
@@ -88,6 +89,8 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { ActivityIndicator } from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
 function Profile({ route }): React.JSX.Element {
   const {
     getProfileInfo,
@@ -233,12 +236,15 @@ function Profile({ route }): React.JSX.Element {
 
     return () => backHandler.remove();
   }, []);
+
   useEffect(() => {
     if (updatedBlog) {
       resetBlogArray(updatedBlog);
     }
   }, [updatedBlog]);
+
   useEffect(() => {
+    
     if (iv_user_id == profileInfo?.user_id
       && !!profileData
     ) {
@@ -424,12 +430,9 @@ function Profile({ route }): React.JSX.Element {
   };
   const profileSuccessCallback = async res => {
     console.log('usesffect_profileData' + res.user_id, pageNo);
-
     setProfileInfo(res);
     setProfileLoader(false);
     setFollowLoader(false);
-
-
   };
 
   const navigateToCelebProfile = (blogger_id: any) => {
@@ -726,7 +729,6 @@ function Profile({ route }): React.JSX.Element {
         <FlatList
           data={followers}
           overScrollMode="never"
-
           showsVerticalScrollIndicator={false}
           keyExtractor={keyExtractor}
           ListEmptyComponent={() => !accountsListingLoader && followers?.length == 0 && AccountsEmptyView("followers")}
@@ -1255,11 +1257,11 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <MarQueeText>
-              <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
-                {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
-              </Text>
-            </MarQueeText>
+            {/* <MarQueeText> */}
+            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
+              {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
+            </Text>
+            {/* </MarQueeText> */}
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -1284,14 +1286,14 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <MarQueeText>
+            {/* <MarQueeText> */}
 
-              <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
-                {profileInfo?.following_cnt
-                  ? reFormatNumberToShort(profileInfo?.following_cnt)
-                  : 0}
-              </Text>
-            </MarQueeText>
+            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
+              {profileInfo?.following_cnt
+                ? reFormatNumberToShort(profileInfo?.following_cnt)
+                : 0}
+            </Text>
+            {/* </MarQueeText> */}
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => {
@@ -1313,14 +1315,14 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <MarQueeText>
+            {/* <MarQueeText> */}
 
-              <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
-                {profileInfo?.follower_cnt
-                  ? reFormatNumberToShort(profileInfo?.follower_cnt)
-                  : 0}
-              </Text>
-            </MarQueeText>
+            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
+              {profileInfo?.follower_cnt
+                ? reFormatNumberToShort(profileInfo?.follower_cnt)
+                : 0}
+            </Text>
+            {/* </MarQueeText> */}
           </TouchableOpacity>
         </View>
       </View>
@@ -1435,12 +1437,12 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <MarQueeText>
+            {/* <MarQueeText> */}
 
-              <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
-                {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
-              </Text>
-            </MarQueeText>
+            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
+              {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
+            </Text>
+            {/* </MarQueeText> */}
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -1451,14 +1453,14 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <MarQueeText>
+            {/* <MarQueeText> */}
 
-              <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
-                {profileInfo?.following_cnt
-                  ? reFormatNumberToShort(profileInfo?.following_cnt)
-                  : 0}
-              </Text>
-            </MarQueeText>
+            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
+              {profileInfo?.following_cnt
+                ? reFormatNumberToShort(profileInfo?.following_cnt)
+                : 0}
+            </Text>
+            {/* </MarQueeText> */}
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setActiveMainTab("followers")}
@@ -1468,14 +1470,14 @@ function Profile({ route }): React.JSX.Element {
               borderBottomWidth: 3,
               borderColor: COLORS.KPrimary
             }]}>
-            <MarQueeText>
+            {/* <MarQueeText> */}
 
-              <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
-                {profileInfo?.follower_cnt
-                  ? reFormatNumberToShort(profileInfo?.follower_cnt)
-                  : 0}
-              </Text>
-            </MarQueeText>
+            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
+              {profileInfo?.follower_cnt
+                ? reFormatNumberToShort(profileInfo?.follower_cnt)
+                : 0}
+            </Text>
+            {/* </MarQueeText> */}
           </TouchableOpacity>
         </View>
       </View>
@@ -1506,16 +1508,12 @@ function Profile({ route }): React.JSX.Element {
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       {!!profileInfo && <Header
         title={translations["profile"]}
-        // isCelebrity && profileInfo?.user_id != iv_user_id
-        //   ? 'Celebrity Profile'
-        //   : 'Profile'
         isTitleCenterAligned={false}
         isLeftIconEnabled={true}
         isRightIconEnabled={profileInfo?.user_id == iv_user_id}
         LeftIcon={
           isCelebrity
-            ? //&&  profileInfo?.user_id != iv_user_id
-            ArrowBack
+            ? ArrowBack
             : Menu
         }
         containerStyle={styles.headerContainerStyle}
@@ -1531,29 +1529,6 @@ function Profile({ route }): React.JSX.Element {
         primaryButtonPress={goToEditProfile}
         profileprimaryButtonPress={() => { }}
       />}
-
-      {/* <ScrollView 
-      showsVerticalScrollIndicator={false}
-        nestedScrollEnabled
-
-      >
-        {!profileInfo && !!profileLoader ? (
-          <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />
-        ) : (
-          <>
-
-            {getListingHeader()}
-
-            {activeMainTab == 'posts' && BlogListView()}
-            {(activeMainTab == 'followers') && (
-              FollowersList()
-            )}
-            {(activeMainTab == 'following') && (
-              FollowingList()
-            )}
-          </>
-        )}
-      </ScrollView> */}
 
       {!!profileLoader && !profileInfo ? (
         <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />

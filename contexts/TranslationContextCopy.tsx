@@ -35,6 +35,7 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
     const fetchLanguages = async () => {
       const cachedLanguages = await AsyncStorage.getItem('languages');
       const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
+      console.log("cachedLanguages --->", cachedLanguages)
       try {
         if (cachedLanguages && cachedLanguage) {
           // Use cached languages and current language if available
@@ -44,41 +45,42 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
             (lang: Language) => lang.lang_code === cachedLanguage
           );
           setTranslations(languageData?.lang_data || {});
-        }
-        const res = await Api({
-          device_id: await getDeviceUniqueId(),
-          cmd: GET_LANGUAGE_DETAILS,
-        });
+        } else {
+          const res = await Api({
+            device_id: await getDeviceUniqueId(),
+            cmd: GET_LANGUAGE_DETAILS,
+          });
 
-        if (!!res?.language_list) {
+          if (!!res?.language_list) {
 
-          let data = res?.language_list
-          setLanguages(data);
-          await AsyncStorage.setItem('languages', JSON.stringify(data));
+            let data = res?.language_list
+            setLanguages(data);
+            await AsyncStorage.setItem('languages', JSON.stringify(data));
 
 
-          const selectedLang = data.find((lang: Language) => lang.lang_code === currentLanguage);
-          const newTranslations = selectedLang?.lang_data || {};
-          setTranslations(newTranslations);
-          await AsyncStorage.setItem('currentLanguage', currentLanguage);
+            const selectedLang = data.find((lang: Language) => lang.lang_code === currentLanguage);
+            const newTranslations = selectedLang?.lang_data || {};
+            setTranslations(newTranslations);
+            await AsyncStorage.setItem('currentLanguage', currentLanguage);
 
-          if (cachedLanguages) {
-            const cachedData = JSON.parse(cachedLanguages);
-            const cachedLangData = cachedData.find((lang: Language) => lang.lang_code === cachedLanguage);
+            if (cachedLanguages) {
+              const cachedData = JSON.parse(cachedLanguages);
+              const cachedLangData = cachedData.find((lang: Language) => lang.lang_code === cachedLanguage);
 
-            // Merge new data with old cached data
-            if (cachedLangData && cachedLangData.lang_data) {
-              const mergedData = { ...cachedLangData.lang_data, ...newTranslations };
-              setTranslations(mergedData);
-              cachedLangData.lang_data = mergedData;
+              // Merge new data with old cached data
+              if (cachedLangData && cachedLangData.lang_data) {
+                const mergedData = { ...cachedLangData.lang_data, ...newTranslations };
+                setTranslations(mergedData);
+                cachedLangData.lang_data = mergedData;
 
-              // Update the cache with merged data
-              cachedData.forEach((lang: Language) => {
-                if (lang.lang_code === cachedLanguage) {
-                  lang.lang_data = mergedData;
-                }
-              });
-              await AsyncStorage.setItem('languages', JSON.stringify(cachedData)); // Update cache
+                // Update the cache with merged data
+                cachedData.forEach((lang: Language) => {
+                  if (lang.lang_code === cachedLanguage) {
+                    lang.lang_data = mergedData;
+                  }
+                });
+                await AsyncStorage.setItem('languages', JSON.stringify(cachedData)); // Update cache
+              }
             }
           }
         }

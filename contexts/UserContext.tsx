@@ -57,6 +57,7 @@ export const UserProvider = ({ children }: any) => {
 
   const myContext = useMemo(() => {
     return {
+      
       getProfileInfo: async (data: any) => {
         let errorCallback = data?.errorCallback;
         let callback = data?.callback;
