@@ -244,7 +244,7 @@ function Profile({ route }): React.JSX.Element {
   }, [updatedBlog]);
 
   useEffect(() => {
-    
+
     if (iv_user_id == profileInfo?.user_id
       && !!profileData
     ) {
@@ -726,6 +726,7 @@ function Profile({ route }): React.JSX.Element {
     let data = blogs;
     return (
       <>
+       
         <FlatList
           data={followers}
           overScrollMode="never"
@@ -734,7 +735,7 @@ function Profile({ route }): React.JSX.Element {
           ListEmptyComponent={() => !accountsListingLoader && followers?.length == 0 && AccountsEmptyView("followers")}
 
           ListFooterComponent={!!accountsListingLoader ?
-            <AppLoader />
+            <AppLoader containerStyle={styles.centerContainer} />
             : followers?.length > 0 && profileInfo?.follower_cnt > 25 && <TouchableOpacity
               onPress={() => navigateToAccounts('Followers')}
 
@@ -1077,7 +1078,7 @@ function Profile({ route }): React.JSX.Element {
   const AccountsEmptyView = (title: string) => {
     return (
       <View style={styles.emptyViewContainer}>
-        <FollowerPlaceholder height={100} width={100} />
+        <FollowerPlaceholder height={50} width={50} />
         <Text style={styles.emptyViewTitle}>
           {title?.toLowerCase() == translations["followers"].toLowerCase()
             ? bloggerId == iv_user_id
@@ -1103,7 +1104,7 @@ function Profile({ route }): React.JSX.Element {
             return (!accountsListingLoader && following?.length == 0 && AccountsEmptyView("following"))
           }}
           ListFooterComponent={!!accountsListingLoader ?
-            <AppLoader />
+            <AppLoader containerStyle={styles.centerContainer}/>
             : following?.length != 0 && profileInfo?.following_cnt > 25 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
 
               activeOpacity={1}
@@ -1484,7 +1485,7 @@ function Profile({ route }): React.JSX.Element {
     );
   };
   const LoaderView = ({ style }) => {
-    return <AppLoader containerStyle={style ?? undefined} />;
+    return <AppLoader containerStyle={styles.centerContainer}/>;
   };
 
   const isCloseToBottom = ({ layoutMeasurement, contentOffset, contentSize }) => {

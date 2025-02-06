@@ -285,6 +285,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  centerContainer: {
+    ...STYLES.alignCenterBoth,
+    marginTop: '40%',
+  },
   subContainer1: {
     width: '100%',
     position: 'absolute',

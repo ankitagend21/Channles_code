@@ -3,13 +3,15 @@ import React from 'react';
 import { COLORS } from '../../../utils/theme';
 import styles from './styles';
 import { ActivityIndicator } from 'react-native-paper';
+
 type LoaderProps = {
   containerStyle?: ViewStyle;
 };
+
 const Loader = ({ containerStyle }: LoaderProps) => {
   return (
     <View style={[styles.containerStyle, containerStyle]}>
-      <ActivityIndicator size={'small'} color={COLORS[200]} />
+      <ActivityIndicator size={32} color={COLORS.Loader} />
     </View>
   );
 };

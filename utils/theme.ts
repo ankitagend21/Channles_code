@@ -62,6 +62,7 @@ export const COLORS = {
   Black1: '#131313',
   Shadow: '#ededed',
   Gradient: '#f5f5f5',
+  Loader: '#F639557F',
 };
 
 export const FONTFAMILY = {
