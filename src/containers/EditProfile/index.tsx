@@ -78,7 +78,7 @@ const EditProfile = ({ route }) => {
     setIsLoading(true);
     let data = {
       screen_name: username,
-      about_me: about,
+      about_me: about.trim(),
       callback: getCallback,
     };
     console.log('onSave Data--->', data);

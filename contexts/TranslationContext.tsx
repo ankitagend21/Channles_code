@@ -40,22 +40,35 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
       const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
       const languageToLoad = cachedLanguage || 'en';
       const folderExists = await RNFetchBlob.fs.isDir(LANG_DIR);
+
       if (!folderExists) {
         await RNFetchBlob.fs.mkdir(LANG_DIR);
       }
 
-      fetchAndInitializeTranslations(languageToLoad, cachedLanguage);
+      const langFilePath = `${LANG_DIR}/${cachedLanguage}.json`;      
+      const langFileExists = await RNFetchBlob.fs.exists(langFilePath);
+
+      console.log("langFileExists --->", langFileExists)
+      if (langFileExists) {
+        const existingLangData = await RNFetchBlob.fs.readFile(langFilePath, 'utf8');
+        const parsedExistingData = JSON.parse(existingLangData);
+        loadTranslations(languageToLoad);
+      } else {
+        fetchAndInitializeTranslations(languageToLoad);
+      }
+      
     };
 
     initializeTranslations();
   }, []);
 
-  const fetchAndInitializeTranslations = async (defaultLangCode: string, cachedLanguage: any) => {
+  const fetchAndInitializeTranslations = async (defaultLangCode: string) => {
     try {
       // const localLng = getLocales()[0].languageTag?.split('-')[0];
       const selectedLanguage = defaultLangCode;
       loadTranslations(selectedLanguage);
 
+      
       const response = await Api({
         device_id: await getDeviceUniqueId(),
         cmd: GET_LANGUAGE_DETAILS,

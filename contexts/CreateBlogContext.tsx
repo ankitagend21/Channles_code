@@ -28,12 +28,12 @@ import {
   AUDIO_TYPE,
   ASCENDING,
 } from '../utils/constants.json';
-import {appReducer, initialState} from '../reducers/CreateBlogReducer';
+import { appReducer, initialState } from '../reducers/CreateBlogReducer';
 import types from '../actions/ActionTypes';
-import {Api, logError} from '../utils';
+import { Api, logError } from '../utils';
 import DeviceInfo from 'react-native-device-info';
-import {Platform} from 'react-native';
-import {LoginContext} from './LoginContext';
+import { Platform } from 'react-native';
+import { LoginContext } from './LoginContext';
 
 /**
  * Creating the Context with Type Safety
@@ -53,17 +53,18 @@ export const CreateBlogContext = createContext<CreateBlogContextValue | null>(
 /**
  * Creating the Provider with Improved Structure
  */
-export const CreateBlogProvider = ({children}: any) => {
+export const CreateBlogProvider = ({ children }: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
-  const {iv_user_id, iv_user_device_id, user_secure_key} =
+  const { iv_user_id, iv_user_device_id, user_secure_key } =
     useContext(LoginContext);
   const myContext = useMemo(() => {
     return {
       postTextBlog: async (data: any) => {
+        let errorCallback = data?.errorCallback ?? null;
+        delete data.errorCallback;
         try {
           let callback = data?.callback ?? null;
           delete data.callback;
-
           const res = await Api(
             {
               cmd: SEND_TEXT_BLOG,
@@ -81,6 +82,7 @@ export const CreateBlogProvider = ({children}: any) => {
             callback(res);
           }
         } catch (error) {
+          errorCallback?.(error);
           logError('postTextBlog error' + error);
         }
       },
@@ -91,7 +93,7 @@ export const CreateBlogProvider = ({children}: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          let file = {uri: data.uri, name: data.fileName, type: data.type};
+          let file = { uri: data.uri, name: data.fileName, type: data.type };
 
           const res = await Api(
             {
@@ -139,7 +141,7 @@ export const CreateBlogProvider = ({children}: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          let file = {uri: data.uri, name: data.fileName, type: data.type};
+          let file = { uri: data.uri, name: data.fileName, type: data.type };
           let thumbnail = {
             uri: data.thumbnail.uri,
             name: data.thumbnail.fileName,
@@ -189,7 +191,7 @@ export const CreateBlogProvider = ({children}: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          let file = {uri: data.uri, name: data.fileName, type: data.type};
+          let file = { uri: data.uri, name: data.fileName, type: data.type };
 
           const res = await Api(
             {
@@ -235,7 +237,7 @@ export const CreateBlogProvider = ({children}: any) => {
   }, [state]);
 
   return (
-    <CreateBlogContext.Provider value={{...myContext, state}}>
+    <CreateBlogContext.Provider value={{ ...myContext, state }}>
       {children}
     </CreateBlogContext.Provider>
   );
