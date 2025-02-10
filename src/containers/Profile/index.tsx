@@ -1,9 +1,3 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
 
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
@@ -28,16 +22,12 @@ import {
   InteractionManager,
   PixelRatio,
 } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
 import ImageResizer from '@bam.tech/react-native-image-resizer'
 
 import {
   COLORS,
-  FONTS,
   pixelRatioLayoutSize,
-  scale,
-  SIZES,
   STYLES,
 } from '../../../utils/theme';
 
@@ -48,26 +38,20 @@ import {
   AppMessageModal,
   Blog,
   BlogsSort,
-  BlurImageLoader,
   Header,
-  MarQueeText,
   MediaPickerModal,
   MediaViewModal,
   MenuDrawer,
-  PrimaryButton,
   ProfileIcon,
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
 import {
-  ActiveTabBorder,
   ArrowBack,
-  ArrowDown,
   FollowerPlaceholder,
   Menu,
   Pencil,
   PlusSquare,
-  PNG,
   ProfileEdit,
   ProfilePlaceholder,
 } from '../../assets';
@@ -78,8 +62,6 @@ import {
   UNFOLLOW,
   PENDING,
   ASCENDING,
-  CELEBRITY_USER_TYPE,
-  GENERAL_USER_TYPE,
 } from '../../../utils/constants.json';
 import { getImageFileName, reFormatNumberToShort, setUpdatedBlogItem } from '../../../utils';
 import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
@@ -92,9 +74,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 function Profile({ route }): React.JSX.Element {
+
   const {
     getProfileInfo,
-    fetchCategories,
     followOrUnFollowBlogger,
     signOutUser,
     celebProfileData,
@@ -104,6 +86,7 @@ function Profile({ route }): React.JSX.Element {
     fetchFollowingList,
     uploadProfilePic
   } = useContext(UserContext);
+
   const { resetBlogs, setUnMutedBlogIndex, refreshBlogsInHome, fetchBlogs, updatedBlog, updateBlog } =
     useContext(BlogContext);
   const { translations } = useTranslation();
@@ -197,8 +180,8 @@ function Profile({ route }): React.JSX.Element {
       setCategories(categoriesList);
     }
   }, [categoriesList]);
-  const fetchCategoriesCallback = res => { };
-  const fetchCategoriesErrCallback = err => { };
+  // const fetchCategoriesCallback = res => { };
+  // const fetchCategoriesErrCallback = err => { };
   useEffect(() => {
     // if (activeMainTab == 'posts' && blogs?.length == 0) {
     //   setBlogLoader(true);
@@ -209,15 +192,17 @@ function Profile({ route }): React.JSX.Element {
     // }
   }, [activeMainTab])
   useEffect(() => {
+    console.log("UT_LOG Calling Use Effect");
+    
     setBloggerId(route?.params?.blogger_id)
     setActiveMainTab("posts")
     resetBlogs?.();
     setPageNo(0)
     setBlogs([]);
-    fetchCategories({
-      callback: fetchCategoriesCallback,
-      errorCallback: fetchCategoriesErrCallback,
-    });
+    // fetchCategories({
+    //   callback: fetchCategoriesCallback,
+    //   errorCallback: fetchCategoriesErrCallback,
+    // });
     // setUserId(iv_user_id);
     getProfile();
     setTimeout(() => {
@@ -683,7 +668,7 @@ function Profile({ route }): React.JSX.Element {
           initialNumToRender={10}
           indicatorStyle="black"
           ListEmptyComponent={!blogLoader && <EmptyView />}
-          ListFooterComponent={!!blogLoader && <LoaderView style={{}} />}
+          ListFooterComponent={!!blogLoader && <LoaderView/>}
           data={blogs}
 
           showsVerticalScrollIndicator={false}
@@ -735,7 +720,7 @@ function Profile({ route }): React.JSX.Element {
           ListEmptyComponent={() => !accountsListingLoader && followers?.length == 0 && AccountsEmptyView("followers")}
 
           ListFooterComponent={!!accountsListingLoader ?
-            <AppLoader containerStyle={styles.centerContainer} />
+            <LoaderView/>
             : followers?.length > 0 && profileInfo?.follower_cnt > 25 && <TouchableOpacity
               onPress={() => navigateToAccounts('Followers')}
 
@@ -1104,7 +1089,7 @@ function Profile({ route }): React.JSX.Element {
             return (!accountsListingLoader && following?.length == 0 && AccountsEmptyView("following"))
           }}
           ListFooterComponent={!!accountsListingLoader ?
-            <AppLoader containerStyle={styles.centerContainer}/>
+            <LoaderView/>
             : following?.length != 0 && profileInfo?.following_cnt > 25 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
 
               activeOpacity={1}
@@ -1484,7 +1469,7 @@ function Profile({ route }): React.JSX.Element {
       </View>
     );
   };
-  const LoaderView = ({ style }) => {
+  const LoaderView = () => {
     return <AppLoader containerStyle={styles.centerContainer}/>;
   };
 
@@ -1532,7 +1517,7 @@ function Profile({ route }): React.JSX.Element {
       />}
 
       {!!profileLoader && !profileInfo ? (
-        <LoaderView style={{ flex: 1, height: SIZES.height, width: SIZES.width, alignSelf: 'center' }} />
+        <LoaderView/>
       ) : (
         <FlatList
           data={[1]}

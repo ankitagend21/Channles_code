@@ -6,30 +6,16 @@
  */
 
 import React, {useContext, useEffect} from 'react';
-import type {PropsWithChildren} from 'react';
+
 import {
-  Image,
   SafeAreaView,
-  ScrollView,
   StatusBar,
-  StyleSheet,
-  Text,
   useColorScheme,
-  View,
-  ViewStyle,
   Platform
 } from 'react-native';
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
 import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
 import styles from './style';
-import {PNG} from '../../assets';
 import {CommonActions, useNavigation} from '@react-navigation/native';
 import {LoginContext, UserContext} from '../../../contexts';
 import LottieView from 'lottie-react-native';

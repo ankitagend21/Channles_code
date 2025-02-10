@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
   },
   centerContainer: {
     ...STYLES.alignCenterBoth,
-    marginTop: '40%',
+    marginTop: '50%',
   },
   subContainer1: {
     width: '100%',
