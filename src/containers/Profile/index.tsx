@@ -192,7 +192,7 @@ function Profile({ route }): React.JSX.Element {
     // }
   }, [activeMainTab])
   useEffect(() => {
-    console.log("UT_LOG Calling Use Effect");
+    //console.log("UT_LOG Calling Use Effect");
     
     setBloggerId(route?.params?.blogger_id)
     setActiveMainTab("posts")
@@ -241,20 +241,20 @@ function Profile({ route }): React.JSX.Element {
     ) {
       setProfileInfo(celebProfileData);
     }
-    if (profileData) {
-      fetchFollowerList?.({
-        page: 1,
-        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-        callback: fetchFollowersCallback,
-        errorCallback: fetchFollowersErrorCallback,
-      })
-      fetchFollowingList?.({
-        page: 1,
-        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-        callback: fetchFollowingCallback,
-        errorCallback: fetchFollowingErrorCallback,
-      });
-    }
+    // if (profileData) {
+    //   fetchFollowerList?.({
+    //     page: 1,
+    //     blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+    //     callback: fetchFollowersCallback,
+    //     errorCallback: fetchFollowersErrorCallback,
+    //   })
+    //   fetchFollowingList?.({
+    //     page: 1,
+    //     blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+    //     callback: fetchFollowingCallback,
+    //     errorCallback: fetchFollowingErrorCallback,
+    //   });
+    // }
     // alert(profileInfo?.blog_category)
   }, [profileData, celebProfileData]);
   // const resetBlogArray = async (updatedBlog: any) => {
@@ -272,7 +272,7 @@ function Profile({ route }): React.JSX.Element {
       [...blogs],
       updatedBlog,
       updatedBlog?.is_remove ? REMOVE : UPDATE_COUNT,
-    );
+    );    
     if (updatedBlogs?.length > 0)
       if (updatedBlog.isPlaying) {
         const newArray = updatedBlogs?.map(item => {
@@ -318,18 +318,18 @@ function Profile({ route }): React.JSX.Element {
       setBlogLoader(false);
       setFollowLoading(false)
       setIsNoMoreRecord(no_more_record);
-      fetchFollowerList?.({
-        page: 1,
-        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-        callback: fetchFollowersCallback,
-        errorCallback: fetchFollowersErrorCallback,
-      })
-      fetchFollowingList?.({
-        page: 1,
-        blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-        callback: fetchFollowingCallback,
-        errorCallback: fetchFollowingErrorCallback,
-      });
+      // fetchFollowerList?.({
+      //   page: 1,
+      //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      //   callback: fetchFollowersCallback,
+      //   errorCallback: fetchFollowersErrorCallback,
+      // })
+      // fetchFollowingList?.({
+      //   page: 1,
+      //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      //   callback: fetchFollowingCallback,
+      //   errorCallback: fetchFollowingErrorCallback,
+      // });
     } catch (error) {
       setBlogLoader(false);
       console.log(JSON.stringify(error));
@@ -547,28 +547,34 @@ function Profile({ route }): React.JSX.Element {
       setPageNo(1);
     }, 300);
   };
-  useEffect(() => {
-    if (pageNo > 0) {
-      setBlogLoader(true)
-      getBlogs?.(pageNo);
-    } else {
-      setBlogs([]);
-    }
-  }, [pageNo]);
+  useFocusEffect(
+    React.useCallback(() => {
+      if (pageNo > 0) {
+        setBlogLoader(true)
+       console.log("useEffect=======>");
+        
+        getBlogs?.(pageNo);
+      } else {
+        setBlogs([]);
+      }
+      }, [pageNo])
+  );
+  
+  
   const followSuccessCallback = () => {
     getProfile();
-    fetchFollowingList?.({
-      page: 1,
-      blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-      callback: fetchFollowingCallback,
-      errorCallback: fetchFollowingErrorCallback,
-    });
-    fetchFollowerList?.({
-      page: 1,
-      blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-      callback: fetchFollowersCallback,
-      errorCallback: fetchFollowersErrorCallback,
-    })
+    // fetchFollowingList?.({
+    //   page: 1,
+    //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+    //   callback: fetchFollowingCallback,
+    //   errorCallback: fetchFollowingErrorCallback,
+    // });
+    // fetchFollowerList?.({
+    //   page: 1,
+    //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+    //   callback: fetchFollowersCallback,
+    //   errorCallback: fetchFollowersErrorCallback,
+    // })
   };
   const followBlogger = () => {
     followOrUnFollowBlogger({
@@ -855,7 +861,7 @@ function Profile({ route }): React.JSX.Element {
       if (result === RESULTS.DENIED) {
         const requestResult = await request(cameraPermission);
         if (requestResult === RESULTS.GRANTED) {
-          console.log('Camera permission granted');
+          //console.log('Camera permission granted');
           onClickCamera(type);
         } else {
           Alert.alert(
@@ -865,10 +871,10 @@ function Profile({ route }): React.JSX.Element {
             { cancelable: false },
           );
 
-          console.log('Camera permission denied');
+          //console.log('Camera permission denied');
         }
       } else if (result === RESULTS.GRANTED) {
-        console.log('Camera permission granted');
+        //console.log('Camera permission granted');
         onClickCamera(type);
       }
     } catch (error) {
@@ -939,18 +945,18 @@ function Profile({ route }): React.JSX.Element {
 
         return correctedImage.uri;
       } else {
-        console.log('No Orientation in EXIF; returning original image.');
+        //console.log('No Orientation in EXIF; returning original image.');
         return uri;
       }
     } catch (error) {
-      console.error('Error handling image orientation:', error);
+      //console.error('Error handling image orientation:', error);
       return uri;
     }
   };
   const processImage = async (response: any) => {
     try {
       if (response?.error) {
-        console.log('ImagePicker Error: ', response?.error);
+        //console.log('ImagePicker Error: ', response?.error);
       } else {
         let item = response.assets[0];
         let fileUri = item?.uri;
@@ -965,7 +971,7 @@ function Profile({ route }): React.JSX.Element {
           callback: getProfileImgCallback,
         };
 
-        console.log('data-->', data);
+       // console.log('data-->', data);
         setProfileImgUrl(fileUri);
         setProfileImageData(data);
         setImageUploading(true);
@@ -1007,12 +1013,12 @@ function Profile({ route }): React.JSX.Element {
       if (status === RESULTS.DENIED) {
         const result = await request(permission);
         if (result === RESULTS.GRANTED) {
-          console.log('Storage permission granted');
+          //console.log('Storage permission granted');
           onClickGallery();
         } else if (result === RESULTS.BLOCKED) {
-          console.log(
-            'Storage permission is denied and not requestable anymore',
-          );
+          // console.log(
+          //   'Storage permission is denied and not requestable anymore',
+          // );
           Alert.alert(
             translations["permission_required"],
             translations["storage_permission_alert_desc"],
@@ -1025,7 +1031,7 @@ function Profile({ route }): React.JSX.Element {
             ],
           );
         } else {
-          console.log('Storage permission denied');
+          //console.log('Storage permission denied');
           Alert.alert(
             translations["gallery_permission_alert_title"],
             translations["gallery_permission_alert_desc"],
@@ -1040,10 +1046,10 @@ function Profile({ route }): React.JSX.Element {
           );
         }
       } else if (status === RESULTS.GRANTED) {
-        console.log('Storage permission already granted');
+       // console.log('Storage permission already granted');
         onClickGallery();
       } else if (status === RESULTS.BLOCKED) {
-        console.log('Storage permission is denied and not requestable anymore');
+        //console.log('Storage permission is denied and not requestable anymore');
         Alert.alert(
           translations["permission_required"],
           translations["storage_permission_alert_desc"],
@@ -1523,7 +1529,7 @@ function Profile({ route }): React.JSX.Element {
           data={[1]}
           refreshing={refreshing}
           onRefresh={() => {
-            getProfile()
+            //getProfile()
             handleRefresh()
           }}
           ListHeaderComponent={() => getListingHeader()}
@@ -1556,7 +1562,7 @@ function Profile({ route }): React.JSX.Element {
               !blogLoader
             ) {
               if (!isNoMoreRecord) {
-                console.log("triggered")
+               // console.log("triggered")
                 handleLoadMore()
               }
             }
