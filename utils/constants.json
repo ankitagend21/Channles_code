@@ -1,6 +1,7 @@
 {
   "API_DOMAIN_LIVE": "https://channels.kirusa.com/vb",
-  "API_DOMAIN": "http://202.21.32.131:8080/vobolo/vb",
+  //"API_DOMAIN": "http://202.21.32.131:8080/vobolo/vb",
+  "API_DOMAIN":"https://stagingchannels.kirusa.com/vb",
   "APP_SECURE_KEY": "b2ff398f8db492c19ef89b548b04889c",
   "CLOUD_SECURE_KEY": "fg2r-1A0ZgM:APA91bESanuWYp-rZTx5fTaTNIZLtv0Azp4BoIJbk54qVbVKE2vbVWaSEoZkNnJnA8fOhr9f1nazB2wkkPtA0WfA8kMinoFw8YUofLt0inLJXNxNcYH3FwmGHLiRiNKeSXuUBo25UNEe",
   "CLIENT_OS_VERSION": "8.0.0",

@@ -550,9 +550,7 @@ function Profile({ route }): React.JSX.Element {
   useFocusEffect(
     React.useCallback(() => {
       if (pageNo > 0) {
-        setBlogLoader(true)
-       console.log("useEffect=======>");
-        
+        setBlogLoader(true)        
         getBlogs?.(pageNo);
       } else {
         setBlogs([]);
