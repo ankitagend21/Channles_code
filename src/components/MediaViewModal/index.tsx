@@ -145,7 +145,7 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
                   width: '100%',
                 }}
               />
-              <AppLoader
+              <AppLoader imgloader={false}
                 containerStyle={{ position: 'absolute', alignSelf: 'center' }}
               />
             </View>

@@ -416,6 +416,7 @@ function SearchScreen({ route }): React.JSX.Element {
   };
   const FollowList = () => {
     return (
+      <>
       <View style={{ ...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5), paddingBottom: 130 }}>
         {/* {moreCatList?.length > 0 && (
           <Text style={styles.followLabel}>{translations["subscribe"]}</Text>
@@ -462,8 +463,11 @@ function SearchScreen({ route }): React.JSX.Element {
             )
           }
         />
-        {isLoading && <AppLoader />}
       </View>
+        {isLoading && <AppLoader />}
+
+      </>
+      
     );
   };
   const onChangeCategory = (index, categoryId) => {

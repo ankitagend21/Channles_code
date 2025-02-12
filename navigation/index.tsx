@@ -370,7 +370,8 @@ const BottomTabs = () => {
               const NewInActiveIcon = ({ }) => (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <View style={{ width: 60, height: 35, borderRadius: 25, overflow: 'hidden', ...STYLES.alignCenterBoth }}>
-                    {!!profileData && profileData?.profile_pic_uri ? (
+                    {
+                    !!profileData && profileData?.profile_pic_uri ? (
                       <BlurImageLoader
                         onLoadStart={() => setIsImageLoading(true)}
                         onLoadEnd={() => setIsImageLoading(false)}
@@ -378,7 +379,8 @@ const BottomTabs = () => {
                         style={{ ...styles.profilePicContainer, borderColor: '#f63955', borderWidth: 1 }}
                         resizeMode="cover"
                       />
-                    ) : focused ? (
+                    ) : 
+                    focused ? (
                       // <ProfileDefaultActiveTabIcon
                       //   height={28}
                       //   width={28}

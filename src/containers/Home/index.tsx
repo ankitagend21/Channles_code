@@ -587,6 +587,7 @@ const Home = ({ route }) => {
           />
         </View>
       ) : null}
+      {blogLoader?<AppLoader></AppLoader>:
       <FlatList
         ref={blogListRef}
         onScroll={() => {
@@ -616,13 +617,14 @@ const Home = ({ route }) => {
         viewabilityConfig={{
           itemVisiblePercentThreshold: 80, // Trigger when 80% of the item is visible
         }}
-        ListFooterComponent={
-          blogLoader ? <AppLoader containerStyle={styles.loaderStyle} /> : null
-        }
+        // ListFooterComponent={
+        //   blogLoader ? <AppLoader containerStyle={styles.loaderStyle} /> : null
+        // }
         estimatedItemSize={500}
         estimatedListSize={{ height: SIZES.height, width: SIZES.width - 20 }}
         ListEmptyComponent={EmptyView()}
       />
+     }
 
       {!isScrolling && (
         <AddPostButton

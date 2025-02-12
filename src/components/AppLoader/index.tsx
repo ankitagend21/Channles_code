@@ -7,20 +7,29 @@ import LottieView from 'lottie-react-native';
 
 type LoaderProps = {
   containerStyle?: ViewStyle;
+  imgloader?:Boolean;
 };
 
-const Loader = ({ containerStyle }: LoaderProps) => {
+const Loader = ({ containerStyle ,imgloader}: LoaderProps) => {
   return (
-<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-  <ActivityIndicator size={32} color={COLORS.Loader} />
-      {/* <LottieView
+<View style={{   position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    justifyContent: "center",
+    alignItems: "center",
+    }}>
+  {imgloader?
+  <ActivityIndicator size={32} color={COLORS.Loader} />:
+      <LottieView
         autoPlay
         style={{
-          width: 300,
-          height: 300,
+          width: 200,
+          height: 200,
         }}
         source={require('../../assets/animation/kirusa_loader.json')}
-      /> */}
+      /> }
     </View>
 
   );

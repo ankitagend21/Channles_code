@@ -715,7 +715,7 @@ function Profile({ route }): React.JSX.Element {
     let data = blogs;
     return (
       <>
-       
+       {followers.length===0 ?<LoaderView/>:
         <FlatList
           data={followers}
           overScrollMode="never"
@@ -723,9 +723,7 @@ function Profile({ route }): React.JSX.Element {
           keyExtractor={keyExtractor}
           ListEmptyComponent={() => !accountsListingLoader && followers?.length == 0 && AccountsEmptyView("followers")}
 
-          ListFooterComponent={!!accountsListingLoader ?
-            <LoaderView/>
-            : followers?.length > 0 && profileInfo?.follower_cnt > 25 && <TouchableOpacity
+          ListFooterComponent={followers?.length > 0 && profileInfo?.follower_cnt > 25 && <TouchableOpacity
               onPress={() => navigateToAccounts('Followers')}
 
               activeOpacity={1}
@@ -734,6 +732,7 @@ function Profile({ route }): React.JSX.Element {
             </TouchableOpacity>}
           renderItem={renderAccountItem}
         />
+        }
       </>
     );
   };
@@ -1084,6 +1083,7 @@ function Profile({ route }): React.JSX.Element {
     let data = blogs;
     return (
       <>
+      {following.length===0? <AppLoader></AppLoader>:
         <FlatList
           data={following}
           overScrollMode="never"
@@ -1092,9 +1092,9 @@ function Profile({ route }): React.JSX.Element {
           ListEmptyComponent={() => {
             return (!accountsListingLoader && following?.length == 0 && AccountsEmptyView("following"))
           }}
-          ListFooterComponent={!!accountsListingLoader ?
-            <LoaderView/>
-            : following?.length != 0 && profileInfo?.following_cnt > 25 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
+          ListFooterComponent={
+          
+             following?.length != 0 && profileInfo?.following_cnt > 25 && <TouchableOpacity onPress={() => navigateToAccounts('Following')}
 
               activeOpacity={1}
               style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
@@ -1102,6 +1102,7 @@ function Profile({ route }): React.JSX.Element {
             </TouchableOpacity>}
           renderItem={renderAccountItem}
         />
+        }
       </>
     );
   };
@@ -1474,7 +1475,7 @@ function Profile({ route }): React.JSX.Element {
     );
   };
   const LoaderView = () => {
-    return <AppLoader containerStyle={styles.centerContainer}/>;
+    return <AppLoader/>;
   };
 
   const isCloseToBottom = ({ layoutMeasurement, contentOffset, contentSize }) => {
