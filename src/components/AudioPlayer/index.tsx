@@ -148,7 +148,7 @@ const AudioPlayer = ({
         ) : (
           <Play />
         )}
-        <Text
+        <Text  allowFontScaling={false}
           style={[
             styles.duration,
             type == 'comment' && {
@@ -164,7 +164,7 @@ const AudioPlayer = ({
                 : ''
           }
         </Text>
-        {/* <Text
+        {/* <Text  allowFontScaling={false}
           style={[
             styles.duration,
             type == 'comment' && {
@@ -233,7 +233,7 @@ const AudioPlayer = ({
               ? styles.speedContollerContainer
               : styles.speedContollerContainer1
         }>
-        <Text style={styles.speedContol}>{`${rate}x`}</Text>
+        <Text  allowFontScaling={false} style={styles.speedContol}>{`${rate}x`}</Text>
       </TouchableOpacity>
     </View >
   );

@@ -94,7 +94,7 @@ const LanguageSettings = () => {
                 changeLanguage(index);
               }}
               style={styles.langaugeItemContainer}>
-              <Text style={[styles.name]}>{item.name}</Text>
+              <Text  allowFontScaling={false} style={[styles.name]}>{item.name}</Text>
               {item.isEnabled && (
                 <Tick
                   color={COLORS[900]}

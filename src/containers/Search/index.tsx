@@ -335,8 +335,8 @@ function SearchScreen({ route }): React.JSX.Element {
           )}
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={[styles.name]}>{item?.display_name}</Text>
-          <Text style={[styles.followersCount]}>{item?.followers_cnt ?? 0} Followers</Text>
+          <Text  allowFontScaling={false} style={[styles.name]}>{item?.display_name}</Text>
+          <Text  allowFontScaling={false} style={[styles.followersCount]}>{item?.followers_cnt ?? 0} Followers</Text>
         </View>
         {item?.follow_status == FOLLOW ? (
           <SecondaryOutlinedButton
@@ -410,7 +410,7 @@ function SearchScreen({ route }): React.JSX.Element {
             style={styles.profileImageStyle}
           />
         </View>
-        <Text style={[styles.name]}>{item.display_name}</Text>
+        <Text  allowFontScaling={false} style={[styles.name]}>{item.display_name}</Text>
       </TouchableOpacity>
     );
   };
@@ -419,7 +419,7 @@ function SearchScreen({ route }): React.JSX.Element {
       <>
       <View style={{ ...styles.followListContainer, paddingTop: pixelRatioLayoutSize(5), paddingBottom: 130 }}>
         {/* {moreCatList?.length > 0 && (
-          <Text style={styles.followLabel}>{translations["subscribe"]}</Text>
+          <Text  allowFontScaling={false} style={styles.followLabel}>{translations["subscribe"]}</Text>
         )} */}
         <FlatList
           showsVerticalScrollIndicator={false}
@@ -453,10 +453,10 @@ function SearchScreen({ route }): React.JSX.Element {
                   style={styles.placeholderStyle}
                 /> */}
                 <NoResult style={{ marginBottom: pixelRatioLayoutSize(15) }} />
-                <Text style={styles.placeholderTitleStyle}>
+                <Text  allowFontScaling={false} style={styles.placeholderTitleStyle}>
                   {translations["no_user_found"]}
                 </Text>
-                <Text style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
+                <Text  allowFontScaling={false} style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
                   {translations["search_similar_words"]}
                 </Text>
               </View>
@@ -492,14 +492,17 @@ function SearchScreen({ route }): React.JSX.Element {
       /> */}
       <View style={{ ...STYLES.flexRow }}>
         <View style={{ ...styles.searchContainer }}>
-          <View style={[styles.searchInputContainer, { flex: 1 }]}>
-            <Search1 />
+          <View  style={{flex:1,flexDirection:'row',justifyContent:'space-between' ,alignItems:'center'   }}
+          // style={[styles.searchInputContainer, { flex: 1 }]}
+          >
+            <Search1 style={{alignSelf:'center',marginBottom:8}} />
             <TextInput
               onChangeText={setSearchKey}
               value={searchKey}
               placeholder="Search"
               placeholderTextColor={COLORS.grey}
               style={styles.searhcKeyStyle}
+            
               onBlur={() => { Keyboard.dismiss() }}
             />
             {searchKey?.length > 0 && (
@@ -588,13 +591,13 @@ function SearchScreen({ route }): React.JSX.Element {
                     style={styles.placeholderStyle}
                   /> */}
                   <NoResult style={{ marginBottom: pixelRatioLayoutSize(15) }} />
-                  <Text style={styles.placeholderTitleStyle}>
+                  <Text  allowFontScaling={false} style={styles.placeholderTitleStyle}>
                     {translations["no_user_found"]}
                   </Text>
-                  <Text style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
+                  <Text  allowFontScaling={false} style={{ ...styles.placeholderSubTitleStyle, textAlign: 'center', paddingHorizontal: pixelRatioLayoutSize(50), marginTop: pixelRatioLayoutSize(3) }}>
                     {translations["search_similar_words"]}
                   </Text>
-                  {/* <Text style={styles.placeholderTitleStyle}>
+                  {/* <Text  allowFontScaling={false} style={styles.placeholderTitleStyle}>
                     {translations["no_user_found"]}
                   </Text> */}
                 </View>

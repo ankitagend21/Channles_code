@@ -38,7 +38,7 @@ const index: React.FC<indexProps> = ({
       {isLoading ? (
         <ActivityIndicator color={COLORS.White} />
       ) : (
-        <Text style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
+        <Text  allowFontScaling={false} style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
       )}
     </TouchableOpacity>
   );

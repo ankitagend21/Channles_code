@@ -114,6 +114,7 @@ const styles = StyleSheet.create({
   searchInputContainer: {
     borderWidth: 1.5,
     borderColor: COLORS.WhiteSmoke3,
+    alignContent:'center',
     // borderColor: 'red',
     // marginTop: pixelRatioLayoutSize(14),
     // elevation: 4,
@@ -157,7 +158,9 @@ const styles = StyleSheet.create({
     flex: 1,
     ...FONTS.Poppins_400_14,
     color: COLORS[600],
-    // borderWidth:1,
+    justifyContent:'center',
+    alignSelf:'center',
+    // borderWidth:1,,
     marginLeft: pixelRatioLayoutSize(16),
   },
   searchListContainer: {

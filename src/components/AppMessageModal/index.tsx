@@ -35,7 +35,7 @@ const index = ({
         {isIconVisible && (
           <Tick style={styles.iconStyle} color={COLORS.Green} />
         )}
-        <Text
+        <Text  allowFontScaling={false}
           style={[
             styles.messageStyle,
             {textAlign: isIconVisible ? 'left' : 'center'},

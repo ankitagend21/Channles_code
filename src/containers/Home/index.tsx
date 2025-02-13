@@ -264,7 +264,7 @@ const Home = ({ route }) => {
     setIsNoMoreRecord(true);
   };
   const reloadBlogs = async (page = pageNo) => {
-    setBlogLoader(true);
+    //setBlogLoader(true);
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
@@ -424,7 +424,7 @@ const Home = ({ route }) => {
             </View>
           )}
         </View>
-        <Text style={[styles.name]}>{item?.display_name}</Text>
+        <Text  allowFontScaling={false} style={[styles.name]}>{item?.display_name}</Text>
         {item.follow_status == FOLLOW ? (
           <SecondaryOutlinedButton
             isLoading={item.blogger_id == selectedUser && followLoader}
@@ -468,7 +468,7 @@ const Home = ({ route }) => {
     return (
       <View style={styles.followListContainer}>
         {moreCatList?.length > 0 && (
-          <Text style={styles.followLabel}>{translations['subscribe']}</Text>
+          <Text  allowFontScaling={false} style={styles.followLabel}>{translations['subscribe']}</Text>
         )}
         <FlatList
           onScroll={() => {

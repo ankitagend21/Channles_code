@@ -228,7 +228,7 @@ const BottomTabs = () => {
               focused ? (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <HomeActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["home"]}</Text>
+                  <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["home"]}</Text>
                   {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   /> */}
@@ -236,7 +236,7 @@ const BottomTabs = () => {
               ) : (
                 <View style={{ ...STYLES.alignCenterBoth }}>
                   <HomeInActive width={70} height={30} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["home"]}</Text>
+                  <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["home"]}</Text>
                 </View>
               ),
           }}
@@ -252,7 +252,7 @@ const BottomTabs = () => {
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <SearchActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["search"]}</Text>
+                  <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["search"]}</Text>
                   {/* <ActiveTabBorder
                     style={{marginTop: pixelRatioLayoutSize(7)}}
                   /> */}
@@ -260,7 +260,7 @@ const BottomTabs = () => {
               ) : (
                 <View style={STYLES.alignCenterBoth}>
                   <SearchInActive width={70} height={30} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["search"]}</Text>
+                  <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["search"]}</Text>
                 </View>
               ),
           }}
@@ -283,12 +283,12 @@ const BottomTabs = () => {
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <PostActive width={80} height={35} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["post"]}</Text>
+                  <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["post"]}</Text>
                 </View>
               ) : (
                 <View style={STYLES.alignCenterBoth}>
                   <PostInActive width={30} height={30} />
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["post"]}</Text>
+                  <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10 }}>{translations["post"]}</Text>
                 </View>
               ),
           }}
@@ -332,7 +332,7 @@ const BottomTabs = () => {
               //         />
               //       )}
               //     </View>
-              //     <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8 }}>{translations["profile"]}</Text>
+              //     <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 8 }}>{translations["profile"]}</Text>
               //   </View>
               // );
 
@@ -363,7 +363,7 @@ const BottomTabs = () => {
                       />
                     )}
                   </View>
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["profile"]}</Text>
+                  <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["profile"]}</Text>
                 </View>
               );
 
@@ -400,20 +400,20 @@ const BottomTabs = () => {
                         style={{ height: 28, width: 28, tintColor: COLORS.Black }} tintColor={COLORS.Black} />
                     )}
                   </View>
-                  <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["profile"]}</Text>
+                  <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5 }}>{translations["profile"]}</Text>
                 </View>
               );
               return focused ? (
                 <NewActiveIcon />
                 //   <View style={STYLES.alignCenterBoth}>
                 //   <ProfileActive width={80} height={35} />
-                //   <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Profile</Text>
+                //   <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 5}}>Profile</Text>
                 // </View>               
               ) : (
                 <NewInActiveIcon />
                 // <View style={STYLES.alignCenterBoth}>
                 //   <ProfileInActive width={70} height={30} />
-                //   <Text style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Profile</Text>
+                //   <Text  allowFontScaling={false} style={{ ...FONTS.Roboto_500_12, color: COLORS.Black, marginTop: 10}}>Profile</Text>
                 // </View>
                 // <ProfileIcon height={28} width={28} />
               );

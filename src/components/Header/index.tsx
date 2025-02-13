@@ -69,7 +69,7 @@ const index = ({
         style={styles.logoStyle}
         resizeMode="contain"
       />
-      <Text style={styles.appName}>{"Kirusa Channels"}</Text>
+      <Text  allowFontScaling={false} style={styles.appName}>{"Kirusa Channels"}</Text>
       {/* <TouchableOpacity
         onPress={() => goToAddNewPost?.()}
         style={[
@@ -96,7 +96,7 @@ const index = ({
           {LeftIcon ? <LeftIcon /> : <Close />}
         </TouchableOpacity>
       ) : null}
-      <Text
+      <Text  allowFontScaling={false}
         style={[
           !isTitleCenterAligned ? styles.headerTitle : styles.headerTitleCenter,
         ]}>
@@ -104,7 +104,7 @@ const index = ({
       </Text>
       {isRightIconEnabled &&
         (!!primaryButtonTitle ? (
-          <Text
+          <Text  allowFontScaling={false}
             disabled={disablePrimaryButton}
             onPress={primaryButtonPress}
             style={[

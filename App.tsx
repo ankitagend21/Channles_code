@@ -23,7 +23,7 @@ const App: React.FC = () => {
   React.useEffect(() => {
     setupAudioPlayer();
 
-    const handleAppStateChange = async (nextAppState) => {
+    const handleAppStateChange = async (nextAppState: string) => {
       if (nextAppState === 'background') {
         await TrackPlayer.reset();
       }

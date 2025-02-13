@@ -20,7 +20,7 @@ import {
   CommentsComponent,
   Header,
 } from '../../components';
-import { ArrowBack, Microphone, PNG, Send, Camera, Pencil } from '../../assets';
+import { ArrowBack, Microphone, PNG, Send, Pencil } from '../../assets';
 import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { UserContext } from '../../../contexts';
@@ -122,7 +122,7 @@ const AccountSettings = ({ route }) => {
     return (
       <View style={styles.profileCotaniner1}>
         <View style={styles.contentContainer}>
-          <Text style={styles.titleText}>{translations["name"]}</Text>
+          <Text  allowFontScaling={false} style={styles.titleText}>{translations["name"]}</Text>
           <TextInput
             placeholder={translations["name"]}
             editable={enableEdit}
@@ -135,7 +135,7 @@ const AccountSettings = ({ route }) => {
           // value={username}
           />
 
-          <Text
+          <Text  allowFontScaling={false}
             style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(26) }}>
             {translations["nick_name"]}
           </Text>
@@ -150,7 +150,7 @@ const AccountSettings = ({ route }) => {
             }}
           />
 
-          <Text
+          <Text  allowFontScaling={false}
             style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(26) }}>
             {translations["email"]}
           </Text>
@@ -169,7 +169,7 @@ const AccountSettings = ({ route }) => {
         {/* {enableEdit && (
           <View style={{marginTop: pixelRatioLayoutSize(40)}}>
             <TouchableOpacity onPress={onSave} style={styles.saveBtn}>
-              <Text style={styles.saveBtnText}>Save</Text>
+              <Text  allowFontScaling={false} style={styles.saveBtnText}>Save</Text>
             </TouchableOpacity>
           </View>
         )} */}

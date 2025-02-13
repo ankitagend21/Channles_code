@@ -35,10 +35,10 @@ const index = ({
       <View style={styles.container}>
         <View style={styles.divider} />
         <View style={styles.inputFieldContainer}>
-          <Text style={styles.mainTitle}>{translations["filter"]}</Text>
+          <Text  allowFontScaling={false} style={styles.mainTitle}>{translations["filter"]}</Text>
 
           <View>
-            <Text style={styles.fieldTitle}>{translations["categories"]}</Text>
+            <Text  allowFontScaling={false} style={styles.fieldTitle}>{translations["categories"]}</Text>
             <View style={{...styles.pickrCotnainer}}>
               <Picker
                 mode="dropdown"
@@ -85,14 +85,14 @@ const index = ({
               dismissModal?.();
             }}
             style={styles.cancelButtonContainer}>
-            <Text style={styles.cancelButtonTitle}>Cancel</Text>
+            <Text  allowFontScaling={false} style={styles.cancelButtonTitle}>Cancel</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => {
               filterAccounts?.();
             }}
             style={styles.applyButtonContainer}>
-            <Text style={styles.applyButtonTitle}>Apply</Text>
+            <Text  allowFontScaling={false} style={styles.applyButtonTitle}>Apply</Text>
           </TouchableOpacity>
         </View>
       </View>

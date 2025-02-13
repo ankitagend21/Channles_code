@@ -235,7 +235,7 @@ const Index = ({
         <View style={{ ...STYLES.alignCenterBoth, marginTop: -15 }}>
           <Recording />
           {/* <LottieView source={Animation.AudioListening} autoPlay loop style={{ height: 150, width: 100 }} /> */}
-          <Text
+          <Text  allowFontScaling={false}
             style={{
               ...styles.recordTimeTxt,
               marginTop: pixelRatioLayoutSize(10),
@@ -271,7 +271,7 @@ const Index = ({
               recordingPaused || recording ? onStopRecord() : onStartRecord();
             }}
             style={{ ...styles.stopBtn }}>
-            <Text style={{ ...styles.stopBtnTxt }}>
+            <Text  allowFontScaling={false} style={{ ...styles.stopBtnTxt }}>
               {recordingPaused || recording
                 ? translations["stop_recording"]
                 : recordTime != '00:00'

@@ -14,7 +14,7 @@ const index: React.FC<indexProps> = ({
     const { translations } = useTranslation();
   return (
     <TouchableOpacity style={[styles.button, buttonContainerStyle]}>
-      <Text style={[styles.buttonText, buttonTextStyle]}>
+      <Text  allowFontScaling={false} style={[styles.buttonText, buttonTextStyle]}>
         {translations["forgot_password"]}?
       </Text>
     </TouchableOpacity>

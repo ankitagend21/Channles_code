@@ -190,7 +190,7 @@ const Likes = ({route}) => {
         )}
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
-            <Text style={[styles.name]}>{item.blogger_display_name}</Text>
+            <Text  allowFontScaling={false} style={[styles.name]}>{item.blogger_display_name}</Text>
           </View>
         </View>
         {item.blogger_id != iv_user_id &&
@@ -284,7 +284,7 @@ const Likes = ({route}) => {
             />
             {/* <View style={styles.divider} /> */}
             <View style={styles.likesSectionContainer}>
-              <Text style={[styles.likesSectionTitle]}>
+              <Text  allowFontScaling={false} style={[styles.likesSectionTitle]}>
                 {translations['likes']}
               </Text>
             </View>

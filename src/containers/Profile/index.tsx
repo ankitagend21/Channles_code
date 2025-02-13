@@ -517,14 +517,14 @@ function Profile({ route }): React.JSX.Element {
         {iv_user_id == profileInfo?.user_id ? (
           <View style={[STYLES.alignCenterBoth, { marginHorizontal: pixelRatioLayoutSize(30) }]}>
 
-            <Text style={styles.emptyViewTitle}>{translations["no_posts_yet"]}</Text>
-            <Text style={styles.emptyViewDesc}>{translations["empty_des"]}</Text>
+            <Text  allowFontScaling={false} style={styles.emptyViewTitle}>{translations["no_posts_yet"]}</Text>
+            <Text  allowFontScaling={false} style={styles.emptyViewDesc}>{translations["empty_des"]}</Text>
           </View>
         ) : (
-          <Text style={styles.emptyViewTitle}>{translations["no_posts_yet"]}!</Text>
+          <Text  allowFontScaling={false} style={styles.emptyViewTitle}>{translations["no_posts_yet"]}!</Text>
         )}
         {iv_user_id == profileInfo?.user_id && (
-          <Text
+          <Text  allowFontScaling={false}
             onPress={goToAddNewPost}
             style={{ ...styles.emptyViewButton, }}>
             {translations["create_now"]}
@@ -647,7 +647,7 @@ function Profile({ route }): React.JSX.Element {
         )}
         {activeMainTab == 'posts' &&
           <View style={[STYLES.flexRow, { marginHorizontal: 20, marginVertical: 16 }]}>
-            <Text style={styles.sortBy}>{translations["sort_by"]}</Text>
+            <Text  allowFontScaling={false} style={styles.sortBy}>{translations["sort_by"]}</Text>
             <BlogsSort
               setTabSelected={setTabSelected}
               selectedItem={tabItems.findIndex((item,) => item.isSelected)}
@@ -728,7 +728,7 @@ function Profile({ route }): React.JSX.Element {
 
               activeOpacity={1}
               style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
-              <Text style={styles.seeAll}>{translations["see_all"]}</Text>
+              <Text  allowFontScaling={false} style={styles.seeAll}>{translations["see_all"]}</Text>
             </TouchableOpacity>}
           renderItem={renderAccountItem}
         />
@@ -792,7 +792,7 @@ function Profile({ route }): React.JSX.Element {
         }
         < View style={styles.profileNameContainer} >
           <View style={[STYLES.flexRow]}>
-            <Text style={[styles.name]}>{item.display_name}</Text>
+            <Text  allowFontScaling={false} style={[styles.name]}>{item.display_name}</Text>
           </View>
         </View >
         {
@@ -1067,7 +1067,7 @@ function Profile({ route }): React.JSX.Element {
     return (
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder height={50} width={50} />
-        <Text style={styles.emptyViewTitle}>
+        <Text  allowFontScaling={false} style={styles.emptyViewTitle}>
           {title?.toLowerCase() == translations["followers"].toLowerCase()
             ? bloggerId == iv_user_id
               ? translations["followers_placeholder_1"]
@@ -1098,7 +1098,7 @@ function Profile({ route }): React.JSX.Element {
 
               activeOpacity={1}
               style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
-              <Text style={styles.seeAll}>{translations["see_all"]}</Text>
+              <Text  allowFontScaling={false} style={styles.seeAll}>{translations["see_all"]}</Text>
             </TouchableOpacity>}
           renderItem={renderAccountItem}
         />
@@ -1170,21 +1170,21 @@ function Profile({ route }): React.JSX.Element {
               {<View style={{
                 ...STYLES.flexRow, marginBottom: pixelRatioLayoutSize(12)
               }}>
-                <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+                <Text  allowFontScaling={false} style={styles.userName2}>{profileInfo?.screen_name}</Text>
                 {getCategoryIcon(profileInfo.blog_category)}
               </View>
               }
               {!!profileInfo?.about_me ? (
-                <Text style={styles.desc2}>
+                <Text  allowFontScaling={false} style={styles.desc2}>
                   {profileInfo?.about_me}
                 </Text>
               )
                 :
                 <>
-                  <Text style={styles.desc3}>
+                  <Text  allowFontScaling={false} style={styles.desc3}>
                     {translations["add_brief_intro"]}
                   </Text>
-                  <Text onPress={goToEditProfile} style={styles.desc4}>
+                  <Text  allowFontScaling={false} onPress={goToEditProfile} style={styles.desc4}>
                     {translations["add_now"]}
                   </Text>
                 </>
@@ -1249,8 +1249,8 @@ function Profile({ route }): React.JSX.Element {
               borderColor: COLORS.KPrimary
             }]}>
             {/* <MarQueeText> */}
-            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
-              {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
+            <Text  allowFontScaling={false} style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
+              {(profileInfo?.blog_post_cnt >0) ? profileInfo?.blog_post_cnt : 0}
             </Text>
             {/* </MarQueeText> */}
           </TouchableOpacity>
@@ -1279,8 +1279,8 @@ function Profile({ route }): React.JSX.Element {
             }]}>
             {/* <MarQueeText> */}
 
-            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
-              {profileInfo?.following_cnt
+            <Text  allowFontScaling={false} style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
+              {(profileInfo?.following_cnt>0)
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
@@ -1308,8 +1308,8 @@ function Profile({ route }): React.JSX.Element {
             }]}>
             {/* <MarQueeText> */}
 
-            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
-              {profileInfo?.follower_cnt
+            <Text  allowFontScaling={false} style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
+              {(profileInfo?.follower_cnt>0)
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
             </Text>
@@ -1340,12 +1340,12 @@ function Profile({ route }): React.JSX.Element {
                 {<View style={{
                   ...STYLES.flexRow,
                 }}>
-                  <Text style={styles.userName2}>{profileInfo?.screen_name}</Text>
+                  <Text  allowFontScaling={false} style={styles.userName2}>{profileInfo?.screen_name}</Text>
                   {getCategoryIcon(profileInfo.blog_category)}
                 </View>
                 }
                 {!!profileInfo?.about_me && (
-                  <Text style={styles.desc2}>
+                  <Text  allowFontScaling={false} style={styles.desc2}>
                     {profileInfo?.about_me ?? translations["about_not_provided"]}
                   </Text>
                 )}
@@ -1430,7 +1430,7 @@ function Profile({ route }): React.JSX.Element {
             }]}>
             {/* <MarQueeText> */}
 
-            <Text style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
+            <Text  allowFontScaling={false} style={activeMainTab == 'posts' ? styles.title : styles.inactive}>{translations["posts"]}{`  `}
               {profileInfo?.blog_post_cnt ? profileInfo?.blog_post_cnt : 0}
             </Text>
             {/* </MarQueeText> */}
@@ -1446,7 +1446,7 @@ function Profile({ route }): React.JSX.Element {
             }]}>
             {/* <MarQueeText> */}
 
-            <Text style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
+            <Text  allowFontScaling={false} style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
               {profileInfo?.following_cnt
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
@@ -1463,7 +1463,7 @@ function Profile({ route }): React.JSX.Element {
             }]}>
             {/* <MarQueeText> */}
 
-            <Text style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
+            <Text  allowFontScaling={false} style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
               {profileInfo?.follower_cnt
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}

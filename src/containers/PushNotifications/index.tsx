@@ -239,7 +239,7 @@ const PushNotifications = ({ route }) => {
             />
           </View>
         )}
-        <Text style={[styles.name]}>{item.display_name}</Text>
+        <Text  allowFontScaling={false} style={[styles.name]}>{item.display_name}</Text>
         <Switch
           trackColor={{ false: COLORS[200], true: COLORS.Blue1 }}
           thumbColor={item.pn_post_enabled ? COLORS.White : COLORS.Blue1}
@@ -269,7 +269,7 @@ const PushNotifications = ({ route }) => {
 
       <View style={styles.subContainer}>
         <View style={styles.labelContainer}>
-          <Text style={styles.label}>{translations["allow_push_notification"]}</Text>
+          <Text  allowFontScaling={false} style={styles.label}>{translations["allow_push_notification"]}</Text>
           <Switch
             trackColor={{ false: COLORS[200], true: COLORS.Blue1 }}
             thumbColor={granted ? COLORS.White : COLORS.Blue1}

@@ -155,7 +155,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
                       marginEnd: index == 4 ? pixelRatioLayoutSize(10) : pixelRatioLayoutSize(8),
 
                     }]} height={index == 4 ? 19 : 17} />
-                    <Text style={styles.itemNameStyle}>{item.name}</Text>
+                    <Text  allowFontScaling={false} numberOfLines={1} style={styles.itemNameStyle}>{item.name}</Text>
                     {item.subItems?.length > 0 && (
                       <View style={{ alignSelf: 'flex-end' }}>
                         <ArrowDown
@@ -192,7 +192,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
                               },
                             ]}>
                             <Icon style={styles.subItemIconStyle} />
-                            <Text style={styles.itemNameStyle}>
+                            <Text  allowFontScaling={false} style={styles.itemNameStyle}>
                               {item.name}
                             </Text>
                           </View>
@@ -237,7 +237,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
               style={styles.logoStyle}
               resizeMode="contain"
             />
-            <Text style={styles.appName}>{"Kirusa Channels"}</Text>
+            <Text allowFontScaling={false} numberOfLines={1} style={styles.appName}>{"Kirusa Channels"}</Text>
           </View>
           <TouchableOpacity
             onPress={toggleDrawer}
@@ -257,7 +257,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
               marginEnd: pixelRatioLayoutSize(10),
 
             }]} height={19} />
-            <Text style={styles.itemNameStyle}>{drawerItems[4]?.name}</Text>
+            <Text    allowFontScaling={false} style={styles.itemNameStyle}>{drawerItems[4]?.name}</Text>
             {drawerItems[4]?.subItems?.length > 0 && (
               <View style={{ alignSelf: 'flex-end' }}>
                 <ArrowDown

@@ -264,7 +264,7 @@ const EditProfile = ({ route }) => {
         </View> */}
 
         <View style={styles.contentContainer}>
-          <Text style={styles.titleText}>{translations["name"]}</Text>
+          <Text  allowFontScaling={false} style={styles.titleText}>{translations["name"]}</Text>
           <TextInput
             placeholder={translations["name"]}
             maxLength={20}
@@ -274,7 +274,7 @@ const EditProfile = ({ route }) => {
           // value={username}
           />
 
-          <Text
+          <Text  allowFontScaling={false}
             style={{ ...styles.titleText, marginTop: pixelRatioLayoutSize(20) }}>
             {translations["about"]}
           </Text>
@@ -293,7 +293,7 @@ const EditProfile = ({ route }) => {
 
         <View style={{ marginTop: pixelRatioLayoutSize(20) }}>
           <TouchableOpacity onPress={onSave} style={styles.saveBtn}>
-            <Text style={styles.saveBtnText}>{translations["save"]}</Text>
+            <Text  allowFontScaling={false} style={styles.saveBtnText}>{translations["save"]}</Text>
           </TouchableOpacity>
         </View>
       </View>

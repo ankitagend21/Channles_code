@@ -280,7 +280,7 @@ const Comments = ({ route }) => {
           setReply(translations[item.message]);
         }}
         style={styles.replyMessageStyleContainer}>
-        <Text style={styles.replyMessageStyle}>
+        <Text  allowFontScaling={false} style={styles.replyMessageStyle}>
           {translations[item.message]}
         </Text>
       </TouchableOpacity>
@@ -325,10 +325,10 @@ const Comments = ({ route }) => {
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
-        <Text style={styles.emptyViewTitle}>
+        <Text  allowFontScaling={false} style={styles.emptyViewTitle}>
           {translations['no_comments_yet']}
         </Text>
-        <Text style={{ ...styles.emptyViewDesc }}>
+        <Text  allowFontScaling={false} style={{ ...styles.emptyViewDesc }}>
           {translations['comments_placeholder_desc']}
         </Text>
       </View>
@@ -431,7 +431,7 @@ const Comments = ({ route }) => {
           setMediaData={setMediaData}
         />
         <View style={styles.commentsSectionContainer}>
-          <Text style={[styles.commentsSectionTitle]}>
+          <Text  allowFontScaling={false} style={[styles.commentsSectionTitle]}>
             {translations['comments']}
           </Text>
           {/* Filter buttons and other UI elements */}

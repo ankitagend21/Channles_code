@@ -127,7 +127,7 @@ const Accounts = ({ route }) => {
     return (
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder />
-        <Text style={styles.emptyViewTitle}>
+        <Text  allowFontScaling={false} style={styles.emptyViewTitle}>
           {title?.toLowerCase() == translations["followers"].toLowerCase()
             ? bloggerId == iv_user_id
               ? translations["followers_placeholder_1"]
@@ -197,7 +197,7 @@ const Accounts = ({ route }) => {
         }
         < View style={styles.profileNameContainer} >
           <View style={[STYLES.flexRow]}>
-            <Text style={[styles.name]}>{item.display_name}</Text>
+            <Text  allowFontScaling={false} style={[styles.name]}>{item.display_name}</Text>
           </View>
         </View >
         {

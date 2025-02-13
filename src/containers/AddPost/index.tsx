@@ -879,12 +879,12 @@ function AddPost({ route }): React.JSX.Element {
             {isAudioAdded || isImageAdded || isVideoAdded ? (
               // &&
               //   textLength?.text_content_annotation > 0
-              <Text style={{ ...styles.charLengthStyle }}>
+              <Text  allowFontScaling={false} style={{ ...styles.charLengthStyle }}>
                 {textLength?.text_content > 0 &&
                   `(${`${postMesage?.length}/${textLength?.text_content_annotation}`})`}
               </Text>
             ) : (
-              <Text style={{ ...styles.charLengthStyle }}>
+              <Text  allowFontScaling={false} style={{ ...styles.charLengthStyle }}>
                 {textLength?.text_content > 0 &&
                   `(${`${postMesage?.length}/${textLength?.text_content}`})`}
               </Text>

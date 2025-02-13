@@ -53,7 +53,7 @@ const index: React.FC<indexProps> = ({
           },
         ]} />
       ) : (
-        <Text style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
+        <Text  allowFontScaling={false} style={[styles.buttonText, buttonTextStyle]}>{title}</Text>
       )}
     </TouchableOpacity>
   );

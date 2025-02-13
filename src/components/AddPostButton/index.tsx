@@ -27,7 +27,7 @@ const index = ({ goToAddNewPost }: ButtonProps) => {
                     opacity: 0.9,
                 }}
             />
-            <Text
+            <Text  allowFontScaling={false}
                 allowFontScaling={false}
                 numberOfLines={1}
                 ellipsizeMode="tail"

@@ -11,6 +11,8 @@ const styles = StyleSheet.create({
     ...FONTS.Roboto_500_14,
     color: COLORS.KPrimary,
     marginStart: pixelRatioLayoutSize(8),
+    
+    overflow: 'hidden'
   },
   divider: {
     height: 1,

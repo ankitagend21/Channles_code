@@ -266,14 +266,14 @@ const index: React.FC<indexProps> = ({
         )}
         <View style={styles.profileNameContainer}>
           <View style={[STYLES.flexRow]}>
-            <Text style={[styles.name]}>{comment.blogger_display_name}</Text>
+            <Text  allowFontScaling={false} style={[styles.name]}>{comment.blogger_display_name}</Text>
           </View>
 
           {comment.comments_type == TEXT_TYPE && (
-            <Text style={[styles.comment]}>{comment.comments}</Text>
+            <Text  allowFontScaling={false} style={[styles.comment]}>{comment.comments}</Text>
           )}
           {comment.comments_type == TEXT_TYPE && (
-            <Text style={[styles.commentPostedTime]}>
+            <Text  allowFontScaling={false} style={[styles.commentPostedTime]}>
               {timeSince(comment.activity_age)}
             </Text>
           )}
@@ -285,7 +285,7 @@ const index: React.FC<indexProps> = ({
             width={pixelRatioLayoutSize(14)}
             color={COLORS.White}
           />
-          <Text style={[styles.likes]}>{comment?.like_cnt}</Text>
+          <Text  allowFontScaling={false} style={[styles.likes]}>{comment?.like_cnt}</Text>
         </TouchableOpacity> */}
       </View>
       {
@@ -314,7 +314,7 @@ const index: React.FC<indexProps> = ({
       }
       {
         comment.comments_type == AUDIO_TYPE &&
-        <Text style={[styles.commentPostedTime, { marginRight: pixelRatioLayoutSize(20) }]}>
+        <Text  allowFontScaling={false} style={[styles.commentPostedTime, { marginRight: pixelRatioLayoutSize(20) }]}>
           {comment.activity_age}
         </Text>
       }

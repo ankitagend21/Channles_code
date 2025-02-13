@@ -114,10 +114,10 @@ function Intro(props: any) {
               style={{ height: 90, width: 90, alignSelf: 'center', marginTop: -90 }}
               resizeMode="contain"
             />
-            <Text style={styles.sectionTitle}>{translations["welcome_to"]} <Text style={{ color: COLORS.KPrimary }}>Kirusa Channels</Text></Text>
+            <Text  allowFontScaling={false} style={styles.sectionTitle}>{translations["welcome_to"]} <Text  allowFontScaling={false} style={{ color: COLORS.KPrimary }}>Kirusa Channels</Text></Text>
 
             <IntroBg style={{ marginTop: '10%' }} />
-            <Text style={styles.sectionDesc}>{desc}</Text>
+            <Text   allowFontScaling={false} style={styles.sectionDesc}>{desc}</Text>
           </View>
 
 
@@ -126,7 +126,7 @@ function Intro(props: any) {
             onPress={navigatToLogin}
             style={styles.buttonStyle}
           >
-            <Text style={styles.buttonTextStyle
+            <Text  allowFontScaling={false} style={styles.buttonTextStyle
             }>{translations["get_started"]}</Text>
 
           </TouchableOpacity>

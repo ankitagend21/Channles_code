@@ -37,7 +37,7 @@ function ForgotPassword(): React.JSX.Element {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
 
-      <Text style={styles.logoText}>{translations["forgot_pwd"]}</Text>
+      <Text  allowFontScaling={false} style={styles.logoText}>{translations["forgot_pwd"]}</Text>
     </SafeAreaView>
   );
 }

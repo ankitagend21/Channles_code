@@ -80,7 +80,7 @@ const index: React.FC<indexProps> = ({
   return (
     <View style={[inputFieldContainerStyle]}>
       {!!title && (
-        <Text style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
+        <Text  allowFontScaling={false} style={[styles.title, inputAreaTitleStyle]}>{title}</Text>
       )}
       {!!isCountryCode ? isLoadingCountryCode ? <LottieView source={Animation.AnimatedLoader}
         autoPlay
@@ -109,7 +109,7 @@ const index: React.FC<indexProps> = ({
           onPress={() => setShow(true)}
           style={[styles.inputContainer1, STYLES.flexRow]}>
 
-          <Text
+          <Text  allowFontScaling={false}
             style={[
               styles.countryCode,
 
@@ -261,8 +261,8 @@ const index: React.FC<indexProps> = ({
               ...STYLES.flexRow
             }} >
             <View style={[STYLES.flexRow, { flex: 1 }]}>
-              <Text style={{ color: COLORS.Black, ...FONTS.Roboto_500_13, }}>{item.flag}</Text>
-              <Text style={{ color: COLORS.Black, ...FONTS.Roboto_500_13, marginStart: pixelRatioLayoutSize(12) }}>{item.name.en}</Text>
+              <Text  allowFontScaling={false} style={{ color: COLORS.Black, ...FONTS.Roboto_500_13, }}>{item.flag}</Text>
+              <Text  allowFontScaling={false} style={{ color: COLORS.Black, ...FONTS.Roboto_500_13, marginStart: pixelRatioLayoutSize(12) }}>{item.name.en}</Text>
             </View>
             {cname == item.name.en && <Tick color={COLORS.KPrimary} height={16} width={16} />}
           </TouchableOpacity>

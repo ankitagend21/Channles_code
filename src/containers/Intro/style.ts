@@ -9,7 +9,7 @@ import {
 
 const styles = StyleSheet.create({
   buttonStyle: {
-    height: 50,
+    height: pixelRatioLayoutSize(50),
     backgroundColor: COLORS.KPrimary,
     width: SIZES.width - 40,
     borderWidth: 1,
@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: '12%',
+    marginTop: pixelRatioLayoutSize(32),
     // marginHorizontal: pixelRatioLayoutSize(29),
   },
   subContainer: {
@@ -52,6 +52,7 @@ const styles = StyleSheet.create({
     color: COLORS[25],
     ...FONTS.Roboto_600_18,
     textAlign: 'center',
+    alignSelf:'center',
   },
   sectionDesc: {
     marginTop: pixelRatioLayoutSize(24),

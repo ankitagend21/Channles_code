@@ -29,10 +29,10 @@ const index = ({
       onBackdropPress={dismissModal}
       onBackButtonPress={dismissModal}>
       <View style={styles.container}>
-         <Text style={styles.messageStyle}>{message}</Text>
+         <Text  allowFontScaling={false} style={styles.messageStyle}>{message}</Text>
         <View style={[styles.buttonContainer]}>
 
-          <Text
+          <Text  allowFontScaling={false}
             onPress={() => {
               onPressNo?.();
               dismissModal?.();
@@ -40,7 +40,7 @@ const index = ({
             style={[styles.buttonTitle, styles.noButtonStyle]}>
             {translations["no"]}
           </Text>
-          <Text
+          <Text  allowFontScaling={false}
             onPress={() => {
               onPressYes?.();
               dismissModal?.();

@@ -636,13 +636,13 @@ function Login({ route }): React.JSX.Element {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled>
         {/* <View style={styles.resultView}>
-          <Text allowFontScaling={false}style={styles.resultHeader}>Using Hook</Text>
-          <Text allowFontScaling={false}style={{color: 'red'}}>Your Hash is: {hash}</Text>
-          <Text allowFontScaling={false}style={{color: 'red'}}>Your otp is: {otp}</Text>
-          <Text allowFontScaling={false}style={{color: 'red'}}>
+          <Text  allowFontScaling={false} allowFontScaling={false}style={styles.resultHeader}>Using Hook</Text>
+          <Text  allowFontScaling={false} allowFontScaling={false}style={{color: 'red'}}>Your Hash is: {hash}</Text>
+          <Text  allowFontScaling={false} allowFontScaling={false}style={{color: 'red'}}>Your otp is: {otp}</Text>
+          <Text  allowFontScaling={false} allowFontScaling={false}style={{color: 'red'}}>
             Timeout Error: {String(timeoutError)}
           </Text>
-          <Text allowFontScaling={false}style={{color: 'red'}}>listening: {String(isListening)}</Text>
+          <Text  allowFontScaling={false} allowFontScaling={false}style={{color: 'red'}}>listening: {String(isListening)}</Text>
         </View> */}
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -658,7 +658,7 @@ function Login({ route }): React.JSX.Element {
                 style={styles.logoStyle}
                 resizeMode="contain"
               /> */}
-              <Text style={styles.appNameStyle}>{'Kirusa Channels'}</Text>
+              <Text  allowFontScaling={false} style={styles.appNameStyle}>{'Kirusa Channels'}</Text>
               {/* <AppName style={styles.appNameStyle} /> */}
             </View>
           ) : (
@@ -690,7 +690,7 @@ function Login({ route }): React.JSX.Element {
               width={SIZES.width * 0.9} /> */}
             </Animated.View>
           )}
-          <Text allowFontScaling={false} style={styles.signInTitle}>
+          <Text  allowFontScaling={false} allowFontScaling={false} style={styles.signInTitle}>
             {isResentOTPSent
               ? translations["otp_verification"]
               : isOTPSent
@@ -698,18 +698,18 @@ function Login({ route }): React.JSX.Element {
                 : translations["begin_your_journey"]}
           </Text>
           {!(isResentOTPSent || isOTPSent) && (
-            <Text allowFontScaling={false} style={styles.signInDesc}>
+            <Text  allowFontScaling={false} allowFontScaling={false} style={styles.signInDesc}>
               {translations["login_desc"]}
             </Text>
           )}
           {isResentOTPSent ? (
-            <Text allowFontScaling={false} style={styles.resentScreenDesc}>
+            <Text  allowFontScaling={false} allowFontScaling={false} style={styles.resentScreenDesc}>
               {/* {`${translations["otp_send_to"]} ${phone}   `} */}
               {`${translations["verification_desc"]}`}{' '}
               {!!phone && maskPhoneNumber(cc + phone)}
             </Text>
           ) : isOTPSent ? (
-            <Text allowFontScaling={false} style={styles.signInDesc}>
+            <Text  allowFontScaling={false} allowFontScaling={false} style={styles.signInDesc}>
               {
                 isListening
                   ? `${translations["wait_for_otp"]}...`
@@ -721,7 +721,7 @@ function Login({ route }): React.JSX.Element {
 
               }
               {/* {!isListening && (
-                <Text
+                <Text  allowFontScaling={false}
                   onPress={reset}
                   disabled={isLoading}
                   style={styles.editNumberLabel}>
@@ -730,7 +730,7 @@ function Login({ route }): React.JSX.Element {
               )} */}
             </Text>
           ) : (
-            <Text allowFontScaling={false} style={styles.signInDesc}></Text>
+            <Text  allowFontScaling={false} allowFontScaling={false} style={styles.signInDesc}></Text>
           )}
 
           <View style={styles.inputFieldsContainer}>
@@ -805,7 +805,7 @@ function Login({ route }): React.JSX.Element {
               </View>
             ) : (
               <View>
-                <Text allowFontScaling={false} style={styles.fieldTitle}>
+                <Text  allowFontScaling={false} allowFontScaling={false} style={styles.fieldTitle}>
                   {translations["mobile_number"]}
                 </Text>
                 <View style={{ ...STYLES.flexRow }}>
@@ -865,7 +865,7 @@ function Login({ route }): React.JSX.Element {
           {!!isOTPSent && (
             <View style={styles.timerContainer}>
               {timeLeft == 0 ? (
-                <Text
+                <Text  allowFontScaling={false}
                   onPress={() => isResendEnabled && handleResendOTP()}
                   style={[
                     styles.resend,
@@ -878,9 +878,9 @@ function Login({ route }): React.JSX.Element {
                   {translations["resend_otp"]}
                 </Text>
               ) : (
-                <Text allowFontScaling={false} style={styles.timer}>
+                <Text  allowFontScaling={false} allowFontScaling={false} style={styles.timer}>
                   {translations["resend_otp_desc"]}{' '}
-                  <Text
+                  <Text  allowFontScaling={false}
                     allowFontScaling={false}
                     style={{ color: COLORS.KPrimary }}>{`00:${timeLeft < 10 ? '0' : ''
                       }${timeLeft}`}</Text>
@@ -892,14 +892,14 @@ function Login({ route }): React.JSX.Element {
         {!keyboardStatus && !isOTPSent && !isResentOTPSent && (
           <View style={{ ...styles.bottomContainer, ...STYLES.alignCenterBoth }}>
             <View style={{ ...STYLES.flexRow }}>
-              <Text style={[styles.terms]}>{translations["you_agree"]}</Text>
+              <Text  allowFontScaling={false} style={[styles.terms]}>{translations["you_agree"]}</Text>
               <TouchableOpacity
                 onPress={() => {
                   Linking.openURL(PRIVACY_POLICY_URL);
                 }}
                 style={{ ...styles.textButton }}
                 activeOpacity={1}>
-                <Text
+                <Text  allowFontScaling={false}
                   style={[
                     styles.terms,
                     { color: COLORS.KPrimary, textDecorationLine: 'underline' },
@@ -907,7 +907,7 @@ function Login({ route }): React.JSX.Element {
                   {translations["privacy_policy"]}
                 </Text>
               </TouchableOpacity>
-              <Text allowFontScaling={false} style={[styles.terms]}>
+              <Text  allowFontScaling={false} allowFontScaling={false} style={[styles.terms]}>
                 {' '}
                 {translations["and"]}
               </Text>
@@ -919,7 +919,7 @@ function Login({ route }): React.JSX.Element {
                 }}
                 style={{ ...styles.textButton }}
                 activeOpacity={1}>
-                <Text
+                <Text  allowFontScaling={false}
                   style={[
                     styles.terms,
                     { color: COLORS.KPrimary, textDecorationLine: 'underline' },

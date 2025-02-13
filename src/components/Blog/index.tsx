@@ -676,16 +676,16 @@ const Blog = ({
             </View>
           )}
           <View style={[styles.profileNameContainer, STYLES.flexRow]}>
-            <Text style={[styles.name]}>
+            <Text  allowFontScaling={false} style={[styles.name]}>
               {blogItem?.by_blogger_display_name
                 ? blogItem?.by_blogger_display_name
                 : blogItem?.blogger_display_name}</Text>
             {blogItem?.is_shared && (
-              <Text style={styles.repostedLabel}>
+              <Text  allowFontScaling={false} style={styles.repostedLabel}>
                 {translations['reposted']}
               </Text>
             )}
-            {/* <Text style={styles.name}>{iv_user_id}</Text> */}
+            {/* <Text  allowFontScaling={false} style={styles.name}>{iv_user_id}</Text> */}
           </View>
         </TouchableOpacity>
 
@@ -763,7 +763,7 @@ const Blog = ({
           </View>
         ) : blogItem?.msg_content_type == TEXT_TYPE ? (
           <View style={[styles.textBlogContainer]}>
-            <Text style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
+            <Text  allowFontScaling={false} style={styles.blogTextStyle}>{blogItem?.msg_content}</Text>
           </View>
         ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
           playingIndex == blogIndex ? (
@@ -938,7 +938,7 @@ const Blog = ({
               paddingVertical: pixelRatioLayoutSize(5.5),
               borderRadius: 50,
             }}>
-            <Text
+            <Text  allowFontScaling={false}
               style={[
                 styles.duration,
                 {
@@ -1013,7 +1013,7 @@ const Blog = ({
                 />
               )}
             </Animated.View>
-            <Text style={[styles.likes]}>
+            <Text  allowFontScaling={false} style={[styles.likes]}>
               {reFormatNumberToShort(blogItem?.like_cnt)}
             </Text>
           </TouchableOpacity>
@@ -1025,7 +1025,7 @@ const Blog = ({
               height={pixelRatioLayoutSize(18)}
               width={pixelRatioLayoutSize(18)}
             />
-            <Text style={[styles.likes]}>
+            <Text  allowFontScaling={false} style={[styles.likes]}>
               {reFormatNumberToShort(blogItem?.comment_cnt)}
             </Text>
           </TouchableOpacity>
@@ -1037,11 +1037,11 @@ const Blog = ({
               height={pixelRatioLayoutSize(18)}
               width={pixelRatioLayoutSize(18)}
             />
-            <Text style={[styles.likes]}>
+            <Text  allowFontScaling={false} style={[styles.likes]}>
               {reFormatNumberToShort(blogItem?.shares_cnt)}
             </Text>
           </TouchableOpacity>
-          <Text style={[styles.time]}>
+          <Text  allowFontScaling={false} style={[styles.time]}>
             {blogItem.is_shared
               ? timeSince(blogItem?.blog_shared_date_long)
               : timeSince(blogItem?.msg_dt)}
@@ -1101,7 +1101,7 @@ const Blog = ({
                   </View>
                 );
               })}
-              <Text style={[styles.likes, styles.likedGroupCount]}>
+              <Text  allowFontScaling={false} style={[styles.likes, styles.likedGroupCount]}>
                 {`${translations['liked_by']
                   } ${getUserName()} ${getLikesCount()}`}
               </Text>
@@ -1116,20 +1116,20 @@ const Blog = ({
                 onPress={() => {
                   navigateToComments();
                 }}>
-                <Text style={[styles.viewComments]}>
+                <Text  allowFontScaling={false} style={[styles.viewComments]}>
                   {`${translations["view"]} ${blogItem?.comment_cnt} ${translations["comments"]}`}
                 </Text>
               </TouchableOpacity>
             )} */}
         </View>
         {!!blogItem?.annotation && blogItem?.annotation != ' ' && (
-          <Text
+          <Text  allowFontScaling={false}
             style={[styles.caption, { marginBottom: pixelRatioLayoutSize(12) }]}>
             {blogItem?.isCaptionExpanded
               ? blogItem?.annotation
               : blogItem?.annotation?.substring(0, 60)}
             {blogItem?.annotation?.length > 60 && (
-              <Text
+              <Text  allowFontScaling={false}
                 onPress={() => {
                   setCaptionVisibility();
                 }}
@@ -1150,7 +1150,7 @@ const Blog = ({
             onPress={() => {
               navigateToComments();
             }}>
-            <Text style={[styles.viewComments]}>
+            <Text  allowFontScaling={false} style={[styles.viewComments]}>
               {`${translations['view_all_comments']}`}
               {/* {`${translations["view"]} ${blogItem?.comment_cnt} ${translations["comments"]}`} */}
             </Text>
@@ -1214,15 +1214,15 @@ const Blog = ({
             )}
             <View style={styles.commentProfileNameContainer}>
               <View style={STYLES.flexRow}>
-                <Text style={[styles.commentName]}>
+                <Text  allowFontScaling={false} style={[styles.commentName]}>
                   {blogItem?.recent_commenter}
                 </Text>
-                <Text style={[styles.commentPostedTime]}>
+                <Text  allowFontScaling={false} style={[styles.commentPostedTime]}>
                   {timeSince(blogItem?.recent_comment_date, 'comment')}
                 </Text>
               </View>
               {blogItem?.recent_comment_type == TEXT_TYPE ? (
-                <Text style={[styles.commentValue]}>
+                <Text  allowFontScaling={false} style={[styles.commentValue]}>
                   {blogItem?.recent_comment}
                 </Text>
               ) : (

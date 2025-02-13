@@ -61,7 +61,7 @@ const SocialSharing = ({route}) => {
                 marginTop: pixelRatioLayoutSize(60),
               }}>
               <FBLogo />
-              <Text style={{...styles.socialBtnText}}>
+              <Text  allowFontScaling={false} style={{...styles.socialBtnText}}>
                 {translations["connect_with_facebook"]}
               </Text>
             </TouchableOpacity>
@@ -72,13 +72,13 @@ const SocialSharing = ({route}) => {
                 marginTop: pixelRatioLayoutSize(18),
               }}>
               <TwitterLogo height={30} width={30} />
-              <Text style={{...styles.socialBtnText}}>
+              <Text  allowFontScaling={false} style={{...styles.socialBtnText}}>
                 {translations["connect_with_twitter"]}
               </Text>
             </TouchableOpacity>
 
             <View style={styles.descContainer}>
-              <Text style={{...styles.titleText}}>{translations["share_desc"]}</Text>
+              <Text  allowFontScaling={false} style={{...styles.titleText}}>{translations["share_desc"]}</Text>
             </View>
           </View>
         </ScrollView>

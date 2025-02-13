@@ -18,8 +18,8 @@ const NoNetwork = () => {
           style={styles.placeholderImage}
           resizeMode="contain"
         />
-        <Text style={styles.placeholderText}>{translations["no_connection"]}</Text>
-        <Text style={styles.placeholderDesc}>{translations["no_connection_desc"]}</Text>
+        <Text  allowFontScaling={false} style={styles.placeholderText}>{translations["no_connection"]}</Text>
+        <Text  allowFontScaling={false} style={styles.placeholderDesc}>{translations["no_connection_desc"]}</Text>
         <PrimaryButton
           onPress={() => {
             triggerRefresh?.();

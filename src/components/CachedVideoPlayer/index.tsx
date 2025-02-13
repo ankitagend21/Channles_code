@@ -71,7 +71,7 @@ const CachedVideoPlayer = ({
     //         // null
     //         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
     //             <AppLoader />
-    //             <Text style={{color:'white'}}>Loading video...</Text>
+    //             <Text  allowFontScaling={false} style={{color:'white'}}>Loading video...</Text>
     //         </View>
     //     );
     // }

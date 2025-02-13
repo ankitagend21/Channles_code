@@ -210,7 +210,7 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
                 minimumTrackTintColor={COLORS.KPrimary}
                 maximumTrackTintColor={COLORS.White}
               />
-              <Text
+              <Text  allowFontScaling={false}
                 style={{
                   color: COLORS.White,
                   ...FONTS.Roboto_500_12,
