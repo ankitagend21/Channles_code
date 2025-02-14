@@ -338,7 +338,7 @@ function Profile({ route }): React.JSX.Element {
   const getBlogs = async (page: number = pageNo) => {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
 
-    // setBlogLoader(true);
+    setBlogLoader(true);
     console.log("PROFLEI bb FETCH", JSON.stringify({
       before_blog_id:
         page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
@@ -561,18 +561,18 @@ function Profile({ route }): React.JSX.Element {
   
   const followSuccessCallback = () => {
     getProfile();
-    // fetchFollowingList?.({
-    //   page: 1,
-    //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-    //   callback: fetchFollowingCallback,
-    //   errorCallback: fetchFollowingErrorCallback,
-    // });
-    // fetchFollowerList?.({
-    //   page: 1,
-    //   blogger_id: !!bloggerId ? bloggerId : iv_user_id,
-    //   callback: fetchFollowersCallback,
-    //   errorCallback: fetchFollowersErrorCallback,
-    // })
+    fetchFollowingList?.({
+      page: 1,
+      blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      callback: fetchFollowingCallback,
+      errorCallback: fetchFollowingErrorCallback,
+    });
+    fetchFollowerList?.({
+      page: 1,
+      blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+      callback: fetchFollowersCallback,
+      errorCallback: fetchFollowersErrorCallback,
+    })
   };
   const followBlogger = () => {
     followOrUnFollowBlogger({
@@ -1153,6 +1153,8 @@ function Profile({ route }): React.JSX.Element {
       handleRefresh: handleRefresh,
     });
   };
+    const fontScale = PixelRatio.getFontScale();
+  
   const UserProfileDetailsView = () => {
     return (
       <View style={styles.profileCotaniner2}>
@@ -1279,11 +1281,13 @@ function Profile({ route }): React.JSX.Element {
             }]}>
             {/* <MarQueeText> */}
 
-            <Text  allowFontScaling={false} style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
+            <Text  allowFontScaling={false} style={activeMainTab == 'following' ? styles.title : styles.inactive}>
+              {fontScale>1?(translations["following"].substring(0,4)+'...'):translations["following"]}{` `}
               {(profileInfo?.following_cnt>0)
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
+  
             {/* </MarQueeText> */}
           </TouchableOpacity>
           <TouchableOpacity
@@ -1307,8 +1311,10 @@ function Profile({ route }): React.JSX.Element {
               borderColor: COLORS.KPrimary
             }]}>
             {/* <MarQueeText> */}
-
-            <Text  allowFontScaling={false} style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
+{console.log(profileInfo?.follower_cnt,"profileInfo?.follower_cntprofileInfo?.follower_cnt")
+}
+            <Text  allowFontScaling={false} style={activeMainTab == 'followers' ? styles.title : styles.inactive}>
+            {fontScale>1?(translations["followers"].substring(0,4)+'...'):translations["followers"]}{` `}
               {(profileInfo?.follower_cnt>0)
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
@@ -1446,8 +1452,9 @@ function Profile({ route }): React.JSX.Element {
             }]}>
             {/* <MarQueeText> */}
 
-            <Text  allowFontScaling={false} style={activeMainTab == 'following' ? styles.title : styles.inactive}>{translations["following"]}{` `}
-              {profileInfo?.following_cnt
+            <Text  allowFontScaling={false} style={activeMainTab == 'following' ? styles.title : styles.inactive}>
+            {fontScale>1?(translations["following"].substring(0,4)+'...'):translations["following"]}{` `}
+              {(profileInfo?.following_cnt>0)
                 ? reFormatNumberToShort(profileInfo?.following_cnt)
                 : 0}
             </Text>
@@ -1463,8 +1470,10 @@ function Profile({ route }): React.JSX.Element {
             }]}>
             {/* <MarQueeText> */}
 
-            <Text  allowFontScaling={false} style={activeMainTab == 'followers' ? styles.title : styles.inactive}>{translations["followers"]}{` `}
-              {profileInfo?.follower_cnt
+            <Text  allowFontScaling={false} style={activeMainTab == 'followers' ? styles.title : styles.inactive}>
+            {fontScale>1?(translations["followers"].substring(0,4)+'...'):translations["followers"]}{` `}
+
+              {(profileInfo?.follower_cnt>0)
                 ? reFormatNumberToShort(profileInfo?.follower_cnt)
                 : 0}
             </Text>

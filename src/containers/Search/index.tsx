@@ -21,6 +21,7 @@ import {
   View,
   ViewStyle,
   Keyboard,
+  PixelRatio
 } from 'react-native';
 
 import {
@@ -482,6 +483,7 @@ function SearchScreen({ route }): React.JSX.Element {
       setPageNo(1);
     }, 300);
   };
+  const fontScale = PixelRatio.getFontScale();
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
@@ -492,16 +494,16 @@ function SearchScreen({ route }): React.JSX.Element {
       /> */}
       <View style={{ ...STYLES.flexRow }}>
         <View style={{ ...styles.searchContainer }}>
-          <View  style={{flex:1,flexDirection:'row',justifyContent:'space-between' ,alignItems:'center'   }}
-          // style={[styles.searchInputContainer, { flex: 1 }]}
+          <View  
+         style={[styles.searchInputContainer, { flex: 1 }]}
           >
-            <Search1 style={{alignSelf:'center',marginBottom:8}} />
+            <Search1  width={fontScale>1?35:20}style={{alignSelf:'center'}} />
             <TextInput
               onChangeText={setSearchKey}
               value={searchKey}
               placeholder="Search"
               placeholderTextColor={COLORS.grey}
-              style={styles.searhcKeyStyle}
+              style={[styles.searhcKeyStyle,{marginTop:fontScale>1?20:0}]}
             
               onBlur={() => { Keyboard.dismiss() }}
             />

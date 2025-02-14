@@ -11,21 +11,28 @@ const {width, height} = Dimensions.get('window');
 const guidelineBaseWidth = 375;
 const guidelineBaseHeight = 812;
 
-const pixelRatioLayoutSize = (size: number) =>PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
-console.log("pixelRatioLayoutSize------------",pixelRatioLayoutSize);
-const scaleFontSize = (fontSize:any) => {
+// const pixelRatioLayoutSize = (size: number) =>PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
+// console.log("pixelRatioLayoutSize------------",pixelRatioLayoutSize);
+// const scaleFontSize = (fontSize:any) => {
   
-  const scale = width / 375; // Base screen width (e.g., iPhone 6/7/8 width)
-  const maxFontSize = 18; // Maximum font size to avoid excessive scaling
-  const scaledSize = Math.round(fontSize * scale);
-  console.log(scale,scaledSize);
+//   const scale = width / 375; // Base screen width (e.g., iPhone 6/7/8 width)
+//   const maxFontSize = 18; // Maximum font size to avoid excessive scaling
+//   const scaledSize = Math.round(fontSize * scale);
+//   console.log(scale,scaledSize);
   
-  return scaledSize > maxFontSize ? maxFontSize : scaledSize;
-};
+//   return scaledSize > maxFontSize ? maxFontSize : scaledSize;
+// };
+// const pixelRatioFontSize = (size: number) => {
+// const scalingFactor = PixelRatio.getFontScale() // Get system's font scaling factor
+//   const scaledFontSize = scaleFontSize(size)*scalingFactor
+//   return scaledFontSize;
+// };
+
+const pixelRatioLayoutSize = (size: number) =>
+  PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
 const pixelRatioFontSize = (size: number) => {
-const scalingFactor = PixelRatio.getFontScale() // Get system's font scaling factor
-  const scaledFontSize = scaleFontSize(size)*scalingFactor
-  return scaledFontSize;
+  console.log(size + ' ' + PixelRatio.getFontScale());
+  return size * PixelRatio.getFontScale();
 };
 const scale = (size: number) => SCALE(size);
 const verticalScale = (size: number) => VERTICALSCALE(size);

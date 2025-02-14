@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import React, { useContext, useEffect, useState } from 'react';
 import { ArrowBack, Tick } from '../../assets';
-import { AppMessageModal, Header } from '../../components';
+import { AppLoader, AppMessageModal, Header } from '../../components';
 import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
@@ -87,7 +87,7 @@ const LanguageSettings = () => {
         }}
       />
       <View style={styles.langaugeMainContainer}>
-        {languages?.map((item, index) => {
+        {languages.length===0?<AppLoader/>: languages?.map((item, index) => {
           return (
             <TouchableOpacity
               onPress={() => {
