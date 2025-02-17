@@ -81,7 +81,6 @@ const EditProfile = ({ route }) => {
       about_me: about.trim(),
       callback: getCallback,
     };
-    console.log('onSave Data--->', data);
     updateProfileInfo(data);
   };
 
@@ -131,11 +130,7 @@ const EditProfile = ({ route }) => {
       //   .then((response) => response.blob())
       //   .then((blob) => ExifReader.load(blob, { expanded: true }));
 
-      // console.log("TAGS", JSON.stringify(exifData))
       if (exifData?.exif?.Orientation) {
-        // console.log('EXIF Orientation Detected:', exifData.exif.Orientation.description);
-
-
         const correctedImage = await ImageResizer.createResizedImage(
           uri,
           originalWidth,
@@ -155,23 +150,19 @@ const EditProfile = ({ route }) => {
             return response
           })
           .catch((err) => {
-            console.log(err)
           });
 
         return correctedImage.uri;
       } else {
-        console.log('No Orientation in EXIF; returning original image.');
         return uri;
       }
     } catch (error) {
-      console.error('Error handling image orientation:', error);
       return uri;
     }
   };
   const processImage = async (response: any) => {
     try {
       if (response?.error) {
-        console.log('ImagePicker Error: ', response?.error);
       } else {
         let item = response.assets[0];
         let fileUri = item?.uri;
@@ -186,7 +177,6 @@ const EditProfile = ({ route }) => {
           callback: getProfileImgCallback,
         };
 
-        console.log('data-->', data);
         setProfileImgUrl(fileUri);
         setProfileImageData(data);
         setImageUploading(true);
@@ -198,7 +188,6 @@ const EditProfile = ({ route }) => {
   const getProfileImgCallback = (cbRes: any) => {
     setImageUploading(false);
     if (cbRes !== undefined) {
-      console.log('cbRes-->', cbRes);
       setProfileImgUrl(cbRes?.profile_pic_uri);
       route.params.handleRefresh?.();
       route.params.handleRefreshBlogs?.();
@@ -315,7 +304,6 @@ const EditProfile = ({ route }) => {
       if (result === RESULTS.DENIED) {
         const requestResult = await request(cameraPermission);
         if (requestResult === RESULTS.GRANTED) {
-          console.log('Camera permission granted');
           onClickCamera(type);
         } else {
           Alert.alert(
@@ -323,16 +311,13 @@ const EditProfile = ({ route }) => {
             translations["camera_permission_alert_desc"],
             [{ text: translations["ok"] }],
             { cancelable: false },
-          );
+         );
 
-          console.log('Camera permission denied');
         }
       } else if (result === RESULTS.GRANTED) {
-        console.log('Camera permission granted');
         onClickCamera(type);
       }
     } catch (error) {
-      console.error('Error checking or requesting camera permission:', error);
     }
   };
 
@@ -357,12 +342,8 @@ const EditProfile = ({ route }) => {
       if (status === RESULTS.DENIED) {
         const result = await request(permission);
         if (result === RESULTS.GRANTED) {
-          console.log('Storage permission granted');
           onClickGallery();
         } else if (result === RESULTS.BLOCKED) {
-          console.log(
-            'Storage permission is denied and not requestable anymore',
-          );
           Alert.alert(
             translations["permission_required"],
             translations["storage_permission_alert_desc"],
@@ -375,7 +356,6 @@ const EditProfile = ({ route }) => {
             ],
           );
         } else {
-          console.log('Storage permission denied');
           Alert.alert(
             translations["gallery_permission_alert_title"],
             translations["gallery_permission_alert_desc"],
@@ -390,10 +370,8 @@ const EditProfile = ({ route }) => {
           );
         }
       } else if (status === RESULTS.GRANTED) {
-        console.log('Storage permission already granted');
         onClickGallery();
       } else if (status === RESULTS.BLOCKED) {
-        console.log('Storage permission is denied and not requestable anymore');
         Alert.alert(
           translations["permission_required"],
           translations["storage_permission_alert_desc"],

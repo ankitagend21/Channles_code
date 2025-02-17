@@ -108,7 +108,6 @@ export const UserProvider = ({ children }: any) => {
             ...data,
           });
           if (!!res && callback !== null) {
-            console.log('updateProfileInfo res:- ', JSON.stringify(res));
             callback(res);
           }
         } catch (error) {
@@ -129,8 +128,6 @@ export const UserProvider = ({ children }: any) => {
             iv_user_id: iv_user_id,
           });
           if (!!res) {
-            console.log('signOut res form prof:- ', JSON.stringify(res));
-
             callback?.();
           }
         } catch (error) {
@@ -153,11 +150,6 @@ export const UserProvider = ({ children }: any) => {
             ...data,
           });
           if (!!res) {
-            console.log(
-              'updatePushNotificationInfo res form prof:- ',
-              JSON.stringify(res),
-            );
-
             callback?.(res);
           }
         } catch (error) {
@@ -191,13 +183,11 @@ export const UserProvider = ({ children }: any) => {
             if (callback) {
               callback?.(res);
             }
-            console.log(JSON.stringify(res));
           }
         } catch (error) {
           errorCallback?.(error, data.type);
           logError(error);
         }
-        console.log('Signing in with datkkka:', data);
       },
 
       uploadProfilePic: async (data: any) => {
@@ -224,7 +214,6 @@ export const UserProvider = ({ children }: any) => {
           );
 
           if (!!res && callback !== null) {
-            console.log('uploadProfilePic res:- ', JSON.stringify(res));
             callback(res);
           }
         } catch (error) {
@@ -361,7 +350,6 @@ export const UserProvider = ({ children }: any) => {
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
 
   useEffect(() => {
-    console.log('State updated:', state);
   }, [state]);
 
   return (

@@ -66,7 +66,6 @@ export const SearchProvider = ({ children }: any) => {
             category_id: !!data.category_id ? data.category_id : -1,
           });
           if (res) {
-            console.log(JSON.stringify(res));
             if (res.more_category_list) {
               callback?.(res.no_more_record, res.more_category_list);
               dispatch({
@@ -98,7 +97,6 @@ export const SearchProvider = ({ children }: any) => {
             user_secure_key: user_secure_key,
           });
           if (res) {
-            console.log(JSON.stringify(res));
             if (res.more_blogger_list) {
               callback?.(res.no_more_record, res.more_blogger_list);
               dispatch({
@@ -111,13 +109,11 @@ export const SearchProvider = ({ children }: any) => {
           // logError(error);
           errorCallback?.(error);
         }
-        console.log('Signing in with datkkka:', data);
       },
     };
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
 
   useEffect(() => {
-    console.log('State updated:', state);
   }, [state]);
 
   return (

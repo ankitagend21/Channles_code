@@ -47,8 +47,6 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
 
       const langFilePath = `${LANG_DIR}/${cachedLanguage}.json`;      
       const langFileExists = await RNFetchBlob.fs.exists(langFilePath);
-
-      console.log("langFileExists --->", langFileExists)
       if (langFileExists) {
         const existingLangData = await RNFetchBlob.fs.readFile(langFilePath, 'utf8');
         const parsedExistingData = JSON.parse(existingLangData);

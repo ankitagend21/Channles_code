@@ -55,7 +55,6 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
     setLoading(isBuffering);
   }, []);
   const onError = useCallback((e) => {
-    console.log(e);
   }, []);
 
   const onSliderValueChange = value => {
@@ -66,7 +65,6 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
   };
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
-      console.log('Seconds cannot be negative');
       return '00:00';
     } else if (seconds == 0) {
       return `00:00`;

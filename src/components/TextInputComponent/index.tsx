@@ -242,7 +242,6 @@ const index: React.FC<indexProps> = ({
         onRequestClose={() => setShow(false)}
         onBackdropPress={() => setShow(false)}
         itemTemplate={({ item }) => {
-          console.log(JSON.stringify(props))
           return <TouchableOpacity
             onPress={async() => {
               let cc = item.dial_code.slice(1);

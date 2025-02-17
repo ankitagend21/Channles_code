@@ -97,7 +97,6 @@ const CachedVideoPlayer = ({
                 setProgress?.(Math.floor(e.currentTime));
             }}
             onEnd={() => {
-                console.log(url)
                 setProgress?.(0)
                 // videoRef?.current?.seek?.(0)
             }}

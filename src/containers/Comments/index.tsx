@@ -199,7 +199,6 @@ const Comments = ({ route }) => {
       return { ...item, isPlaying: index === 0 && pageNo === 1 };
     });
     if (pageNo == 1) {
-      console.log('COMMENTED_PER', JSON.stringify(res[0]));
       let recent_comment = res[0];
       let item = { ...blogItem };
       item.recent_comment = recent_comment.comments;
@@ -229,7 +228,6 @@ const Comments = ({ route }) => {
 
   const commentsErrorCallback = (res: any) => {
     // setCommets(res);
-    console.log('COMMMM', JSON.stringify(res));
     setCommentsLoader(false);
     setIsNoMoreRecord(false);
   };
@@ -305,19 +303,14 @@ const Comments = ({ route }) => {
 
       if (ReturnCode.isSuccess(returnCode)) {
         // SUCCESS
-        console.log('Encoding success', returnCode);
-
         let newAudioFile = {
           ...audioFile,
           uri: wavPath,
         };
         setAudioFile(newAudioFile);
       } else if (ReturnCode.isCancel(returnCode)) {
-        console.log('Encoding cancelled', returnCode);
         // CANCEL
       } else {
-        console.log('Encoding error', returnCode);
-
         // ERROR
       }
     });
@@ -392,7 +385,6 @@ const Comments = ({ route }) => {
 
       await TrackPlayer.play();
     } catch (error) {
-      console.log(JSON.stringify(error));
     }
   };
   const pauseTrack = async () => {
@@ -459,7 +451,6 @@ const Comments = ({ route }) => {
   };
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
-      console.log('Seconds cannot be negative');
       return '00:00';
     } else if (seconds == 0) {
       return `00:00`;

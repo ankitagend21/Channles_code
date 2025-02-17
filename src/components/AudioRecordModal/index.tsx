@@ -70,7 +70,6 @@ const Index = ({
     setRecordingPaused(false);
     const uri = await audioRecorderPlayer.resumeRecorder();
     // setRecordTime(audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)));
-    // console.log(uri);
   };
   const startRecord = async () => {
     setRecording(true);
@@ -128,7 +127,6 @@ const Index = ({
       if (result === RESULTS.DENIED) {
         const requestResult = await request(permission);
         if (requestResult === RESULTS.GRANTED) {
-          console.log('Microphone permission granted');
           startRecord();
         } else {
           showPermissionDeniedAlert();
@@ -150,7 +148,6 @@ const Index = ({
   const getAudioDuration = async filePath => {
     try {
       const duration = await audioRecorderPlayer.getDuration(filePath);
-      console.log('Duration:', duration); // Duration in seconds
       return duration;
     } catch (error) {
       console.error('Error getting duration:', error);

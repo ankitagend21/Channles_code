@@ -62,16 +62,13 @@ function Splash(props: any) {
   const getToken = async () => {
     try {
       const token = await messaging().getToken();
-      console.log('getToken success-->', token);
       return token;
     } catch (error) {
-      console.log('getToken err:-', error);
     }
   };
 
   const setData = async () => {
     let storeData = await getStoreData();
-    console.log('splash_storeData--> ', storeData);
     let iv_user_id = storeData[0][1];
     let user_secure_key = storeData[1][1];
     let iv_user_device_id = storeData[2][1];
@@ -79,7 +76,6 @@ function Splash(props: any) {
     let fcmToken = storeData?.[4]?.[1] ?? '';
 
     if (fcmToken == '') {
-      console.log('empty fcmToken');
       fcmToken = await getToken();
       if (!!fcmToken) await AsyncStorage.setItem('@fcmToken', fcmToken);
     }
@@ -91,7 +87,6 @@ function Splash(props: any) {
       !!iv_user_device_id 
       // && !!fcmToken
     ) {
-      console.log('fcmToken', fcmToken);
       await setUserData({
         iv_user_id,
         user_secure_key,
@@ -120,7 +115,6 @@ function Splash(props: any) {
           autoPlay
           loop={false}
           onAnimationFinish={() => {
-            console.log('animation complete');
             setData();
           }}
         />
@@ -132,7 +126,6 @@ function Splash(props: any) {
           loop={false}
           // duration={2000}
           onAnimationFinish={() => {
-            console.log('animation complete');
             setData();
           }}
         />

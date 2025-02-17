@@ -145,7 +145,6 @@ export const BlogProvider = ({ children }: any) => {
           });
           if (res) {
             if (res.blog_msgs) {
-              console.log("FETCHHHHH", JSON.stringify(res))
               callback?.(
                 res.no_more_record,
                 res.before_blog_id ? res.before_blog_id : res.last_blog_id,
@@ -230,7 +229,6 @@ export const BlogProvider = ({ children }: any) => {
               },
             );
           if (res) {
-            console.log(JSON.stringify(res));
             if (callback) {
               callback?.(res);
             }
@@ -238,9 +236,7 @@ export const BlogProvider = ({ children }: any) => {
         } catch (error) {
           errorCallback?.();
           // logError(error);
-          console.log('Signing in with datkkka:', error);
         }
-        console.log('Signing in with datkkka:', data);
       },
 
       fetchBlogActivities: async (data: any) => {
@@ -304,7 +300,6 @@ export const BlogProvider = ({ children }: any) => {
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
 
   useEffect(() => {
-    console.log('State updat ed:', state);
   }, [state]);
 
   return (

@@ -167,13 +167,11 @@ export const LoginProvider = ({children}: any) => {
           });
           if (res) {
             callback?.(res);
-            console.log(JSON.stringify(res));
           }
         } catch (error) {
           errorCallback?.(error);
           // logError(error);
         }
-        console.log('Signing in with datkkka:', data);
         dispatch({type: types.JOIN_USER, value: data});
       },
       signIn: async (data: any) => {
@@ -190,13 +188,11 @@ export const LoginProvider = ({children}: any) => {
           });
           if (res) {
             callback?.(res);
-            console.log(res);
           }
         } catch (error) {
           logError(error);
           errorCallback?.(error);
         }
-        console.log('Signing in with datkkka:', data);
         dispatch({type: types.SIGNIN, value: data});
       },
       regenerateCode: async (data: any) => {
@@ -216,13 +212,11 @@ export const LoginProvider = ({children}: any) => {
           });
           if (res) {
             callback?.(res);
-            console.log(JSON.stringify(res));
           }
         } catch (error) {
           errorCallback?.(error);
           // logError(error);
         }
-        console.log('Signing in with datkkka:', data);
         dispatch({type: types.RESEND_OTP, value: data});
       },
       setDeviceInfo: async (data: any) => {
@@ -242,13 +236,11 @@ export const LoginProvider = ({children}: any) => {
           });
           if (res) {
             callback?.(res);
-            console.log(JSON.stringify(res));
           }
         } catch (error) {
           errorCallback?.(error);
           // logError(error);
         }
-        console.log('Signing in with datkkka:', data);
       },
       signOutUser: async (data: any) => {
         let callback = data.callback;
@@ -263,19 +255,15 @@ export const LoginProvider = ({children}: any) => {
             iv_user_id: state.iv_user_id,
           });
           if (!!res) {
-            console.log('signOut res:- ', JSON.stringify(res));
-
             callback?.();
           }
         } catch (error) {
-          logError('signOut err:-' + error);
         }
       },
     };
   }, []);
 
   useEffect(() => {
-    console.log('State updated:', state);
   }, [state]);
 
   return (

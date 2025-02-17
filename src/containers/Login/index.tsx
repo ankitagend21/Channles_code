@@ -205,10 +205,8 @@ function Login({ route }): React.JSX.Element {
           granted['android.permission.READ_PHONE_NUMBERS'] ===
           PermissionsAndroid.RESULTS.GRANTED
         ) {
-          console.log('Both phone state and phone numbers permissions granted');
           getSimcards(1);
         } else {
-          console.log('Phone state or phone numbers permission denied');
           getSimcards(0);
         }
       }
@@ -319,11 +317,9 @@ function Login({ route }): React.JSX.Element {
 
       getHash()
         .then(res => {
-
-          console.log('fffff ', res);
           setHashFromMethod(res);
         })
-        .catch(console.log);
+        .catch();
       // HashKeyModule.getHashKeyEvent((error, hashKey) => {
       //   if (error) {
       //     console.log('Error retrieving hash key:', error);
@@ -393,10 +389,8 @@ function Login({ route }): React.JSX.Element {
     try {
       await messaging().registerDeviceForRemoteMessages();
       const token = await messaging().getToken();
-      console.log('getToken success-->', token);
       return token;
     } catch (error) {
-      console.log('getToken err:-', error);
     }
   };
   const requestUserPermission = async () => {
@@ -406,9 +400,7 @@ function Login({ route }): React.JSX.Element {
       authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
     if (enabled) {
-      console.log('Authorization status:', authStatus);
     } else {
-      console.log('Notification permission denied');
     }
   };
   const requestNotificationPermission = async () => {
@@ -426,28 +418,19 @@ function Login({ route }): React.JSX.Element {
       // Handle different permission statuses
       switch (status) {
         case RESULTS.UNAVAILABLE:
-          console.log(
-            'This feature is not available (on this device / in this context)',
-          );
           break;
         case RESULTS.DENIED:
-          console.log(
-            'The permission has not been requested / is denied but requestable',
-          );
+          
           const result = await request(permission);
           if (result === RESULTS.GRANTED) {
-            console.log('Notification permission granted');
             await requestUserPermission();
           } else {
-            console.log('Notification permission denied');
           }
           break;
         case RESULTS.GRANTED:
-          console.log('The permission is granted');
           await requestUserPermission();
           break;
         case RESULTS.BLOCKED:
-          console.log('The permission is denied and not requestable anymore');
           break;
       }
     }
@@ -489,10 +472,8 @@ function Login({ route }): React.JSX.Element {
       authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
       authStatus === messaging.AuthorizationStatus.PROVISIONAL
     ) {
-      console.log('iOS notification permission granted');
       // getToken(); // After permission is granted, get the FCM token
     } else {
-      console.log('iOS notification permission denied');
       Alert.alert(
         'Permission Required',
         'Please enable notifications in settings to receive updates.',
@@ -521,7 +502,6 @@ function Login({ route }): React.JSX.Element {
   };
 
   const formatPhoneNumber = () => {
-    console.log(cCode, phone?.length, isValidPhoneNumber(phone, cCode));
     if (phone?.length > 3 && isValidPhoneNumber(phone, cCode)) {
       return false;
     } else {

@@ -151,7 +151,6 @@ const Home = ({ route }) => {
   };
   useFocusEffect(
     useCallback(() => {
-      console.log('HomeScreen: Adding back handler');
       const handleBackPress = () => {
         BackHandler.exitApp();
         return true;
@@ -160,7 +159,6 @@ const Home = ({ route }) => {
       BackHandler.addEventListener('hardwareBackPress', handleBackPress);
 
       return () => {
-        console.log('HomeScreen: Removing back handler');
         BackHandler.removeEventListener('hardwareBackPress', handleBackPress);
       };
     }, []),

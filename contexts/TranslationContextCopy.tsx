@@ -35,7 +35,6 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
     const fetchLanguages = async () => {
       const cachedLanguages = await AsyncStorage.getItem('languages');
       const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
-      console.log("cachedLanguages --->", cachedLanguages)
       try {
         if (cachedLanguages && cachedLanguage) {
           // Use cached languages and current language if available

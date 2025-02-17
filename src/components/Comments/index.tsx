@@ -82,7 +82,6 @@ const index: React.FC<indexProps> = ({
     } catch (error) {
       setIsDownloading(false);
 
-      // console.log(JSON.stringify(error));
     }
   };
   const startTrack = async item => {
@@ -110,7 +109,6 @@ const index: React.FC<indexProps> = ({
               .then(async res => {
                 let status = res.info().status;
                 if (status == 200) {
-                  console.log('The file saved to ', res.path());
                   let filePath = res.path();
                   playCommentAudio(filePath);
                 } else {
@@ -183,7 +181,6 @@ const index: React.FC<indexProps> = ({
   };
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
-      console.log('Seconds cannot be negative');
       return '00:00';
     } else if (seconds == 0) {
       return `00:00`;
@@ -199,7 +196,6 @@ const index: React.FC<indexProps> = ({
   };
   let progressInMinutes = convertSecondsToMinutes(commentProgress);
   let durationInMinutes = convertSecondsToMinutes(comment?.comments_duration ? comment?.comments_duration : 0);
-  // console.log("comment?.comments_duration", comment?.comments_duration)
   return (
     <View style={{ borderBottomWidth: 0.5, borderColor: COLORS.grey1 }}>
       <View

@@ -31,7 +31,6 @@ const guidelineBaseHeight = 812;
 const pixelRatioLayoutSize = (size: number) =>
   PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
 const pixelRatioFontSize = (size: number) => {
-  console.log(size + ' ' + PixelRatio.getFontScale());
   return size * PixelRatio.getFontScale();
 };
 const scale = (size: number) => SCALE(size);

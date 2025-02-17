@@ -78,12 +78,10 @@ export const CreateBlogProvider = ({ children }: any) => {
           );
 
           if (!!res && callback !== null) {
-            console.log('postTextBlog res:- ', JSON.stringify(res));
             callback(res);
           }
         } catch (error) {
           errorCallback?.(error);
-          logError('postTextBlog error' + error);
         }
       },
       postImageBlog: async (data: any) => {
@@ -122,11 +120,6 @@ export const CreateBlogProvider = ({ children }: any) => {
           );
 
           if (!!res && callback !== null) {
-            console.log('postImageBlog res:- ', JSON.stringify(res));
-            console.log(
-              'MsgContent res:- ',
-              JSON.parse(res?.blog_msgs?.[0]?.msg_content),
-            );
             callback(res);
           }
         } catch (error) {
@@ -233,7 +226,6 @@ export const CreateBlogProvider = ({ children }: any) => {
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
 
   useEffect(() => {
-    console.log('State updated:', state);
   }, [state]);
 
   return (

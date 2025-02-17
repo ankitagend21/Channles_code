@@ -83,7 +83,6 @@ export const generateAppHash = async (packageName, sha256Fingerprint) => {
 };
 
 export const logError = (err: any): void => {
-  console.log(err);
 };
 
 export const getDeviceUniqueId = async () => {
@@ -264,19 +263,10 @@ export const Api = (
 
       options = {...options, body: formData};
     }
-    const url = `${API_DOMAIN}`;
-    console.log(
-      'url---> ',
-      url,
-      ' body--> ',
-      JSON.stringify(apiBody),
-      ' formadtaa--> ',
-      JSON.stringify(formData),
-    );
+    const url = `${API_DOMAIN}`;  
     try {
       const response = await fetch(url, options);
       const json = await response.json();
-      console.log('response-->', JSON.stringify(json));
       if (json.status) {
         if (json.status.toUpperCase() === 'ERROR') {
           reject(json.error_reason);
@@ -306,7 +296,6 @@ export const FetchIPApi = (): Promise<any> =>
     try {
       const response = await fetch('https://ipapi.co/json');
       const json = await response.json();
-      console.log('IP API response-->', JSON.stringify(json), options);
       if (json.error) {
         reject(json.reason);
       } else {

@@ -408,7 +408,6 @@ const Blog = ({
   };
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
-      console.log('Seconds cannot be negative');
       return '00:00';
     } else if (seconds == 0) {
       return `00:00`;
@@ -451,7 +450,6 @@ const Blog = ({
     }
   };
   const getLikesCount = () => {
-    // console.log("bloggggggg ", JSON.stringify(blogItem))
     let c = blogItem?.like_cnt - 1;
     if (c > 0) return `& ${c} ${translations['others']}`;
     return ``;
@@ -490,7 +488,6 @@ const Blog = ({
               .then(async res => {
                 let status = res.info().status;
                 if (status == 200) {
-                  console.log('The file saved to ', res.path());
                   let filePath = res.path();
                   playBlogAudio(filePath);
                 } else {
@@ -560,7 +557,6 @@ const Blog = ({
               .then(async res => {
                 let status = res.info().status;
                 if (status == 200) {
-                  console.log('The file saved to ', res.path());
                   let filePath = res.path();
                   playCommentAudio(filePath);
                 } else {

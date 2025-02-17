@@ -160,8 +160,6 @@ const PushNotifications = ({ route }) => {
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      console.log('Screen focused');
-
       // checkNotificationStatus();
     });
 

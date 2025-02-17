@@ -159,7 +159,6 @@ function AddPost({ route }): React.JSX.Element {
 
   const convertSecondsToMinutes = (seconds: number) => {
     if (seconds < 0) {
-      console.log('Seconds cannot be negative');
       return '00:00';
     } else if (seconds == 0) {
       return `00:00`;
@@ -303,7 +302,6 @@ function AddPost({ route }): React.JSX.Element {
       callback: getPostCallback,
       errorCallback: getPostErrorCallback,
     };
-    console.log('postText data-->', data);
     postTextBlog(data);
   };
 
@@ -316,7 +314,6 @@ function AddPost({ route }): React.JSX.Element {
       errorCallback: getPostErrorCallback,
     };
 
-    console.log('postImage data-->', data);
     postImageBlog(data);
   };
 
@@ -330,7 +327,6 @@ function AddPost({ route }): React.JSX.Element {
       errorCallback: getPostErrorCallback,
     };
 
-    console.log('postVideo data-->', data);
     postVideoBlog(data);
   };
   const postAudio = () => {
@@ -347,7 +343,6 @@ function AddPost({ route }): React.JSX.Element {
 
   const getPostErrorCallback = async (error: any) => {
     setIsLoading(false);
-    console.log("UT_LOG::: Error ON CALL BACK" + error);
     setMessageData({
       isModalVisible: true,
       message:error+"",
@@ -355,7 +350,6 @@ function AddPost({ route }): React.JSX.Element {
   };
 
   const getPostCallback = async (imgRes: any) => {
-    // console.log('imgRes', imgRes);
     setIsLoading(false);
     if (!!imgRes && imgRes !== undefined) {
       await route?.params?.handleRefresh?.();
@@ -404,7 +398,6 @@ function AddPost({ route }): React.JSX.Element {
       durationLimit: 300,
       includeExtra: true,
     }).then(result => {
-      console.log('selected image-->', result);
       // const fileSize = result?.assets[0].fileSize;
       // const duration = result?.assets[0].duration;
       // const bytes = isImageAdded
@@ -434,7 +427,6 @@ function AddPost({ route }): React.JSX.Element {
       includeExtra: true,
     })
       .then(result => {
-        console.log('SELECTED', result);
         // const fileSize = result?.assets[0].fileSize;
         // const duration = result?.assets[0].duration;
         // if (fileSize >= 20000000) {
@@ -443,7 +435,6 @@ function AddPost({ route }): React.JSX.Element {
         if (!result.didCancel) processImage(result);
       })
       .catch(err => {
-        console.log(err);
       });
   };
   const correctImageIfNecessary = async (
@@ -457,10 +448,7 @@ function AddPost({ route }): React.JSX.Element {
       //   .then((response) => response.blob())
       //   .then((blob) => ExifReader.load(blob, { expanded: true }));
 
-      // console.log("TAGS", JSON.stringify(exifData))
       if (exifData?.exif?.Orientation) {
-        // console.log('EXIF Orientation Detected:', exifData.exif.Orientation.description);
-
         const correctedImage = await ImageResizer.createResizedImage(
           uri,
           originalWidth,
@@ -480,16 +468,13 @@ function AddPost({ route }): React.JSX.Element {
             return response;
           })
           .catch(err => {
-            console.log(err);
           });
 
         return correctedImage.uri;
       } else {
-        console.log('No Orientation in EXIF; returning original image.');
         return uri;
       }
     } catch (error) {
-      console.error('Error handling image orientation:', error);
       return uri;
     }
   };
@@ -505,10 +490,8 @@ function AddPost({ route }): React.JSX.Element {
     setPostVideoUrl('');
     setPostVideoData('');
 
-    console.log('ImagePicker resL: ', response, mediaFormats);
     let item = response?.assets?.[0];
     if (response?.error || response?.errorCode) {
-      console.log('ImagePicker Error: ', response?.error);
     } else {
       let fileUri = item?.uri;
       let type = item?.type;
@@ -530,7 +513,6 @@ function AddPost({ route }): React.JSX.Element {
         fileName: fileName,
         size: response?.assets[0].fileSize,
       };
-      console.log('data-->', data);
       if (data.type?.includes('video')) {
         await createThumbnail({
           url: fileUri,
@@ -543,9 +525,9 @@ function AddPost({ route }): React.JSX.Element {
               fileName: getImageFileName(iv_user_id),
             };
             setThumbnailData(thumbnail);
-            console.log(thumbnail);
           })
-          .catch(err => console.log({ err }));
+          .catch(err => {}
+          );
 
         setIsVideoAdded(true);
         setPostVideoUrl(fileUri);
@@ -560,7 +542,6 @@ function AddPost({ route }): React.JSX.Element {
 
   const processVideo = (response: any) => {
     if (response?.error) {
-      console.log('ImagePicker Error: ', response?.error);
     } else {
       let fileUri = response?.path;
       let fileName =
@@ -573,7 +554,6 @@ function AddPost({ route }): React.JSX.Element {
         fileName: fileName,
         duration: response?.duration,
       };
-      console.log('video data-->', data);
       setPostImageUrl('');
       setPostImageData('');
       setIsImageAdded(false);
@@ -598,9 +578,7 @@ function AddPost({ route }): React.JSX.Element {
   };
   const startTrack = async () => {
     // const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
-    // console.log('File Size:', stats.size);
     await TrackPlayer.reset();
-    console.log(postAudioData.uri)
     try {
       let track = {
         id: postAudioData.fileName,
@@ -611,7 +589,6 @@ function AddPost({ route }): React.JSX.Element {
 
       await TrackPlayer.play();
     } catch (error) {
-      console.log(JSON.stringify(error));
     }
   };
   const checkCameraPermission = async type => {
@@ -625,7 +602,6 @@ function AddPost({ route }): React.JSX.Element {
       if (result === RESULTS.DENIED) {
         const requestResult = await request(cameraPermission);
         if (requestResult === RESULTS.GRANTED) {
-          console.log('Camera permission granted');
           onClickCamera(type);
         } else {
           Alert.alert(
@@ -635,10 +611,8 @@ function AddPost({ route }): React.JSX.Element {
             { cancelable: false },
           );
 
-          console.log('Camera permission denied');
         }
       } else if (result === RESULTS.GRANTED) {
-        console.log('Camera permission granted');
         onClickCamera(type);
       }
     } catch (error) {
@@ -668,12 +642,8 @@ function AddPost({ route }): React.JSX.Element {
       if (status === RESULTS.DENIED) {
         const result = await request(permission);
         if (result === RESULTS.GRANTED) {
-          console.log('Storage permission granted');
           onClickGallery();
         } else if (result === RESULTS.BLOCKED) {
-          console.log(
-            'Storage permission is denied and not requestable anymore',
-          );
           Alert.alert(
             translations["permission_required"],
             translations["storage_permission_alert_desc"],
@@ -686,7 +656,6 @@ function AddPost({ route }): React.JSX.Element {
             ],
           );
         } else {
-          console.log('Storage permission denied');
           Alert.alert(
             translations["gallery_permission_alert_title"],
             translations["gallery_permission_alert_desc"],
@@ -701,15 +670,12 @@ function AddPost({ route }): React.JSX.Element {
           );
         }
       } else if (status === RESULTS.GRANTED) {
-        console.log('Storage permission already granted');
         onClickGallery();
       } else if (status === RESULTS.LIMITED) {
-        console.log('Storage permission granted as limited');
         setTimeout(() => {
           onClickGallery();
         }, 300);
       } else if (status === RESULTS.BLOCKED) {
-        console.log('Storage permission is denied and not requestable anymore');
         Alert.alert(
           translations["permission_required"],
           translations["storage_permission_alert_desc"],
@@ -743,19 +709,14 @@ function AddPost({ route }): React.JSX.Element {
 
       if (ReturnCode.isSuccess(returnCode)) {
         // SUCCESS
-        console.log('Encoding success', returnCode);
-
         let newAudioFile = {
           ...postAudioData,
           uri: wavPath,
         };
         setPostAudioData(newAudioFile);
       } else if (ReturnCode.isCancel(returnCode)) {
-        console.log('Encoding cancelled', returnCode);
         // CANCEL
       } else {
-        console.log('Encoding error', returnCode);
-
         // ERROR
       }
     });
@@ -764,7 +725,6 @@ function AddPost({ route }): React.JSX.Element {
     // alert(returnCode)
     // if (ReturnCode.isSuccess(returnCode)) {
     //       // const exists = await RNFS.exists(wavFilePath);
-    //       // console.log('exists ', exists);
 
     //       // if (exists) {
     //       //    // do your stuff with the wav audio file
@@ -784,7 +744,6 @@ function AddPost({ route }): React.JSX.Element {
 
       if (ReturnCode.isSuccess(returnCode)) {
         // SUCCESS
-        console.log('Encoding success', returnCode);
 
         let newAudioFile = {
           ...postAudioData,
@@ -792,11 +751,8 @@ function AddPost({ route }): React.JSX.Element {
         };
         setPostAudioData(newAudioFile);
       } else if (ReturnCode.isCancel(returnCode)) {
-        console.log('Encoding cancelled', returnCode);
         // CANCEL
       } else {
-        console.log('Encoding error', returnCode);
-
         // ERROR
       }
     });
@@ -805,8 +761,6 @@ function AddPost({ route }): React.JSX.Element {
     // alert(returnCode)
     // if (ReturnCode.isSuccess(returnCode)) {
     //       // const exists = await RNFS.exists(wavFilePath);
-    //       // console.log('exists ', exists);
-
     //       // if (exists) {
     //       //    // do your stuff with the wav audio file
     //       // }
