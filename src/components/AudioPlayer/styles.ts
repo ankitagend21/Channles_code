@@ -5,7 +5,8 @@ import {
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-const fontscale=PixelRatio.getFontScale()
+const fontScale = PixelRatio.getFontScale();
+
 const styles = StyleSheet.create({
   playButtonStyle: {
     height: pixelRatioLayoutSize(16),
@@ -13,12 +14,12 @@ const styles = StyleSheet.create({
   },
   duration: {
     color: COLORS.KPrimary,
-    ...FONTS.Roboto_500_10,
+    ...(fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_10),
     textAlign: 'center',
     position: 'absolute',
-    top:21 ,
+    top: 21,
     left: -10,
-    right:fontscale>1? -30:-10,
+    right:fontScale>1? -30:-10,
   },
   playbackContainer: {
     flex: 1,
@@ -60,7 +61,7 @@ const styles = StyleSheet.create({
   },
   speedContol: {
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_10,
+    ...(fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_10),
   },
   audioContainer1: {
     ...STYLES.flexRow,

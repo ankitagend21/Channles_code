@@ -1,14 +1,16 @@
-import {Platform, StyleSheet} from 'react-native';
+import {Platform, StyleSheet,PixelRatio} from 'react-native';
 import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
+const fontScale=PixelRatio.getFontScale()
 const styles = StyleSheet.create({
   appName: {
     flex: 1,
-    ...FONTS.Roboto_500_15,
+    ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_14),
+
     color: COLORS.KPrimary,
     marginStart: pixelRatioLayoutSize(8),
     
@@ -50,7 +52,7 @@ const styles = StyleSheet.create({
   itemNameStyle: {
     flex: 1,
     color: COLORS[800],
-    ...FONTS.Roboto_500_14,
+    ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_14),
   },
   subItemIconStyle: {
     marginEnd: pixelRatioLayoutSize(12),

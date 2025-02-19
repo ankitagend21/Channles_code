@@ -51,9 +51,10 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
         const existingLangData = await RNFetchBlob.fs.readFile(langFilePath, 'utf8');
         const parsedExistingData = JSON.parse(existingLangData);
         loadTranslations(languageToLoad);
-      } else {
-        fetchAndInitializeTranslations(languageToLoad);
       }
+      //  else {
+        fetchAndInitializeTranslations(languageToLoad);
+      // }
       
     };
 

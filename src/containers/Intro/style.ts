@@ -9,7 +9,7 @@ import {
 
 const styles = StyleSheet.create({
   buttonStyle: {
-    height: pixelRatioLayoutSize(50),
+    minHeight: pixelRatioLayoutSize(50),
     backgroundColor: COLORS.KPrimary,
     width: SIZES.width - 40,
     borderWidth: 1,

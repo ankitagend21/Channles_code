@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Platform ,PixelRatio} from 'react-native';
 import React, { memo, useContext, useEffect, useRef, useState } from 'react';
 import { Pause, Play, PlayerPause, Wave } from '../../assets';
 import styles from './styles';
@@ -47,6 +47,7 @@ const AudioPlayer = ({
   isDownloading,
   gap,
 }: AudioPlayerProps) => {
+  const fontScale=PixelRatio.getFontScale()
   const waveformRef = useRef<IWaveformRef>(null);
   //const audioFilePath = require('../../../src/assets/audio.mp3');
   const audioRecorderPlayer = new AudioRecorderPlayer();
@@ -148,11 +149,13 @@ const AudioPlayer = ({
         ) : (
           <Play />
         )}
-        <Text  allowFontScaling={false}
+        <Text  maxFontSizeMultiplier={1}
           style={[
             styles.duration,
             type == 'comment' && {
-              ...FONTS.Roboto_500_8,
+              // ...FONTS.Roboto_500_8,
+              ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_8),
+
             },
           ]}>
           {
@@ -233,7 +236,7 @@ const AudioPlayer = ({
               ? styles.speedContollerContainer
               : styles.speedContollerContainer1
         }>
-        <Text  allowFontScaling={false} style={styles.speedContol}>{`${rate}x`}</Text>
+        <Text maxFontSizeMultiplier={1}style={styles.speedContol}>{`${rate}x`}</Text>
       </TouchableOpacity>
     </View >
   );

@@ -199,6 +199,7 @@ class OTPTextView extends Component<IProps, IState> {
               ref={(ref) => {
                 return (this.inputs[i] = ref!)
               }}
+              maxFontSizeMultiplier={1.3}
               style={[
                 { textAlign: 'center' },
                 textInputStyle,

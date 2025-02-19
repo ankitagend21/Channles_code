@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet, PixelRatio} from 'react-native';
 import {
   COLORS,
   FONTS,
@@ -6,6 +6,7 @@ import {
   STYLES,
 } from '../../../utils/theme';
 
+const fontScale = PixelRatio.getFontScale();
 const styles = StyleSheet.create({
   contentStyle: {
     backgroundColor: COLORS.White,
@@ -17,7 +18,7 @@ const styles = StyleSheet.create({
   titleStyle: {
     // marginLeft: pixelRatioLayoutSize(),
     color: COLORS.Black1,
-    ...FONTS.Roboto_500_12,
+    ...(fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_12),
   },
   menuContainer: {alignItems: 'flex-end'},
   menuAnchorContainer: {

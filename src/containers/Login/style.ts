@@ -62,6 +62,15 @@ const styles = StyleSheet.create({
     right: 50,
     left: 50,
   },
+  bottomContainer1: {
+    position:undefined,
+    bottom: null,
+    alignSelf: 'center',
+    paddingHorizontal: 0,
+    right: 0,
+    left: 0,
+    marginTop:32
+  },
   resentScreenDesc: {
     textAlign: 'left',
     color: COLORS.grey,
@@ -152,7 +161,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: pixelRatioLayoutSize(12),
     marginBottom: pixelRatioLayoutSize(24),
     // ...STYLES.flexRow,
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
   },
 
   resultView: {

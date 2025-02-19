@@ -47,9 +47,7 @@ const SortComponent = ({
               closeMenu();
               setTabSelected?.(1)
             }}
-            titleMaxFontSizeMultiplier={1.3
-
-            }
+            titleMaxFontSizeMultiplier={1.3}
             title={translations["latest"]}
             leadingIcon={()=>{return(((selectedItem == 0) || (selectedItem == 1))?<Checked style={{marginTop:fontScale>1?13:0}}/>:<UnChecked style={{marginTop:fontScale>1?13:0}}/>)}}
             titleStyle={styles.titleStyle}

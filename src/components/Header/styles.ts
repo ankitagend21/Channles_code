@@ -1,15 +1,15 @@
-import {Platform, StyleSheet} from 'react-native';
+import {Platform, StyleSheet, PixelRatio} from 'react-native';
 import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-
+const fontscale = PixelRatio.getFontScale();
 const styles = StyleSheet.create({
   appName: {
-    flex:1,
-    ...FONTS.Roboto_500_18,
+    flex: 1,
+    ...(fontscale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_18),
     color: COLORS.KPrimary,
     marginStart: pixelRatioLayoutSize(8),
   },
@@ -61,15 +61,20 @@ const styles = StyleSheet.create({
     marginLeft: pixelRatioLayoutSize(12),
     flex: 1,
     color: COLORS[900],
-    ...FONTS.Roboto_500_16,
+     ...(fontscale > 2? FONTS.Roboto_500_2 : FONTS.Roboto_500_16),
+
   },
   headerTitleCenter: {
     flex: 1,
     width: '100%',
     color: COLORS[900],
-    ...FONTS.Roboto_600_18,
+    ...(fontscale > 1.5 ? FONTS.Roboto_600_10 : FONTS.Roboto_600_18),
+
     textAlign: 'center',
   },
-  postButtonTitle: {color: COLORS.KPrimary, ...FONTS.Roboto_600_18},
+  postButtonTitle: {
+    color: COLORS.KPrimary,
+    ...(fontscale > 1.5 ? FONTS.Roboto_600_10 : FONTS.Roboto_600_18),
+  },
 });
 export default styles;

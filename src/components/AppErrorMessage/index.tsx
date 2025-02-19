@@ -37,7 +37,8 @@ const index = ({
         {isIconVisible && (
           <Alert height={22} width={22} style={styles.iconStyle} />
         )}
-        <Text  allowFontScaling={false}
+        <Text
+          maxFontSizeMultiplier={1}
           style={[
             styles.messageStyle,
             {textAlign: isIconVisible ? 'left' : 'center'},

@@ -1,4 +1,4 @@
-import {Platform, StyleSheet} from 'react-native';
+import {Platform, StyleSheet,PixelRatio} from 'react-native';
 import {
   COLORS,
   FONTS,
@@ -7,6 +7,7 @@ import {
   STYLES,
 } from '../../../utils/theme';
 
+const fontScale =PixelRatio.getFontScale()
 const styles = StyleSheet.create({
   emptyViewContainer: {
     height: SIZES.height * 0.45,
@@ -46,6 +47,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.2,
     backgroundColor: null,
     borderRadius: 4,
+    maxWidth:fontScale>1.5?100:undefined
   },
   followingButtonStyle: {
     height: pixelRatioLayoutSize(29),
@@ -124,7 +126,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.WhiteSmoke3,
     borderRadius: 18,
     paddingHorizontal: pixelRatioLayoutSize(14),
-    paddingVertical: pixelRatioLayoutSize(0),
+    paddingVertical: pixelRatioLayoutSize(4),
     ...STYLES.flexRow,
   },
   filterContainer: {
