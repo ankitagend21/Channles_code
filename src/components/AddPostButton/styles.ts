@@ -22,7 +22,7 @@ export default StyleSheet.create({
     transform: [{rotate: '270deg'}],
   },
   addButtonText: {
-    ...(fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Poppins_500_14),
+    ...(fontScale > 2 ? FONTS.Roboto_500_2 : FONTS.Poppins_500_14),
     color: COLORS[25],
     // marginBottom: 10,
     marginHorizontal: 4,

@@ -46,6 +46,7 @@ const SortComponent = ({
               closeMenu();
               setTabSelected?.(1)
             }}
+            titleMaxFontSizeMultilpier={1}
             title={translations["latest"]}
             leadingIcon={((selectedItem == 0) || (selectedItem == 1)) ? Checked : UnChecked}
             titleStyle={styles.titleStyle}
@@ -57,6 +58,7 @@ const SortComponent = ({
               closeMenu();
               setTabSelected?.(2)
             }}
+            titleMaxFontSizeMultilpier={1}
             leadingIcon={(selectedItem) == 2 ? Checked : UnChecked}
             title={translations["oldest"]}
             titleStyle={styles.titleStyle}

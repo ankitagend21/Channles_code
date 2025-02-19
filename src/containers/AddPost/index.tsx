@@ -826,6 +826,7 @@ function AddPost({ route }): React.JSX.Element {
                 style={{
                   ...styles.captionStyle,
                 }}
+                maxFontSizeMultiplier={1.5}
                 placeholder={`${translations["type_here"]}....`}
                 placeholderTextColor={COLORS[400]}
               />
@@ -955,7 +956,8 @@ function AddPost({ route }): React.JSX.Element {
               buttonContainerStyle={{
                 backgroundColor: COLORS.KPrimary,
                 width: SIZES.width - 104,
-                height: pixelRatioLayoutSize(42),
+                height:undefined,
+                minHeight: pixelRatioLayoutSize(42),
                 marginTop: pixelRatioLayoutSize(47),
                 marginBottom: pixelRatioLayoutSize(20),
                 borderRadius: 18,

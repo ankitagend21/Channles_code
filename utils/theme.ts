@@ -558,6 +558,13 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Roboto_400,
     lineHeight: pixelRatioFontSize(15),
   },
+  Roboto_400_2: {
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(2.4 + 2)
+        : pixelRatioFontSize(2.4 + 1),
+    fontFamily: FONTFAMILY.Roboto_400,
+   },
   Roboto_300_18: {
     fontSize:
       Platform.OS == 'ios'

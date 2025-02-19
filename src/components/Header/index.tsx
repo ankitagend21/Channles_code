@@ -1,6 +1,6 @@
-import { View, Image, Text, ViewStyle } from 'react-native';
-import React, { useContext } from 'react';
-import { AppLogo, AppLogo1, AppName, Close, PlusSquare, PNG } from '../../assets';
+import {View, Image, Text, ViewStyle} from 'react-native';
+import React, {useContext} from 'react';
+import {AppLogo, AppLogo1, AppName, Close, PlusSquare, PNG} from '../../assets';
 import styles from './styles';
 import {
   FONTS,
@@ -8,10 +8,10 @@ import {
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { useNavigation } from '@react-navigation/native';
-import { LoginContext, UserContext } from '../../../contexts';
-import { useTranslation } from '../../../contexts/TranslationContext';
+import {TouchableOpacity} from 'react-native-gesture-handler';
+import {useNavigation} from '@react-navigation/native';
+import {LoginContext, UserContext} from '../../../contexts';
+import {useTranslation} from '../../../contexts/TranslationContext';
 type indexProps = {
   title?: string;
   isAppHeader?: boolean;
@@ -48,9 +48,9 @@ const index = ({
   PrimaryButtonIcon,
   isRightIconEnabled = false,
 }: indexProps) => {
-  const { iv_user_id } = useContext(LoginContext);
-  const { profileData } = useContext(UserContext);
-    const { translations } = useTranslation();
+  const {iv_user_id} = useContext(LoginContext);
+  const {profileData} = useContext(UserContext);
+  const {translations} = useTranslation();
 
   const navigation = useNavigation();
 
@@ -58,8 +58,9 @@ const index = ({
     <View
       style={[
         styles.headerContainer,
-        containerStyle,
         {
+          height: undefined,
+          minHeight: 70,
           paddingLeft: pixelRatioLayoutSize(20),
           paddingRight: pixelRatioLayoutSize(14),
         },
@@ -69,7 +70,9 @@ const index = ({
         style={styles.logoStyle}
         resizeMode="contain"
       />
-      <Text  allowFontScaling={false} style={styles.appName}>{"Kirusa Channels"}</Text>
+      <Text numberOfLines={2}style={styles.appName}>
+        {'Kirusa Channels'}
+      </Text>
       {/* <TouchableOpacity
         onPress={() => goToAddNewPost?.()}
         style={[
@@ -85,18 +88,20 @@ const index = ({
   ) : (
     <View style={[styles.headerContainer, containerStyle]}>
       {isLeftIconEnabled ? (
-        <TouchableOpacity style={{ paddingVertical: 10, width: 25, alignItems: 'center', }}
+        <TouchableOpacity
+          style={{paddingVertical: 10, width: 25, alignItems: 'center'}}
           onPress={() => {
             leftButtonPress
               ? leftButtonPress()
               : !fromProfile
-                ? navigation.navigate('BottomTabs')
-                : navigation.goBack();
+              ? navigation.navigate('BottomTabs')
+              : navigation.goBack();
           }}>
           {LeftIcon ? <LeftIcon /> : <Close />}
         </TouchableOpacity>
       ) : null}
-      <Text  allowFontScaling={false}
+      <Text
+        // maxFontSizeMultiplier={1.5}
         style={[
           !isTitleCenterAligned ? styles.headerTitle : styles.headerTitleCenter,
         ]}>
@@ -104,12 +109,13 @@ const index = ({
       </Text>
       {isRightIconEnabled &&
         (!!primaryButtonTitle ? (
-          <Text  allowFontScaling={false}
+          <Text
+            maxFontSizeMultiplier={1.5}
             disabled={disablePrimaryButton}
             onPress={primaryButtonPress}
             style={[
               styles.postButtonTitle,
-              primaryButtonTitle.includes(translations["post"])
+              primaryButtonTitle.includes(translations['post'])
                 ? FONTS.Poppins_600_18
                 : FONTS.Poppins_600_14,
               {
@@ -120,7 +126,6 @@ const index = ({
           </Text>
         ) : (
           !!PrimaryButtonIcon && (
-
             <TouchableOpacity
               onPress={primaryButtonPress}
               style={[
