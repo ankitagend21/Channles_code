@@ -324,6 +324,11 @@ export const FONTS = {
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(21),
   },
+  Roboto_500_15: {
+    fontSize: pixelRatioFontSize(15 + 1),
+    fontFamily: FONTFAMILY.Roboto_500,
+    lineHeight: pixelRatioFontSize(21),
+  },
   Roboto_500_13: {
     fontSize: pixelRatioFontSize(13 + 1),
     fontFamily: FONTFAMILY.Roboto_500,

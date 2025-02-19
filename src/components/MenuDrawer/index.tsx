@@ -7,6 +7,7 @@ import {
   Image,
   Linking,
   TouchableOpacity,
+  PixelRatio,
 } from 'react-native';
 import React, { useRef, useState } from 'react';
 import styles from './styles';
@@ -138,6 +139,7 @@ const MenuDrawer = ({ toggleDrawer, signOut, isDrawerOpen }: MenuDrawerProps) =>
   };
   const onClickSubMenu = menuItem => {
   };
+  const fontscale=PixelRatio.getFontScale()
   const DrawerItems = () => {
     return (
       <FlatList

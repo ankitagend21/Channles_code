@@ -48,7 +48,7 @@ const AudioPlayer = ({
   gap,
 }: AudioPlayerProps) => {
   const waveformRef = useRef<IWaveformRef>(null);
-  const audioFilePath = require('../../../src/assets/audio.mp3');
+  //const audioFilePath = require('../../../src/assets/audio.mp3');
   const audioRecorderPlayer = new AudioRecorderPlayer();
   audioRecorderPlayer.setSubscriptionDuration(0.09); // optional. Default is 0.1
   const { position, duration } = useProgress();

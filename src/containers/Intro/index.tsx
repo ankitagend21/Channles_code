@@ -114,10 +114,11 @@ function Intro(props: any) {
               style={{ height: 90, width: 90, alignSelf: 'center', marginTop: -90 }}
               resizeMode="contain"
             />
-            <Text  allowFontScaling={false} style={styles.sectionTitle}>{translations["welcome_to"]} <Text  allowFontScaling={false} style={{ color: COLORS.KPrimary }}>Kirusa Channels</Text></Text>
+           <Text  allowFontScaling={false} style={styles.sectionTitle}>{translations["welcome_to"]}
+              <Text  allowFontScaling={false} style={{ color: COLORS.KPrimary }}>Kirusa Channels</Text></Text>
 
-            <IntroBg style={{ marginTop: '10%' }} />
-            <Text   allowFontScaling={false} style={styles.sectionDesc}>{desc}</Text>
+             <IntroBg style={{ marginTop: '10%' }} />
+            <Text   allowFontScaling={false} style={styles.sectionDesc}>{desc}</Text> 
           </View>
 
 

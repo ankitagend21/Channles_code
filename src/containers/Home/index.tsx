@@ -585,7 +585,7 @@ const Home = ({ route }) => {
           />
         </View>
       ) : null}
-      {blogs.length===0?<AppLoader></AppLoader>:
+      {blogs.length===0&&blogLoader===true?<AppLoader></AppLoader>:
       <FlatList
         ref={blogListRef}
         onScroll={() => {

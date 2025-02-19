@@ -5,6 +5,7 @@ import {
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
+const fontscale=PixelRatio.getFontScale()
 const styles = StyleSheet.create({
   playButtonStyle: {
     height: pixelRatioLayoutSize(16),
@@ -17,7 +18,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top:21 ,
     left: -10,
-    right: -10,
+    right:fontscale>1? -30:-10,
   },
   playbackContainer: {
     flex: 1,
