@@ -1,5 +1,6 @@
 import {PixelRatio, StyleSheet} from 'react-native';
 import {COLORS, FONTS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
+const fontScale = PixelRatio.getFontScale();
 
 export default StyleSheet.create({
   buttonContainer: {
@@ -21,7 +22,7 @@ export default StyleSheet.create({
     transform: [{rotate: '270deg'}],
   },
   addButtonText: {
-    ...FONTS.Poppins_500_14,
+    ...(fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Poppins_500_14),
     color: COLORS[25],
     // marginBottom: 10,
     marginHorizontal: 4,

@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.WhiteSmoke3,
     borderRadius: 18,
     paddingHorizontal: pixelRatioLayoutSize(14),
-    paddingVertical: pixelRatioLayoutSize(0),
+    paddingVertical: pixelRatioLayoutSize(4),
     ...STYLES.flexRow,
   },
   filterContainer: {

@@ -1,4 +1,4 @@
-import {Dimensions, PixelRatio} from 'react-native';
+import {Dimensions, PixelRatio, Platform} from 'react-native';
 import {
   scale as SCALE,
   verticalScale as VERTICALSCALE,
@@ -14,12 +14,12 @@ const guidelineBaseHeight = 812;
 // const pixelRatioLayoutSize = (size: number) =>PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
 // console.log("pixelRatioLayoutSize------------",pixelRatioLayoutSize);
 // const scaleFontSize = (fontSize:any) => {
-  
+
 //   const scale = width / 375; // Base screen width (e.g., iPhone 6/7/8 width)
 //   const maxFontSize = 18; // Maximum font size to avoid excessive scaling
 //   const scaledSize = Math.round(fontSize * scale);
 //   console.log(scale,scaledSize);
-  
+
 //   return scaledSize > maxFontSize ? maxFontSize : scaledSize;
 // };
 // const pixelRatioFontSize = (size: number) => {
@@ -108,300 +108,485 @@ export const FONTFAMILY = {
 export const FONTS = {
   // H
   Inter_600_24: {
-    fontSize: pixelRatioFontSize(24 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(24 + 2)
+        : pixelRatioFontSize(24 + 1),
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(29),
   },
   Inter_600_22: {
-    fontSize: pixelRatioFontSize(22 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(22 + 2)
+        : pixelRatioFontSize(22 + 1),
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(26.6),
   },
   Inter_600_20: {
-    fontSize: pixelRatioFontSize(20 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(20 + 2)
+        : pixelRatioFontSize(20 + 1),
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(25),
   },
   Inter_600_16: {
-    fontSize: pixelRatioFontSize(16 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(16 + 2)
+        : pixelRatioFontSize(16 + 1),
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(19.36),
   },
   Inter_600_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(21),
   },
   Inter_600_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Inter_600,
     lineHeight: pixelRatioFontSize(16),
   },
   Poppins_600_36: {
-    fontSize: pixelRatioFontSize(36 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(36 + 2)
+        : pixelRatioFontSize(36 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(54),
   },
   Poppins_600_32: {
-    fontSize: pixelRatioFontSize(32 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(32 + 2)
+        : pixelRatioFontSize(32 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(48),
   },
   Poppins_600_22: {
-    fontSize: pixelRatioFontSize(22 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(22 + 2)
+        : pixelRatioFontSize(22 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(33),
   },
   Poppins_600_20: {
-    fontSize: pixelRatioFontSize(20 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(20 + 2)
+        : pixelRatioFontSize(20 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(30),
   },
   Poppins_600_18: {
-    fontSize: pixelRatioFontSize(18 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(18 + 2)
+        : pixelRatioFontSize(18 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(27),
   },
   Poppins_600_16: {
-    fontSize: pixelRatioFontSize(16 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(16 + 2)
+        : pixelRatioFontSize(16 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(24),
   },
   Poppins_600_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(21),
   },
   Poppins_600_13: {
-    fontSize: pixelRatioFontSize(13 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(13 + 2)
+        : pixelRatioFontSize(13 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(20),
   },
   Poppins_600_12: {
-    fontSize: pixelRatioFontSize(12 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(12 + 2)
+        : pixelRatioFontSize(12 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(18),
   },
   Poppins_600_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Poppins_600,
     lineHeight: pixelRatioFontSize(16),
   },
   Poppins_500_18: {
-    fontSize: pixelRatioFontSize(18 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(18 + 2)
+        : pixelRatioFontSize(18 + 1),
     fontFamily: FONTFAMILY.Poppins_500,
     lineHeight: pixelRatioFontSize(27),
   },
   Poppins_500_16: {
-    fontSize: pixelRatioFontSize(16 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(16 + 2)
+        : pixelRatioFontSize(16 + 1),
     fontFamily: FONTFAMILY.Poppins_500,
     lineHeight: pixelRatioFontSize(24),
   },
   Poppins_500_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Poppins_500,
     lineHeight: pixelRatioFontSize(21),
   },
   Poppins_500_12: {
-    fontSize: pixelRatioFontSize(12 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(12 + 2)
+        : pixelRatioFontSize(12 + 1),
     fontFamily: FONTFAMILY.Poppins_500,
     lineHeight: pixelRatioFontSize(18),
   },
   Poppins_500_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Poppins_500,
     lineHeight: pixelRatioFontSize(15),
   },
   //B
   Poppins_400_18: {
-    fontSize: pixelRatioFontSize(18 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(18 + 2)
+        : pixelRatioFontSize(18 + 1),
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(27),
   },
   Poppins_400_16: {
-    fontSize: pixelRatioFontSize(16 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(16 + 2)
+        : pixelRatioFontSize(16 + 1),
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(24),
   },
   Poppins_400_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(21),
   },
   Poppins_400_12: {
-    fontSize: pixelRatioFontSize(12 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(12 + 2)
+        : pixelRatioFontSize(12 + 1),
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(18),
   },
   Poppins_400_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Poppins_400,
     lineHeight: pixelRatioFontSize(15),
   },
   Poppins_300_18: {
-    fontSize: pixelRatioFontSize(18 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(18 + 2)
+        : pixelRatioFontSize(18 + 1),
     fontFamily: FONTFAMILY.Poppins_300,
     lineHeight: pixelRatioFontSize(27),
   },
   Poppins_300_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Poppins_300,
     lineHeight: pixelRatioFontSize(21),
   },
   Poppins_300_13: {
-    fontSize: pixelRatioFontSize(13 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(13 + 2)
+        : pixelRatioFontSize(13 + 1),
     fontFamily: FONTFAMILY.Poppins_300,
     lineHeight: pixelRatioFontSize(19.5),
   },
   Poppins_300_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Poppins_300,
     lineHeight: pixelRatioFontSize(15),
   },
 
   Roboto_600_36: {
-    fontSize: pixelRatioFontSize(36 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(36 + 2)
+        : pixelRatioFontSize(36 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(54),
   },
   Roboto_600_32: {
-    fontSize: pixelRatioFontSize(32 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(32 + 2)
+        : pixelRatioFontSize(32 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(48),
   },
   Roboto_600_22: {
-    fontSize: pixelRatioFontSize(22 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(22 + 2)
+        : pixelRatioFontSize(22 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(33),
   },
   Roboto_600_20: {
-    fontSize: pixelRatioFontSize(20 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(20 + 2)
+        : pixelRatioFontSize(20 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(30),
   },
   Roboto_600_18: {
-    fontSize: pixelRatioFontSize(18 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(18 + 2)
+        : pixelRatioFontSize(18 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(25),
   },
   Roboto_600_16: {
-    fontSize: pixelRatioFontSize(16 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(16 + 2)
+        : pixelRatioFontSize(16 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(24),
   },
   Roboto_600_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(21),
   },
   Roboto_600_13: {
-    fontSize: pixelRatioFontSize(13 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(13 + 2)
+        : pixelRatioFontSize(13 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(20),
   },
   Roboto_600_12: {
-    fontSize: pixelRatioFontSize(12 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(12 + 2)
+        : pixelRatioFontSize(12 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(18),
   },
   Roboto_600_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Roboto_600,
     lineHeight: pixelRatioFontSize(16),
   },
   Roboto_500_18: {
-    fontSize: pixelRatioFontSize(18 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(18 + 2)
+        : pixelRatioFontSize(18 + 1),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(27),
   },
   Roboto_500_16: {
-    fontSize: pixelRatioFontSize(16 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(16 + 2)
+        : pixelRatioFontSize(16 + 1),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(24),
   },
   Roboto_500_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(21),
   },
   Roboto_500_13: {
-    fontSize: pixelRatioFontSize(13 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(13 + 2)
+        : pixelRatioFontSize(13 + 1),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(17),
   },
   Roboto_500_12: {
-    fontSize: pixelRatioFontSize(12 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(12 + 2)
+        : pixelRatioFontSize(12 + 1),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(18),
   },
   Roboto_500_11: {
-    fontSize: pixelRatioFontSize(11 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(11 + 2)
+        : pixelRatioFontSize(11 + 1),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(14),
   },
   Roboto_500_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(15),
   },
   Roboto_500_9: {
-    fontSize: pixelRatioFontSize(9) + 1,
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(9) + 2
+        : pixelRatioFontSize(9) + 1,
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(13),
   },
   Roboto_500_8: {
-    fontSize: pixelRatioFontSize(8) + 1,
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(8) + 2
+        : pixelRatioFontSize(8) + 1,
     fontFamily: FONTFAMILY.Roboto_500,
     lineHeight: pixelRatioFontSize(13),
   },
+  Roboto_500_2: {
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(2.4) + 2
+        : pixelRatioFontSize(2.4) + 1,
+    fontFamily: FONTFAMILY.Roboto_500,
+    // lineHeight: pixelRatioFontSize(2),
+  },
   //B
   Roboto_400_18: {
-    fontSize: pixelRatioFontSize(18 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(18 + 2)
+        : pixelRatioFontSize(18 + 1),
     fontFamily: FONTFAMILY.Roboto_400,
     lineHeight: pixelRatioFontSize(27),
   },
   Roboto_400_16: {
-    fontSize: pixelRatioFontSize(16 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(16 + 2)
+        : pixelRatioFontSize(16 + 1),
     fontFamily: FONTFAMILY.Roboto_400,
     lineHeight: pixelRatioFontSize(24),
   },
   Roboto_400_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Roboto_400,
     lineHeight: pixelRatioFontSize(21),
   },
   Roboto_400_13: {
-    fontSize: pixelRatioFontSize(13 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(13 + 2)
+        : pixelRatioFontSize(13 + 1),
     fontFamily: FONTFAMILY.Roboto_400,
     lineHeight: pixelRatioFontSize(20),
   },
   Roboto_400_12: {
-    fontSize: pixelRatioFontSize(12 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(12 + 2)
+        : pixelRatioFontSize(12 + 1),
     fontFamily: FONTFAMILY.Roboto_400,
     lineHeight: pixelRatioFontSize(18),
   },
   Roboto_400_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Roboto_400,
     lineHeight: pixelRatioFontSize(15),
   },
   Roboto_300_18: {
-    fontSize: pixelRatioFontSize(18 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(18 + 2)
+        : pixelRatioFontSize(18 + 1),
     fontFamily: FONTFAMILY.Roboto_300,
     lineHeight: pixelRatioFontSize(27),
   },
   Roboto_300_14: {
-    fontSize: pixelRatioFontSize(14 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(14 + 2)
+        : pixelRatioFontSize(14 + 1),
     fontFamily: FONTFAMILY.Roboto_300,
     lineHeight: pixelRatioFontSize(21),
   },
   Roboto_300_13: {
-    fontSize: pixelRatioFontSize(13 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(13 + 2)
+        : pixelRatioFontSize(13 + 1),
     fontFamily: FONTFAMILY.Roboto_300,
     lineHeight: pixelRatioFontSize(19.5),
   },
   Roboto_300_10: {
-    fontSize: pixelRatioFontSize(10 + 1),
+    fontSize:
+      Platform.OS == 'ios'
+        ? pixelRatioFontSize(10 + 2)
+        : pixelRatioFontSize(10 + 1),
     fontFamily: FONTFAMILY.Roboto_300,
     lineHeight: pixelRatioFontSize(15),
   },
