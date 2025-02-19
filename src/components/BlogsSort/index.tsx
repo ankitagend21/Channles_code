@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View ,PixelRatio} from 'react-native';
 import { Button, Menu, Divider, PaperProvider } from 'react-native-paper';
 import { Bin, Checked, Close, Hide, More, Options, Report, Sort, Tick, UnChecked, UnFollow } from '../../assets';
 import styles from './styles';
@@ -16,6 +16,7 @@ const SortComponent = ({
 }: SortingProps) => {
     const { translations } = useTranslation();
   const [visible, setVisible] = React.useState(false);
+  const fontScale = PixelRatio.getFontScale();
 
   const openMenu = () => {
     setVisible(true);
@@ -46,9 +47,9 @@ const SortComponent = ({
               closeMenu();
               setTabSelected?.(1)
             }}
-            titleMaxFontSizeMultilpier={1}
+            titleMaxFontSizeMultiplier={1.3}
             title={translations["latest"]}
-            leadingIcon={((selectedItem == 0) || (selectedItem == 1)) ? Checked : UnChecked}
+            leadingIcon={()=>{return(((selectedItem == 0) || (selectedItem == 1))?<Checked style={{marginTop:fontScale>1?13:0}}/>:<UnChecked style={{marginTop:fontScale>1?13:0}}/>)}}
             titleStyle={styles.titleStyle}
           />
         )}
@@ -58,8 +59,8 @@ const SortComponent = ({
               closeMenu();
               setTabSelected?.(2)
             }}
-            titleMaxFontSizeMultilpier={1}
-            leadingIcon={(selectedItem) == 2 ? Checked : UnChecked}
+            titleMaxFontSizeMultiplier={1.3}
+            leadingIcon={()=>{return((selectedItem) == 2 ?<Checked style={{marginTop:fontScale>1?13:0}}/>:<UnChecked style={{marginTop:fontScale>1?13:0}}/>)}}
             title={translations["oldest"]}
             titleStyle={styles.titleStyle}
           />

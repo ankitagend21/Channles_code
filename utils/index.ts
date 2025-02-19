@@ -43,7 +43,7 @@ import {useTranslation} from '../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 global.Buffer = Buffer;
 
-export const generateAppHash = async (packageName, sha256Fingerprint) => {
+export const generateAppHash = async (packageName: any, sha256Fingerprint: string) => {
   try {
     // Clean up the SHA-256 fingerprint (remove colons and spaces)
     const cleanedFingerprint = sha256Fingerprint
@@ -153,13 +153,13 @@ export const setUpdatedBlogItem = async (
   // } else updatedBlogs.splice(j, 1, value);
   // setBlogs(updatedBlogs);
 };
-export const getImageFileName = iv_user_id => {
+export const getImageFileName = (iv_user_id: any) => {
   /**
    * img_ivuserid_timestamp
    */
   return `img_${iv_user_id}_${Math.floor(Date.now() / 1000)}.png`;
 };
-export const getVideoFileName = (iv_user_id, format) => {
+export const getVideoFileName = (iv_user_id: any, format: any) => {
   /**
    * vid_ivuserid_timestamp
    */
@@ -167,7 +167,7 @@ export const getVideoFileName = (iv_user_id, format) => {
     !!format ? format : 'mp4'
   }`;
 };
-export const getAudioFileName = (iv_user_id, format) => {
+export const getAudioFileName = (iv_user_id: any, format: Function | undefined) => {
   /**
    * aud_ivuserid_timestamp
    */

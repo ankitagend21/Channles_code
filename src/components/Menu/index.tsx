@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View ,PixelRatio} from 'react-native';
 import { Button, Menu, Divider, PaperProvider } from 'react-native-paper';
 import { Bin, Hide, More, Options, Report, UnFollow } from '../../assets';
 import styles from './styles';
@@ -26,6 +26,7 @@ const MenuComponent = ({
 }: MenuProps) => {
     const { translations } = useTranslation();
   const [visible, setVisible] = React.useState(false);
+  const fontScale = PixelRatio.getFontScale();
 
   const openMenu = () => {
     setVisible(true);
@@ -58,7 +59,7 @@ const MenuComponent = ({
         }>
         {isFollowButton && (
           <Menu.Item
-            leadingIcon={UnFollow}
+          leadingIcon={()=>{return(<UnFollow style={{marginTop:fontScale>1?15:0}}/>)}}
             onPress={() => {
               closeMenu();
               follow?.();
@@ -69,7 +70,7 @@ const MenuComponent = ({
         )}
         {isUnFollowButton && (
           <Menu.Item
-            leadingIcon={UnFollow}
+          leadingIcon={()=>{return(<UnFollow style={{marginTop:fontScale>1?15:0}}/>)}}
             onPress={() => {
               closeMenu();
               unFollow?.();
@@ -80,7 +81,7 @@ const MenuComponent = ({
         )}
         {isReportButton && (
           <Menu.Item
-            leadingIcon={Report}
+          leadingIcon={()=>{return(<Report style={{marginTop:fontScale>1?15:0}}/>)}}
             onPress={() => {
               closeMenu();
               report?.();
@@ -91,7 +92,7 @@ const MenuComponent = ({
         )}
         {isHideButton && (
           <Menu.Item
-            leadingIcon={Hide}
+          leadingIcon={()=>{return(<Hide style={{marginTop:fontScale>1?15:0}}/>)}}
             onPress={() => {
               closeMenu();
               hide?.();
@@ -102,13 +103,15 @@ const MenuComponent = ({
         )}
         {isDeleteButton && (
           <Menu.Item
-            leadingIcon={Bin}
+           leadingIcon={()=>{return(<Bin style={{marginTop:fontScale>1?15:0}}/>)}}
             onPress={() => {
               closeMenu();
               deleteBlog?.();
             }}
+            
+            titleMaxFontSizeMultiplier={1.5}
             title={translations["delete"]}
-            titleStyle={styles.titleStyle}
+            titleStyle={[styles.titleStyle]}
             
           />
         )}

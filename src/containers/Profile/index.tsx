@@ -504,9 +504,9 @@ function Profile({route}): React.JSX.Element {
     );
   };
   const setTabSelected = (index: any) => {
-    // setBlogLoader(true);
+    setBlogLoader(true);
     setPageNo(0);
-    setBlogs([]);
+   setBlogs([]);
     let tabs = [...tabItems];
     tabs?.map(item => {
       item.isSelected = false;
@@ -619,6 +619,7 @@ function Profile({route}): React.JSX.Element {
     let data = blogs;
     return (
       <>
+      
         <FlatList
           style={{
             ...styles.blogListViewContainer,
@@ -671,7 +672,7 @@ function Profile({route}): React.JSX.Element {
     let data = blogs;
     return (
       <>
-        {followers.length === 0 ? (
+        {accountsListingLoader&&followers.length === 0 ? (
           <LoaderView />
         ) : (
           <FlatList
@@ -1041,11 +1042,11 @@ function Profile({route}): React.JSX.Element {
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder height={50} width={50} />
         <Text allowFontScaling={false} style={styles.emptyViewTitle}>
-          {title?.toLowerCase() == translations['followers'].toLowerCase()
-            ? bloggerId == iv_user_id
+          {(title?.toLowerCase() === translations['followers'].toLowerCase())
+            ? (bloggerId == iv_user_id)
               ? translations['followers_placeholder_1']
               : `${profileInfo?.screen_name} ${translations['followers_placeholder_2']}`
-            : bloggerId == iv_user_id
+            : (bloggerId == iv_user_id)
             ? translations['following_placeholder_1']
             : `${translations['when']} ${profileInfo?.screen_name} ${translations['following_placeholder_2']}`}
         </Text>
@@ -1056,7 +1057,7 @@ function Profile({route}): React.JSX.Element {
     let data = blogs;
     return (
       <>
-        {following.length === 0 ? (
+        {accountsListingLoader&&following.length === 0 ? (
           <AppLoader></AppLoader>
         ) : (
           <FlatList
@@ -1066,9 +1067,9 @@ function Profile({route}): React.JSX.Element {
             keyExtractor={keyExtractor}
             ListEmptyComponent={() => {
               return (
-                !accountsListingLoader &&
-                following?.length == 0 &&
-                AccountsEmptyView('following')
+                (!accountsListingLoader &&
+                  following?.length === 0 )?
+                AccountsEmptyView('following'):null
               );
             }}
             ListFooterComponent={

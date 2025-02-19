@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 21,
     left: -10,
-    right: -10,
+    right:fontScale>1? -30:-10,
   },
   playbackContainer: {
     flex: 1,
