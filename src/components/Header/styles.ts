@@ -9,7 +9,7 @@ const fontscale = PixelRatio.getFontScale();
 const styles = StyleSheet.create({
   appName: {
     flex: 1,
-    ...(fontscale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_18),
+    ...FONTS.Roboto_500_18,
     color: COLORS.KPrimary,
     marginStart: pixelRatioLayoutSize(8),
   },
@@ -61,14 +61,13 @@ const styles = StyleSheet.create({
     marginLeft: pixelRatioLayoutSize(12),
     flex: 1,
     color: COLORS[900],
-     ...(fontscale > 2? FONTS.Roboto_500_2 : FONTS.Roboto_500_16),
-
+    ...FONTS.Roboto_500_16,
   },
   headerTitleCenter: {
     flex: 1,
     width: '100%',
     color: COLORS[900],
-    ...(fontscale > 1.5 ? FONTS.Roboto_600_10 : FONTS.Roboto_600_18),
+    ...FONTS.Roboto_600_18,
 
     textAlign: 'center',
   },

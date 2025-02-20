@@ -1,6 +1,6 @@
-import {View, Image, Text, ViewStyle} from 'react-native';
-import React, {useContext} from 'react';
-import {AppLogo, AppLogo1, AppName, Close, PlusSquare, PNG} from '../../assets';
+import { View, Image, Text, ViewStyle } from 'react-native';
+import React, { useContext } from 'react';
+import { AppLogo, AppLogo1, AppName, Close, PlusSquare, PNG } from '../../assets';
 import styles from './styles';
 import {
   FONTS,
@@ -8,10 +8,10 @@ import {
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-import {TouchableOpacity} from 'react-native-gesture-handler';
-import {useNavigation} from '@react-navigation/native';
-import {LoginContext, UserContext} from '../../../contexts';
-import {useTranslation} from '../../../contexts/TranslationContext';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
+import { LoginContext, UserContext } from '../../../contexts';
+import { useTranslation } from '../../../contexts/TranslationContext';
 type indexProps = {
   title?: string;
   isAppHeader?: boolean;
@@ -48,9 +48,9 @@ const index = ({
   PrimaryButtonIcon,
   isRightIconEnabled = false,
 }: indexProps) => {
-  const {iv_user_id} = useContext(LoginContext);
-  const {profileData} = useContext(UserContext);
-  const {translations} = useTranslation();
+  const { iv_user_id } = useContext(LoginContext);
+  const { profileData } = useContext(UserContext);
+  const { translations } = useTranslation();
 
   const navigation = useNavigation();
 
@@ -70,7 +70,7 @@ const index = ({
         style={styles.logoStyle}
         resizeMode="contain"
       />
-      <Text numberOfLines={2}style={styles.appName}>
+      <Text numberOfLines={2} maxFontSizeMultiplier={1} style={styles.appName}>
         {'Kirusa Channels'}
       </Text>
       {/* <TouchableOpacity
@@ -89,19 +89,19 @@ const index = ({
     <View style={[styles.headerContainer, containerStyle]}>
       {isLeftIconEnabled ? (
         <TouchableOpacity
-          style={{paddingVertical: 10, width: 25, alignItems: 'center'}}
+          style={{ paddingVertical: 10, width: 25, alignItems: 'center' }}
           onPress={() => {
             leftButtonPress
               ? leftButtonPress()
               : !fromProfile
-              ? navigation.navigate('BottomTabs')
-              : navigation.goBack();
+                ? navigation.navigate('BottomTabs')
+                : navigation.goBack();
           }}>
           {LeftIcon ? <LeftIcon /> : <Close />}
         </TouchableOpacity>
       ) : null}
       <Text
-        // maxFontSizeMultiplier={1.5}
+        maxFontSizeMultiplier={1}
         style={[
           !isTitleCenterAligned ? styles.headerTitle : styles.headerTitleCenter,
         ]}>

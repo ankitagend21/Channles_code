@@ -1,20 +1,20 @@
-import {Platform, StyleSheet,PixelRatio} from 'react-native';
+import {Platform, StyleSheet, PixelRatio} from 'react-native';
 import {
   COLORS,
   FONTS,
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-const fontScale=PixelRatio.getFontScale()
+const fontScale = PixelRatio.getFontScale();
 const styles = StyleSheet.create({
   appName: {
     flex: 1,
-    ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_14),
+    ...FONTS.Roboto_500_14,
 
     color: COLORS.KPrimary,
     marginStart: pixelRatioLayoutSize(8),
-    
-    overflow: 'hidden'
+
+    overflow: 'hidden',
   },
   divider: {
     height: 1,
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   itemNameStyle: {
     flex: 1,
     color: COLORS[800],
-    ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_14),
+    ...FONTS.Roboto_500_14,
   },
   subItemIconStyle: {
     marginEnd: pixelRatioLayoutSize(12),
@@ -79,7 +79,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
 
     paddingTop: pixelRatioLayoutSize(10),
-    paddingBottom: Platform.OS === 'ios' ? pixelRatioLayoutSize(25) : pixelRatioLayoutSize(20),
+    paddingBottom:
+      Platform.OS === 'ios'
+        ? pixelRatioLayoutSize(25)
+        : pixelRatioLayoutSize(20),
     width:
       Platform.OS === 'ios'
         ? pixelRatioLayoutSize(282)

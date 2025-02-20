@@ -253,7 +253,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
               style={styles.logoStyle}
               resizeMode="contain"
             />
-            <Text numberOfLines={2} style={styles.appName}>
+            <Text numberOfLines={1} maxFontSizeMultiplier={1} style={styles.appName}>
               {'Kirusa Channels'}
             </Text>
           </View>

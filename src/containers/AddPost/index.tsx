@@ -700,15 +700,14 @@ function AddPost({ route }): React.JSX.Element {
   const wavEncodeAudio = async () => {
     const recordedAudioPath = postAudioData?.uri;
 
-    // let wavPath =
-    // RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}/recordedAudio.wav`;
     let wavPath = `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
 
-    // const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
     /**
      * The expected format in the servers should be .wav with A-Law,8000 Hz,64kbps,mono format.
      * The default format in android after recording is, MPEG4 AAC, 48000 Hz, 128 kbps
      */
+    // const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+
     const command = `-i ${recordedAudioPath} -vn -acodec pcm_alaw -ar 8000 -ac 1 -b:a 64k ${wavPath}`;
 
     await FFmpegKit.execute(command).then(async session => {
