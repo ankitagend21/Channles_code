@@ -228,7 +228,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
             <Text
               numberOfLines={1}
               style={{...styles.itemNameStyle, textAlign:'center',color: COLORS[400]}}>
-              {translations['version']} {DeviceInfo.getVersion()}
+              {translations['version']??"version"} {DeviceInfo.getVersion()}
             </Text>
           </View>
         }
