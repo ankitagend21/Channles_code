@@ -1,4 +1,4 @@
-import {useContext, useEffect, useState} from 'react';
+import { useContext, useEffect, useState } from 'react';
 import {
   Alert,
   BackHandler,
@@ -9,10 +9,10 @@ import {
   Text,
   View,
 } from 'react-native';
-import {NavigationContainer, useNavigation} from '@react-navigation/native';
-import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
+import { NavigationContainer, useNavigation } from '@react-navigation/native';
+import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import {
   LoginScreen,
   SplashScreen,
@@ -32,7 +32,7 @@ import {
   PushNotifications,
   LanguageSettings,
 } from '../src/containers';
-import {COLORS, FONTS, pixelRatioLayoutSize, STYLES} from '../utils/theme';
+import { COLORS, FONTS, pixelRatioLayoutSize, STYLES } from '../utils/theme';
 import {
   ProfileTabIcon,
   SearchTabIcon,
@@ -53,12 +53,12 @@ import {
   ProfileInActive,
   PNG,
 } from '../src/assets';
-import {styles} from './styles';
+import { styles } from './styles';
 import NetInfo from '@react-native-community/netinfo';
-import {BlurImageLoader, NoNetwork} from '../src/components';
-import {BlogContext, NetworkContext, UserContext} from '../contexts';
+import { BlurImageLoader, NoNetwork } from '../src/components';
+import { BlogContext, NetworkContext, UserContext } from '../contexts';
 import FastImage from '@d11/react-native-fast-image';
-import {useTranslation} from '../contexts/TranslationContext';
+import { useTranslation } from '../contexts/TranslationContext';
 import TrackPlayer from 'react-native-track-player';
 
 const Stack = createStackNavigator();
@@ -67,11 +67,11 @@ const TopTab = createMaterialTopTabNavigator();
 
 const Navigation = () => {
   const navigation = useNavigation();
-  const {isConnected} = useContext(NetworkContext);
+  const { isConnected } = useContext(NetworkContext);
 
   if (!isConnected) {
     return (
-      <View style={{flex: 1, backgroundColor: COLORS[25]}}>
+      <View style={{ flex: 1, backgroundColor: COLORS[25] }}>
         <NoNetwork />
       </View>
     );
@@ -85,17 +85,17 @@ const Navigation = () => {
       }}
       initialRouteName="Splash">
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Splash"
         component={SplashScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Intro"
         component={Intro}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Login"
         component={LoginScreen}
       />
@@ -111,62 +111,62 @@ const Navigation = () => {
         }}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Likes"
         component={LikesScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="Comments"
         component={CommentsScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="AccountsListing"
         component={AccountsListing}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="CelebProfile"
         component={ProfileScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="InnerCelebProfile"
         component={ProfileScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="AddPostScreen"
         component={AddPostScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="ViewMedia"
         component={ViewMedia}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="EditProfile"
         component={EditProfileScreen}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="AccountSettings"
         component={AccountSettings}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="SocialSharing"
         component={SocialSharing}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="PushNotifications"
         component={PushNotifications}
       />
       <Stack.Screen
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
         name="LanguageSettings"
         component={LanguageSettings}
       />
@@ -174,12 +174,12 @@ const Navigation = () => {
   );
 };
 const BottomTabs = () => {
-  const {profileData} = useContext(UserContext);
-  const {setUnMutedBlogIndex} = useContext(BlogContext);
+  const { profileData } = useContext(UserContext);
+  const { setUnMutedBlogIndex } = useContext(BlogContext);
 
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
-  const {translations} = useTranslation();
+  const { translations } = useTranslation();
   useEffect(() => {
     const keyboardDidShow = () => setKeyboardVisible(true);
     const keyboardDidHide = () => setKeyboardVisible(false);
@@ -203,7 +203,7 @@ const BottomTabs = () => {
       backHandler.remove();
     };
   }, []);
-  useEffect(() => {}, [profileData]);
+  useEffect(() => { }, [profileData]);
   const fontScale = PixelRatio.getFontScale();
   return (
     <View
@@ -238,16 +238,15 @@ const BottomTabs = () => {
           options={{
             headerShown: false,
             tabBarLabel: '',
-            tabBarIcon: ({color, focused}) =>
+            tabBarIcon: ({ color, focused }) =>
               focused ? (
-                <View style={{...STYLES.alignCenterBoth}}>
+                <View style={{ ...STYLES.alignCenterBoth }}>
                   <HomeActive width={80} height={35} />
                   <Text
-                    maxFontSizeMultiplier={1.3}
+                    maxFontSizeMultiplier={1}
+                    numberOfLines={1}
                     style={{
-                      ...(fontScale > 1.5
-                        ? FONTS.Roboto_500_2
-                        : FONTS.Roboto_500_12),
+                      ...(FONTS.Roboto_500_12),
                       color: COLORS.Black,
                       marginTop: 5,
                     }}>
@@ -258,14 +257,13 @@ const BottomTabs = () => {
                   /> */}
                 </View>
               ) : (
-                <View style={{...STYLES.alignCenterBoth}}>
+                <View style={{ ...STYLES.alignCenterBoth }}>
                   <HomeInActive width={70} height={30} />
                   <Text
-                    maxFontSizeMultiplier={1.3}
+                    maxFontSizeMultiplier={1}
+                    numberOfLines={1}
                     style={{
-                      ...(fontScale > 1.5
-                        ? FONTS.Roboto_500_2
-                        : FONTS.Roboto_500_12),
+                      ...(FONTS.Roboto_500_12),
                       color: COLORS.Black,
                       marginTop: 10,
                     }}>
@@ -282,16 +280,15 @@ const BottomTabs = () => {
             headerShown: false,
             tabBarLabel: '',
             tabBarHideOnKeyboard: true,
-            tabBarIcon: ({color, focused}) =>
+            tabBarIcon: ({ color, focused }) =>
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <SearchActive width={80} height={35} />
                   <Text
-                    maxFontSizeMultiplier={1.3}
+                    maxFontSizeMultiplier={1}
+                    numberOfLines={1}
                     style={{
-                      ...(fontScale > 1.5
-                        ? FONTS.Roboto_500_2
-                        : FONTS.Roboto_500_12),
+                      ...(FONTS.Roboto_500_12),
                       color: COLORS.Black,
                       marginTop: 5,
                     }}>
@@ -305,11 +302,10 @@ const BottomTabs = () => {
                 <View style={STYLES.alignCenterBoth}>
                   <SearchInActive width={70} height={30} />
                   <Text
-                    maxFontSizeMultiplier={1.3}
+                    maxFontSizeMultiplier={1}
+                    numberOfLines={1}
                     style={{
-                      ...(fontScale > 1.5
-                        ? FONTS.Roboto_500_2
-                        : FONTS.Roboto_500_12),
+                      ...(FONTS.Roboto_500_12),
                       color: COLORS.Black,
                       marginTop: 10,
                     }}>
@@ -336,12 +332,14 @@ const BottomTabs = () => {
               focused ? (
                 <View style={STYLES.alignCenterBoth}>
                   <PostActive width={80} height={35} />
-                  <Text  maxFontSizeMultiplier={1.3} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 5 }}>{translations["post"]}</Text>
+                  <Text  maxFontSizeMultiplier={1}
+                  numberOfLines={1} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 5 }}>{translations["post"]}</Text>
                 </View>
               ) : (
                 <View style={STYLES.alignCenterBoth}>
                   <PostInActive width={30} height={30} />
-                  <Text  maxFontSizeMultiplier={1.3} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 10 }}>{translations["post"]}</Text>
+                  <Text  maxFontSizeMultiplier={1}
+                  numberOfLines={1} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 10 }}>{translations["post"]}</Text>
                 </View>
               ),
           }}
@@ -352,7 +350,7 @@ const BottomTabs = () => {
           options={{
             headerShown: false,
             tabBarLabel: '',
-            tabBarIcon: ({color, focused}) => {
+            tabBarIcon: ({ color, focused }) => {
               // const ProfileIcon = ({ }) => (
               //   <View style={{ ...STYLES.alignCenterBoth }}>
               //     <View style={{
@@ -385,12 +383,13 @@ const BottomTabs = () => {
               //         />
               //       )}
               //     </View>
-              //     <Text  maxFontSizeMultiplier={1.3} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 8 }}>{translations["profile"]}</Text>
+              //     <Text  maxFontSizeMultiplier={1}
+              // numberOfLines={1} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 8 }}>{translations["profile"]}</Text>
               //   </View>
               // );
 
-              const NewActiveIcon = ({}) => (
-                <View style={{...STYLES.alignCenterBoth}}>
+              const NewActiveIcon = ({ }) => (
+                <View style={{ ...STYLES.alignCenterBoth }}>
                   <View
                     style={{
                       backgroundColor: '#FACCD3',
@@ -402,8 +401,8 @@ const BottomTabs = () => {
                     }}>
                     {!!profileData && profileData?.profile_pic_uri ? (
                       <BlurImageLoader
-                        source={{uri: profileData?.profile_pic_uri}}
-                        defaultSource={{uri: profileData?.profile_pic_uri}}
+                        source={{ uri: profileData?.profile_pic_uri }}
+                        defaultSource={{ uri: profileData?.profile_pic_uri }}
                         style={{
                           ...styles.profilePicContainer,
                           borderColor: '#f63955',
@@ -434,11 +433,10 @@ const BottomTabs = () => {
                     )}
                   </View>
                   <Text
-                    maxFontSizeMultiplier={1.3}
+                    maxFontSizeMultiplier={1}
+                    numberOfLines={1}
                     style={{
-                      ...(fontScale > 1.5
-                        ? FONTS.Roboto_500_2
-                        : FONTS.Roboto_500_12),
+                      ...(FONTS.Roboto_500_12),
                       color: COLORS.Black,
                       marginTop: 5,
                     }}>
@@ -447,8 +445,8 @@ const BottomTabs = () => {
                 </View>
               );
 
-              const NewInActiveIcon = ({}) => (
-                <View style={{...STYLES.alignCenterBoth}}>
+              const NewInActiveIcon = ({ }) => (
+                <View style={{ ...STYLES.alignCenterBoth }}>
                   <View
                     style={{
                       width: 60,
@@ -461,7 +459,7 @@ const BottomTabs = () => {
                       <BlurImageLoader
                         onLoadStart={() => setIsImageLoading(true)}
                         onLoadEnd={() => setIsImageLoading(false)}
-                        source={{uri: profileData?.profile_pic_uri}}
+                        source={{ uri: profileData?.profile_pic_uri }}
                         style={{
                           ...styles.profilePicContainer,
                           borderColor: '#f63955',
@@ -477,7 +475,7 @@ const BottomTabs = () => {
                       // />
                       <Image
                         source={PNG.ProfileTabDefault}
-                        style={{height: 28, width: 28, tintColor: COLORS.Black}}
+                        style={{ height: 28, width: 28, tintColor: COLORS.Black }}
                         tintColor={COLORS.Black}
                       />
                     ) : (
@@ -488,17 +486,16 @@ const BottomTabs = () => {
                       // />
                       <Image
                         source={PNG.ProfileTabDefault}
-                        style={{height: 28, width: 28, tintColor: COLORS.Black}}
+                        style={{ height: 28, width: 28, tintColor: COLORS.Black }}
                         tintColor={COLORS.Black}
                       />
                     )}
                   </View>
                   <Text
-                    maxFontSizeMultiplier={1.3}
+                    maxFontSizeMultiplier={1}
+                    numberOfLines={1}
                     style={{
-                      ...(fontScale > 1.5
-                        ? FONTS.Roboto_500_2
-                        : FONTS.Roboto_500_12),
+                      ...(FONTS.Roboto_500_12),
                       color: COLORS.Black,
                       marginTop: 5,
                     }}>
@@ -511,12 +508,14 @@ const BottomTabs = () => {
               ) : (
                 //   <View style={STYLES.alignCenterBoth}>
                 //   <ProfileActive width={80} height={35} />
-                //   <Text  maxFontSizeMultiplier={1.3} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 5}}>Profile</Text>
+                //   <Text  maxFontSizeMultiplier={1}
+                // numberOfLines={1} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 5}}>Profile</Text>
                 // </View>
                 <NewInActiveIcon />
                 // <View style={STYLES.alignCenterBoth}>
                 //   <ProfileInActive width={70} height={30} />
-                //   <Text  maxFontSizeMultiplier={1.3} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 10}}>Profile</Text>
+                //   <Text  maxFontSizeMultiplier={1}
+                // numberOfLines={1} style={{ ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_12), color: COLORS.Black, marginTop: 10}}>Profile</Text>
                 // </View>
                 // <ProfileIcon height={28} width={28} />
               );

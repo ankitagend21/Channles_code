@@ -28,6 +28,7 @@ const index = ({goToAddNewPost}: ButtonProps) => {
       />
       <Text
         maxFontSizeMultiplier={1.5}
+        // allowFontScaling={false}
         numberOfLines={1}
         ellipsizeMode="tail"
         style={{

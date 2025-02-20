@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   logoText: {},
   container: {
     flex: 1,
-    backgroundColor: COLORS[25],
+    backgroundColor:  COLORS.White,
   },
   loaderStyle: {},
   listContainerStyle: {backgroundColor: COLORS.White},

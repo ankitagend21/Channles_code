@@ -19,7 +19,8 @@ import {
   SafeAreaView,
   ScrollView,
   StatusBar,
-  StyleSheet,
+  StyleSheet, Platform,
+
   Text,
   TextInput,
   TouchableOpacity,
@@ -49,7 +50,7 @@ import {
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
-import {FOLLOW, UNFOLLOW, PENDING} from '../../../utils/constants.json';
+import { FOLLOW, UNFOLLOW, PENDING } from '../../../utils/constants.json';
 import {
   Clear,
   Close,
@@ -61,24 +62,24 @@ import {
   PlusSquare,
   NoResult,
 } from '../../assets';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {SearchContext, UserContext} from '../../../contexts';
-import {PanGestureHandler, State} from 'react-native-gesture-handler';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { SearchContext, UserContext } from '../../../contexts';
+import { PanGestureHandler, State } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
-import {useTranslation} from '../../../contexts/TranslationContext';
-import {ActivityIndicator} from 'react-native-paper';
+import { useTranslation } from '../../../contexts/TranslationContext';
+import { ActivityIndicator } from 'react-native-paper';
 import FastImage from '@d11/react-native-fast-image';
 
-function SearchScreen({route}): React.JSX.Element {
+function SearchScreen({ route }): React.JSX.Element {
   const videoRef = useRef(null);
 
-  const {bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList} =
+  const { bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList } =
     useContext(SearchContext);
-  const {followOrUnFollowBlogger, getProfileInfo, categoriesList} =
+  const { followOrUnFollowBlogger, getProfileInfo, categoriesList } =
     useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
-  const {translations} = useTranslation();
+  const { translations } = useTranslation();
   const [isScrolling, setScrolling] = useState(false);
   const [appModalData, setAppModalData] = useState({
     message: '',
@@ -145,7 +146,7 @@ function SearchScreen({route}): React.JSX.Element {
     if (
       event.nativeEvent.state === State.ACTIVE &&
       Math.abs(event.nativeEvent.translationX) >
-        Math.abs(event.nativeEvent.translationY)
+      Math.abs(event.nativeEvent.translationY)
     ) {
       return false;
     } else {
@@ -183,20 +184,20 @@ function SearchScreen({route}): React.JSX.Element {
 
     searchKey?.length > 0
       ? searchBlogger({
-          category_id: !!activeCategoryId ? activeCategoryId : -1,
-          searchKey,
-          page_no: page,
-          callback: fetchExploreListSuccess,
-          errorCallback: fetchExploreListError,
-        })
+        category_id: !!activeCategoryId ? activeCategoryId : -1,
+        searchKey,
+        page_no: page,
+        callback: fetchExploreListSuccess,
+        errorCallback: fetchExploreListError,
+      })
       : fetchExploreList({
-          page_no: page,
-          searchKey,
-          category_profile_cnt: page == 1 ? 0 : (page - 1) * 25 + 1,
-          category_id: !!activeCategoryId ? activeCategoryId : -1,
-          callback: fetchExploreListSuccess,
-          errorCallback: fetchExploreListError,
-        });
+        page_no: page,
+        searchKey,
+        category_profile_cnt: page == 1 ? 0 : (page - 1) * 25 + 1,
+        category_id: !!activeCategoryId ? activeCategoryId : -1,
+        callback: fetchExploreListSuccess,
+        errorCallback: fetchExploreListError,
+      });
   };
   // useEffect(() => {
   //   if (selectedUser > -1) {
@@ -236,7 +237,7 @@ function SearchScreen({route}): React.JSX.Element {
     setIsNoMoreRecord(no_more_record);
   };
 
-  const fetchExploreListError = res => {};
+  const fetchExploreListError = res => { };
   const handleRefresh = () => {
     setPageNo(0);
     setMoreCatList([]);
@@ -333,7 +334,7 @@ function SearchScreen({route}): React.JSX.Element {
           }}>
           {item?.profile_picture_thumbnail_URI ? (
             <FastImage
-              source={{uri: item?.profile_picture_thumbnail_URI}}
+              source={{ uri: item?.profile_picture_thumbnail_URI }}
               resizeMode="cover"
               defaultSource={PNG.ProfilePlaceholder}
               // fadeDuration={300}
@@ -352,7 +353,7 @@ function SearchScreen({route}): React.JSX.Element {
             </View>
           )}
         </View>
-        <View style={{flex: 1}}>
+        <View style={{ flex: 1 }}>
           <Text allowFontScaling={false} style={[styles.name]}>
             {item?.display_name}
           </Text>
@@ -391,8 +392,8 @@ function SearchScreen({route}): React.JSX.Element {
               item?.follow_status + ' ' + item?.follow_status == PENDING
                 ? translations['pending']
                 : !item.category_desc || item.category_desc == 'General'
-                ? translations['unfollow']
-                : translations['unsubscribe']
+                  ? translations['unfollow']
+                  : translations['unsubscribe']
             }
           />
         )}
@@ -432,7 +433,7 @@ function SearchScreen({route}): React.JSX.Element {
           <Image
             source={
               item.profile_picture_thumbnail_URI
-                ? {uri: item.profile_picture_thumbnail_URI}
+                ? { uri: item.profile_picture_thumbnail_URI }
                 : PNG.BlogPlaceHolder
             }
             defaultSource={PNG.ProfilePlaceholder}
@@ -471,7 +472,7 @@ function SearchScreen({route}): React.JSX.Element {
             keyExtractor={keyExtractor}
             overScrollMode="never"
             ListFooterComponent={
-              <View style={{height: pixelRatioLayoutSize(90), width: '100%'}} />
+              <View style={{ height: pixelRatioLayoutSize(90), width: '100%' }} />
             }
             renderItem={renderSearchFollowItems}
             onEndReached={() => {
@@ -490,7 +491,7 @@ function SearchScreen({route}): React.JSX.Element {
                   source={PNG.SearchPlaceHolder}
                   style={styles.placeholderStyle}
                 /> */}
-                  <NoResult style={{marginBottom: pixelRatioLayoutSize(15)}} />
+                  <NoResult style={{ marginBottom: pixelRatioLayoutSize(15) }} />
                   <Text
                     allowFontScaling={false}
                     style={styles.placeholderTitleStyle}>
@@ -536,26 +537,28 @@ function SearchScreen({route}): React.JSX.Element {
         isTitleCenterAligned={true}
         containerStyle={styles.headerContainerStyle}
       /> */}
-     <View style={{...STYLES.flexRow}}>
-        <View style={{...styles.searchContainer}}>
+      <View style={{ ...STYLES.flexRow }}>
+        <View style={{ ...styles.searchContainer, }}>
           <View
             style={[
               styles.searchInputContainer,
-              {flex: 1, minHeight: Platform.OS == 'ios' ? 50 : undefined},
+              { alignIems: 'center', flex: 1, minHeight: Platform.OS == 'ios' ? 50 : undefined },
             ]}>
             <Search1
               width={fontScale > 1 ? 35 : 20}
-              style={{alignSelf: 'center'}}
+              height={fontScale > 1 ? 35 : 20}
+              style={{ alignSelf: 'center' }}
             />
             <TextInput
               onChangeText={setSearchKey}
               value={searchKey}
               placeholder="Search"
-              allowFontScaling={false}
+              // allowFontScaling={false}
+              maxFontSizeMultiplier={1}
               placeholderTextColor={COLORS.grey}
               style={[
                 styles.searhcKeyStyle,
-                // {marginTop: fontScale > 1 ? 20 : 0},
+                { marginTop: fontScale > 1 ? fontScale * 8 : 0 },
               ]}
               onBlur={() => {
                 Keyboard.dismiss();
@@ -642,13 +645,13 @@ function SearchScreen({route}): React.JSX.Element {
                 <View
                   style={[
                     STYLES.alignCenterBoth,
-                    {height: SIZES.height * 0.56},
+                    { height: SIZES.height * 0.56 },
                   ]}>
                   {/* <Image
                     source={PNG.SearchPlaceHolder}
                     style={styles.placeholderStyle}
                   /> */}
-                  <NoResult style={{marginBottom: pixelRatioLayoutSize(15)}} />
+                  <NoResult style={{ marginBottom: pixelRatioLayoutSize(15) }} />
                   <Text
                     allowFontScaling={false}
                     style={styles.placeholderTitleStyle}>
@@ -704,7 +707,7 @@ function SearchScreen({route}): React.JSX.Element {
         <AppMessageModal
           message={appModalData?.message}
           isModalVisible={appModalData.isVisible}
-          dismissModal={() => setAppModalData({isVisible: false, message: ''})}
+          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
     </SafeAreaView>
