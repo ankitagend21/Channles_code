@@ -43,7 +43,10 @@ import {useTranslation} from '../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 global.Buffer = Buffer;
 
-export const generateAppHash = async (packageName: any, sha256Fingerprint: string) => {
+export const generateAppHash = async (
+  packageName: any,
+  sha256Fingerprint: string,
+) => {
   try {
     // Clean up the SHA-256 fingerprint (remove colons and spaces)
     const cleanedFingerprint = sha256Fingerprint
@@ -82,8 +85,7 @@ export const generateAppHash = async (packageName: any, sha256Fingerprint: strin
   }
 };
 
-export const logError = (err: any): void => {
-};
+export const logError = (err: any): void => {};
 
 export const getDeviceUniqueId = async () => {
   const deviceId = await DeviceInfo.getUniqueId();
@@ -167,7 +169,10 @@ export const getVideoFileName = (iv_user_id: any, format: any) => {
     !!format ? format : 'mp4'
   }`;
 };
-export const getAudioFileName = (iv_user_id: any, format: Function | undefined) => {
+export const getAudioFileName = (
+  iv_user_id: any,
+  format: Function | undefined,
+) => {
   /**
    * aud_ivuserid_timestamp
    */
@@ -248,6 +253,7 @@ export const Api = (
 
         ...body,
       };
+
       formData.append('data', JSON.stringify(apiBody));
 
       if (isFormdata && file) {
@@ -263,7 +269,7 @@ export const Api = (
 
       options = {...options, body: formData};
     }
-    const url = `${API_DOMAIN}`;  
+    const url = `${API_DOMAIN}`;
     try {
       const response = await fetch(url, options);
       const json = await response.json();
@@ -289,7 +295,8 @@ export const FetchIPApi = (): Promise<any> =>
       headers: {
         accept: 'application/json',
         'Content-Type': 'application/json',
-        "User-Agent":"Mozilla/5.0 (Linux; U; Android 2.2; en-gb; Nexus One Build/FRF50) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1"
+        'User-Agent':
+          'Mozilla/5.0 (Linux; U; Android 2.2; en-gb; Nexus One Build/FRF50) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1',
       },
     };
 

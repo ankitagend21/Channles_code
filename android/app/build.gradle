@@ -79,7 +79,7 @@ android {
         applicationId "com.kirusa.ivchannels"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 120026
+        versionCode 115
 
 
         versionName "1.20.26"

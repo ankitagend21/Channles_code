@@ -1,5 +1,11 @@
-import {PixelRatio, StyleSheet} from 'react-native';
-import {COLORS, FONTS, pixelRatioLayoutSize, SIZES} from '../../../utils/theme';
+import {PixelRatio, StyleSheet, Platform} from 'react-native';
+import {
+  COLORS,
+  FONTFAMILY,
+  FONTS,
+  pixelRatioLayoutSize,
+  SIZES,
+} from '../../../utils/theme';
 const fontScale = PixelRatio.getFontScale();
 
 export default StyleSheet.create({
@@ -22,7 +28,9 @@ export default StyleSheet.create({
     transform: [{rotate: '270deg'}],
   },
   addButtonText: {
-    ...(fontScale > 2 ? FONTS.Roboto_500_2 : FONTS.Poppins_500_14),
+    // ...(fontScale > 2 ? FONTS.Roboto_500_2 : FONTS.Poppins_500_14),
+    fontSize: Platform.OS == 'ios' ? 16 : 15,
+    fontFamily: FONTFAMILY.Poppins_500,
     color: COLORS[25],
     // marginBottom: 10,
     marginHorizontal: 4,

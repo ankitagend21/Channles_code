@@ -30,7 +30,7 @@ import {
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
 import ImageResizer from '@bam.tech/react-native-image-resizer';
 
-import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 
 import styles from './style';
 import {
@@ -61,7 +61,7 @@ import {
   useFocusEffect,
   useNavigation,
 } from '@react-navigation/native';
-import {BlogContext, LoginContext, UserContext} from '../../../contexts';
+import { BlogContext, LoginContext, UserContext } from '../../../contexts';
 import {
   FOLLOW,
   UNFOLLOW,
@@ -73,15 +73,15 @@ import {
   reFormatNumberToShort,
   setUpdatedBlogItem,
 } from '../../../utils';
-import {REMOVE, UPDATE_COUNT} from '../../../utils/blogActionContants.json';
-import {useTranslation} from '../../../contexts/TranslationContext';
+import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
+import { useTranslation } from '../../../contexts/TranslationContext';
 import FastImage from '@d11/react-native-fast-image';
-import {check, PERMISSIONS, request, RESULTS} from 'react-native-permissions';
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
-import {ActivityIndicator} from 'react-native-paper';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { ActivityIndicator } from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-function Profile({route}): React.JSX.Element {
+function Profile({ route }): React.JSX.Element {
   const {
     getProfileInfo,
     followOrUnFollowBlogger,
@@ -102,8 +102,8 @@ function Profile({route}): React.JSX.Element {
     updatedBlog,
     updateBlog,
   } = useContext(BlogContext);
-  const {translations} = useTranslation();
-  const {iv_user_id, removeStoreData} = useContext(LoginContext);
+  const { translations } = useTranslation();
+  const { iv_user_id, removeStoreData } = useContext(LoginContext);
   const navigation = useNavigation();
   const isDarkMode = useColorScheme() === 'dark';
   const [isCelebrity, setisCelebrity] = useState(
@@ -193,7 +193,7 @@ function Profile({route}): React.JSX.Element {
       setCategories(categoriesList);
     }
   }, [categoriesList]);
-  
+
   useEffect(() => {
     // if (activeMainTab == 'posts' && blogs?.length == 0) {
     //   setBlogLoader(true);
@@ -279,6 +279,8 @@ function Profile({route}): React.JSX.Element {
     }
   };
   const getProfile = async () => {
+    
+
     setProfileLoader(true);
     getProfileInfo?.({
       blogger_id: bloggerId,
@@ -454,10 +456,10 @@ function Profile({route}): React.JSX.Element {
     }, 300);
     refreshProfileAndAccounts();
   };
-  const onViewableItemsChanged = useRef(({viewableItems}) => {
+  const onViewableItemsChanged = useRef(({ viewableItems }) => {
     if (viewableItems.length > 0) {
       viewableItems.forEach((viewableItem: { index: any; isViewable: any; }) => {
-        const {index, isViewable} = viewableItem;
+        const { index, isViewable } = viewableItem;
 
         if (isViewable) {
           setPlayingIndex(index);
@@ -478,7 +480,7 @@ function Profile({route}): React.JSX.Element {
           <View
             style={[
               STYLES.alignCenterBoth,
-              {marginHorizontal: pixelRatioLayoutSize(30)},
+              { marginHorizontal: pixelRatioLayoutSize(30) },
             ]}>
             <Text allowFontScaling={false} style={styles.emptyViewTitle}>
               {translations['no_posts_yet']}
@@ -496,7 +498,7 @@ function Profile({route}): React.JSX.Element {
           <Text
             allowFontScaling={false}
             onPress={goToAddNewPost}
-            style={{...styles.emptyViewButton}}>
+            style={{ ...styles.emptyViewButton }}>
             {translations['create_now']}
           </Text>
         )}
@@ -506,7 +508,7 @@ function Profile({route}): React.JSX.Element {
   const setTabSelected = (index: any) => {
     setBlogLoader(true);
     setPageNo(0);
-   setBlogs([]);
+    setBlogs([]);
     let tabs = [...tabItems];
     tabs?.map(item => {
       item.isSelected = false;
@@ -549,8 +551,8 @@ function Profile({route}): React.JSX.Element {
         profileInfo?.follow_status == FOLLOW
           ? FOLLOW
           : profileInfo?.follow_status == PENDING
-          ? PENDING
-          : UNFOLLOW,
+            ? PENDING
+            : UNFOLLOW,
       blogger_id: bloggerId,
       callback: followSuccessCallback,
       errorCallback: (error: any, action: any) => {
@@ -566,7 +568,7 @@ function Profile({route}): React.JSX.Element {
     });
   };
 
-  const renderBlogs = ({item, index}) => {
+  const renderBlogs = ({ item, index }) => {
     return (
       <Blog
         isFromProfile={true}
@@ -598,7 +600,7 @@ function Profile({route}): React.JSX.Element {
           <View
             style={[
               STYLES.flexRow,
-              {marginHorizontal: 20, marginVertical: 16},
+              { marginHorizontal: 20, marginVertical: 16 },
             ]}>
             <Text allowFontScaling={false} style={styles.sortBy}>
               {translations['sort_by']}
@@ -619,7 +621,7 @@ function Profile({route}): React.JSX.Element {
     let data = blogs;
     return (
       <>
-      
+
         <FlatList
           style={{
             ...styles.blogListViewContainer,
@@ -637,22 +639,22 @@ function Profile({route}): React.JSX.Element {
           viewabilityConfig={{
             itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
           }}
-          // onEndReachedThreshold={2.5}
-          // // refreshing={refreshing}
-          // // onRefresh={handleRefresh}
-          // onScroll={() => {
-          //   setScrolling(true);
-          // }}
-          // onMomentumScrollEnd={() => setScrolling(false)}
-          // scrollEventThrottle={20}
-          // overScrollMode="never"
-          // onEndReached={
-          //   blogs?.length > 0 &&
-          //   pageNo > 0 &&
-          //   isNoMoreRecord != null &&
-          //   !blogLoader &&
-          //   (!isNoMoreRecord ? handleLoadMore : null)
-          // }
+        // onEndReachedThreshold={2.5}
+        // // refreshing={refreshing}
+        // // onRefresh={handleRefresh}
+        // onScroll={() => {
+        //   setScrolling(true);
+        // }}
+        // onMomentumScrollEnd={() => setScrolling(false)}
+        // scrollEventThrottle={20}
+        // overScrollMode="never"
+        // onEndReached={
+        //   blogs?.length > 0 &&
+        //   pageNo > 0 &&
+        //   isNoMoreRecord != null &&
+        //   !blogLoader &&
+        //   (!isNoMoreRecord ? handleLoadMore : null)
+        // }
         />
       </>
     );
@@ -672,7 +674,7 @@ function Profile({route}): React.JSX.Element {
     let data = blogs;
     return (
       <>
-        {accountsListingLoader&&followers.length === 0 ? (
+        {accountsListingLoader && followers.length === 0 ? (
           <LoaderView />
         ) : (
           <FlatList
@@ -691,7 +693,7 @@ function Profile({route}): React.JSX.Element {
                 <TouchableOpacity
                   onPress={() => navigateToAccounts('Followers')}
                   activeOpacity={1}
-                  style={{...STYLES.alignCenterBoth, marginBottom: 26}}>
+                  style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
                   <Text allowFontScaling={false} style={styles.seeAll}>
                     {translations['see_all']}
                   </Text>
@@ -704,7 +706,7 @@ function Profile({route}): React.JSX.Element {
       </>
     );
   };
-  const renderAccountItem = ({item, index}) => {
+  const renderAccountItem = ({ item, index }) => {
     return (
       <TouchableOpacity
         activeOpacity={0.9}
@@ -736,7 +738,7 @@ function Profile({route}): React.JSX.Element {
             <FastImage
               source={{
                 uri: item.profile_picture_thumbnail_URI,
-                headers: {Authorization: 'someAuthToken'},
+                headers: { Authorization: 'someAuthToken' },
                 priority: FastImage.priority.normal,
               }}
               style={styles.likeProfileImageStyle}
@@ -815,8 +817,8 @@ function Profile({route}): React.JSX.Element {
               item.follow_status == PENDING
                 ? translations['pending']
                 : !item.category_desc || item.category_desc == 'General'
-                ? translations['unfollow']
-                : translations['unsubscribe']
+                  ? translations['unfollow']
+                  : translations['unsubscribe']
             }
           />
         )}
@@ -842,8 +844,8 @@ function Profile({route}): React.JSX.Element {
           Alert.alert(
             translations['camera_permission_alert_title'],
             translations['camera_permission_alert_desc'],
-            [{text: translations['ok']}],
-            {cancelable: false},
+            [{ text: translations['ok'] }],
+            { cancelable: false },
           );
 
         }
@@ -886,7 +888,7 @@ function Profile({route}): React.JSX.Element {
     originalHeight: any,
   ) => {
     try {
-      const exifData = await ExifReader.load(uri, {expanded: true});
+      const exifData = await ExifReader.load(uri, { expanded: true });
       // const exifData = await fetch(uri)
       //   .then((response) => response.blob())
       //   .then((blob) => ExifReader.load(blob, { expanded: true }));
@@ -913,7 +915,7 @@ function Profile({route}): React.JSX.Element {
             // alert(JSON.stringify(response))
             return response;
           })
-          .catch((err: any) => {});
+          .catch((err: any) => { });
 
         return correctedImage.uri;
       } else {
@@ -953,7 +955,7 @@ function Profile({route}): React.JSX.Element {
         setImageUploading(true);
         uploadProfilePic(data);
       }
-    } catch (error) {}
+    } catch (error) { }
   };
 
   const getProfileImgCallback = (cbRes: any) => {
@@ -1001,7 +1003,7 @@ function Profile({route}): React.JSX.Element {
                 text: translations['open_settings'],
                 onPress: () => Linking.openSettings(),
               },
-              {text: translations['cancel'], style: 'cancel'},
+              { text: translations['cancel'], style: 'cancel' },
             ],
           );
         } else {
@@ -1013,9 +1015,9 @@ function Profile({route}): React.JSX.Element {
                 text: translations['open_settings'],
                 onPress: () => Linking.openSettings(),
               },
-              {text: translations['cancel'], style: 'cancel'},
+              { text: translations['cancel'], style: 'cancel' },
             ],
-            {cancelable: false},
+            { cancelable: false },
           );
         }
       } else if (status === RESULTS.GRANTED) {
@@ -1029,7 +1031,7 @@ function Profile({route}): React.JSX.Element {
               text: translations['open_settings'],
               onPress: () => Linking.openSettings(),
             },
-            {text: translations['cancel'], style: 'cancel'},
+            { text: translations['cancel'], style: 'cancel' },
           ],
         );
       }
@@ -1047,8 +1049,8 @@ function Profile({route}): React.JSX.Element {
               ? translations['followers_placeholder_1']
               : `${profileInfo?.screen_name} ${translations['followers_placeholder_2']}`
             : (bloggerId == iv_user_id)
-            ? translations['following_placeholder_1']
-            : `${translations['when']} ${profileInfo?.screen_name} ${translations['following_placeholder_2']}`}
+              ? translations['following_placeholder_1']
+              : `${translations['when']} ${profileInfo?.screen_name} ${translations['following_placeholder_2']}`}
         </Text>
       </View>
     );
@@ -1057,7 +1059,7 @@ function Profile({route}): React.JSX.Element {
     let data = blogs;
     return (
       <>
-        {accountsListingLoader&&following.length === 0 ? (
+        {accountsListingLoader && following.length === 0 ? (
           <AppLoader></AppLoader>
         ) : (
           <FlatList
@@ -1068,8 +1070,8 @@ function Profile({route}): React.JSX.Element {
             ListEmptyComponent={() => {
               return (
                 (!accountsListingLoader &&
-                  following?.length === 0 )?
-                AccountsEmptyView('following'):null
+                  following?.length === 0) ?
+                  AccountsEmptyView('following') : null
               );
             }}
             ListFooterComponent={
@@ -1078,7 +1080,7 @@ function Profile({route}): React.JSX.Element {
                 <TouchableOpacity
                   onPress={() => navigateToAccounts('Following')}
                   activeOpacity={1}
-                  style={{...STYLES.alignCenterBoth, marginBottom: 26}}>
+                  style={{ ...STYLES.alignCenterBoth, marginBottom: 26 }}>
                   <Text allowFontScaling={false} style={styles.seeAll}>
                     {translations['see_all']}
                   </Text>
@@ -1110,8 +1112,9 @@ function Profile({route}): React.JSX.Element {
   };
 
   const signoutCallback = async () => {
-    let savedCountryCode = await AsyncStorage.getItem('user_cc');
+    const savedCountryCode = await AsyncStorage.getItem('user_cc');
     await removeStoreData();
+    console.log(savedCountryCode)
     navigation.dispatch(
       CommonActions.reset({
         index: 0,
@@ -1126,7 +1129,8 @@ function Profile({route}): React.JSX.Element {
       }),
     );
   };
-  const userSignOut = () => {
+  const userSignOut = async () => {
+
     signOutUser?.({
       callback: signoutCallback,
     });
@@ -1206,7 +1210,7 @@ function Profile({route}): React.JSX.Element {
               ]}>
               {!!profileImgUrl ? (
                 <Image
-                  source={{uri: profileImgUrl}}
+                  source={{ uri: profileImgUrl }}
                   style={styles.profileImage2}
                   resizeMode="cover"
                 />
@@ -1215,7 +1219,7 @@ function Profile({route}): React.JSX.Element {
                   fallback={true}
                   source={{
                     uri: profileInfo?.profile_pic_uri,
-                    headers: {Authorization: 'AuthToken'},
+                    headers: { Authorization: 'AuthToken' },
                     priority: FastImage.priority.high,
                     cache: FastImage.cacheControl.immutable,
                   }}
@@ -1406,7 +1410,7 @@ function Profile({route}): React.JSX.Element {
                     fallback={true}
                     source={{
                       uri: profileInfo?.profile_pic_uri,
-                      headers: {Authorization: 'AuthToken'},
+                      headers: { Authorization: 'AuthToken' },
                       priority: FastImage.priority.high,
                       cache: FastImage.cacheControl.immutable,
                     }}
@@ -1423,15 +1427,15 @@ function Profile({route}): React.JSX.Element {
               </View>
             </View>
             {profileInfo.follow_status == UNFOLLOW ||
-            profileInfo.follow_status == PENDING ? (
+              profileInfo.follow_status == PENDING ? (
               <SecondaryOutlinedButton
                 title={
                   profileInfo.follow_status == PENDING
                     ? translations['pending']
                     : !profileInfo.blog_category ||
                       profileInfo.blog_category == 'General'
-                    ? translations['unfollow']
-                    : translations['unsubscribe']
+                      ? translations['unfollow']
+                      : translations['unsubscribe']
                 }
                 onPress={() => {
                   setFollowLoader(true);
@@ -1440,13 +1444,13 @@ function Profile({route}): React.JSX.Element {
                 disabled={profileInfo.follow_status == PENDING}
                 isLoading={followLoader}
                 buttonContainerStyle={styles.followingButtonStyle}
-                // buttonTextStyle={styles.followButtonTitleStyle}
+              // buttonTextStyle={styles.followButtonTitleStyle}
               />
             ) : (
               <SecondaryFilledButton
                 title={
                   !profileInfo.blog_category ||
-                  profileInfo.blog_category == 'General'
+                    profileInfo.blog_category == 'General'
                     ? translations['follow']
                     : translations['subscribe']
                 }
@@ -1548,7 +1552,7 @@ function Profile({route}): React.JSX.Element {
     return <AppLoader />;
   };
 
-  const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+  const isCloseToBottom = ({ layoutMeasurement, contentOffset, contentSize }) => {
     const paddingToBottom = 800; // Distance from the bottom before loading more
     return (
       layoutMeasurement.height + contentOffset.y >=
@@ -1581,11 +1585,11 @@ function Profile({route}): React.JSX.Element {
             profileInfo?.user_id != iv_user_id
               ? goBack?.()
               : isCelebrity
-              ? goBack?.()
-              : toggleDrawer?.();
+                ? goBack?.()
+                : toggleDrawer?.();
           }}
           primaryButtonPress={goToEditProfile}
-          profileprimaryButtonPress={() => {}}
+          profileprimaryButtonPress={() => { }}
         />
       )}
 
@@ -1641,14 +1645,14 @@ function Profile({route}): React.JSX.Element {
           isDrawerOpen={isDrawerOpen}
           toggleDrawer={toggleDrawer}
           signOut={userSignOut}
-          // animationStyles={{transform: [{translateX}]}}
+        // animationStyles={{transform: [{translateX}]}}
         />
       )}
       {!!appModalData.isVisible && (
         <AppMessageModal
           message={appModalData?.message}
           isModalVisible={appModalData.isVisible}
-          dismissModal={() => setAppModalData({isVisible: false, message: ''})}
+          dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
       <MediaPickerModal

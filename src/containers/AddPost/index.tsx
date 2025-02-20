@@ -345,7 +345,7 @@ function AddPost({ route }): React.JSX.Element {
     setIsLoading(false);
     setMessageData({
       isModalVisible: true,
-      message:error+"",
+      message: error + "",
     });
   };
 
@@ -526,7 +526,7 @@ function AddPost({ route }): React.JSX.Element {
             };
             setThumbnailData(thumbnail);
           })
-          .catch(err => {}
+          .catch(err => { }
           );
 
         setIsVideoAdded(true);
@@ -570,7 +570,8 @@ function AddPost({ route }): React.JSX.Element {
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
-    Platform.OS == 'ios' && wavEncodeAudio()
+    // Platform.OS == 'ios' &&
+    wavEncodeAudio()
   };
 
   const onClosePickerModal = () => {
@@ -699,19 +700,24 @@ function AddPost({ route }): React.JSX.Element {
   const wavEncodeAudio = async () => {
     const recordedAudioPath = postAudioData?.uri;
 
-    let wavPath =
-      RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.wav`;
+    // let wavPath =
+    // RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}/recordedAudio.wav`;
+    let wavPath = `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
 
-    const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+    // const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+    /**
+     * The expected format in the servers should be .wav with A-Law,8000 Hz,64kbps,mono format.
+     * The default format in android after recording is, MPEG4 AAC, 48000 Hz, 128 kbps
+     */
+    const command = `-i ${recordedAudioPath} -vn -acodec pcm_alaw -ar 8000 -ac 1 -b:a 64k ${wavPath}`;
 
     await FFmpegKit.execute(command).then(async session => {
       const returnCode = await session.getReturnCode();
-
       if (ReturnCode.isSuccess(returnCode)) {
         // SUCCESS
         let newAudioFile = {
           ...postAudioData,
-          uri: wavPath,
+          uri: Platform.OS == 'ios' ? wavPath : `file://${wavPath}`,
         };
         setPostAudioData(newAudioFile);
       } else if (ReturnCode.isCancel(returnCode)) {
@@ -834,12 +840,12 @@ function AddPost({ route }): React.JSX.Element {
             {isAudioAdded || isImageAdded || isVideoAdded ? (
               // &&
               //   textLength?.text_content_annotation > 0
-              <Text  allowFontScaling={false} style={{ ...styles.charLengthStyle }}>
+              <Text allowFontScaling={false} style={{ ...styles.charLengthStyle }}>
                 {textLength?.text_content > 0 &&
                   `(${`${postMesage?.length}/${textLength?.text_content_annotation}`})`}
               </Text>
             ) : (
-              <Text  allowFontScaling={false} style={{ ...styles.charLengthStyle }}>
+              <Text allowFontScaling={false} style={{ ...styles.charLengthStyle }}>
                 {textLength?.text_content > 0 &&
                   `(${`${postMesage?.length}/${textLength?.text_content}`})`}
               </Text>
@@ -956,7 +962,7 @@ function AddPost({ route }): React.JSX.Element {
               buttonContainerStyle={{
                 backgroundColor: COLORS.KPrimary,
                 width: SIZES.width - 104,
-                height:undefined,
+                height: undefined,
                 minHeight: pixelRatioLayoutSize(42),
                 marginTop: pixelRatioLayoutSize(47),
                 marginBottom: pixelRatioLayoutSize(20),
@@ -967,17 +973,17 @@ function AddPost({ route }): React.JSX.Element {
               }}
             />
 
-    <AppErrorMessage
-        message={messageData.message}
-        isModalVisible={messageData.isModalVisible}
-        dismissModal={() => {
-          setMessageData({
-            message: '',
-            isModalVisible: false,
-          });
-        }}
-        containerStyle={{ marginBottom: 20 }}
-      />
+            <AppErrorMessage
+              message={messageData.message}
+              isModalVisible={messageData.isModalVisible}
+              dismissModal={() => {
+                setMessageData({
+                  message: '',
+                  isModalVisible: false,
+                });
+              }}
+              containerStyle={{ marginBottom: 20 }}
+            />
           </ScrollView>
         </KeyboardAvoidingView>
       }

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { TouchableOpacity, View ,PixelRatio} from 'react-native';
+import { TouchableOpacity, View, PixelRatio } from 'react-native';
 import { Button, Menu, Divider, PaperProvider } from 'react-native-paper';
 import { Bin, Hide, More, Options, Report, UnFollow } from '../../assets';
 import styles from './styles';
@@ -24,7 +24,7 @@ const MenuComponent = ({
   deleteBlog,
   type = '',
 }: MenuProps) => {
-    const { translations } = useTranslation();
+  const { translations } = useTranslation();
   const [visible, setVisible] = React.useState(false);
   const fontScale = PixelRatio.getFontScale();
 
@@ -48,6 +48,8 @@ const MenuComponent = ({
         anchor={
           <TouchableOpacity
             style={styles.menuAnchorContainer}
+            titleMaxFontSizeMultiplier={1.3}
+
             onPress={() => {
               openMenu();
             }}>
@@ -59,7 +61,8 @@ const MenuComponent = ({
         }>
         {isFollowButton && (
           <Menu.Item
-          leadingIcon={()=>{return(<UnFollow style={{marginTop:fontScale>1?15:0}}/>)}}
+            leadingIcon={() => { return (<UnFollow style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            titleMaxFontSizeMultiplier={1.3}
             onPress={() => {
               closeMenu();
               follow?.();
@@ -70,7 +73,9 @@ const MenuComponent = ({
         )}
         {isUnFollowButton && (
           <Menu.Item
-          leadingIcon={()=>{return(<UnFollow style={{marginTop:fontScale>1?15:0}}/>)}}
+            leadingIcon={() => { return (<UnFollow style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            titleMaxFontSizeMultiplier={1.3}
+
             onPress={() => {
               closeMenu();
               unFollow?.();
@@ -81,7 +86,9 @@ const MenuComponent = ({
         )}
         {isReportButton && (
           <Menu.Item
-          leadingIcon={()=>{return(<Report style={{marginTop:fontScale>1?15:0}}/>)}}
+            leadingIcon={() => { return (<Report style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            titleMaxFontSizeMultiplier={1.3}
+
             onPress={() => {
               closeMenu();
               report?.();
@@ -92,7 +99,9 @@ const MenuComponent = ({
         )}
         {isHideButton && (
           <Menu.Item
-          leadingIcon={()=>{return(<Hide style={{marginTop:fontScale>1?15:0}}/>)}}
+            leadingIcon={() => { return (<Hide style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            titleMaxFontSizeMultiplier={1.3}
+
             onPress={() => {
               closeMenu();
               hide?.();
@@ -103,16 +112,17 @@ const MenuComponent = ({
         )}
         {isDeleteButton && (
           <Menu.Item
-           leadingIcon={()=>{return(<Bin style={{marginTop:fontScale>1?15:0}}/>)}}
+            leadingIcon={() => { return (<Bin style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            titleMaxFontSizeMultiplier={1.3}
+
             onPress={() => {
               closeMenu();
               deleteBlog?.();
             }}
-            
-            titleMaxFontSizeMultiplier={1.5}
+
             title={translations["delete"]}
             titleStyle={[styles.titleStyle]}
-            
+
           />
         )}
       </Menu>

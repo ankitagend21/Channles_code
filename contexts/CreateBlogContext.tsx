@@ -185,7 +185,6 @@ export const CreateBlogProvider = ({ children }: any) => {
           delete data.callback;
 
           let file = { uri: data.uri, name: data.fileName, type: data.type };
-
           const res = await Api(
             {
               cmd: SEND_VOICE_BLOG,
@@ -213,7 +212,6 @@ export const CreateBlogProvider = ({ children }: any) => {
             file,
             AUDIO_TYPE,
           );
-
           if (!!res && callback !== null) {
             callback(res);
           }

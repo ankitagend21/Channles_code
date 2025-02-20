@@ -83,7 +83,10 @@ function Intro(props: any) {
     try {
       const data = JSON.parse(event.nativeEvent.data);
       setCC(data.country_code);
-      await AsyncStorage.setItem('user_cc', data.country_code);
+      await AsyncStorage.setItem('user_cc', data.country_code).then(async(res)=>{
+       
+
+      });
       // Save the response to the state
     } catch (error) {
       console.error('Error parsing WebView message:', error);
