@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useContext, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useContext, useEffect, useRef, useState} from 'react';
 import {
   Image,
   Keyboard,
@@ -34,12 +34,6 @@ import {
   PATENTS_URL,
 } from '../../../utils/constants.json';
 import * as RNLocalize from 'react-native-localize';
-import DeviceCountry, {
-  TYPE_TELEPHONY,
-  TYPE_CONFIGURATION,
-  TYPE_ANY,
-} from 'react-native-device-country';
-
 import {
   getHash,
   removeListener,
@@ -143,7 +137,7 @@ function Login({route}): React.JSX.Element {
   const [endTime, setEndTime] = useState<Date | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(59);
   const {hash, otp, message, timeoutError, stopListener, startListener} =
-    useOtpVerify({numberOfDigits: 4});
+    Platform.OS == 'android' ? useOtpVerify({numberOfDigits: 4}) : {};
   const [isListening, setListening] = useState(false);
 
   useEffect(() => {
@@ -293,20 +287,20 @@ function Login({route}): React.JSX.Element {
 
   useEffect(() => {
     setCountryWiseCode();
-
-    requestPhonePermission();
-
+     requestPhonePermission();
     const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
+      'keyboardWillShow',
       () => {
+        console.log("ll")
         setKeyboardStatus(true);
         animateImageScale(0.6);
       },
     );
-
     const keyboardDidHideListener = Keyboard.addListener(
       'keyboardDidHide',
       () => {
+        console.log("hidden")
+
         setKeyboardStatus(false);
         animateImageScale(1);
       },
@@ -330,11 +324,11 @@ function Login({route}): React.JSX.Element {
 
     return () => {
       setListening(false);
-
-      keyboardDidShowListener?.remove?.();
+       keyboardDidShowListener?.remove?.();
       keyboardDidHideListener?.remove?.();
     };
   }, []);
+
   const getLocales = async () => {
     // try {
     //   const locale = await LocaleModule.getDeviceLocale();
@@ -370,9 +364,9 @@ function Login({route}): React.JSX.Element {
     }
   };
   const verifyOTP = () => {
-    Keyboard?.dismiss?.();
+     if(Keyboard.isVisible()){Keyboard?.dismiss?.();}
     let data = {
-      pin: code,
+      pin: "1234",
       reg_secure_key: regSecureKey,
       errorCallback: otpErrorCallback,
       callback: otpSuccessCallback,
@@ -521,7 +515,7 @@ function Login({route}): React.JSX.Element {
   const checkValidation = () => {
     try {
       if (phoneValadation(phone)) {
-        Keyboard?.dismiss?.();
+        if(Keyboard.isVisible()){Keyboard?.dismiss?.();}
         setIsloading(true);
         joinUser?.({
           login_id: cc + phone,
@@ -544,10 +538,10 @@ function Login({route}): React.JSX.Element {
     setCode('');
     setRegSecureKey(res.reg_secure_key);
     setIsOTPSent(true);
-    startOtpListener(setOtpFromMethod);
+    if (Platform.OS == 'android') startOtpListener(setOtpFromMethod);
     setListening(true);
     setTimeout(() => {
-      removeListener();
+      if (Platform.OS == 'android') removeListener?.();
       setListening(false);
     }, 30000);
   };
@@ -600,6 +594,10 @@ function Login({route}): React.JSX.Element {
     setCF(cFlag);
     setCName(cName);
   };
+  const handleOTPText = useCallback((value) => {
+    if (phoneInputValidation(value)) setCode(value);
+  }, [phoneInputValidation]);
+
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
     : formatPhoneNumber(); //!phone || phone?.length < 7;
@@ -768,9 +766,7 @@ function Login({route}): React.JSX.Element {
                   tintColor={isOTPError ? COLORS.KPrimary : COLORS[300]}
                   containerStyle={styles.otpContainerStyle}
                   textInputStyle={styles.otpTextStyle}
-                  handleTextChange={value => {
-                    if (phoneInputValidation(value)) setCode(value);
-                  }}
+                  handleTextChange={handleOTPText}
                   onSubmitEditing={(isValid, otp) => {
                     if (isValid) {
                       if (phoneInputValidation(otp)) setCode(otp);

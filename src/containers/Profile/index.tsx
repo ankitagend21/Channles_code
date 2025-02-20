@@ -1114,7 +1114,7 @@ function Profile({route}): React.JSX.Element {
     await removeStoreData();
     navigation.dispatch(
       CommonActions.reset({
-        index: 1,
+        index: 0,
         routes: [
           {
             name: 'Login',
