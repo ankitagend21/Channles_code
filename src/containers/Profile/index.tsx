@@ -232,7 +232,14 @@ function Profile({route}): React.JSX.Element {
       resetBlogArray(updatedBlog);
     }
   }, [updatedBlog]);
+  
+  
+    useFocusEffect(
+      useCallback(() => {
+        getProfile();
 
+      }, []) 
+    );
   useEffect(() => {
     if (iv_user_id == profileInfo?.user_id && !!profileData) {
       setProfileInfo(profileData);
