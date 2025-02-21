@@ -61,7 +61,7 @@ import {
 } from '../src/assets';
 import {styles} from './styles';
 import NetInfo from '@react-native-community/netinfo';
-import {BlurImageLoader, NoNetwork} from '../src/components';
+import {BlurImageLoader, NoNetwork, ServerDown} from '../src/components';
 import {BlogContext, NetworkContext, UserContext} from '../contexts';
 import FastImage from '@d11/react-native-fast-image';
 import {useTranslation} from '../contexts/TranslationContext';
@@ -73,7 +73,7 @@ const TopTab = createMaterialTopTabNavigator();
 
 const Navigation = () => {
   const navigation = useNavigation();
-  const {isConnected} = useContext(NetworkContext);
+  const {isConnected, isServerDown} = useContext(NetworkContext);
 
   if (!isConnected) {
     return (
@@ -81,103 +81,108 @@ const Navigation = () => {
         <NoNetwork />
       </View>
     );
-  }
-
-  return (
-    <Stack.Navigator
-      screenOptions={{
-        ...TransitionPresets.SlideFromRightIOS, // Example of slide animation
-        gestureEnabled: true, // Enable gesture-based navigation
-      }}
-      initialRouteName="Splash">
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="Splash"
-        component={SplashScreen}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="Intro"
-        component={Intro}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="Login"
-        component={LoginScreen}
-      />
-
-      <Stack.Screen
-        name="Main"
-        component={TopTabs}
-        options={{
-          headerShown: false,
-          presentation: 'modal',
-          ...TransitionPresets.DefaultTransition,
-          gestureEnabled: true,
+  } else if (isServerDown) {
+    return (
+      <View style={{flex: 1, backgroundColor: COLORS[25]}}>
+        <ServerDown />
+      </View>
+    );
+  } else
+    return (
+      <Stack.Navigator
+        screenOptions={{
+          ...TransitionPresets.SlideFromRightIOS, // Example of slide animation
+          gestureEnabled: true, // Enable gesture-based navigation
         }}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="Likes"
-        component={LikesScreen}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="Comments"
-        component={CommentsScreen}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="AccountsListing"
-        component={AccountsListing}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="CelebProfile"
-        component={ProfileScreen}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="InnerCelebProfile"
-        component={ProfileScreen}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="AddPostScreen"
-        component={AddPostScreen}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="ViewMedia"
-        component={ViewMedia}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="EditProfile"
-        component={EditProfileScreen}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="AccountSettings"
-        component={AccountSettings}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="SocialSharing"
-        component={SocialSharing}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="PushNotifications"
-        component={PushNotifications}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="LanguageSettings"
-        component={LanguageSettings}
-      />
-    </Stack.Navigator>
-  );
+        initialRouteName="Splash">
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="Splash"
+          component={SplashScreen}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="Intro"
+          component={Intro}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="Login"
+          component={LoginScreen}
+        />
+
+        <Stack.Screen
+          name="Main"
+          component={TopTabs}
+          options={{
+            headerShown: false,
+            presentation: 'modal',
+            ...TransitionPresets.DefaultTransition,
+            gestureEnabled: true,
+          }}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="Likes"
+          component={LikesScreen}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="Comments"
+          component={CommentsScreen}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="AccountsListing"
+          component={AccountsListing}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="CelebProfile"
+          component={ProfileScreen}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="InnerCelebProfile"
+          component={ProfileScreen}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="AddPostScreen"
+          component={AddPostScreen}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="ViewMedia"
+          component={ViewMedia}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="EditProfile"
+          component={EditProfileScreen}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="AccountSettings"
+          component={AccountSettings}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="SocialSharing"
+          component={SocialSharing}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="PushNotifications"
+          component={PushNotifications}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="LanguageSettings"
+          component={LanguageSettings}
+        />
+      </Stack.Navigator>
+    );
 };
 const BottomTabs = () => {
   const {profileData} = useContext(UserContext);

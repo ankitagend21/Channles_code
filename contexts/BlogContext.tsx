@@ -138,8 +138,9 @@ export const BlogProvider = ({children}: any) => {
         delete data.type;
         delete data.errorCallback;
         try {
-          const res = await Api({
-            setServerDown: setServerDown,
+          const res = await  Api(
+            setServerDown,
+            {
             device_id: !!iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -260,8 +261,10 @@ export const BlogProvider = ({children}: any) => {
         delete data.errorCallback;
 
         try {
-          const res = await Api({
-            device_id: iv_user_device_id
+          const res = await   Api(
+            setServerDown,
+            {
+             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
             cmd: FETCH_BLOG_ACTIVITY,

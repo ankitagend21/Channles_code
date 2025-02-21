@@ -1,4 +1,10 @@
-import React, {createContext, useState, useEffect, useCallback} from 'react';
+import React, {
+  createContext,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+} from 'react';
 import NetInfo from '@react-native-community/netinfo';
 
 export const NetworkContext = createContext<null>(null);
@@ -6,8 +12,8 @@ export const NetworkContext = createContext<null>(null);
 export const NetworkProvider = ({children}) => {
   const [isConnected, setIsConnected] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [isServerDown, setServerDown] = useState(false);
-
+  const [isServerDown, setIsServerDown] = useState(false);
+   
   const triggerRefresh = useCallback(() => {
     setRefreshKey(prevKey => prevKey + 1);
   }, []);
@@ -26,9 +32,22 @@ export const NetworkProvider = ({children}) => {
       unsubscribe();
     };
   }, [isConnected, triggerRefresh]);
-
+  const myContext = useMemo(() => {
+    return {
+      setServerDown: async (data: any) => {
+          setIsServerDown(data);
+      },
+    };
+  }, []);
   return (
-    <NetworkContext.Provider value={{isConnected,isServerDown,setServerDown, refreshKey, triggerRefresh}}>
+    <NetworkContext.Provider
+      value={{
+        ...myContext,
+        isConnected,
+        isServerDown,
+         refreshKey,
+        triggerRefresh,
+      }}>
       {children}
     </NetworkContext.Provider>
   );

@@ -28,12 +28,13 @@ import {
   AUDIO_TYPE,
   ASCENDING,
 } from '../utils/constants.json';
-import { appReducer, initialState } from '../reducers/CreateBlogReducer';
+import {appReducer, initialState} from '../reducers/CreateBlogReducer';
 import types from '../actions/ActionTypes';
-import { Api, logError } from '../utils';
+import {Api, logError} from '../utils';
 import DeviceInfo from 'react-native-device-info';
-import { Platform } from 'react-native';
-import { LoginContext } from './LoginContext';
+import {Platform} from 'react-native';
+import {LoginContext} from './LoginContext';
+import {NetworkContext} from './NetworkContext';
 
 /**
  * Creating the Context with Type Safety
@@ -53,10 +54,11 @@ export const CreateBlogContext = createContext<CreateBlogContextValue | null>(
 /**
  * Creating the Provider with Improved Structure
  */
-export const CreateBlogProvider = ({ children }: any) => {
+export const CreateBlogProvider = ({children}: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
-  const { iv_user_id, iv_user_device_id, user_secure_key } =
+  const {iv_user_id, iv_user_device_id, user_secure_key} =
     useContext(LoginContext);
+  const {setServerDown} = useContext(NetworkContext);
   const myContext = useMemo(() => {
     return {
       postTextBlog: async (data: any) => {
@@ -66,6 +68,7 @@ export const CreateBlogProvider = ({ children }: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
           const res = await Api(
+            setServerDown,
             {
               cmd: SEND_TEXT_BLOG,
               iv_user_id: iv_user_id,
@@ -91,9 +94,10 @@ export const CreateBlogProvider = ({ children }: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          let file = { uri: data.uri, name: data.fileName, type: data.type };
+          let file = {uri: data.uri, name: data.fileName, type: data.type};
 
           const res = await Api(
+            setServerDown,
             {
               cmd: SEND_IMAGE_BLOG,
               iv_user_id: iv_user_id,
@@ -134,7 +138,7 @@ export const CreateBlogProvider = ({ children }: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          let file = { uri: data.uri, name: data.fileName, type: data.type };
+          let file = {uri: data.uri, name: data.fileName, type: data.type};
           let thumbnail = {
             uri: data.thumbnail.uri,
             name: data.thumbnail.fileName,
@@ -142,6 +146,7 @@ export const CreateBlogProvider = ({ children }: any) => {
           };
 
           const res = await Api(
+            setServerDown,
             {
               cmd: SEND_VIDEO_BLOG,
               iv_user_id: iv_user_id,
@@ -184,8 +189,9 @@ export const CreateBlogProvider = ({ children }: any) => {
           let callback = data?.callback ?? null;
           delete data.callback;
 
-          let file = { uri: data.uri, name: data.fileName, type: data.type };
+          let file = {uri: data.uri, name: data.fileName, type: data.type};
           const res = await Api(
+            setServerDown,
             {
               cmd: SEND_VOICE_BLOG,
               iv_user_id: iv_user_id,
@@ -223,11 +229,10 @@ export const CreateBlogProvider = ({ children }: any) => {
     };
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
 
-  useEffect(() => {
-  }, [state]);
+  useEffect(() => {}, [state]);
 
   return (
-    <CreateBlogContext.Provider value={{ ...myContext, state }}>
+    <CreateBlogContext.Provider value={{...myContext, state}}>
       {children}
     </CreateBlogContext.Provider>
   );

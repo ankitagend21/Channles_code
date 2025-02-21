@@ -4,6 +4,7 @@ import RNFetchBlob from 'rn-fetch-blob';
 import { Api, getDeviceUniqueId, logError } from '../utils';
 import { GET_LANGUAGE_DETAILS } from '../utils/commands.json'
 import { getLocales } from 'react-native-localize';
+import { NetworkContext } from './NetworkContext';
 
 
 type TranslationData = {
@@ -29,6 +30,8 @@ const TranslationContext = createContext<TranslationContextType | undefined>(und
 const LANG_DIR = `${RNFetchBlob.fs.dirs.DocumentDir}/translations`;
 
 const TranslationProvider = ({ children }: { children: ReactNode }) => {
+  const {setServerDown} = useContext(NetworkContext);
+
   const [currentLanguage, setCurrentLanguage] = useState<string>('en');
   const [translations, setTranslations] = useState<TranslationData>({});
   const [availableLanguages, setAvailableLanguages] = useState<
@@ -68,7 +71,10 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
       loadTranslations(selectedLanguage);
 
       
-      const response = await Api({
+      const response = await   Api(
+            setServerDown,
+            {
+             
         device_id: await getDeviceUniqueId(),
         cmd: GET_LANGUAGE_DETAILS,
       });

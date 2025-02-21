@@ -29,6 +29,7 @@ import { appReducer, initialState } from '../reducers/UserReducer';
 import types from '../actions/ActionTypes';
 import { Api, getDeviceUniqueId, logError } from '../utils';
 import { LoginContext } from './LoginContext';
+import { NetworkContext } from './NetworkContext';
 
 /**
  * Creating the Context with Type Safety
@@ -54,6 +55,8 @@ export const UserProvider = ({ children }: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
   const { iv_user_id, iv_user_device_id, user_secure_key } =
     useContext(LoginContext);
+    const {setServerDown} = useContext(NetworkContext);
+
 
   const myContext = useMemo(() => {
     return {
@@ -64,7 +67,10 @@ export const UserProvider = ({ children }: any) => {
         delete data?.errorCallback;
         delete data?.callback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -97,7 +103,10 @@ export const UserProvider = ({ children }: any) => {
         let errorCallback = data?.errorCallback ?? null;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -119,7 +128,10 @@ export const UserProvider = ({ children }: any) => {
         let callback = data.callback;
         delete data.callback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -140,7 +152,10 @@ export const UserProvider = ({ children }: any) => {
         let errorCallback = data.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -169,7 +184,10 @@ export const UserProvider = ({ children }: any) => {
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -202,8 +220,9 @@ export const UserProvider = ({ children }: any) => {
           };
 
           const res = await Api(
+            setServerDown,
             {
-              cmd: UPLOAD_PIC,
+               cmd: UPLOAD_PIC,
               iv_user_id: iv_user_id,
               user_secure_key: user_secure_key,
             },
@@ -227,7 +246,10 @@ export const UserProvider = ({ children }: any) => {
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -262,7 +284,10 @@ export const UserProvider = ({ children }: any) => {
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -297,7 +322,10 @@ export const UserProvider = ({ children }: any) => {
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -324,7 +352,10 @@ export const UserProvider = ({ children }: any) => {
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),

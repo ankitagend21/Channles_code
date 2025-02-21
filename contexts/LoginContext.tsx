@@ -8,14 +8,14 @@ import React, {
   useContext,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import {NetworkContext} from './NetworkContext';
 import {
   JOIN_USER,
   VERIFY_USER,
   GENERATE_VERI_CODE,
   SET_DEVICE_INFO,
   SIGN_OUT,
-  MEDIA_CONFIG_INFO
+  MEDIA_CONFIG_INFO,
 } from '../utils/commands.json';
 
 import {appReducer, initialState} from '../reducers/LoginReducer';
@@ -48,6 +48,7 @@ export const LoginContext = createContext<LoginContextValue | null>(null);
  */
 export const LoginProvider = ({children}: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
+  const {setServerDown} = useContext(NetworkContext);
 
   const myContext = useMemo(() => {
     return {
@@ -109,8 +110,9 @@ export const LoginProvider = ({children}: any) => {
         delete data.errorCallback;
         try {
           const res = await Api(
+            setServerDown,
             {
-              cmd: MEDIA_CONFIG_INFO,
+               cmd: MEDIA_CONFIG_INFO,
               // iv_user_id: iv_user_id,
               // user_secure_key: user_secure_key,
             },
@@ -151,7 +153,10 @@ export const LoginProvider = ({children}: any) => {
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await  Api(
+            setServerDown,
+            {
+             
             device_id: await getDeviceUniqueId(),
             cmd: JOIN_USER,
             phone_num: data.login_id,
@@ -180,7 +185,10 @@ export const LoginProvider = ({children}: any) => {
         delete data.callback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await  Api(
+            setServerDown,
+            {
+             
             device_id: await getDeviceUniqueId(),
             cmd: VERIFY_USER,
             pin: data.pin,
@@ -201,7 +209,10 @@ export const LoginProvider = ({children}: any) => {
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await  Api(
+            setServerDown,
+            {
+             
             device_id: state.iv_user_device_id
               ? state.iv_user_device_id
               : await getDeviceUniqueId(),
@@ -225,7 +236,10 @@ export const LoginProvider = ({children}: any) => {
         let errorCallback = data?.errorCallback;
         delete data.errorCallback;
         try {
-          const res = await Api({
+          const res = await  Api(
+            setServerDown,
+            {
+             
             device_id: data.iv_user_device_id
               ? data.iv_user_device_id
               : await getDeviceUniqueId(),
@@ -246,7 +260,10 @@ export const LoginProvider = ({children}: any) => {
         let callback = data.callback;
         delete data.callback;
         try {
-          const res = await Api({
+          const res = await  Api(
+            setServerDown,
+            {
+             
             device_id: state.iv_user_device_id
               ? state.iv_user_device_id
               : await getDeviceUniqueId(),
@@ -257,14 +274,12 @@ export const LoginProvider = ({children}: any) => {
           if (!!res) {
             callback?.();
           }
-        } catch (error) {
-        }
+        } catch (error) {}
       },
     };
   }, []);
 
-  useEffect(() => {
-  }, [state]);
+  useEffect(() => {}, [state]);
 
   return (
     <LoginContext.Provider value={{...myContext, ...state}}>

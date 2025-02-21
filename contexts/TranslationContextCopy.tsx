@@ -5,6 +5,7 @@ import React, { createContext, useState, ReactNode, useContext, useEffect } from
 import { Api, getDeviceUniqueId, logError } from '../utils';
 import { GET_LANGUAGE_DETAILS } from '../utils/commands.json'
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { NetworkContext } from './NetworkContext';
 type TranslationData = {
   [key: string]: string;
 };
@@ -30,6 +31,8 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
   const [languages, setLanguages] = useState<Language[]>([]); // Store the list of languages
   const [currentLanguage, setCurrentLanguage] = useState<string>('en'); // Default language
   const [translations, setTranslations] = useState<TranslationData>({}); // Store current language translations
+  const {setServerDown} = useContext(NetworkContext);
+
   useEffect(() => {
 
     const fetchLanguages = async () => {
@@ -45,7 +48,10 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
           );
           setTranslations(languageData?.lang_data || {});
         } else {
-          const res = await Api({
+          const res = await   Api(
+            setServerDown,
+            {
+             
             device_id: await getDeviceUniqueId(),
             cmd: GET_LANGUAGE_DETAILS,
           });
