@@ -885,7 +885,7 @@ function Login({route}): React.JSX.Element {
               }}>
               <View style={{...STYLES.flexRow}}>
                 <Text allowFontScaling={false} style={[styles.terms]}>
-                  {translations['you_agree']}
+                  {translations['you_agree']}{' '}
                   <Text
                     onPress={() => {
                       Linking.openURL(PRIVACY_POLICY_URL);
@@ -899,7 +899,7 @@ function Login({route}): React.JSX.Element {
                   </Text>
                   <Text allowFontScaling={false} style={[styles.terms]}>
                     {' '}
-                    {translations['and']}
+                    {translations['and']}{' '}
                   </Text>
                   <Text
                     onPress={() => {
