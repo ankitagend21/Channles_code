@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, {useContext, useEffect} from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 
 import {
   SafeAreaView,
@@ -13,11 +13,12 @@ import {
   useColorScheme,
   Platform
 } from 'react-native';
+import { WebView } from 'react-native-webview';
 
-import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
+import { COLORS, FONTS, scale, STYLES } from '../../../utils/theme';
 import styles from './style';
-import {CommonActions, useNavigation} from '@react-navigation/native';
-import {LoginContext, UserContext} from '../../../contexts';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import { LoginContext, UserContext } from '../../../contexts';
 import LottieView from 'lottie-react-native';
 import messaging from '@react-native-firebase/messaging';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,8 +35,10 @@ function Splash(props: any) {
     user_secure_key,
     setUserData,
   } = useContext(LoginContext)!;
-  const {getProfileInfo} = useContext(UserContext);
-  
+  const [cc, setCC] = useState('');
+
+  const { getProfileInfo } = useContext(UserContext);
+
   useEffect(() => {
     // if (!IS_IOS) setData();
   }, []);
@@ -45,14 +48,14 @@ function Splash(props: any) {
       gotoMain();
     }
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
-  
+
   const gotoMain = async () => {
     getProfileInfo?.();
     setTimeout(async () => {
       navigation.dispatch(
         CommonActions.reset({
           index: 1,
-          routes: [{name: 'Main'}],
+          routes: [{ name: 'Main' }],
         }),
       );
       // navigation.navigate('Main');
@@ -84,7 +87,7 @@ function Splash(props: any) {
       isLoggedIn == 1 &&
       !!iv_user_id &&
       !!user_secure_key &&
-      !!iv_user_device_id 
+      !!iv_user_device_id
       // && !!fcmToken
     ) {
       await setUserData({
@@ -98,16 +101,51 @@ function Splash(props: any) {
         navigation.dispatch(
           CommonActions.reset({
             index: 1,
-            routes: [{name: 'Intro'}],
+            routes: [{
+              name: 'Intro',
+              params: {
+                cCode: cc,
+              },
+            }],
           }),
         );
         // navigation.navigate('Login');
       }, IS_IOS ? 2000 : 2000);
     }
   };
+  const handleWebViewMessage = async event => {
+    try {
+      const data = JSON.parse(event.nativeEvent.data);
+      setCC(data.country_code);
+      await AsyncStorage.setItem('user_cc', data.country_code).then(async (res) => {
+
+
+      });
+      // Save the response to the state
+    } catch (error) {
+      console.error('Error parsing WebView message:', error);
+    }
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      <WebView
+        source={{ uri: 'https://ipapi.co/json' }}
+        style={{ height: 0, width: 0, position: 'absolute', zIndex: -1 }}
+        onMessage={handleWebViewMessage}
+        injectedJavaScript={`
+                (function() {
+                  fetch(window.location.href)
+                    .then(response => response.json())
+                    .then(data => {
+                      window.ReactNativeWebView.postMessage(JSON.stringify(data));
+                    })
+                    .catch(error => {
+                      window.ReactNativeWebView.postMessage(JSON.stringify({ error: error.message }));
+                    });
+                })();
+              `}
+      />
       {IS_IOS ?
         <LottieView
           style={{ height: '100%', width: '100%', backgroundColor: COLORS.White }}

@@ -5,8 +5,7 @@
  * @format
  */
 
-import React, {useContext, useEffect, useState} from 'react';
-import {WebView} from 'react-native-webview';
+import React, { useContext, useEffect, useState } from 'react';
 import * as RNLocalize from 'react-native-localize';
 import {
   Image,
@@ -31,22 +30,20 @@ import {
   LearnMoreLinks,
   ReloadInstructions,
 } from 'react-native/Libraries/NewAppScreen';
-import {COLORS, FONTS, scale, STYLES} from '../../../utils/theme';
+import { COLORS, FONTS, scale, STYLES } from '../../../utils/theme';
 import styles from './style';
-import {AppLogo, IntroBg, PNG} from '../../assets';
-import {CommonActions, useNavigation} from '@react-navigation/native';
-import {PrimaryButton} from '../../components';
-import {LoginContext} from '../../../contexts';
-import {useTranslation} from '../../../contexts/TranslationContext';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AppLogo, IntroBg, PNG } from '../../assets';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import { PrimaryButton } from '../../components';
+import { LoginContext } from '../../../contexts';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
-function Intro(props: any) {
-  const {translations} = useTranslation();
+function Intro({ route }) {
+  const { translations } = useTranslation();
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [desc, setDesc] = useState('');
-  const [cc, setCC] = useState('');
-  const {fetchMediaConfigInfo} = useContext(LoginContext);
+   const { fetchMediaConfigInfo } = useContext(LoginContext);
   useEffect(() => {
     fetchConfig();
   });
@@ -59,10 +56,10 @@ function Intro(props: any) {
   const fetchConfigCallback = res => {
     setDesc(
       res.display_comment ??
-        'Get connected to the celebrities with Kirusa Channels!',
+      'Get connected to the celebrities with Kirusa Channels!',
     );
   };
-  const fetchConfigErrorCallback = error => {};
+  const fetchConfigErrorCallback = error => { };
 
   const navigatToLogin = async () => {
     navigation.dispatch(
@@ -72,52 +69,24 @@ function Intro(props: any) {
           {
             name: 'Login',
             params: {
-              cCode: cc ?? RNLocalize.getCountry(),
+              cCode:  route.params.cCode ?? RNLocalize.getCountry(),
             },
           },
         ],
       }),
     );
   };
-  const handleWebViewMessage = async event => {
-    try {
-      const data = JSON.parse(event.nativeEvent.data);
-      setCC(data.country_code);
-      await AsyncStorage.setItem('user_cc', data.country_code).then(async(res)=>{
-       
 
-      });
-      // Save the response to the state
-    } catch (error) {
-      console.error('Error parsing WebView message:', error);
-    }
-  };
   const fontScale = PixelRatio.getFontScale();
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
-      <WebView
-        source={{uri: 'https://ipapi.co/json'}}
-        style={{height: 0, width: 0, position: 'absolute', zIndex: -1}}
-        onMessage={handleWebViewMessage}
-        injectedJavaScript={`
-          (function() {
-            fetch(window.location.href)
-              .then(response => response.json())
-              .then(data => {
-                window.ReactNativeWebView.postMessage(JSON.stringify(data));
-              })
-              .catch(error => {
-                window.ReactNativeWebView.postMessage(JSON.stringify({ error: error.message }));
-              });
-          })();
-        `}
-      />
+
       {fontScale > 1.5 ? (
-        <View style={{...styles.subContainer1, }}>
-          <ScrollView style={{paddingTop:120}} overScrollMode='never'
-          showsVerticalScrollIndicator={false}>
+        <View style={{ ...styles.subContainer1, }}>
+          <ScrollView style={{ paddingTop: 120 }} overScrollMode='never'
+            showsVerticalScrollIndicator={false}>
             <View>
               <Image
                 source={PNG.AppLogo}
@@ -131,12 +100,12 @@ function Intro(props: any) {
               />
               <Text allowFontScaling={false} style={styles.sectionTitle}>
                 {translations['welcome_to']}{' '}
-                <Text allowFontScaling={false} style={{color: COLORS.KPrimary}}>
+                <Text allowFontScaling={false} style={{ color: COLORS.KPrimary }}>
                   Kirusa Channels
                 </Text>
               </Text>
 
-              <IntroBg style={{marginTop: '10%'}} />
+              <IntroBg style={{ marginTop: '10%' }} />
               <Text allowFontScaling={false} style={styles.sectionDesc}>
                 {desc}
               </Text>
@@ -150,7 +119,7 @@ function Intro(props: any) {
                 {translations['get_started']}
               </Text>
             </TouchableOpacity>
-            <View style={{height:200,width:'100%'}}/>
+            <View style={{ height: 200, width: '100%' }} />
           </ScrollView>
         </View>
       ) : (
@@ -169,12 +138,12 @@ function Intro(props: any) {
               />
               <Text allowFontScaling={false} style={styles.sectionTitle}>
                 {translations['welcome_to']}{' '}
-                <Text allowFontScaling={false} style={{color: COLORS.KPrimary}}>
+                <Text allowFontScaling={false} style={{ color: COLORS.KPrimary }}>
                   Kirusa Channels
                 </Text>
               </Text>
 
-              <IntroBg style={{marginTop: '10%'}} />
+              <IntroBg style={{ marginTop: '10%' }} />
               <Text allowFontScaling={false} style={styles.sectionDesc}>
                 {desc}
               </Text>

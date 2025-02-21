@@ -232,14 +232,14 @@ function Profile({ route }): React.JSX.Element {
       resetBlogArray(updatedBlog);
     }
   }, [updatedBlog]);
-  
-  
-    useFocusEffect(
-      useCallback(() => {
-        getProfile();
 
-      }, []) 
-    );
+
+  useFocusEffect(
+    useCallback(() => {
+      getProfile();
+
+    }, [])
+  );
   useEffect(() => {
     if (iv_user_id == profileInfo?.user_id && !!profileData) {
       setProfileInfo(profileData);
@@ -286,7 +286,7 @@ function Profile({ route }): React.JSX.Element {
     }
   };
   const getProfile = async () => {
-    
+
 
     setProfileLoader(true);
     getProfileInfo?.({
@@ -1497,7 +1497,19 @@ function Profile({ route }): React.JSX.Element {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => setActiveMainTab('following')}
+            onPress={() => {
+              setActiveMainTab('following')
+              if (following?.length == 0) {
+                setAccountsListingLoader(true);
+
+                fetchFollowingList?.({
+                  page: 1,
+                  blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+                  callback: fetchFollowingCallback,
+                  errorCallback: fetchFollowingErrorCallback,
+                });
+              }
+            }}
             activeOpacity={1}
             style={[
               styles.itemContainer,
@@ -1524,7 +1536,18 @@ function Profile({ route }): React.JSX.Element {
             {/* </MarQueeText> */}
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => setActiveMainTab('followers')}
+            onPress={() => {
+              setActiveMainTab('followers')
+              if (followers?.length == 0) {
+                setAccountsListingLoader(true);
+                fetchFollowerList?.({
+                  page: 1,
+                  blogger_id: !!bloggerId ? bloggerId : iv_user_id,
+                  callback: fetchFollowersCallback,
+                  errorCallback: fetchFollowersErrorCallback,
+                });
+              }
+            }}
             activeOpacity={1}
             style={[
               styles.itemContainer,
