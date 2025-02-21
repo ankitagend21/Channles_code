@@ -76,7 +76,7 @@ const Home = ({ route }) => {
   const { refreshKey } = useContext(NetworkContext);
   const { state } = useContext(LoginContext);
   const [refreshing, setRefreshing] = useState(false);
-  const [pageNo, setPageNo] = useState(0);
+  const [pageNo, setPageNo] = useState(1);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(-1);
   const [activeCategoryId, setActiveCategoryId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -181,11 +181,26 @@ const Home = ({ route }) => {
       //  reloadBlogs(1);
     }
   }, [refreshBlogsInHome]);
-  useEffect(() => {
-    if (pageNo > 0) {
-      reloadBlogs(pageNo);
-    }
-  }, [pageNo]);
+  useFocusEffect(
+    useCallback(() => {
+      console.log('pageNo---',pageNo);
+
+      if (pageNo > 0) {
+        setBlogLoader(true)
+        reloadBlogs(pageNo);
+      }
+
+      return()=>{
+        setBlogLoader(false)
+      }
+    }, [pageNo]),
+  );
+  // useEffect(() => {
+    
+  //   if (pageNo > 0) {
+  //     reloadBlogs(pageNo);
+  //   }
+  // }, [pageNo]);
 
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
     if (viewableItems.length === 0) return; // Early exit if no viewable items
