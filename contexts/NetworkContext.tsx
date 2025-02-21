@@ -6,6 +6,7 @@ export const NetworkContext = createContext<null>(null);
 export const NetworkProvider = ({children}) => {
   const [isConnected, setIsConnected] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [isServerDown, setServerDown] = useState(false);
 
   const triggerRefresh = useCallback(() => {
     setRefreshKey(prevKey => prevKey + 1);
@@ -27,7 +28,7 @@ export const NetworkProvider = ({children}) => {
   }, [isConnected, triggerRefresh]);
 
   return (
-    <NetworkContext.Provider value={{isConnected, refreshKey, triggerRefresh}}>
+    <NetworkContext.Provider value={{isConnected,isServerDown,setServerDown, refreshKey, triggerRefresh}}>
       {children}
     </NetworkContext.Provider>
   );

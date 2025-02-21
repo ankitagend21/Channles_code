@@ -136,9 +136,8 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
     array[1].isExpanded = !array[1].isExpanded;
     setDrawerItems(array);
   };
-  const onClickSubMenu = menuItem => {
-  };
-  const fontscale=PixelRatio.getFontScale()
+  const onClickSubMenu = menuItem => {};
+  const fontscale = PixelRatio.getFontScale();
   const DrawerItems = () => {
     return (
       <FlatList
@@ -227,8 +226,12 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
           <View style={{width: '100%'}}>
             <Text
               numberOfLines={1}
-              style={{...styles.itemNameStyle, textAlign:'center',color: COLORS[400]}}>
-              {translations['version']??"version"} {DeviceInfo.getVersion()}
+              style={{
+                ...styles.itemNameStyle,
+                textAlign: 'center',
+                color: COLORS[400],
+              }}>
+              {translations['version'] ?? 'version'} {DeviceInfo.getVersion()}
             </Text>
           </View>
         }
@@ -253,7 +256,10 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
               style={styles.logoStyle}
               resizeMode="contain"
             />
-            <Text numberOfLines={1} maxFontSizeMultiplier={1} style={styles.appName}>
+            <Text
+              numberOfLines={1}
+              maxFontSizeMultiplier={1}
+              style={styles.appName}>
               {'Kirusa Channels'}
             </Text>
           </View>

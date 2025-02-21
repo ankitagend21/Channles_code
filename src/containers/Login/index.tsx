@@ -5,7 +5,13 @@
  * @format
  */
 
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   Image,
   Keyboard,
@@ -66,36 +72,36 @@ import {
   LoginBg1,
   PNG,
 } from '../../assets';
-import { phoneInputValidation, phoneValadation } from '../../../utils/validation';
-import { CommonActions, useNavigation } from '@react-navigation/native';
-import { LoginContext } from '../../../contexts';
-import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
+import {phoneInputValidation, phoneValadation} from '../../../utils/validation';
+import {CommonActions, useNavigation} from '@react-navigation/native';
+import {LoginContext} from '../../../contexts';
+import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import OTPTextView from '../../components/OTPInput';
-import { OtpInput } from 'react-native-otp-entry';
-import { useTranslation } from '../../../contexts/TranslationContext';
+import {OtpInput} from 'react-native-otp-entry';
+import {useTranslation} from '../../../contexts/TranslationContext';
 import SimCardsManager from 'react-native-sim-cards-manager';
 import LottieView from 'lottie-react-native';
-import { countryCodes } from '../../../node_modules/react-native-country-codes-picker/constants/countryCodes';
-import { CountryButton, CountryPicker } from 'react-native-country-codes-picker';
+import {countryCodes} from '../../../node_modules/react-native-country-codes-picker/constants/countryCodes';
+import {CountryButton, CountryPicker} from 'react-native-country-codes-picker';
 import {
   isPossiblePhoneNumber,
   isValidPhoneNumber,
   validatePhoneNumberLength,
 } from 'libphonenumber-js';
-import { FetchIPApi } from '../../../utils';
+import {FetchIPApi} from '../../../utils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const IS_IOS = Platform.OS === 'ios';
 
-function Login({ route }): React.JSX.Element {
+function Login({route}): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const otpRef = useRef();
-  const { LocaleModule, HashKeyModule } = NativeModules;
+  const {LocaleModule, HashKeyModule} = NativeModules;
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
   const imageScale = useRef(new Animated.Value(1)).current;
-  const { translations, setLanguage, availableLanguages, currentLanguage } =
+  const {translations, setLanguage, availableLanguages, currentLanguage} =
     useTranslation();
 
   const [keyboardStatus, setKeyboardStatus] = useState(false);
@@ -136,8 +142,8 @@ function Login({ route }): React.JSX.Element {
   } = useContext(LoginContext);
   const [endTime, setEndTime] = useState<Date | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(59);
-  const { hash, otp, message, timeoutError, stopListener, startListener } =
-    Platform.OS == 'android' ? useOtpVerify({ numberOfDigits: 4 }) : {};
+  const {hash, otp, message, timeoutError, stopListener, startListener} =
+    Platform.OS == 'android' ? useOtpVerify({numberOfDigits: 4}) : {};
   const [isListening, setListening] = useState(false);
 
   useEffect(() => {
@@ -197,41 +203,41 @@ function Login({ route }): React.JSX.Element {
 
         if (
           granted['android.permission.READ_PHONE_STATE'] ===
-          PermissionsAndroid.RESULTS.GRANTED &&
+            PermissionsAndroid.RESULTS.GRANTED &&
           granted['android.permission.READ_PHONE_NUMBERS'] ===
-          PermissionsAndroid.RESULTS.GRANTED
+            PermissionsAndroid.RESULTS.GRANTED
         ) {
           getSimcards(1);
         } else {
           getSimcards(0);
         }
       }
-    } catch (error) { }
+    } catch (error) {}
   };
   const getSimcards = async (value?: number) => {
     const info = await SimCardsManager.getSimCardsNative();
     const sim =
       !value || info?.length == 0
         ? {
-          opr_info_edited: false,
-          sim_opr_mcc_mnc: 'na',
-          sim_country_iso: '',
-          sim_network_opr_mcc_mnc: '40466',
-          sim_network_opr_nm: '',
-          sim_opr_nm: '',
-          sim_serial_num: '-1',
-        }
+            opr_info_edited: false,
+            sim_opr_mcc_mnc: 'na',
+            sim_country_iso: '',
+            sim_network_opr_mcc_mnc: '40466',
+            sim_network_opr_nm: '',
+            sim_opr_nm: '',
+            sim_serial_num: '-1',
+          }
         : {
-          opr_info_edited: false,
-          sim_opr_mcc_mnc: 'na',
-          sim_country_iso: info?.[1]?.isoCountryCode,
-          sim_network_opr_mcc_mnc: '40466',
-          sim_network_opr_nm: info?.[0]?.carrierName,
-          sim_opr_nm: info?.[0]?.carrierName,
-          sim_serial_num: !!info?.[0]?.simSerialNumber
-            ? info?.[0]?.simSerialNumber
-            : '-1',
-        };
+            opr_info_edited: false,
+            sim_opr_mcc_mnc: 'na',
+            sim_country_iso: info?.[1]?.isoCountryCode,
+            sim_network_opr_mcc_mnc: '40466',
+            sim_network_opr_nm: info?.[0]?.carrierName,
+            sim_opr_nm: info?.[0]?.carrierName,
+            sim_serial_num: !!info?.[0]?.simSerialNumber
+              ? info?.[0]?.simSerialNumber
+              : '-1',
+          };
     setSimInfo(sim);
   };
   const resendSuccessCallback = () => {
@@ -269,10 +275,10 @@ function Login({ route }): React.JSX.Element {
           translations['exit_App'], //'Exit App',
           translations['exit_app_message'], // 'Are you sure you want to exit?',
           [
-            { text: 'Cancel', style: 'cancel' },
-            { text: 'Exit', onPress: () => BackHandler.exitApp() },
+            {text: 'Cancel', style: 'cancel'},
+            {text: 'Exit', onPress: () => BackHandler.exitApp()},
           ],
-          { cancelable: false },
+          {cancelable: false},
         );
       }
       return true;
@@ -291,7 +297,6 @@ function Login({ route }): React.JSX.Element {
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardWillShow',
       () => {
-        console.log("ll")
         setKeyboardStatus(true);
         animateImageScale(0.6);
       },
@@ -299,8 +304,6 @@ function Login({ route }): React.JSX.Element {
     const keyboardDidHideListener = Keyboard.addListener(
       'keyboardDidHide',
       () => {
-        console.log("hidden")
-
         setKeyboardStatus(false);
         animateImageScale(1);
       },
@@ -346,7 +349,6 @@ function Login({ route }): React.JSX.Element {
     if (Platform.OS == 'ios') cc = RNLocalize.getCountry();
     else {
       cc = route.params.cCode;
-
     }
     const selectedCountryItem = countryCodes.find(item => {
       return item.code == cc;
@@ -356,7 +358,7 @@ function Login({ route }): React.JSX.Element {
       setCC(selectedCountryItem?.dial_code?.slice(1));
       setCCode(selectedCountryItem?.code);
       setCF(selectedCountryItem?.flag);
-      Platform.OS == 'android' && await AsyncStorage.setItem('user_cc', cc);
+      Platform.OS == 'android' && (await AsyncStorage.setItem('user_cc', cc));
     } else {
       setCC('');
       setCCode('IN');
@@ -365,7 +367,9 @@ function Login({ route }): React.JSX.Element {
     }
   };
   const verifyOTP = () => {
-    if (Keyboard.isVisible()) { Keyboard?.dismiss?.(); }
+    if (Keyboard.isVisible()) {
+      Keyboard?.dismiss?.();
+    }
     let data = {
       pin: code,
       reg_secure_key: regSecureKey,
@@ -382,7 +386,7 @@ function Login({ route }): React.JSX.Element {
       await messaging().registerDeviceForRemoteMessages();
       const token = await messaging().getToken();
       return token;
-    } catch (error) { }
+    } catch (error) {}
   };
   const requestUserPermission = async () => {
     const authStatus = await messaging().requestPermission();
@@ -451,7 +455,7 @@ function Login({ route }): React.JSX.Element {
     navigation.dispatch(
       CommonActions.reset({
         index: 1,
-        routes: [{ name: 'Main' }],
+        routes: [{name: 'Main'}],
       }),
     );
   };
@@ -472,9 +476,9 @@ function Login({ route }): React.JSX.Element {
             text: 'Open Settings',
             onPress: () => Linking.openSettings(),
           },
-          { text: 'Cancel', style: 'cancel' },
+          {text: 'Cancel', style: 'cancel'},
         ],
-        { cancelable: false },
+        {cancelable: false},
       );
     }
   };
@@ -516,7 +520,9 @@ function Login({ route }): React.JSX.Element {
   const checkValidation = () => {
     try {
       if (phoneValadation(phone)) {
-        if (Keyboard.isVisible()) { Keyboard?.dismiss?.(); }
+        if (Keyboard.isVisible()) {
+          Keyboard?.dismiss?.();
+        }
         setIsloading(true);
         joinUser?.({
           login_id: cc + phone,
@@ -532,7 +538,7 @@ function Login({ route }): React.JSX.Element {
           message: translations['enter_a_valid_phone_number'],
         });
       }
-    } catch (error) { }
+    } catch (error) {}
   };
   const joinSuccessCallback = async (res: any) => {
     setIsloading(false);
@@ -595,9 +601,12 @@ function Login({ route }): React.JSX.Element {
     setCF(cFlag);
     setCName(cName);
   };
-  const handleOTPText = useCallback((value) => {
-    if (phoneInputValidation(value)) setCode(value);
-  }, [phoneInputValidation]);
+  const handleOTPText = useCallback(
+    value => {
+      if (phoneInputValidation(value)) setCode(value);
+    },
+    [phoneInputValidation],
+  );
 
   const isButtonDisabled = isOTPSent
     ? !code || code?.length < 4
@@ -626,7 +635,7 @@ function Login({ route }): React.JSX.Element {
           overScrollMode="never"
           bounces={false}
           showsVerticalScrollIndicator={false}
-        // contentContainerStyle={{ flexGrow: 1 }}
+          // contentContainerStyle={{ flexGrow: 1 }}
         >
           {!isOTPSent && !isResentOTPSent ? (
             <View style={[styles.headerContainer]}>
@@ -645,14 +654,14 @@ function Login({ route }): React.JSX.Element {
               onPress={() => {
                 reset();
               }}
-              style={{ marginBottom: pixelRatioLayoutSize(24), paddingRight: 6 }}>
+              style={{marginBottom: pixelRatioLayoutSize(24), paddingRight: 6}}>
               <ArrowBack />
             </TouchableOpacity>
           )}
           {!isOTPSent && !isOTPSent && (
             <Animated.View
               style={{
-                transform: [{ scale: imageScale }],
+                transform: [{scale: imageScale}],
                 height: SIZES.width * 0.6,
                 width: SIZES.width * 0.9,
                 alignSelf: 'center',
@@ -662,7 +671,7 @@ function Login({ route }): React.JSX.Element {
               }}>
               <Image
                 source={require('../../assets/img/login_bg.png')}
-                style={{ height: SIZES.width * 0.6, width: SIZES.width * 0.9 }}
+                style={{height: SIZES.width * 0.6, width: SIZES.width * 0.9}}
                 resizeMode="contain"
               />
               {/* <LoginBg1 height={SIZES.width * 0.6}
@@ -673,8 +682,8 @@ function Login({ route }): React.JSX.Element {
             {isResentOTPSent
               ? translations['otp_verification']
               : isOTPSent
-                ? translations['otp_verification']
-                : translations['begin_your_journey']}
+              ? translations['otp_verification']
+              : translations['begin_your_journey']}
           </Text>
           {!(isResentOTPSent || isOTPSent) && (
             <Text allowFontScaling={false} style={styles.signInDesc}>
@@ -692,10 +701,11 @@ function Login({ route }): React.JSX.Element {
               {isListening
                 ? `${translations['wait_for_otp']}...`
                 : // "${String(
-                //     timeoutError,
-                //   )}+ ${otp} + ${message} +' +${hash}
-                `${translations['verification_desc']} ${!!phone && maskPhoneNumber(cc + phone)
-                }`}
+                  //     timeoutError,
+                  //   )}+ ${otp} + ${message} +' +${hash}
+                  `${translations['verification_desc']} ${
+                    !!phone && maskPhoneNumber(cc + phone)
+                  }`}
               {/* {!isListening && (
                 <Text  allowFontScaling={false}
                   onPress={reset}
@@ -782,7 +792,7 @@ function Login({ route }): React.JSX.Element {
                 <Text allowFontScaling={false} style={styles.fieldTitle}>
                   {translations['mobile_number']}
                 </Text>
-                <View style={{ ...STYLES.flexRow }}>
+                <View style={{...STYLES.flexRow}}>
                   <TextInputComponent
                     editable={!isLoading}
                     // isLoadingCountryCode={!isLoadingCountryCode}
@@ -835,7 +845,7 @@ function Login({ route }): React.JSX.Element {
                   marginTop: pixelRatioLayoutSize(32),
                 },
               ]}
-              buttonTextStyle={{ color: COLORS[200] }}
+              buttonTextStyle={{color: COLORS[200]}}
             />
           }
           {!!isOTPSent && (
@@ -860,8 +870,9 @@ function Login({ route }): React.JSX.Element {
                   <Text
                     allowFontScaling={false}
                     allowFontScaling={false}
-                    style={{ color: COLORS.KPrimary }}>{`00:${timeLeft < 10 ? '0' : ''
-                      }${timeLeft}`}</Text>
+                    style={{color: COLORS.KPrimary}}>{`00:${
+                    timeLeft < 10 ? '0' : ''
+                  }${timeLeft}`}</Text>
                 </Text>
               )}
             </View>
@@ -872,7 +883,7 @@ function Login({ route }): React.JSX.Element {
                 ...STYLES.alignCenterBoth,
                 ...styles.bottomContainer1,
               }}>
-              <View style={{ ...STYLES.flexRow }}>
+              <View style={{...STYLES.flexRow}}>
                 <Text allowFontScaling={false} style={[styles.terms]}>
                   {translations['you_agree']}{' '}
                   <Text
@@ -882,7 +893,7 @@ function Login({ route }): React.JSX.Element {
                     allowFontScaling={false}
                     style={[
                       styles.terms,
-                      { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+                      {color: COLORS.KPrimary, textDecorationLine: 'underline'},
                     ]}>
                     {translations['privacy_policy']}
                   </Text>
@@ -897,7 +908,7 @@ function Login({ route }): React.JSX.Element {
                     allowFontScaling={false}
                     style={[
                       styles.terms,
-                      { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+                      {color: COLORS.KPrimary, textDecorationLine: 'underline'},
                     ]}>
                     {translations['terms_of_service']}
                   </Text>
@@ -915,7 +926,7 @@ function Login({ route }): React.JSX.Element {
                 ...styles.bottomContainer,
                 ...STYLES.alignCenterBoth,
               }}>
-              <View style={{ ...STYLES.flexRow }}>
+              <View style={{...STYLES.flexRow}}>
                 <Text allowFontScaling={false} style={[styles.terms]}>
                   {translations['you_agree']}
                 </Text>
@@ -923,13 +934,13 @@ function Login({ route }): React.JSX.Element {
                   onPress={() => {
                     Linking.openURL(PRIVACY_POLICY_URL);
                   }}
-                  style={{ ...styles.textButton }}
+                  style={{...styles.textButton}}
                   activeOpacity={1}>
                   <Text
                     allowFontScaling={false}
                     style={[
                       styles.terms,
-                      { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+                      {color: COLORS.KPrimary, textDecorationLine: 'underline'},
                     ]}>
                     {translations['privacy_policy']}
                   </Text>
@@ -944,13 +955,13 @@ function Login({ route }): React.JSX.Element {
                   onPress={() => {
                     Linking.openURL(TERMS_AND_CONDITONS_URL);
                   }}
-                  style={{ ...styles.textButton }}
+                  style={{...styles.textButton}}
                   activeOpacity={1}>
                   <Text
                     allowFontScaling={false}
                     style={[
                       styles.terms,
-                      { color: COLORS.KPrimary, textDecorationLine: 'underline' },
+                      {color: COLORS.KPrimary, textDecorationLine: 'underline'},
                     ]}>
                     {translations['terms_of_service']}
                   </Text>

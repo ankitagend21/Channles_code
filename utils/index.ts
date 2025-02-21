@@ -41,6 +41,8 @@ import Aes from 'react-native-aes-crypto';
 import {Buffer} from 'buffer';
 import {useTranslation} from '../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useContext} from 'react';
+import {NetworkContext} from '../contexts';
 global.Buffer = Buffer;
 
 export const generateAppHash = async (
@@ -215,6 +217,7 @@ export const Api = (
   file?: object,
   file_type?: string,
   thumbnail?: object,
+  setServerDown?: () => void,
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
     const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
@@ -270,16 +273,28 @@ export const Api = (
       options = {...options, body: formData};
     }
     const url = `${API_DOMAIN}`;
+
     try {
       const response = await fetch(url, options);
       const json = await response.json();
       if (json.status) {
-        if (json.status.toUpperCase() === 'ERROR') {
+        if (response.status >= 500 && response.status < 600) {
+          setServerDown(true);
+          reject(
+            `Server error: ${
+              response.status
+            } - ${'Server is currently down!!'}`,
+          );
+          return;
+        } else if (json.status.toUpperCase() === 'ERROR') {
+          setServerDown(false);
           reject(json.error_reason);
         } else if (json.status?.toLowerCase() == 'ok') {
+          setServerDown(false);
           resolve(json);
         }
       } else {
+        setServerDown(true);
         resolve(json);
       }
     } catch (error) {

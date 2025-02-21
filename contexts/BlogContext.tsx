@@ -25,6 +25,7 @@ import {appReducer, initialState} from '../reducers/BlogReducer';
 import types from '../actions/ActionTypes';
 import {Api, getDeviceUniqueId, logError} from '../utils';
 import {LoginContext} from './LoginContext';
+import {NetworkContext} from './NetworkContext';
 
 /**
  * Creating the Context with Type Safety
@@ -53,6 +54,7 @@ export const BlogProvider = ({children}: any) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
   const {iv_user_id, iv_user_device_id, user_secure_key} =
     useContext(LoginContext);
+  const {setServerDown} = useContext(NetworkContext);
   const myContext = useMemo(() => {
     return {
       setUnMutedBlogIndex: async (data: any) => {
@@ -137,6 +139,7 @@ export const BlogProvider = ({children}: any) => {
         delete data.errorCallback;
         try {
           const res = await Api({
+            setServerDown: setServerDown,
             device_id: !!iv_user_device_id
               ? iv_user_device_id
               : await getDeviceUniqueId(),
@@ -310,8 +313,7 @@ export const BlogProvider = ({children}: any) => {
     };
   }, [iv_user_id, iv_user_device_id, user_secure_key]);
 
-  useEffect(() => {
-  }, [state]);
+  useEffect(() => {}, [state]);
 
   return (
     <BlogContext.Provider value={{...myContext, ...state}}>
