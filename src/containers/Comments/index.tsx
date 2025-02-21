@@ -14,6 +14,8 @@ import {
   BackHandler,
   KeyboardAvoidingView,
 } from 'react-native';
+import RNFetchBlob from 'rn-fetch-blob';
+
 import React, {
   useCallback,
   useContext,
@@ -22,7 +24,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
+import {COLORS, pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 import {
   AppLoader,
   AudioPlayer,
@@ -45,10 +47,10 @@ import {
   Trash,
   Wave,
 } from '../../assets';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { styles } from './styles';
-import { UserContext } from '../../../contexts/UserContext';
-import { FFmpegKit, ReturnCode } from 'ffmpeg-kit-react-native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {styles} from './styles';
+import {UserContext} from '../../../contexts/UserContext';
+import {FFmpegKit, ReturnCode} from 'ffmpeg-kit-react-native';
 import {
   COMMENT_TYPE,
   TEXT_TYPE,
@@ -69,19 +71,19 @@ import AudioRecorderPlayer, {
   AudioSet,
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
-import { BlogContext, LoginContext } from '../../../contexts';
+import {BlogContext, LoginContext} from '../../../contexts';
 import CommentPlayer from '../../components/AudioPlayer';
 import TrackPlayer, {
   isPlaying,
   useActiveTrack,
 } from 'react-native-track-player';
-import { useTranslation } from '../../../contexts/TranslationContext';
+import {useTranslation} from '../../../contexts/TranslationContext';
 
-const Comments = ({ route }) => {
+const Comments = ({route}) => {
   const activeTrack = useActiveTrack();
 
-  const { fetchMediaConfigInfo } = useContext(LoginContext);
-  const { profileData, getProfileInfo } = useContext(UserContext);
+  const {fetchMediaConfigInfo} = useContext(LoginContext);
+  const {profileData, getProfileInfo} = useContext(UserContext);
   const {
     fetchBlogActivities,
     setUnMutedBlogIndex,
@@ -95,8 +97,8 @@ const Comments = ({ route }) => {
 
   const navigation = useNavigation();
 
-  const { translations } = useTranslation();
-  const { blogIndex } = route.params;
+  const {translations} = useTranslation();
+  const {blogIndex} = route.params;
 
   const [blogItem, setBlogItem] = useState(route.params.blogItem);
 
@@ -110,11 +112,11 @@ const Comments = ({ route }) => {
   const [commentProgress, setCommentProgress] = useState(0);
 
   const [replies, setReplies] = useState([
-    { message: 'hi' },
-    { message: 'hello' },
-    { message: 'awesome' },
-    { message: 'congratulations' },
-    { message: 'welcome' },
+    {message: 'hi'},
+    {message: 'hello'},
+    {message: 'awesome'},
+    {message: 'congratulations'},
+    {message: 'welcome'},
   ]);
   const [audioFile, setAudioFile] = useState('');
   const [recordTime, setRecordTime] = useState(0);
@@ -165,7 +167,7 @@ const Comments = ({ route }) => {
   const fetchMediaConfigInfoCallback = res => {
     setReplyTextLength(res?.text?.text_content_annotation);
   };
-  const fetchMediaConfigInfoErrorCallback = error => { };
+  const fetchMediaConfigInfoErrorCallback = error => {};
   useEffect(() => {
     if (pageNo > 0) {
       fetchComments(pageNo);
@@ -196,11 +198,11 @@ const Comments = ({ route }) => {
     res: any,
   ) => {
     res = res?.map((item, index) => {
-      return { ...item, isPlaying: index === 0 && pageNo === 1 };
+      return {...item, isPlaying: index === 0 && pageNo === 1};
     });
     if (pageNo == 1) {
       let recent_comment = res[0];
-      let item = { ...blogItem };
+      let item = {...blogItem};
       item.recent_comment = recent_comment.comments;
       item.recent_commenter = recent_comment.blogger_display_name;
       item.recent_comment_date = recent_comment.activity_age;
@@ -259,7 +261,7 @@ const Comments = ({ route }) => {
     setReply('');
     setAudioFile('');
     // fetchComments(1);
-    let item = { ...blogItem };
+    let item = {...blogItem};
     item.comment_cnt = item.comment_cnt + 1;
 
     updateBlog(item);
@@ -271,14 +273,14 @@ const Comments = ({ route }) => {
   const errorCallback = error => {
     setIsCreatingComment(false);
   };
-  const renderReplyItem = ({ item }) => {
+  const renderReplyItem = ({item}) => {
     return (
       <TouchableOpacity
         onPress={() => {
           setReply(translations[item.message]);
         }}
         style={styles.replyMessageStyleContainer}>
-        <Text  allowFontScaling={false} style={styles.replyMessageStyle}>
+        <Text allowFontScaling={false} style={styles.replyMessageStyle}>
           {translations[item.message]}
         </Text>
       </TouchableOpacity>
@@ -288,40 +290,42 @@ const Comments = ({ route }) => {
 
   const onCloseModal = () => {
     setRecordModalVisible(false);
-    Platform.OS == 'ios' && wavEncodeAudio();
+    // Platform.OS == 'ios' &&
+    wavEncodeAudio();
   };
   const wavEncodeAudio = async () => {
-    const recordedAudioPath = audioFile?.uri;
+    try {
+      const recordedAudioPath = audioFile?.uri;
 
-    let wavPath =
-      RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.wav`;
+      let wavPath = `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
 
-    const command = `-i ${recordedAudioPath} -vn -acodec pcm_s16le -ar 16000 -ac 1 -b:a 256k ${wavPath}`;
+      const command = `-i ${recordedAudioPath} -vn -acodec pcm_alaw -ar 8000 -ac 1 -b:a 64k ${wavPath}`;
 
-    await FFmpegKit.execute(command).then(async session => {
-      const returnCode = await session.getReturnCode();
+      await FFmpegKit.execute(command).then(async session => {
+        const returnCode = await session.getReturnCode();
 
-      if (ReturnCode.isSuccess(returnCode)) {
-        // SUCCESS
-        let newAudioFile = {
-          ...audioFile,
-          uri: wavPath,
-        };
-        setAudioFile(newAudioFile);
-      } else if (ReturnCode.isCancel(returnCode)) {
-        // CANCEL
-      } else {
-        // ERROR
-      }
-    });
+        if (ReturnCode.isSuccess(returnCode)) {
+          // SUCCESS
+          let newAudioFile = {
+            ...audioFile,
+            uri: Platform.OS == 'ios' ? wavPath : `file://${wavPath}`,
+          };
+          setAudioFile(newAudioFile);
+        } else if (ReturnCode.isCancel(returnCode)) {
+          // CANCEL
+        } else {
+          // ERROR
+        }
+      });
+    } catch (error) {}
   };
   const EmptyView = () => {
     return (
       <View style={[styles.emptyViewcontainer]}>
-        <Text  allowFontScaling={false} style={styles.emptyViewTitle}>
+        <Text allowFontScaling={false} style={styles.emptyViewTitle}>
           {translations['no_comments_yet']}
         </Text>
-        <Text  allowFontScaling={false} style={{ ...styles.emptyViewDesc }}>
+        <Text allowFontScaling={false} style={{...styles.emptyViewDesc}}>
           {translations['comments_placeholder_desc']}
         </Text>
       </View>
@@ -335,21 +339,21 @@ const Comments = ({ route }) => {
   const setPlaying = (playingIndex: number) => {
     let updatedComments = comments?.map((item, index) => {
       if (playingIndex === 0) {
-        return { ...item, isPlaying: false };
+        return {...item, isPlaying: false};
       } else {
-        return { ...item, isPlaying: index === playingIndex };
+        return {...item, isPlaying: index === playingIndex};
       }
     });
 
     setCommets(updatedComments);
 
     if (playingIndex !== 0) {
-      let bItem = { ...blogItem, isPlaying: false };
+      let bItem = {...blogItem, isPlaying: false};
       updateBlog(bItem);
     }
 
     setCommets(updatedComments);
-    audioFile && setAudioFile({ ...audioFile, isPlaying: false });
+    audioFile && setAudioFile({...audioFile, isPlaying: false});
   };
   const renderComments = ({
     item,
@@ -371,7 +375,7 @@ const Comments = ({ route }) => {
     let c = [...comments];
     c?.map((item, index) => (item.isPlaying = false));
     setCommets(c);
-    setAudioFile({ ...audioFile, isPlaying: true });
+    setAudioFile({...audioFile, isPlaying: true});
 
     await TrackPlayer.reset();
     try {
@@ -384,8 +388,7 @@ const Comments = ({ route }) => {
       await TrackPlayer.add(track);
 
       await TrackPlayer.play();
-    } catch (error) {
-    }
+    } catch (error) {}
   };
   const pauseTrack = async () => {
     await TrackPlayer.pause();
@@ -423,7 +426,7 @@ const Comments = ({ route }) => {
           setMediaData={setMediaData}
         />
         <View style={styles.commentsSectionContainer}>
-          <Text  allowFontScaling={false} style={[styles.commentsSectionTitle]}>
+          <Text allowFontScaling={false} style={[styles.commentsSectionTitle]}>
             {translations['comments']}
           </Text>
           {/* Filter buttons and other UI elements */}
@@ -481,7 +484,7 @@ const Comments = ({ route }) => {
         }}
       />
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
+        style={{flex: 1}}
         behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled>
@@ -497,7 +500,7 @@ const Comments = ({ route }) => {
           ListFooterComponent={
             commentsLoader && (
               <AppLoader
-                containerStyle={{ marginTop: pixelRatioLayoutSize(50) }}
+                containerStyle={{marginTop: pixelRatioLayoutSize(50)}}
               />
             )
           }
@@ -547,7 +550,7 @@ const Comments = ({ route }) => {
                     marginRight: pixelRatioLayoutSize(12),
                   }}>
                   <Image
-                    source={{ uri: profileData?.profile_pic_uri }}
+                    source={{uri: profileData?.profile_pic_uri}}
                     resizeMode="cover"
                     style={styles.replyProfileImageStyle}
                   />

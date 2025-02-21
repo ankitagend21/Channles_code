@@ -208,7 +208,7 @@ const Index = ({
               setRecording(false);
               setRecordingPaused(false);
               onCloseModal();
-            }}
+             }}
             style={{ padding: 5 }}>
             <Trash color={COLORS[900]} />
           </TouchableOpacity>
