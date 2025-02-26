@@ -19,7 +19,7 @@ import {
   View,
   ViewStyle,
   PermissionsAndroid,
-  Platform,
+  Platform, Button,
   TouchableOpacity,
 } from 'react-native';
 
@@ -43,10 +43,10 @@ function Intro({ route }) {
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [desc, setDesc] = useState('');
-   const { fetchMediaConfigInfo } = useContext(LoginContext);
+  const { fetchMediaConfigInfo } = useContext(LoginContext);
   useEffect(() => {
     fetchConfig();
-  });
+  }, []);
   const fetchConfig = () => {
     fetchMediaConfigInfo({
       callback: fetchConfigCallback,
@@ -69,7 +69,7 @@ function Intro({ route }) {
           {
             name: 'Login',
             params: {
-              cCode:  route.params.cCode ?? RNLocalize.getCountry(),
+              cCode: route.params.cCode ?? RNLocalize.getCountry(),
             },
           },
         ],

@@ -8,6 +8,14 @@ import {name as appName} from './app.json';
 import TrackPlayer from 'react-native-track-player';
 import {PlaybackService} from './services';
 import './utils/i18n/i18n.config';
+import crashlytics from '@react-native-firebase/crashlytics';
+// Capture JS errors
+ErrorUtils.setGlobalHandler((error, isFatal) => {
+  console.log('Global Error Caught:', error);
+
+  crashlytics().recordError(error);
+  
+});
 
 LogBox.ignoreAllLogs(true);
 
