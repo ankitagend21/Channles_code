@@ -9,6 +9,7 @@ import {
   ViewStyle,
   Platform,
   Appearance,
+  AppState
 } from 'react-native';
 import styles from './styles';
 import CachedVideoPlayer from '../../components/CachedVideoPlayer';
@@ -143,9 +144,31 @@ const Blog = ({
   const [visible, setVisible] = useState(false);
   const [appModalMessage, setAppModalMessage] = useState('');
   const [isMuted, setIsMuted] = useState(true);
+  const[appStatee,setAppState]=useState('')
   const [messageModalVisibility, setAppMessageModalVisibility] =
     useState(false);
-
+    const appState = useRef(AppState.currentState);
+    useEffect(() => {
+      const subscription = AppState.addEventListener('change', nextAppState => {
+        if (
+          appState.current.match(/inactive|background/) &&
+          nextAppState === 'active'
+        ) {
+          //console.log('App has come to the foreground!',playingIndex,blogIndex);
+          setAppState(appState.current)
+        
+        }
+  
+        appState.current = nextAppState;
+        //setAppStateVisible(appState.current);
+        setAppState(appState.current)
+      });
+  
+      return () => {
+        subscription.remove();
+      };
+    }, []);
+  
   const setCaptionVisibility = () => {
     let item = {...blogItem};
     item.isCaptionExpanded = !item.isCaptionExpanded;
@@ -814,8 +837,8 @@ const Blog = ({
                   // uri: convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
-                paused={playingIndex !== blogIndex}
-                repeat={playingIndex == blogIndex}
+                paused={appStatee!=''&&appStatee==='inactive'|| playingIndex !== blogIndex}
+                repeat={appStatee!=''&&appStatee==='active'||playingIndex == blogIndex}
                 muted={
                   unMutedBlogIndex == null ||
                   (unMutedBlogIndex != blogIndex && unMutedIndex != blogIndex)

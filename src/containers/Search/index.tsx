@@ -512,7 +512,7 @@ function SearchScreen({ route }): React.JSX.Element {
             }
           />
         </View>
-        {isLoading && <AppLoader />}
+        {isLoading && moreCatList.length===0 &&<AppLoader />}
       </>
     );
   };
@@ -545,8 +545,8 @@ function SearchScreen({ route }): React.JSX.Element {
               { alignIems: 'center', flex: 1, minHeight: Platform.OS == 'ios' ? 50 : undefined },
             ]}>
             <Search1
-              width={fontScale > 1 ? 35 : 20}
-              height={fontScale > 1 ? 35 : 20}
+              width={!fontScale&&fontScale > 1 ? 35 : 20}
+              height={!fontScale&&fontScale > 1 ? 35 : 20}
               style={{ alignSelf: 'center' }}
             />
             <TextInput
@@ -558,7 +558,7 @@ function SearchScreen({ route }): React.JSX.Element {
               placeholderTextColor={COLORS.grey}
               style={[
                 styles.searhcKeyStyle,
-                { marginTop: fontScale > 1 ? fontScale * 8 : 0 },
+                { marginTop: !fontScale&&fontScale > 1 ? fontScale * 8 : 0 },
               ]}
               onBlur={() => {
                 Keyboard.dismiss();

@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.2,
     backgroundColor: null,
     borderRadius: 4,
-    maxWidth: fontScale > 1.5 ? 100 : undefined,
+    maxWidth: !fontScale&&fontScale > 1.5 ? 100 : undefined,
   },
   followingButtonStyle: {
     height: pixelRatioLayoutSize(29),

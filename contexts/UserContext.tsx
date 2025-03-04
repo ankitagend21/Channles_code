@@ -115,7 +115,7 @@ export const UserProvider = ({ children }: any) => {
             user_secure_key: user_secure_key,
 
             ...data,
-          });
+          });          
           if (!!res && callback !== null) {
             callback(res);
           }

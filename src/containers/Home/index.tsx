@@ -107,6 +107,8 @@ const Home = ({ route }) => {
   const [playingIndex, setPlayingIndex] = useState(null);
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   const [aspectRatios, setAspectRatios] = useState({});
+  const [refLoader, setrefLoader] = useState(false);
+
   useEffect(() => {
     getLocalCategories();
     fetchCategories({});
@@ -183,14 +185,14 @@ const Home = ({ route }) => {
   }, [refreshBlogsInHome]);
   useFocusEffect(
     useCallback(() => {
-      console.log('pageNo---',pageNo);
-
       if (pageNo > 0) {
         setBlogLoader(true)
+        setrefLoader(true)
         reloadBlogs(pageNo);
       }
 
       return()=>{
+        setrefLoader(false)
         setBlogLoader(false)
       }
     }, [pageNo]),
@@ -206,7 +208,6 @@ const Home = ({ route }) => {
     if (viewableItems.length === 0) return; // Early exit if no viewable items
 
     const currentItem = viewableItems.find(item => item.isViewable);
-
     if (currentItem) {
       const { index } = currentItem;
 
@@ -277,7 +278,7 @@ const Home = ({ route }) => {
     setIsNoMoreRecord(true);
   };
   const reloadBlogs = async (page = pageNo) => {
-  setBlogLoader(true);
+  setBlogLoader(true);  
     fetchBlogs?.({
       // page_no: page,
       // next_blog_id: nextBlogId ? nextBlogId : undefined,
@@ -632,7 +633,12 @@ const Home = ({ route }) => {
           itemVisiblePercentThreshold: 80, // Trigger when 80% of the item is visible
         }}
         ListFooterComponent={
-          blogLoader ? <AppLoader imgloader={true}containerStyle={styles.loaderStyle} /> : null
+          
+           blogLoader&&refLoader ?
+          <View style={{padding:40}}>
+<AppLoader imgloader={true}containerStyle={styles.loaderStyle} />
+          </View>
+             : null
         }
         estimatedItemSize={500}
         estimatedListSize={{ height: SIZES.height, width: SIZES.width - 20 }}

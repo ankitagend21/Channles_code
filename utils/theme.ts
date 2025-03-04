@@ -28,11 +28,26 @@ const guidelineBaseHeight = 812;
 //   return scaledFontSize;
 // };
 
-const pixelRatioLayoutSize = (size: number) =>
-  PixelRatio.getPixelSizeForLayoutSize(size) / PixelRatio.get();
+const pixelRatioLayoutSize = (size: number) =>{
+  const layoutSize=  PixelRatio?.getPixelSizeForLayoutSize(size) / PixelRatio?.get();
+  // if(!layoutSize){
+    return layoutSize
+  //}
+
+
+}
 const pixelRatioFontSize = (size: number) => {
-  return size * PixelRatio.getFontScale();
+  const fontScale = PixelRatio?.getFontScale();
+  
+  // Prevent extreme values that may crash the app
+  if (!fontScale || fontScale < 0.5 || fontScale > 3) {
+    return size; // Fallback to default size
+  }
+  
+  return size * fontScale;
 };
+//console.log("pixelratio-----------------<",PixelRatio.getFontScale);
+
 const scale = (size: number) => SCALE(size);
 const verticalScale = (size: number) => VERTICALSCALE(size);
 const moderateScale = (size: number, factor = 0.5) => MODERATESCALE(size);

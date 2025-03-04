@@ -38,14 +38,21 @@ import { PrimaryButton } from '../../components';
 import { LoginContext } from '../../../contexts';
 import { useTranslation } from '../../../contexts/TranslationContext';
 
+
 function Intro({ route }) {
-  const { translations } = useTranslation();
+  //const { translations } = useTranslation();
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [desc, setDesc] = useState('');
   const { fetchMediaConfigInfo } = useContext(LoginContext);
+  const {translations, setLanguage, availableLanguages, currentLanguage} =
+      useTranslation();      
+      const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+      const lang_code= deviceLanguage==='fr'?'fr':"en"
+
   useEffect(() => {
     fetchConfig();
+    setLanguage(lang_code)
   }, []);
   const fetchConfig = () => {
     fetchMediaConfigInfo({
@@ -83,7 +90,7 @@ function Intro({ route }) {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
 
-      {fontScale > 1.5 ? (
+      {!fontScale&&fontScale > 1.5 ? (
         <View style={{ ...styles.subContainer1, }}>
           <ScrollView style={{ paddingTop: 120 }} overScrollMode='never'
             showsVerticalScrollIndicator={false}>

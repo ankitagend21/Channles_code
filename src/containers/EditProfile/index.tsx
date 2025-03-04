@@ -78,7 +78,7 @@ const EditProfile = ({ route }) => {
     setIsLoading(true);
     let data = {
       screen_name: username,
-      about_me: about.trim(),
+      about_me: about?.trim(),
       callback: getCallback,
     };
     updateProfileInfo(data);

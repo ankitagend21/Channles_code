@@ -154,7 +154,7 @@ const AudioPlayer = ({
             styles.duration,
             type == 'comment' && {
               // ...FONTS.Roboto_500_8,
-              ...(fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_8),
+              ...(!fontScale&&fontScale>1.5?FONTS.Roboto_500_2:FONTS.Roboto_500_8),
 
             },
           ]}>

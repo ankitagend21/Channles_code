@@ -1121,7 +1121,6 @@ function Profile({ route }): React.JSX.Element {
   const signoutCallback = async () => {
     const savedCountryCode = await AsyncStorage.getItem('user_cc');
     await removeStoreData();
-    console.log(savedCountryCode)
     navigation.dispatch(
       CommonActions.reset({
         index: 0,
@@ -1308,7 +1307,7 @@ function Profile({ route }): React.JSX.Element {
               style={
                 activeMainTab == 'following' ? styles.title : styles.inactive
               }>
-              {fontScale > 1
+              {!fontScale&&fontScale > 1
                 ? translations['following'].substring(0, 4) + '...'
                 : translations['following']}
               {` `}
@@ -1343,7 +1342,7 @@ function Profile({ route }): React.JSX.Element {
               style={
                 activeMainTab == 'followers' ? styles.title : styles.inactive
               }>
-              {fontScale > 1
+              {!fontScale&&fontScale > 1
                 ? translations['followers'].substring(0, 4) + '...'
                 : translations['followers']}
               {` `}
@@ -1525,7 +1524,7 @@ function Profile({ route }): React.JSX.Element {
               style={
                 activeMainTab == 'following' ? styles.title : styles.inactive
               }>
-              {fontScale > 1
+              {!fontScale&&fontScale > 1
                 ? translations['following'].substring(0, 4) + '...'
                 : translations['following']}
               {` `}
@@ -1563,7 +1562,7 @@ function Profile({ route }): React.JSX.Element {
               style={
                 activeMainTab == 'followers' ? styles.title : styles.inactive
               }>
-              {fontScale > 1
+              {!fontScale&&fontScale > 1
                 ? translations['followers'].substring(0, 4) + '...'
                 : translations['followers']}
               {` `}

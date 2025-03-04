@@ -5,7 +5,7 @@ import {
   pixelRatioLayoutSize,
   STYLES,
 } from '../../../utils/theme';
-const fontScale = PixelRatio.getFontScale();
+//const fontScale = PixelRatio.getFontScale();
 const styles = StyleSheet.create({
   appName: {
     flex: 1,

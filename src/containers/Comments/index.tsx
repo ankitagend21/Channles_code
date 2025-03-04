@@ -488,6 +488,7 @@ const Comments = ({route}) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled>
+          {comments.length===0&&commentsLoader?<AppLoader/>:
         <FlatList
           showsVerticalScrollIndicator={false}
           overScrollMode="never"
@@ -508,7 +509,7 @@ const Comments = ({route}) => {
             isNoMoreRecord !== null && (!isNoMoreRecord ? handleLoadMore : null)
           }
           onEndReachedThreshold={0.1}
-        />
+        />}
         <View
           style={[
             styles.bottomContainer,

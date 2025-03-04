@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   },
   postButtonTitle: {
     color: COLORS.KPrimary,
-    ...(fontscale > 1.5 ? FONTS.Roboto_600_10 : FONTS.Roboto_600_18),
+    ...(!fontscale&&fontscale > 1.5 ? FONTS.Roboto_600_10 : FONTS.Roboto_600_18),
   },
 });
 export default styles;

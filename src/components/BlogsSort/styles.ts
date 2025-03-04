@@ -7,7 +7,7 @@ import {
   STYLES,
 } from '../../../utils/theme';
 
-const fontScale = PixelRatio.getFontScale();
+//const fontScale = PixelRatio.getFontScale();
 const styles = StyleSheet.create({
   contentStyle: {
     backgroundColor: COLORS.White,

@@ -73,8 +73,12 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
 import { useTranslation } from '../../../contexts/TranslationContext';
 import { Waveform, type IWaveformRef } from '@simform_solutions/react-native-audio-waveform';
-
-
+import { ProfileIcon } from '../../components/index.js';
+// import { Clear } from '../../assets/index.js';
+import {
+  Clear,
+  DeleteWithcircle
+} from '../../assets';
 function AddPost({ route }): React.JSX.Element {
   const waveRef = useRef<IWaveformRef>(null);
 
@@ -898,14 +902,39 @@ function AddPost({ route }): React.JSX.Element {
 
             {!(isAudioAdded && !!postAudioData)
               ? (isImageAdded || isVideoAdded) && (
-                <View style={styles.mediaContainer}>
-                  {
-                    isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
+                <>
+                {/* <TouchableOpacity 
+    style={{position: 'absolute',
+      bottom: pixelRatioLayoutSize(436),
+      right: -pixelRatioLayoutSize(2),
+      borderRadius: 46,
+      padding: pixelRatioLayoutSize(8),}}
+                onPress={() => {
+                  if(isImageAdded){
+                  setIsImageAdded(false)
+                  setPostImageUrl('')
+                  }else if(isVideoAdded){
+setIsVideoAdded(false)
+setPostVideoUrl('')
+                  }
+                  
+                  
+                }}>
+                  <DeleteWithcircle/>
+              </TouchableOpacity>  */}
+                <View style={[styles.mediaContainer,{flexDriction:'row',justifyContent:'space-between'}]}>
+    
+                  
+              {isImageAdded && !!postImageUrl && postImageUrl !== '' ? (
+                
+                // <View style={{flexDriction:'row',justifyContent:'space-between'}}>
                       <Image
                         source={{ uri: postImageUrl }}
                         style={styles.imageContainer}
                         resizeMode="contain"
                       />
+                      
+                      // </View>
                     ) : isVideoAdded &&
                       !!postVideoUrl &&
                       postVideoUrl !== '' ? (
@@ -920,15 +949,36 @@ function AddPost({ route }): React.JSX.Element {
                         style={styles.imageContainer}
                         controls={true}
                       />
-                    ) : null
-                    // <AddPlaceholder style={styles.addPlaceholder} />
-                  }
+                    ) : null}
+                    <TouchableOpacity 
+                    style={{position: 'absolute',
+                      right:0,padding:8}}
+                                onPress={() => {
+                                  if(isImageAdded){
+                                  setIsImageAdded(false)
+                                  setPostImageUrl('')
+                                  }else if(isVideoAdded){
+                setIsVideoAdded(false)
+                setPostVideoUrl('')
+                                  }
+                                  
+                                  
+                                }}>
+                                <Clear color={'white'} height={30} width={30} />
+                              </TouchableOpacity> 
+                    {/* // <AddPlaceholder style={styles.addPlaceholder} /> */}
+                  
+                   
                 </View>
+               
+                </>
               )
               : !recordModalVisible &&
               !!isAudioAdded &&
               !!postAudioData && (
-                <View style={styles.playerContainer}>
+                <View style={{flexDriction:'row',justifyContent:'space-between'}}>
+                  <View style={[styles.playerContainer,{flexDriction:'row',left:-15,justifyContent:'space-between'}]}>
+                  {/* <View style={{backgroundColor:'red',flexDriction:'row',justifyContent:'space-between'}}> */}
                   <AudioPlayer
                     durationInMinutes={durationInMinutes}
                     progressInMinutes={progressInMinutes}
@@ -942,7 +992,24 @@ function AddPost({ route }): React.JSX.Element {
                     onStartTrack={startTrack}
                     onPauseTrack={pauseTrack}
                   />
+                  
+                  {/* </View> */}
                 </View>
+                  <TouchableOpacity 
+    style={{position: 'absolute',bottom:15,
+  right:10}}
+                onPress={() => {
+                  if(isAudioAdded){
+                 setIsAudioAdded(false)
+                 setPostAudioData(null)
+                  }
+                  
+                  
+                }}>
+                <DeleteWithcircle color={'red'} height={30} width={30} />
+                  </TouchableOpacity>
+                </View>
+                
               )}
 
             <SecondaryFilledButton

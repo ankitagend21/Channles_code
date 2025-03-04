@@ -6,6 +6,7 @@ import {
   Keyboard,
   PixelRatio,
   Platform,
+  SafeAreaView,
   Text,
   View,
 } from 'react-native';
@@ -66,35 +67,29 @@ import {BlogContext, NetworkContext, UserContext} from '../contexts';
 import FastImage from '@d11/react-native-fast-image';
 import {useTranslation} from '../contexts/TranslationContext';
 import TrackPlayer from 'react-native-track-player';
+import React from 'react';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 const TopTab = createMaterialTopTabNavigator();
 
 const Navigation = () => {
-  const navigation = useNavigation();
   const {isConnected, isServerDown} = useContext(NetworkContext);
-
-  if (!isConnected) {
-    return (
-      <View style={{flex: 1, backgroundColor: COLORS[25]}}>
-        <NoNetwork />
-      </View>
-    );
-  } else if (isServerDown) {
-    return (
-      <View style={{flex: 1, backgroundColor: COLORS[25]}}>
-        <ServerDown />
-      </View>
-    );
-  } else
-    return (
-      <Stack.Navigator
+     return (
+       <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.White }}>
+        <NavigationContainer>
+                           
+        <Stack.Navigator
         screenOptions={{
           ...TransitionPresets.SlideFromRightIOS, // Example of slide animation
           gestureEnabled: true, // Enable gesture-based navigation
         }}
         initialRouteName="Splash">
+          {!isConnected?
+          <Stack.Screen options={{headerShown:false}} name='NoNetwork'component={NoNetwork}/>
+          :isServerDown?
+          <Stack.Screen options={{headerShown:false}} name='ServerDown'component={ServerDown}/>:
+         <>
         <Stack.Screen
           options={{headerShown: false}}
           name="Splash"
@@ -181,9 +176,16 @@ const Navigation = () => {
           name="LanguageSettings"
           component={LanguageSettings}
         />
-      </Stack.Navigator>
+        </> }
+        </Stack.Navigator>
+      </NavigationContainer>
+     
+      </SafeAreaView>
+    
     );
 };
+export default Navigation;
+
 const BottomTabs = () => {
   const {profileData} = useContext(UserContext);
   const {setUnMutedBlogIndex} = useContext(BlogContext);
@@ -215,7 +217,7 @@ const BottomTabs = () => {
     };
   }, []);
   useEffect(() => {}, [profileData]);
-  const fontScale = PixelRatio.getFontScale();
+  //const fontScale = PixelRatio.getFontScale();
   return (
     <View
       style={{
@@ -415,9 +417,9 @@ const BottomTabs = () => {
                       ...STYLES.alignCenterBoth,
                     }}>
                     {!!profileData && profileData?.profile_pic_uri ? (
-                      <BlurImageLoader
+                      <Image
                         source={{uri: profileData?.profile_pic_uri}}
-                        defaultSource={{uri: profileData?.profile_pic_uri}}
+                        //defaultSource={{uri: profileData?.profile_pic_uri}}
                         style={{
                           ...styles.profilePicContainer,
                           borderColor: '#f63955',
@@ -472,9 +474,9 @@ const BottomTabs = () => {
                       ...STYLES.alignCenterBoth,
                     }}>
                     {!!profileData && profileData?.profile_pic_uri ? (
-                      <BlurImageLoader
-                        onLoadStart={() => setIsImageLoading(true)}
-                        onLoadEnd={() => setIsImageLoading(false)}
+                      <Image
+                        //onLoadStart={() => setIsImageLoading(true)}
+                        //onLoadEnd={() => setIsImageLoading(false)}
                         source={{uri: profileData?.profile_pic_uri}}
                         style={{
                           ...styles.profilePicContainer,
@@ -579,4 +581,3 @@ const TopTabs = props => {
   );
 };
 
-export default Navigation;

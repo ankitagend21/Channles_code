@@ -96,6 +96,7 @@ export {default as MediaPause} from '../assets/icons/mediaFullView/pause.svg';
 export {default as MediaMute} from '../assets/icons/mediaFullView/muted.svg';
 export {default as MediaUnMute} from '../assets/icons/mediaFullView/unmuted.svg';
 export {default as MediaClose} from '../assets/icons/mediaFullView/close.svg';
+export {default as DeleteWithcircle} from '../assets/img/delete_withcircle.svg'
 
 export const PNG = {
   AppLogo: require('../assets/icons/logo.png'),

@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   blogTextStyle: {
     color: COLORS.Black1,
     textAlign: 'justify',
-    ...(fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_12),
+    ...(!fontScale&&fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_12),
   },
   menuItem: {
     flexDirection: 'row',
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
   },
   name: {
     color: COLORS.Black1,
-    ...(fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_13),
+    ...(!fontScale&&fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_13),
     // ...FONTS.Roboto_600_14,
   },
   commentsSectionTitle: {
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
   },
   caption: {
     color: COLORS.Black1,
-    ...(fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_13),
+    ...(!fontScale&&fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_13),
 
     marginHorizontal: 12,
   },
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
   },
   likes: {
     color: COLORS.Black1,
-    ...(fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_12),
+    ...(!fontScale&&fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_12),
     marginLeft: pixelRatioLayoutSize(7),
   },
   commentValue: {
@@ -294,14 +294,14 @@ const styles = StyleSheet.create({
   },
   viewComments: {
     color: COLORS.Black1,
-    ...(fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_12),
+    ...(!fontScale&&fontScale > 1.5 ? FONTS.Roboto_500_8 : FONTS.Roboto_500_12),
 
     // marginTop: pixelRatioLayoutSize(7),
   },
   time: {
     flex: 1,
     color: COLORS[400],
-    ...(fontScale > 1.5 ? FONTS.Roboto_400_2 : FONTS.Roboto_400_10),
+    ...(!fontScale&&fontScale > 1.5 ? FONTS.Roboto_400_2 : FONTS.Roboto_400_10),
 
     alignSelf: 'flex-end',
     textAlign: 'right',

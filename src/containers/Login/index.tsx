@@ -800,6 +800,8 @@ function Login({route}): React.JSX.Element {
                     isCountryCode
                     // onSubmitEditing={checkValidation}
                     value={phone}
+                    onChangeText={(value)=>console.log(value)
+                    }
                     onChangeCountryCode={(cc, ccode, cFlag, cName) => {
                       onCountryCodeChanged(cc, ccode, cFlag, cName);
                     }}

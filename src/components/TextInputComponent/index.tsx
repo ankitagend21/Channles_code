@@ -79,6 +79,7 @@ const index: React.FC<indexProps> = ({
   const [show, setShow] = useState(false);
   const {translations} = useTranslation();
   const fontScale = PixelRatio.getFontScale();
+  const [pickerKey, setPickerKey] = useState(0); // Force re-render of picker
 
   return (
     <View style={[inputFieldContainerStyle]}>
@@ -227,6 +228,7 @@ const index: React.FC<indexProps> = ({
       )}
 
       <CountryPicker
+       key={pickerKey} // Reset picker on close
         show={show}
         lang={'en'}
         inputPlaceholder={translations['search_country_code']}
@@ -348,6 +350,7 @@ const index: React.FC<indexProps> = ({
           let cf = item.flag;
           let cname = item.name.en;
           cc?.length <= 3 && onChangeCountryCode?.(cc, cf, cname);
+          setTimeout(() => setPickerKey((prev) => prev + 1), 200);
           setShow(false);
         }}
       />

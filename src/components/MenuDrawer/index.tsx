@@ -137,7 +137,7 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
     setDrawerItems(array);
   };
   const onClickSubMenu = menuItem => {};
-  const fontscale = PixelRatio.getFontScale();
+  //const fontscale = PixelRatio.getFontScale();
   const DrawerItems = () => {
     return (
       <FlatList

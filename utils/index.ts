@@ -290,7 +290,7 @@ export const Api = (
           setServerDown?.(false);
           reject(json.error_reason);
         } else if (json.status?.toLowerCase() == 'ok') {
-          console.log(JSON.stringify(json))
+          //console.log(JSON.stringify(json))
           setServerDown?.(false);
           resolve(json);
         }

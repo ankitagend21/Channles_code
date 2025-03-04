@@ -14,12 +14,12 @@ const styles = StyleSheet.create({
   },
   duration: {
     color: COLORS.KPrimary,
-    ...(fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_10),
+    ...(!fontScale&&fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_10),
     textAlign: 'center',
     position: 'absolute',
     top: 21,
     left: -10,
-    right:fontScale>1? -30:-10,
+    right:!fontScale&&fontScale>1? -30:-10,
   },
   playbackContainer: {
     flex: 1,
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   },
   speedContol: {
     color: COLORS.Black1,
-    ...(fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_10),
+    ...(!fontScale&&fontScale > 1.5 ? FONTS.Roboto_500_2 : FONTS.Roboto_500_10),
   },
   audioContainer1: {
     ...STYLES.flexRow,
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   audioContainer: {
     ...STYLES.flexRow,
     justifyContent: 'space-between',
-    width: '100%',
+    width: '95%',
     height: pixelRatioLayoutSize(58),
     backgroundColor: COLORS.White,
     borderRadius: 18,

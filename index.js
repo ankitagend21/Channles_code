@@ -11,7 +11,7 @@ import './utils/i18n/i18n.config';
 import crashlytics from '@react-native-firebase/crashlytics';
 // Capture JS errors
 ErrorUtils.setGlobalHandler((error, isFatal) => {
-  console.log('Global Error Caught:', error);
+  //console.log('Global Error Caught:', error);
 
   crashlytics().recordError(error);
   

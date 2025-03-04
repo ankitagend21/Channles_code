@@ -49,7 +49,7 @@ const SortComponent = ({
             }}
             titleMaxFontSizeMultiplier={1.3}
             title={translations["latest"]}
-            leadingIcon={() => { return (((selectedItem == 0) || (selectedItem == 1)) ? <Checked style={{ marginTop: fontScale > 1 ? 6 : 0 }} /> : <UnChecked style={{ marginTop: fontScale > 1 ? 6 : 0 }} />) }}
+            leadingIcon={() => { return (((selectedItem == 0) || (selectedItem == 1)) ? <Checked style={{ marginTop: !fontScale&&fontScale > 1 ? 6 : 0 }} /> : <UnChecked style={{ marginTop: !fontScale&&fontScale > 1 ? 6 : 0 }} />) }}
             titleStyle={styles.titleStyle}
           />
         )}
@@ -60,7 +60,7 @@ const SortComponent = ({
               setTabSelected?.(2)
             }}
             titleMaxFontSizeMultiplier={1.3}
-            leadingIcon={() => { return ((selectedItem) == 2 ? <Checked style={{ marginTop: fontScale > 1 ? 6 : 0 }} /> : <UnChecked style={{ marginTop: fontScale > 1 ? 6 : 0 }} />) }}
+            leadingIcon={() => { return ((selectedItem) == 2 ? <Checked style={{ marginTop: !fontScale&&fontScale > 1 ? 6 : 0 }} /> : <UnChecked style={{ marginTop: !fontScale&&fontScale > 1 ? 6 : 0 }} />) }}
             title={translations["oldest"]}
             titleStyle={styles.titleStyle}
           />

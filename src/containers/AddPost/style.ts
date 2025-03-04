@@ -33,6 +33,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: pixelRatioLayoutSize(25),
     marginHorizontal: 20,
+    //width:80
   },
   container: {flex: 1, backgroundColor: COLORS.White},
   menuAnchorContainer: {

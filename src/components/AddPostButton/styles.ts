@@ -6,7 +6,7 @@ import {
   pixelRatioLayoutSize,
   SIZES,
 } from '../../../utils/theme';
-const fontScale = PixelRatio.getFontScale();
+//const fontScale = PixelRatio.getFontScale();
 
 export default StyleSheet.create({
   buttonContainer: {

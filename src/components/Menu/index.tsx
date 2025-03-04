@@ -61,7 +61,7 @@ const MenuComponent = ({
         }>
         {isFollowButton && (
           <Menu.Item
-            leadingIcon={() => { return (<UnFollow style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            leadingIcon={() => { return (<UnFollow style={{ marginTop: !fontScale&&fontScale > 1 ? 8 : 0 }} />) }}
             titleMaxFontSizeMultiplier={1.3}
             onPress={() => {
               closeMenu();
@@ -73,7 +73,7 @@ const MenuComponent = ({
         )}
         {isUnFollowButton && (
           <Menu.Item
-            leadingIcon={() => { return (<UnFollow style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            leadingIcon={() => { return (<UnFollow style={{ marginTop: !fontScale&&fontScale > 1 ? 8 : 0 }} />) }}
             titleMaxFontSizeMultiplier={1.3}
 
             onPress={() => {
@@ -86,7 +86,7 @@ const MenuComponent = ({
         )}
         {isReportButton && (
           <Menu.Item
-            leadingIcon={() => { return (<Report style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            leadingIcon={() => { return (<Report style={{ marginTop: !fontScale&&fontScale > 1 ? 8 : 0 }} />) }}
             titleMaxFontSizeMultiplier={1.3}
 
             onPress={() => {
@@ -99,7 +99,7 @@ const MenuComponent = ({
         )}
         {isHideButton && (
           <Menu.Item
-            leadingIcon={() => { return (<Hide style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            leadingIcon={() => { return (<Hide style={{ marginTop: !fontScale&&fontScale >  1 ? 8 : 0 }} />) }}
             titleMaxFontSizeMultiplier={1.3}
 
             onPress={() => {
@@ -112,7 +112,7 @@ const MenuComponent = ({
         )}
         {isDeleteButton && (
           <Menu.Item
-            leadingIcon={() => { return (<Bin style={{ marginTop: fontScale > 1 ? 8 : 0 }} />) }}
+            leadingIcon={() => { return (<Bin style={{ marginTop: !fontScale&&fontScale > 1 ? 8 : 0 }} />) }}
             titleMaxFontSizeMultiplier={1.3}
 
             onPress={() => {
