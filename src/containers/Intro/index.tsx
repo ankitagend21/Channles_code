@@ -13,60 +13,71 @@ import {
   SafeAreaView,
   ScrollView,
   StatusBar,
-  StyleSheet,
   Text,
   useColorScheme,
   View,
-  ViewStyle,
-  PermissionsAndroid,
-  Platform, Button,
   TouchableOpacity,
 } from 'react-native';
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
-import { COLORS, FONTS, scale, STYLES } from '../../../utils/theme';
+import { COLORS } from '../../../utils/theme';
 import styles from './style';
-import { AppLogo, IntroBg, PNG } from '../../assets';
+import { IntroBg, PNG } from '../../assets';
 import { CommonActions, useNavigation } from '@react-navigation/native';
-import { PrimaryButton } from '../../components';
-import { LoginContext } from '../../../contexts';
+import { LoginContext, LoginContextType } from '../../../contexts';
 import { useTranslation } from '../../../contexts/TranslationContext';
 
+import { RouteProp } from '@react-navigation/native';
 
-function Intro({ route }) {
+type IntroProps = {
+  route: RouteProp<{ params: { cCode?: string } }, 'params'>;
+};
+
+function Intro({ route }: IntroProps) {
   //const { translations } = useTranslation();
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
   const [desc, setDesc] = useState('');
-  const { fetchMediaConfigInfo } = useContext(LoginContext);
-  const {translations, setLanguage, availableLanguages, currentLanguage} =
-      useTranslation();      
-      const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
-      const lang_code= deviceLanguage==='fr'?'fr':"en"
+
+  const { fetchMediaConfigInfo } = useContext<LoginContextType>(LoginContext);
+
+  const { translations, setLanguage, availableLanguages, currentLanguage } =
+    useTranslation();
+  let lang_code = 'en';
+  if (currentLanguage === '') {
+    console.log('currentLanguage is Empty');
+    const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+    const appLanguages = availableLanguages?.map(item => item.lang_code);
+    lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
+  } else {
+    console.log('set Current Language -->', currentLanguage);
+    lang_code = currentLanguage;
+  }
 
   useEffect(() => {
     fetchConfig();
     setLanguage(lang_code)
   }, []);
+
+  useEffect(() => {
+    fetchConfig();
+    setLanguage(lang_code)
+  }, []);
+
   const fetchConfig = () => {
     fetchMediaConfigInfo({
       callback: fetchConfigCallback,
       errorCallback: fetchConfigErrorCallback,
     });
   };
-  const fetchConfigCallback = res => {
+
+  const fetchConfigCallback = (res: { display_comment: any; }) => {
     setDesc(
       res.display_comment ??
       'Get connected to the celebrities with Kirusa Channels!',
     );
   };
-  const fetchConfigErrorCallback = error => { };
+
+  const fetchConfigErrorCallback = () => { };
 
   const navigatToLogin = async () => {
     navigation.dispatch(
@@ -90,7 +101,7 @@ function Intro({ route }) {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
 
-      {!fontScale&&fontScale > 1.5 ? (
+      {!fontScale && fontScale > 1.5 ? (
         <View style={{ ...styles.subContainer1, }}>
           <ScrollView style={{ paddingTop: 120 }} overScrollMode='never'
             showsVerticalScrollIndicator={false}>

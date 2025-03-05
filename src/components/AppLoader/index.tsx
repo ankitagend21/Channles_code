@@ -1,7 +1,6 @@
 import { View, Text, ViewStyle } from 'react-native';
 import React from 'react';
 import { COLORS } from '../../../utils/theme';
-import styles from './styles';
 import { ActivityIndicator } from 'react-native-paper';
 import LottieView from 'lottie-react-native';
 

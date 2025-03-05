@@ -32,7 +32,7 @@ const LANG_DIR = `${RNFetchBlob.fs.dirs.DocumentDir}/translations`;
 const TranslationProvider = ({ children }: { children: ReactNode }) => {
   const {setServerDown} = useContext(NetworkContext);
 
-  const [currentLanguage, setCurrentLanguage] = useState<string>('en');
+  const [currentLanguage, setCurrentLanguage] = useState<string>('');
   const [translations, setTranslations] = useState<TranslationData>({});
   const [availableLanguages, setAvailableLanguages] = useState<
     { lang_code: string; lang_name: string }[]
@@ -41,7 +41,7 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const initializeTranslations = async () => {
       const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
-      const languageToLoad = cachedLanguage || 'en';
+      const languageToLoad = cachedLanguage || '';
       const folderExists = await RNFetchBlob.fs.isDir(LANG_DIR);
 
       if (!folderExists) {
