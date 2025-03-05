@@ -262,6 +262,7 @@ const Accounts = ({ route }) => {
           navigation.goBack();
         }}
       />
+      {accounts.length===0&&accountsLoader?<AppLoader/>:
       <FlatList
         data={accounts}
         overScrollMode="never"
@@ -277,7 +278,7 @@ const Accounts = ({ route }) => {
         ListFooterComponent={!!accountsLoader && <AppLoader />}
         ListEmptyComponent={!accountsLoader && <EmptyView />}
         renderItem={renderAccountItem}
-      />
+      />}
       {!!appModalData.isVisible && (
         <AppMessageModal
           message={appModalData?.message}
