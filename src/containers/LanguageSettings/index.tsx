@@ -5,19 +5,17 @@ import {
   StatusBar,
   BackHandler,
 } from 'react-native';
-import React, {useContext, useEffect, useState} from 'react';
-import {ArrowBack, Tick} from '../../assets';
-import {AppLoader, AppMessageModal, Header} from '../../components';
-import {COLORS, pixelRatioLayoutSize} from '../../../utils/theme';
-import {styles} from './styles';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from '../../../contexts/TranslationContext';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {getLocales} from 'react-native-localize';
-import {UserContext} from '../../../contexts';
+
+import React, { useEffect, useState } from 'react';
+import { ArrowBack, Tick } from '../../assets';
+import { AppLoader, AppMessageModal, Header } from '../../components';
+import { COLORS, pixelRatioLayoutSize } from '../../../utils/theme';
+import { styles } from './styles';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from '../../../contexts/TranslationContext';
 
 const LanguageSettings = () => {
-  const {translations, setLanguage, availableLanguages, currentLanguage} =
+  const { translations, setLanguage, availableLanguages, currentLanguage } =
     useTranslation();
   const navigation = useNavigation();
 
@@ -26,11 +24,13 @@ const LanguageSettings = () => {
     message: '',
   });
   const [languages, setLanguages] = useState([]);
+
   const changeLanguage = async (langIndex: number) => {
     let langC = languages[langIndex].languageCode;
     setLanguage(langC);
     setLangArray(langC);
   };
+  
   const setLangArray = (languageCode: string, languagesArray?: any) => {
     let array = languagesArray ? [...languagesArray] : [...languages];
     array?.map(item => {
@@ -57,14 +57,14 @@ const LanguageSettings = () => {
       };
       finalLangArray.push(l);
     });
-     // setLanguages(finalLangArray);
+    // setLanguages(finalLangArray);
     setLangArray(currentLanguage, finalLangArray);
   };
   useEffect(() => {
-    if(availableLanguages?.length==0){
+    if (availableLanguages?.length == 0) {
 
-    }else
-    getServerSupportedLanguages();
+    } else
+      getServerSupportedLanguages();
     const backAction = () => {
       navigation.goBack();
       return true;
