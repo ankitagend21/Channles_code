@@ -35,7 +35,15 @@ export const NetworkProvider = ({children}) => {
   const myContext = useMemo(() => {
     return {
       setServerDown: async (data: any) => {
+        //console.log(data,"data");
+        if(data===true){
           setIsServerDown(data);
+
+        }else{
+          setIsServerDown(data);
+          triggerRefresh();
+        }
+        
       },
     };
   }, []);

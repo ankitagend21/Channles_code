@@ -87,9 +87,15 @@ import {
   isPossiblePhoneNumber,
   isValidPhoneNumber,
   validatePhoneNumberLength,
+  
 } from 'libphonenumber-js';
 import {FetchIPApi} from '../../../utils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import parseMax from 'libphonenumber-js/max'
+
+import { Metadata } from 'libphonenumber-js'
+import countryData from '../../../utils/countryCode.json'
+
 const IS_IOS = Platform.OS === 'ios';
 
 function Login({route}): React.JSX.Element {
@@ -100,6 +106,7 @@ function Login({route}): React.JSX.Element {
   const [hashFromMethod, setHashFromMethod] = useState<string[]>();
   const [otpFromMethod, setOtpFromMethod] = useState<string>();
   const [hint, setHint] = useState<string>();
+  const [maxlength,setmaxlenth]=useState(10)
   const imageScale = useRef(new Animated.Value(1)).current;
   const {translations, setLanguage, availableLanguages, currentLanguage} =
     useTranslation();
@@ -145,7 +152,7 @@ function Login({route}): React.JSX.Element {
   const {hash, otp, message, timeoutError, stopListener, startListener} =
     Platform.OS == 'android' ? useOtpVerify({numberOfDigits: 4}) : {};
   const [isListening, setListening] = useState(false);
-
+  
   useEffect(() => {
     if (!!otp) {
       if (isListening) {
@@ -363,7 +370,8 @@ function Login({route}): React.JSX.Element {
       setCC('');
       setCCode('IN');
       setCF('🇮🇳');
-      setCName('India');
+      setCName('Issndia');
+      setmaxlenth(10)
     }
   };
   const verifyOTP = () => {
@@ -496,7 +504,9 @@ function Login({route}): React.JSX.Element {
   };
 
   const formatPhoneNumber = () => {
-    if (phone?.length > 3 && isValidPhoneNumber(phone, cCode)) {
+    console.log(isValidPhoneNumber(phone, cCode),cCode,phone
+    ,"isValidPhoneNumber(phone, cCode)")
+    if (phone?.length > 3 && phone.length===maxlength) {
       return false;
     } else {
       return true;
@@ -595,7 +605,11 @@ function Login({route}): React.JSX.Element {
     if (countryLang) {
       setLanguage(countryLang.lang_code);
     }
-
+//console.log("===========>",ccode);
+  const country = countryData?.find(item => item?.country_code === ccode);
+  console.log(country);
+  setmaxlenth(country?.maxLength)
+  
     setCC(cc);
     setCCode(ccode);
     setCF(cFlag);
@@ -804,6 +818,7 @@ function Login({route}): React.JSX.Element {
                     }
                     onChangeCountryCode={(cc, ccode, cFlag, cName) => {
                       onCountryCodeChanged(cc, ccode, cFlag, cName);
+                      setPhone('')
                     }}
                     countryCode={cc}
                     flag={cf}
@@ -818,7 +833,7 @@ function Login({route}): React.JSX.Element {
                     onChangeText={value => {
                       if (phoneInputValidation(value)) setPhone(value);
                     }}
-                    maxLength={15}
+                     maxLength={maxlength}
                     // onChangeCountryCode={setCC}
                     countryCode={cc}
                     inputFieldContainerStyle={[styles.mobileContainer]}

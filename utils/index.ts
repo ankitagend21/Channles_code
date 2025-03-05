@@ -1,4 +1,4 @@
-import {Dimensions, PixelRatio, Platform} from 'react-native';
+import { Dimensions, PixelRatio, Platform } from 'react-native';
 import {
   APP_SECURE_KEY,
   ANDROID,
@@ -36,13 +36,13 @@ import {
   HIDE,
 } from '../utils/blogActionContants.json';
 import DeviceInfo from 'react-native-device-info';
-import {sanitizedUniqueId} from './validation';
+import { sanitizedUniqueId } from './validation';
 import Aes from 'react-native-aes-crypto';
-import {Buffer} from 'buffer';
-import {useTranslation} from '../contexts/TranslationContext';
+import { Buffer } from 'buffer';
+import { useTranslation } from '../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useContext} from 'react';
-import {NetworkContext} from '../contexts';
+import { useContext } from 'react';
+import { NetworkContext } from '../contexts';
 global.Buffer = Buffer;
 
 export const generateAppHash = async (
@@ -87,7 +87,7 @@ export const generateAppHash = async (
   }
 };
 
-export const logError = (err: any): void => {};
+export const logError = (err: any): void => { };
 
 export const getDeviceUniqueId = async () => {
   const deviceId = await DeviceInfo.getUniqueId();
@@ -133,7 +133,7 @@ export const setUpdatedBlogItem = async (
         updatedBlogs.splice(blogIndex, 1, blog);
       case UPDATE_PLAYING_STATUS:
         updatedBlogs.map((item, index) => {
-          item = {...item, isPlaying: index == blogIndex};
+          item = { ...item, isPlaying: index == blogIndex };
         });
         return updatedBlogs;
       case UPDATE_COMMENT_COUNT:
@@ -167,9 +167,8 @@ export const getVideoFileName = (iv_user_id: any, format: any) => {
   /**
    * vid_ivuserid_timestamp
    */
-  return `vid_${iv_user_id}_${Math.floor(Date.now() / 1000)}.${
-    !!format ? format : 'mp4'
-  }`;
+  return `vid_${iv_user_id}_${Math.floor(Date.now() / 1000)}.${!!format ? format : 'mp4'
+    }`;
 };
 export const getAudioFileName = (
   iv_user_id: any,
@@ -178,12 +177,11 @@ export const getAudioFileName = (
   /**
    * aud_ivuserid_timestamp
    */
-  return `aud_${iv_user_id}_${Math.floor(Date.now() / 1000)}.${
-    !!format ? format : 'iv'
-  }`;
+  return `aud_${iv_user_id}_${Math.floor(Date.now() / 1000)}.${!!format ? format : 'iv'
+    }`;
 };
 export const getDeviceResolution = async () => {
-  const {width, height} = Dimensions.get('window');
+  const { width, height } = Dimensions.get('window');
   return `${width}x${height}`;
 };
 
@@ -270,40 +268,51 @@ export const Api = (
         }
       }
 
-      options = {...options, body: formData};
+      options = { ...options, body: formData };
     }
     const url = `${API_DOMAIN}`;
- 
+
     try {
       const response = await fetch(url, options);
       const json = await response.json();
+      
       if (json.status) {
-        if (response.status >= 500 && response.status < 600) {
-          setServerDown?.(true);
-          reject(
-            `Server error: ${
-              response.status
-            } - ${'Server is currently down!!'}`,
-          );
-          return;
-        } else if (json.status.toUpperCase() === 'ERROR') {
+          if (response.status >= 500 && response.status < 600) {
+              const errorTimeoutId = setTimeout(() => {
+                  setServerDown?.(true);
+                  reject(`Server error: ${response.status} - Server is currently down!!`);
+              }, 60000);
+              
+              return () => clearTimeout(errorTimeoutId); // Ensure timeout is cleared properly
+          }
+      } 
+      
+      if (json.status.toUpperCase() === 'ERROR') {
           setServerDown?.(false);
           reject(json.error_reason);
-        } else if (json.status?.toLowerCase() == 'ok') {
-          //console.log(JSON.stringify(json))
+      } else if (json.status?.toLowerCase() == 'ok') {
           setServerDown?.(false);
           resolve(json);
-        }
       } else {
-        setServerDown?.(true);
-        resolve(json);
+          const resolveTimeoutId = setTimeout(() => {
+              setServerDown?.(true);
+              resolve(json);
+          }, 60000);
+
+          return () => clearTimeout(resolveTimeoutId);
       }
-    } catch (error) {
-      setServerDown?.(true);
-      logError(error);
-      reject(error);
-    }
-  });
+  } catch (error) {
+
+      const errorTimeoutId = setTimeout(() => {
+          setServerDown?.(true);
+          logError(error);
+          reject(error);
+      }, 60000);
+
+      return () => clearTimeout(errorTimeoutId); // Ensure timeout is cleared properly
+  }
+});
+
 
 export const FetchIPApi = (): Promise<any> =>
   new Promise(async (resolve, reject) => {

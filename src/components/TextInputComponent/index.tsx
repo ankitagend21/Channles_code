@@ -143,7 +143,7 @@ const index: React.FC<indexProps> = ({
           <TextInput
             value={value}
             editable={editable}
-            maxLength={15}
+            maxLength={maxLength}
             keyboardType="numeric"
             onChangeText={onChangeText}
             style={[

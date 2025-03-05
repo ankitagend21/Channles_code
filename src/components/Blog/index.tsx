@@ -154,13 +154,13 @@ const Blog = ({
           appState.current.match(/inactive|background/) &&
           nextAppState === 'active'
         ) {
-          //console.log('App has come to the foreground!',playingIndex,blogIndex);
+          console.log('App has come to the foreground!',appStatee);
           setAppState(appState.current)
+          videoRef?.current?.play()
         
         }
-  
+
         appState.current = nextAppState;
-        //setAppStateVisible(appState.current);
         setAppState(appState.current)
       });
   
@@ -837,8 +837,8 @@ const Blog = ({
                   // uri: convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
-                paused={appStatee!=''&&appStatee==='inactive'|| playingIndex !== blogIndex}
-                repeat={appStatee!=''&&appStatee==='active'||playingIndex == blogIndex}
+                paused={playingIndex == blogIndex}
+                repeat={(appStatee!=''&&appStatee==='active')||(playingIndex == blogIndex)}
                 muted={
                   unMutedBlogIndex == null ||
                   (unMutedBlogIndex != blogIndex && unMutedIndex != blogIndex)

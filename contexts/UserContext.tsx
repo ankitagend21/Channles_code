@@ -81,6 +81,8 @@ export const UserProvider = ({ children }: any) => {
             for_iv_user_id:
               data && !!data?.blogger_id ? data?.blogger_id : iv_user_id,
           });
+          console.log("profile Api=============================>",GET_PROFILE_INFO,"res================>",res);
+          
           if (!!res && res?.login_id) {
             if (!data?.blogger_id || data?.blogger_id == iv_user_id) {
               dispatch({
@@ -303,6 +305,7 @@ export const UserProvider = ({ children }: any) => {
             blogger_id: data.blogger_id,
             ...data,
           });
+console.log("profile_following==============>",FETCH_USR_FOLLOWING,"res------------->",res);
 
           if (!!res?.following_list && callback) {
             dispatch({
