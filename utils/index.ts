@@ -216,6 +216,7 @@ export const Api = (
   file?: object,
   file_type?: string,
   thumbnail?: object,
+  timeout=60000
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
     const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
@@ -271,9 +272,11 @@ export const Api = (
       options = { ...options, body: formData };
     }
     const url = `${API_DOMAIN}`;
-
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
     try {
-      const response = await fetch(url, options);
+      const response = await fetch(url, { ...options, signal: controller.signal });
+        clearTimeout(timeoutId);
       const json = await response.json();
       
       if (json.status) {
@@ -302,6 +305,7 @@ export const Api = (
           return () => clearTimeout(resolveTimeoutId);
       }
   } catch (error) {
+    clearTimeout(timeoutId);
 
       const errorTimeoutId = setTimeout(() => {
           setServerDown?.(true);

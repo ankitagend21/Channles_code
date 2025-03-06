@@ -22,7 +22,7 @@ interface TranslationContextType {
   currentLanguage: string;
   translations: TranslationData;
   availableLanguages: { lang_code: string; lang_name: string }[];
-  setLanguage: (langCode: string) => void;
+  setLanguage: (langCode: string,applang:boolean) => void;
 }
 
 const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
@@ -53,7 +53,7 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
       if (langFileExists) {
         const existingLangData = await RNFetchBlob.fs.readFile(langFilePath, 'utf8');
         const parsedExistingData = JSON.parse(existingLangData);
-        loadTranslations(languageToLoad);
+        loadTranslations(languageToLoad,true);
       }
       //  else {
         fetchAndInitializeTranslations(languageToLoad);
@@ -68,7 +68,7 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
     try {
       // const localLng = getLocales()[0].languageTag?.split('-')[0];
       const selectedLanguage = defaultLangCode;
-      loadTranslations(selectedLanguage);
+      loadTranslations(selectedLanguage,true);
 
       
       const response = await   Api(
@@ -108,14 +108,14 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
           }
         }
 
-        loadTranslations(selectedLanguage);
+        loadTranslations(selectedLanguage,true);
       }
     } catch (error) {
       console.error('Error fetching language details:', error);
     }
   };
 
-  const loadTranslations = async (langCode: string) => {
+  const loadTranslations = async (langCode: string,applang:boolean) => {
     try {
       const filePath = `${LANG_DIR}/${langCode}.json`;
 
@@ -126,7 +126,9 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
         const fileContent = await RNFetchBlob.fs.readFile(filePath, 'utf8');
         setTranslations(JSON.parse(fileContent));
         setCurrentLanguage(langCode);
+        if(applang===true){
         await AsyncStorage.setItem('currentLanguage', langCode);
+        }
       } else {
         console.warn(`Translation file for ${langCode} does not exist.`);
       }
@@ -135,9 +137,9 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const setLanguage = (langCode: string) => {
+  const setLanguage = (langCode: string,applang:boolean) => {
     if (availableLanguages.some((lang) => lang.lang_code === langCode)) {
-      loadTranslations(langCode);
+      loadTranslations(langCode,applang);
     } else {
       console.warn(`Language ${langCode} is not supported.`);
     }

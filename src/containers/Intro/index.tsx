@@ -55,13 +55,10 @@ function Intro({ route }: IntroProps) {
 
   useEffect(() => {
     fetchConfig();
-    setLanguage(lang_code)
+    setLanguage(lang_code,false)
   }, []);
 
-  useEffect(() => {
-    fetchConfig();
-    setLanguage(lang_code)
-  }, []);
+  
 
   const fetchConfig = () => {
     fetchMediaConfigInfo({

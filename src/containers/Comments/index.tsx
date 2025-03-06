@@ -1,3 +1,4 @@
+
 import {
   View,
   Text,
@@ -235,7 +236,7 @@ const Comments = ({route}) => {
     setIsNoMoreRecord(false);
   };
   const createComment = () => {
-    setCommentsLoader(true)
+    //setCommentsLoader(true)
     setIsCreatingComment(true);
     let data = {
       type: COMMENT_TYPE,
@@ -272,7 +273,7 @@ const Comments = ({route}) => {
       setPageNo(1);
     }, 300);
   };
-  const errorCallback = error => {
+  const errorCallback = error => {    
     setIsCreatingComment(false);
   };
   const renderReplyItem = ({item}) => {
@@ -505,7 +506,7 @@ const Comments = ({route}) => {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled>
           {headerComponent}
-          {comments.length===0||commentsLoader ?  
+          {comments.length===0&&commentsLoader ?  
           
           
           <View style={{alignItem:'center',marginTop:pixelRatioLayoutSize(40)}} >
@@ -540,8 +541,8 @@ const Comments = ({route}) => {
             {
                //height: !!audioFile ? null : pixelRatioLayoutSize(123),
               // borderWidth:1,
-              justifyContent: 'center',
-    alignItems: 'center',
+              //justifyContent: 'center',
+    // alignItems: 'center',
     position: 'absolute', //Here is the trick
     bottom: 0, 
     width:'100%',

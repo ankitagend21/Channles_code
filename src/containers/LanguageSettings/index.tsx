@@ -27,7 +27,7 @@ const LanguageSettings = () => {
 
   const changeLanguage = async (langIndex: number) => {
     let langC = languages[langIndex].languageCode;
-    setLanguage(langC);
+    setLanguage(langC,true);
     setLangArray(langC);
   };
   

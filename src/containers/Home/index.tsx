@@ -56,6 +56,7 @@ import { useTranslation } from '../../../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FlashList } from '@shopify/flash-list';
 import LinearGradientSVG from '../../components/LinearGradientSvg';
+import * as RNLocalize from 'react-native-localize';
 const Home = ({ route }) => {
   const {
     fetchBlogs,
@@ -108,6 +109,23 @@ const Home = ({ route }) => {
   const [unMutedIndex, setUnMutedIndex] = useState(null);
   const [aspectRatios, setAspectRatios] = useState({});
   const [refLoader, setrefLoader] = useState(false);
+  const {  setLanguage, availableLanguages, currentLanguage } =
+  useTranslation();
+let lang_code = 'en';
+if (currentLanguage === '') {
+  console.log('currentLanguage is Empty');
+  const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+  const appLanguages = availableLanguages?.map(item => item.lang_code);
+  lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
+} else {
+  console.log('set Current Language -->', currentLanguage);
+  lang_code = currentLanguage;
+}
+
+useEffect(() => {
+  setLanguage(lang_code,false)
+}, []);
+
 
   useEffect(() => {
     getLocalCategories();
@@ -165,6 +183,7 @@ const Home = ({ route }) => {
       };
     }, []),
   );
+
   useEffect(() => {
     if (refreshBlogsInHome) {
       setPageNo(0);
@@ -197,6 +216,7 @@ const Home = ({ route }) => {
       }
     }, [pageNo]),
   );
+  
   // useEffect(() => {
     
   //   if (pageNo > 0) {
@@ -565,13 +585,16 @@ const Home = ({ route }) => {
     setPageNo(pageNo + 1);
   };
   const onChangeCategory = async (index, categoryId) => {
+    setBlogs([]);
+
+    setBlogLoader(true)
     // setActiveCategoryId(categoryId);
      TrackPlayer.reset()
 
     setBeforeBlogId('');
     setActiveCategoryId(index == activeCategoryIndex ? '' : categoryId);
     setPageNo(0);
-    setBlogLoader(true);
+    //setBlogLoader(true);
     setBlogs([]);
     setUnMutedIndex(null);
     setUnMutedBlogIndex(null);
@@ -582,7 +605,7 @@ const Home = ({ route }) => {
     setTimeout(() => {
       setMoreCatList([]);
       setPageNo(1);
-    }, 300);
+    }, 100);
   };
 
   return (
