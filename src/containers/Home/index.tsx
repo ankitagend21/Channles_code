@@ -205,14 +205,14 @@ useEffect(() => {
   useFocusEffect(
     useCallback(() => {
       if (pageNo > 0) {
-        setBlogLoader(true)
-        setrefLoader(true)
+        //setBlogLoader(true)
+        //setrefLoader(true)
         reloadBlogs(pageNo);
       }
 
       return()=>{
-        setrefLoader(false)
-        setBlogLoader(false)
+        //setrefLoader(false)
+        //setBlogLoader(false)
       }
     }, [pageNo]),
   );

@@ -197,6 +197,7 @@ const index: React.FC<indexProps> = ({
   let progressInMinutes = convertSecondsToMinutes(commentProgress);
   let durationInMinutes = convertSecondsToMinutes(comment?.comments_duration ? comment?.comments_duration : 0);
   return (
+    
     <View style={{ borderBottomWidth: 0.5, borderColor: COLORS.grey1 }}>
       <View
         style={[

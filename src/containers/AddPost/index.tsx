@@ -130,6 +130,7 @@ function AddPost({ route }): React.JSX.Element {
   const [isLoading, setIsLoading] = useState(false);
   const [recordModalVisible, setRecordModalVisible] = useState(false);
   const [pickerModalVisible, setPickerModal] = useState(false);
+  const [postClicked,setPostClicked]=useState(false)
 
   useFocusEffect(
     React.useCallback(() => {
@@ -241,6 +242,7 @@ function AddPost({ route }): React.JSX.Element {
   };
   const onPost = async () => {
     Keyboard.dismiss();
+    setPostClicked(true)
     if (isImageAdded || isVideoAdded || isAudioAdded) {
       if (postMesage?.length > textLength?.text_content_annotation) {
         setMessageData({
@@ -951,6 +953,7 @@ setPostVideoUrl('')
                       />
                     ) : null}
                     <TouchableOpacity 
+                    disabled={postClicked}
                     style={{position: 'absolute',
                       right:0,padding:8}}
                                 onPress={() => {
@@ -996,6 +999,7 @@ setPostVideoUrl('')
                   {/* </View> */}
                 </View>
                   <TouchableOpacity 
+                  disabled={postClicked}
     style={{position: 'absolute',bottom:15,
   right:10}}
                 onPress={() => {

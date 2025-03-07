@@ -236,7 +236,6 @@ const Comments = ({route}) => {
     setIsNoMoreRecord(false);
   };
   const createComment = () => {
-    //setCommentsLoader(true)
     setIsCreatingComment(true);
     let data = {
       type: COMMENT_TYPE,
@@ -273,7 +272,7 @@ const Comments = ({route}) => {
       setPageNo(1);
     }, 300);
   };
-  const errorCallback = error => {    
+  const errorCallback = error => {
     setIsCreatingComment(false);
   };
   const renderReplyItem = ({item}) => {
@@ -366,25 +365,12 @@ const Comments = ({route}) => {
     index: number;
   }) => {
     return (
-      <View>
-      
       <CommentsComponent
         setPlaying={setPlaying}
         comment={item}
         index={index}
         blogItem={blogItem}
       />
-      </View>
-    );
-  };
-  const renderLoader = () => {
-    console.log("kkkkkkkkkkkkkkkkkkkk");
-    
-    return (
-      <View style={{ backgroundColor:'red',height:90}}>
-      <AppLoader  imgloader={true}/>
-
-      </View>
     );
   };
   const startTrack = async () => {
@@ -421,6 +407,13 @@ const Comments = ({route}) => {
       };
     }, [route]),
   );
+  const LoaderView = () => {
+    return (
+      <View style={{alignItem:'center',marginTop:pixelRatioLayoutSize(0)}} >
+<ActivityIndicator size={32} color={COLORS.Loader} />
+</View>
+    );
+  };
   const headerComponent = useMemo(() => {
     return (
       <>
@@ -499,20 +492,11 @@ const Comments = ({route}) => {
           navigation.goBack();
         }}
       />
-      
       <KeyboardAvoidingView
         style={{flex: 1}}
         behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled>
-          {headerComponent}
-          {comments.length===0&&commentsLoader ?  
-          
-          
-          <View style={{alignItem:'center',marginTop:pixelRatioLayoutSize(40)}} >
-   <ActivityIndicator size={32} color={COLORS.Loader} />
-        </View>
-      :
         <FlatList
           showsVerticalScrollIndicator={false}
           overScrollMode="never"
@@ -520,32 +504,39 @@ const Comments = ({route}) => {
           data={comments}
           keyExtractor={keyExtractor}
           renderItem={renderComments}
-          ListEmptyComponent={!commentsLoader && <EmptyView />}
-          //ListHeaderComponent={blogItem && headerComponent}
-          // ListFooterComponent={
-          //   commentsLoader && (
-          //     <AppLoader
-          //       containerStyle={{marginTop: pixelRatioLayoutSize(50)}}
-          //     />
-          //   )
-          // }
+          ListEmptyComponent={() => {
+            if (comments.length===0&&commentsLoader) {
+              return <LoaderView/>;
+            }
+            return <EmptyView />;
+          }}
+         // ListEmptyComponent={(comments.length===0&&commentsLoader)?<LoaderView/>:(comments.length===0&&!commentsLoader) && <EmptyView />}
+          ListHeaderComponent={blogItem && headerComponent}
+          ListFooterComponent={
+            <>
+            <View style={{paddingBottom:60}}/>
+            {/* {(comments.length===0&&commentsLoader) && (
+              // <AppLoader
+              //   containerStyle={{marginTop: pixelRatioLayoutSize(50)}}
+              // />
+            )} */}
+            </>
+            
+          }
           onEndReached={
             isNoMoreRecord !== null && (!isNoMoreRecord ? handleLoadMore : null)
           }
           onEndReachedThreshold={0.1}
-        /> }
-        
+        />
         <View
           style={[
             styles.bottomContainer,
             {
-               //height: !!audioFile ? null : pixelRatioLayoutSize(123),
+              // height: !!audioFile ? null : pixelRatioLayoutSize(123),
               // borderWidth:1,
-              //justifyContent: 'center',
-    // alignItems: 'center',
-    position: 'absolute', //Here is the trick
-    bottom: 0, 
-    width:'100%',
+              position:'absolute',
+              bottom:0,
+              width:'100%',
               backgroundColor: !!audioFile ? COLORS.White : COLORS.White,
             },
           ]}>

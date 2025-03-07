@@ -603,7 +603,7 @@ function Login({route}): React.JSX.Element {
       lang => lang.country_code == cc,
     );
     if (countryLang) {
-      setLanguage(countryLang.lang_code);
+      //setLanguage(countryLang.lang_code);
     }
 //console.log("===========>",ccode);
   const country = countryData?.find(item => item?.country_code === ccode);
