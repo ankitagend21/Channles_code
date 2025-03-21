@@ -14,6 +14,10 @@ import {
 import styles from './styles';
 import CachedVideoPlayer from '../../components/CachedVideoPlayer';
 import RNFetchBlob from 'rn-fetch-blob';
+import * as RNLocalize from 'react-native-localize';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
 
 import {
   Comments,
@@ -70,6 +74,7 @@ import FastImage from '@d11/react-native-fast-image';
 import {getVideoFileName, reFormatNumberToShort} from '../../../utils';
 import {useTranslation} from '../../../contexts/TranslationContext';
 import moment from 'moment';
+import 'moment/locale/fr';
 import {ActivityIndicator} from 'react-native-paper';
 // import convertToCache from 'react-native-video-cache';
 type BlogProps = {
@@ -113,7 +118,7 @@ const Blog = ({
 }: BlogProps) => {
   const videoRef = useRef<Video>(null);
 
-  const {translations} = useTranslation();
+  const {translations,currentLanguage,availableLanguages} = useTranslation();
   const navigation = useNavigation();
   const scale = useSharedValue(1);
   const activeTrack = useActiveTrack();
@@ -397,7 +402,19 @@ const Blog = ({
     });
     setConfirmationModalVisibility(true);
   };
-  const timeSince = (timestamp: number, type?: string) => {
+  const timeSince =(timestamp: number, type?: string) => {
+    var lang_code;  
+    if (currentLanguage === '') {
+       const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+       const appLanguages = availableLanguages?.map(item => item.lang_code);
+       lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
+     } else {
+       lang_code = currentLanguage;
+     }
+    moment.locale(lang_code);
+    // console.log("date==========>",lang_code,
+    // moment(timestamp).format('MMM DD, YYYY'));
+    
     if (type == 'comment') {
       if (/^\d+$/.test(timestamp.toString())) {
         return `${moment(timestamp).format('MMM DD, YYYY')}`;

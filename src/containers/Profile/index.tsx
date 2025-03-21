@@ -80,6 +80,8 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { ActivityIndicator } from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ImagePicker from 'react-native-image-crop-picker';
+
 
 function Profile({ route }): React.JSX.Element {
   const {
@@ -637,7 +639,15 @@ function Profile({ route }): React.JSX.Element {
           initialNumToRender={10}
           indicatorStyle="black"
           ListEmptyComponent={!blogLoader && <EmptyView />}
-          ListFooterComponent={!!blogLoader && <LoaderView />}
+          // ListFooterComponent={!!blogLoader && <AppLoader imgloader={true} />}
+          ListFooterComponent={
+          
+            !!blogLoader ?
+           <View style={{padding:40}}>
+ <AppLoader imgloader={true}containerStyle={styles.loaderStyle} />
+           </View>
+              : null
+         }
           data={blogs}
           showsVerticalScrollIndicator={false}
           renderItem={renderBlogs}
@@ -864,29 +874,124 @@ function Profile({ route }): React.JSX.Element {
   };
 
   const onClickGallery = () => {
+    ImagePicker.openPicker({
+      width: 300,
+      height: 400,
+      cropping: true,
+    })
+    .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
+      // console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
+  
+      if (res?.size >= 20000000) {
+        alert(`Please select a media of size less than 20 MB `);
+      }
+       try {
+        if (res?.error) {
+          //console.log('ImagePicker Error: ', response?.error);
+        } else {
+          //let item = response.assets[0];
+          let fileUri = res?.path;
+          let type = res?.mime;
+          let fileName = getImageFileName(iv_user_id);
+          const afterCorrection = await correctImageIfNecessary(
+            fileUri,
+            res?.cropRect?.width,
+            res?.cropRect?.height,
+          ); //ExifReader.load(fileUri, { expanded: true });
+          console.log("afterCorrection", JSON.stringify(afterCorrection))
+          let data = {
+            uri: afterCorrection ?? fileUri,
+            type: type,
+            fileName: fileName,
+            callback: getProfileImgCallback,
+          };
+  
+          console.log('data-->', data);
+          setProfileImgUrl(fileUri);
+          setProfileImageData(data);
+          setImageUploading(true);
+          uploadProfilePic(data);
+        }
+      } catch (error) { }
+      // processImage(res); // Call function if response is valid
+    })
+    .catch((error) => {
+      console.log("Camera Error:", error); // Check for errors
+    });
     // alert("l")
 
-    launchImageLibrary({
-      mediaType: 'photo',
-      quality: 0.9,
-    }).then((result: { assets: { fileSize: any; }[]; }) => {
-      const fileSize = result?.assets[0].fileSize;
-      if (fileSize >= 20000000) {
-        alert(`Please select a media of size less than 20 MB `);
-      } else processImage(result);
-    });
+    // launchImageLibrary({
+    //   mediaType: 'photo',
+    //   cropping: true, // Enables cropping
+
+    //   quality: 0.9,
+    // }).then((result: { assets: { fileSize: any; }[]; }) => {
+    //   const fileSize = result?.assets[0].fileSize;
+    //   if (fileSize >= 20000000) {
+    //     alert(`Please select a media of size less than 20 MB `);
+    //   } else {processImage(result)};
+    // });
   };
 
-  const onClickCamera = () => {
-    launchCamera({
-      mediaType: 'photo',
-      quality: 0.9,
-    }).then((result: { assets: { fileSize: any; }[]; }) => {
-      const fileSize = result?.assets[0].fileSize;
-      if (fileSize >= 20000000) {
+  const onClickCamera = async() => {
+    console.log("camera");
+    
+    ImagePicker.openCamera({
+      width: 300,
+      height: 400,
+      cropping: true,
+    })
+    .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
+      console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
+  
+      if (res?.size >= 20000000) {
         alert(`Please select a media of size less than 20 MB `);
-      } else processImage(result);
+      }
+       try {
+        if (res?.error) {
+          //console.log('ImagePicker Error: ', response?.error);
+        } else {
+          //let item = response.assets[0];
+          let fileUri = res?.path;
+          let type = res?.mime;
+          let fileName = getImageFileName(iv_user_id);
+          const afterCorrection = await correctImageIfNecessary(
+            fileUri,
+            res?.cropRect?.width,
+            res?.cropRect?.height,
+          ); //ExifReader.load(fileUri, { expanded: true });
+          console.log("afterCorrection", JSON.stringify(afterCorrection))
+          let data = {
+            uri: afterCorrection ?? fileUri,
+            type: type,
+            fileName: fileName,
+            callback: getProfileImgCallback,
+          };
+  
+          console.log('data-->', data);
+          setProfileImgUrl(fileUri);
+          setProfileImageData(data);
+          setImageUploading(true);
+          uploadProfilePic(data);
+        }
+      } catch (error) { }
+      // processImage(res); // Call function if response is valid
+    })
+    .catch((error) => {
+      console.log("Camera Error:", error); // Check for errors
     });
+    // launchCamera({
+    //   mediaType: 'photo',
+    //   cropping: true,
+    //   quality: 0.9,
+    // }).then((result: { assets: { fileSize: any; }[]; }) => {
+    //   const fileSize = result?.assets[0].fileSize;
+    //   console.log(result);
+      
+    //   if (fileSize >= 20000000) {
+    //     alert(`Please select a media of size less than 20 MB `);
+    //   } else processImage(result);
+    // });
   };
 
   const correctImageIfNecessary = async (
@@ -935,6 +1040,7 @@ function Profile({ route }): React.JSX.Element {
     }
   };
   const processImage = async (response: any) => {
+    
     try {
       if (response?.error) {
         //console.log('ImagePicker Error: ', response?.error);
@@ -948,7 +1054,7 @@ function Profile({ route }): React.JSX.Element {
           response.assets[0].width,
           response.assets[0].height,
         ); //ExifReader.load(fileUri, { expanded: true });
-        // console.log("afterCorrection", JSON.stringify(afterCorrection))
+        console.log("afterCorrection", JSON.stringify(afterCorrection))
         let data = {
           uri: afterCorrection ?? fileUri,
           type: type,
@@ -956,7 +1062,7 @@ function Profile({ route }): React.JSX.Element {
           callback: getProfileImgCallback,
         };
 
-        // console.log('data-->', data);
+         console.log('data-->', data);
         setProfileImgUrl(fileUri);
         setProfileImageData(data);
         setImageUploading(true);
@@ -998,10 +1104,12 @@ function Profile({ route }): React.JSX.Element {
         if (result === RESULTS.GRANTED) {
           //console.log('Storage permission granted');
           onClickGallery();
-        } else if (result === RESULTS.BLOCKED) {
-          // console.log(
-          //   'Storage permission is denied and not requestable anymore',
-          // );
+        } 
+        else
+         if (result === RESULTS.BLOCKED) {
+          console.log(
+            'Storage permission is denied and not requestable anymore',
+          );
           Alert.alert(
             translations['permission_required'],
             translations['storage_permission_alert_desc'],
@@ -1274,8 +1382,7 @@ function Profile({ route }): React.JSX.Element {
             <Text
               allowFontScaling={false}
               style={activeMainTab == 'posts' ? styles.title : styles.inactive}>
-              {translations['posts']}
-              {`  `}
+              {translations['posts']}{' '}
               {profileInfo?.blog_post_cnt > 0 ? profileInfo?.blog_post_cnt : 0}
             </Text>
           </TouchableOpacity>

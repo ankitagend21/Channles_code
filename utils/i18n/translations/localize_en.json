@@ -170,5 +170,8 @@
   "home": "Home",
   "begin_your_journey": "Begin Your Journey",
   "ago": "ago",
-  "country_code_error_message": "Please select a valid country"
+  "country_code_error_message": "Please select a valid country",
+  "kirusa_channels":"Kirusa Channels",
+  "choose_from_gallery":"Choose from gallery",
+  "take_photo":"Take Photo"
 }

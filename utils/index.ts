@@ -24,6 +24,8 @@ import {
   VIDEO_TYPE,
   IMAGE_TYPE,
   AUDIO_TYPE,
+  API_DOMAIN_INOVATRIK_SERVER,
+  API_DOMAIN_LIVE,
 } from '../utils/constants.json';
 import {
   UPDATE_COMMENT_COUNT,

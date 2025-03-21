@@ -366,6 +366,9 @@ function Login({route}): React.JSX.Element {
       setCCode(selectedCountryItem?.code);
       setCF(selectedCountryItem?.flag);
       Platform.OS == 'android' && (await AsyncStorage.setItem('user_cc', cc));
+      const country = countryData?.find(item => item?.country_code === selectedCountryItem?.code);
+  //console.log(country);
+  setmaxlenth(country?.maxLength)
     } else {
       setCC('');
       setCCode('IN');
@@ -659,7 +662,7 @@ function Login({route}): React.JSX.Element {
                 resizeMode="contain"
               /> */}
               <Text allowFontScaling={false} style={styles.appNameStyle}>
-                {'Kirusa Channels'}
+              {translations['kirusa_channels']}
               </Text>
               {/* <AppName style={styles.appNameStyle} /> */}
             </View>

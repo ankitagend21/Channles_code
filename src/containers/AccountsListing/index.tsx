@@ -275,7 +275,15 @@ const Accounts = ({ route }) => {
         onRefresh={handleRefresh}
         keyExtractor={keyExtractor}
         style={styles.accountsListContainer}
-        ListFooterComponent={!!accountsLoader && <AppLoader />}
+        ListFooterComponent={
+          
+          !!accountsLoader ?
+         <View style={{padding:40}}>
+<AppLoader imgloader={true} />
+         </View>
+            : null
+       }
+        // ListFooterComponent={!!accountsLoader && <AppLoader />}
         ListEmptyComponent={!accountsLoader && <EmptyView />}
         renderItem={renderAccountItem}
       />}

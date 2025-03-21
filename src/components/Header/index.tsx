@@ -71,7 +71,8 @@ const index = ({
         resizeMode="contain"
       />
       <Text numberOfLines={2} maxFontSizeMultiplier={1} style={styles.appName}>
-        {'Kirusa Channels'}
+      {translations['kirusa_channels']}
+
       </Text>
       {/* <TouchableOpacity
         onPress={() => goToAddNewPost?.()}

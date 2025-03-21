@@ -116,7 +116,7 @@ function Intro({ route }: IntroProps) {
               <Text allowFontScaling={false} style={styles.sectionTitle}>
                 {translations['welcome_to']}{' '}
                 <Text allowFontScaling={false} style={{ color: COLORS.KPrimary }}>
-                  Kirusa Channels
+                {translations['kirusa_channels']}
                 </Text>
               </Text>
 
@@ -154,7 +154,7 @@ function Intro({ route }: IntroProps) {
               <Text allowFontScaling={false} style={styles.sectionTitle}>
                 {translations['welcome_to']}{' '}
                 <Text allowFontScaling={false} style={{ color: COLORS.KPrimary }}>
-                  Kirusa Channels
+                {translations['kirusa_channels']}
                 </Text>
               </Text>
 

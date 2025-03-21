@@ -260,8 +260,8 @@ const MenuDrawer = ({toggleDrawer, signOut, isDrawerOpen}: MenuDrawerProps) => {
               numberOfLines={1}
               maxFontSizeMultiplier={1}
               style={styles.appName}>
-              {'Kirusa Channels'}
-            </Text>
+              {translations['kirusa_channels']}
+              </Text>
           </View>
           <TouchableOpacity
             onPress={toggleDrawer}

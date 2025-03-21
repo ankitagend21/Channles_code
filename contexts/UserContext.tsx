@@ -233,6 +233,7 @@ export const UserProvider = ({ children }: any) => {
             file,
             IMAGE_TYPE,
           );
+console.log("dataapi",res);
 
           if (!!res && callback !== null) {
             callback(res);

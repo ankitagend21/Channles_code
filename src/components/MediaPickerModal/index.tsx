@@ -3,7 +3,7 @@ import React from 'react';
 import Modal from 'react-native-modal';
 import styles from './styles';
 import {Camera2, Gallery} from '../../assets';
-import {pixelRatioLayoutSize} from '../../../utils/theme';
+import {pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
 type MediaPickerProps = {
   isVisible: boolean;
   onCloseModal: Function;
@@ -31,32 +31,44 @@ const Index = ({
       <View style={styles.modalContainer}>
         <View style={styles.line} />
         <View style={styles.buttonContainer}>
-          <TouchableOpacity
-            style={styles.button}
-            onPress={() => {
-              onCloseModal();
-              setTimeout(() => {
-                openCamera?.();
-              }, 500);
-            }}>
-            <Camera2
-              height={pixelRatioLayoutSize(29)}
-              width={pixelRatioLayoutSize(29)}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
+          <TouchableOpacity  onPress={() => {
               onCloseModal();
               setTimeout(() => {
                 openGallery?.();
               }, 500);
-            }}
-            style={styles.button}>
+            }} style={[STYLES.flexRow,{marginBottom:pixelRatioLayoutSize(30)}]}>
+          <View
+           
+            style={styles.button}
+            >
             <Gallery
               height={pixelRatioLayoutSize(29)}
               width={pixelRatioLayoutSize(29)}
             />
+          </View>
+            <Text allowFontScaling={false} style={[styles.name]}>
+              {'Choose from gallery'}
+            </Text>
           </TouchableOpacity>
+          <TouchableOpacity onPress={() => {
+              onCloseModal();
+              setTimeout(() => {
+                openCamera?.();
+              }, 500);
+            }} style={[STYLES.flexRow,{marginBottom:pixelRatioLayoutSize(30)}]}>
+          <View
+            style={styles.button}
+            >
+            <Camera2
+              height={pixelRatioLayoutSize(29)}
+              width={pixelRatioLayoutSize(29)}
+            />
+          </View>
+          <Text allowFontScaling={false} style={[styles.name]}>
+              {'Take Photo'}
+            </Text>
+            </TouchableOpacity>
+          
         </View>
       </View>
     </Modal>
