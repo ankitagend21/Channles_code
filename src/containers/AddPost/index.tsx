@@ -633,7 +633,7 @@ function AddPost({ route }): React.JSX.Element {
 
       if (Platform.OS === 'android') {
         // Use WRITE_EXTERNAL_STORAGE for general storage access
-        permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+        permission = PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE;
 
         // For Android 13+, use READ_MEDIA_IMAGES/VIDEO/AUDIO or MANAGE_EXTERNAL_STORAGE as needed
         if (Platform.Version >= 33) {

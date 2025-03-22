@@ -277,6 +277,8 @@ export const BlogProvider = ({children}: any) => {
 
             ...data,
           });
+          console.log("res============>",res?.activity_data?.activity_data);
+          
           if (res?.activity_data?.activity_data) {
             let result = res?.activity_data?.activity_data;
             // result.reverse();
@@ -310,7 +312,7 @@ export const BlogProvider = ({children}: any) => {
           }
         } catch (error) {
           errorCallback?.();
-          // logError(error);
+          logError(error);
         }
       },
     };

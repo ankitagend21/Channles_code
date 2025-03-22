@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import RNFetchBlob from 'rn-fetch-blob';
 import styles from './styles';
+import * as RNLocalize from 'react-native-localize';
+
 import {
   Comments,
   Likes,
@@ -40,6 +42,8 @@ import { BlogContext } from '../../../contexts';
 import TrackPlayer, { State, useActiveTrack, usePlaybackState } from 'react-native-track-player';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
+import 'moment/locale/fr';
+
 import { useTranslation } from '../../../contexts/TranslationContext';
 type indexProps = {
   comment?: object;
@@ -58,7 +62,7 @@ const index: React.FC<indexProps> = ({
 
   const audioRef = useRef<IWaveformRef>(null);
   const navigation = useNavigation();
-  const { translations } = useTranslation();
+  const {translations,currentLanguage,availableLanguages} = useTranslation();
   const [commentProgress, setCommentProgress] = useState(0);
   const [selectedTrackId, setSelectedTrackId] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
@@ -145,6 +149,17 @@ const index: React.FC<indexProps> = ({
     });
   };
   const timeSince = (timestamp: number, type?: string) => {
+    var lang_code;  
+        if (currentLanguage === '') {
+           const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+           const appLanguages = availableLanguages?.map(item => item.lang_code);
+           lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
+         } else {
+           lang_code = currentLanguage;
+         }
+        moment.locale(lang_code);
+        console.log("moment(timestamp).fromNow()",moment(1742616837000).fromNow());
+        
     if (type == 'comment') {
       if (/^\d+$/.test(timestamp.toString())) {
         return `${moment(timestamp).format('MMM DD, YYYY')}`;
@@ -154,7 +169,7 @@ const index: React.FC<indexProps> = ({
       timestamp.toString().includes('ago') ||
       timestamp.toString().includes('UTC')
     ) {
-      return timestamp;
+      return moment(comment?.activity_date_long).fromNow();
     }
     const now = Date.now();
     const secondsPast = (now - timestamp) / 1000;
@@ -312,8 +327,8 @@ const index: React.FC<indexProps> = ({
       {
         comment.comments_type == AUDIO_TYPE &&
         <Text  allowFontScaling={false} style={[styles.commentPostedTime, { marginRight: pixelRatioLayoutSize(20) }]}>
-          {comment.activity_age}
-        </Text>
+              {timeSince(comment.activity_age)}
+              </Text>
       }
 
     </View>

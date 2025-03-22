@@ -1087,8 +1087,10 @@ function Profile({ route }): React.JSX.Element {
 
       if (Platform.OS === 'android') {
         // Use WRITE_EXTERNAL_STORAGE for general storage access
-        permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+        //permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+        permission = PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE;
 
+        
         // For Android 13+, use READ_MEDIA_IMAGES/VIDEO/AUDIO or MANAGE_EXTERNAL_STORAGE as needed
         if (Platform.Version >= 33) {
           permission = PERMISSIONS.ANDROID.READ_MEDIA_IMAGES; // Example, use the one you need
@@ -1137,19 +1139,20 @@ function Profile({ route }): React.JSX.Element {
         }
       } else if (status === RESULTS.GRANTED) {
         onClickGallery();
-      } else if (status === RESULTS.BLOCKED) {
-        Alert.alert(
-          translations['permission_required'],
-          translations['storage_permission_alert_desc'],
-          [
-            {
-              text: translations['open_settings'],
-              onPress: () => Linking.openSettings(),
-            },
-            { text: translations['cancel'], style: 'cancel' },
-          ],
-        );
-      }
+      } 
+      // else if (status === RESULTS.BLOCKED) {
+      //   Alert.alert(
+      //     translations['permission_required'],
+      //     translations['storage_permission_alert_desc'],
+      //     [
+      //       {
+      //         text: translations['open_settings'],
+      //         onPress: () => Linking.openSettings(),
+      //       },
+      //       { text: translations['cancel'], style: 'cancel' },
+      //     ],
+      //   );
+      // }
     } catch (err) {
       console.warn(err);
     }

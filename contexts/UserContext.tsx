@@ -81,7 +81,7 @@ export const UserProvider = ({ children }: any) => {
             for_iv_user_id:
               data && !!data?.blogger_id ? data?.blogger_id : iv_user_id,
           });
-          console.log("profile Api=============================>",GET_PROFILE_INFO,"res================>",res);
+         // console.log("profile Api=============================>",GET_PROFILE_INFO,"res================>",res);
           
           if (!!res && res?.login_id) {
             if (!data?.blogger_id || data?.blogger_id == iv_user_id) {
@@ -214,6 +214,11 @@ export const UserProvider = ({ children }: any) => {
         try {
           let callback = data?.callback ?? null;
           delete data.callback;
+console.log("::::::::::::::::::",
+  "iv_user_id" ,iv_user_id,
+  "user_secure_key", user_secure_key,file,
+
+IMAGE_TYPE);
 
           let file = {
             uri: data.uri,
@@ -221,6 +226,11 @@ export const UserProvider = ({ children }: any) => {
             type: data.type,
           };
 
+          console.log("::::::::::::::::::",
+            "iv_user_id" ,iv_user_id,
+            "user_secure_key", user_secure_key,file,
+          
+          IMAGE_TYPE);
           const res = await Api(
             setServerDown,
             {
@@ -306,7 +316,7 @@ console.log("dataapi",res);
             blogger_id: data.blogger_id,
             ...data,
           });
-console.log("profile_following==============>",FETCH_USR_FOLLOWING,"res------------->",res);
+// console.log("profile_following==============>",FETCH_USR_FOLLOWING,"res------------->",res);
 
           if (!!res?.following_list && callback) {
             dispatch({

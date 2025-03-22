@@ -4,6 +4,7 @@ import Modal from 'react-native-modal';
 import styles from './styles';
 import {Camera2, Gallery} from '../../assets';
 import {pixelRatioLayoutSize, STYLES} from '../../../utils/theme';
+import { useTranslation } from '../../../contexts/TranslationContext';
 type MediaPickerProps = {
   isVisible: boolean;
   onCloseModal: Function;
@@ -16,6 +17,8 @@ const Index = ({
   openCamera,
   openGallery,
 }: MediaPickerProps) => {
+  const {translations,currentLanguage,availableLanguages} = useTranslation();
+
   return (
     <Modal
       animationIn="slideInUp"
@@ -47,7 +50,7 @@ const Index = ({
             />
           </View>
             <Text allowFontScaling={false} style={[styles.name]}>
-              {'Choose from gallery'}
+            {translations["choose_from_gallery"]}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => {
@@ -65,7 +68,7 @@ const Index = ({
             />
           </View>
           <Text allowFontScaling={false} style={[styles.name]}>
-              {'Take Photo'}
+          {translations["take_photo"]}
             </Text>
             </TouchableOpacity>
           

@@ -179,7 +179,7 @@ const Accounts = ({ route }) => {
             <Image
               source={{ uri: item.profile_picture_thumbnail_URI }}
               resizeMode="cover"
-              defaultSource={PNG.ProfilePlaceholder}
+              //defaultSource={PNG.ProfilePlaceholder}
               style={styles.likeProfileImageStyle}
             />
           ) : (
