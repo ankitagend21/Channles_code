@@ -107,8 +107,8 @@ const Accounts = ({ route }) => {
     }, 800);
   };
   const fetchAccounts = async (page = pageNo) => {
-    setAccountsLoader(true);
-    title?.toLowerCase() == translations["followers"].toLowerCase()
+    setAccountsLoader(true);    
+    title==="Followers"
       ? fetchFollowerList?.({
         page: page,
         blogger_id: !!bloggerId ? bloggerId : iv_user_id,
@@ -128,7 +128,7 @@ const Accounts = ({ route }) => {
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder />
         <Text  allowFontScaling={false} style={styles.emptyViewTitle}>
-          {title?.toLowerCase() == translations["followers"].toLowerCase()
+          {title ==="Followers"
             ? bloggerId == iv_user_id
               ? translations["followers_placeholder_1"]
               : `${bloggerName} ${translations["followers_placeholder_2"]}`
@@ -254,7 +254,7 @@ const Accounts = ({ route }) => {
     <View style={styles.container}>
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       <Header
-        title={title ?? translations["follower"]}
+        title={title==="Followers" ? translations["follower"]:translations["following"]}
         isTitleCenterAligned={false}
         isLeftIconEnabled
         LeftIcon={ArrowBack}

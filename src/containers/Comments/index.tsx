@@ -514,7 +514,7 @@ const Comments = ({route}) => {
           ListHeaderComponent={blogItem && headerComponent}
           ListFooterComponent={
             <>
-            <View style={{paddingBottom:60}}/>
+            <View style={{paddingBottom:80}}/>
             {/* {(comments.length===0&&commentsLoader) && (
               // <AppLoader
               //   containerStyle={{marginTop: pixelRatioLayoutSize(50)}}

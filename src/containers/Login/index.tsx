@@ -278,15 +278,20 @@ function Login({route}): React.JSX.Element {
       if (isOTPSent || isResentOTPSent) {
         await reset();
       } else {
-        Alert.alert(
-          translations['exit_App'], //'Exit App',
-          translations['exit_app_message'], // 'Are you sure you want to exit?',
-          [
-            {text: 'Cancel', style: 'cancel'},
-            {text: 'Exit', onPress: () => BackHandler.exitApp()},
-          ],
-          {cancelable: false},
-        );
+        if(isButtonDisabled===false&&code?.length===4){
+          return true
+        }else{
+          Alert.alert(
+            translations['exit_App'], //'Exit App',
+            translations['exit_app_message'], // 'Are you sure you want to exit?',
+            [
+              {text: 'Cancel', style: 'cancel'},
+              {text: 'Exit', onPress: () => BackHandler.exitApp()},
+            ],
+            {cancelable: false},
+          );
+        }
+        
       }
       return true;
     };
