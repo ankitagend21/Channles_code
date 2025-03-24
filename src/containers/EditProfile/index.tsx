@@ -37,6 +37,7 @@ import { LoginContext, UserContext } from '../../../contexts';
 import { getImageFileName } from '../../../utils';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { useTranslation } from '../../../contexts/TranslationContext';
+import ImagePicker from 'react-native-image-crop-picker';
 
 const EditProfile = ({ route }) => {
   const { updateProfileInfo, uploadProfilePic, profileData } =
@@ -92,36 +93,126 @@ const EditProfile = ({ route }) => {
     }
   };
 
-  const onClickGallery = () => {
-    // alert("l")
-
-    launchImageLibrary({
-      mediaType: 'photo',
-      quality: 0.9,
-      maxHeight: SIZES.width * 0.8,
-      maxWidth: SIZES.width * 0.8,
-      includeExtra: true
-    }).then(result => {
-      const fileSize = result?.assets[0].fileSize;
-      if (fileSize >= 20000000) {
-        alert(`Please select a media of size less than 20 MB `);
-      } else processImage(result);
-    });
-  };
-
-  const onClickCamera = () => {
-    launchCamera({
-      mediaType: 'photo',
-      quality: 0.9,
-      maxHeight: SIZES.width * 0.8,
-      maxWidth: SIZES.width * 0.8,
-    }).then(result => {
-      const fileSize = result?.assets[0].fileSize;
-      if (fileSize >= 20000000) {
-        alert(`Please select a media of size less than 20 MB `);
-      } else processImage(result);
-    });
-  };
+ const onClickGallery = () => {
+     ImagePicker.openPicker({
+       width: 300,
+       height: 400,
+       cropping: true,
+     })
+     .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
+       // console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
+   
+       if (res?.size >= 20000000) {
+         alert(`Please select a media of size less than 20 MB `);
+       }
+        try {
+         if (res?.error) {
+           //console.log('ImagePicker Error: ', response?.error);
+         } else {
+           //let item = response.assets[0];
+           let fileUri = res?.path;
+           let type = res?.mime;
+           let fileName = getImageFileName(iv_user_id);
+           const afterCorrection = await correctImageIfNecessary(
+             fileUri,
+             res?.cropRect?.width,
+             res?.cropRect?.height,
+           ); //ExifReader.load(fileUri, { expanded: true });
+           console.log("afterCorrection", JSON.stringify(afterCorrection))
+           let data = {
+             uri: afterCorrection ?? fileUri,
+             type: type,
+             fileName: fileName,
+             callback: getProfileImgCallback,
+           };
+   
+           console.log('data-->', data);
+           setProfileImgUrl(fileUri);
+           setProfileImageData(data);
+           setImageUploading(true);
+           uploadProfilePic(data);
+         }
+       } catch (error) { }
+       // processImage(res); // Call function if response is valid
+     })
+     .catch((error) => {
+       console.log("Camera Error:", error); // Check for errors
+     });
+     // alert("l")
+ 
+     // launchImageLibrary({
+     //   mediaType: 'photo',
+     //   cropping: true, // Enables cropping
+ 
+     //   quality: 0.9,
+     // }).then((result: { assets: { fileSize: any; }[]; }) => {
+     //   const fileSize = result?.assets[0].fileSize;
+     //   if (fileSize >= 20000000) {
+     //     alert(`Please select a media of size less than 20 MB `);
+     //   } else {processImage(result)};
+     // });
+   };
+ 
+   const onClickCamera = async() => {
+     console.log("camera");
+     
+     ImagePicker.openCamera({
+       width: 300,
+       height: 400,
+       cropping: true,
+     })
+     .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
+       //console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
+   
+       if (res?.size >= 20000000) {
+         alert(`Please select a media of size less than 20 MB `);
+       }
+        try {
+         if (res?.error) {
+           //console.log('ImagePicker Error: ', response?.error);
+         } else {
+           //let item = response.assets[0];
+           let fileUri = res?.path;
+           let type = res?.mime;
+           let fileName = getImageFileName(iv_user_id);
+           const afterCorrection = await correctImageIfNecessary(
+             fileUri,
+             res?.cropRect?.width,
+             res?.cropRect?.height,
+           ); //ExifReader.load(fileUri, { expanded: true });
+           console.log("afterCorrection", JSON.stringify(afterCorrection))
+           let data = {
+             uri: afterCorrection ?? fileUri,
+             type: type,
+             fileName: fileName,
+             callback: getProfileImgCallback,
+           };
+   
+           console.log('data-->', data);
+           setProfileImgUrl(fileUri);
+           setProfileImageData(data);
+           setImageUploading(true);
+           uploadProfilePic(data);
+         }
+       } catch (error) { }
+       // processImage(res); // Call function if response is valid
+     })
+     .catch((error) => {
+       console.log("Camera Error:", error); // Check for errors
+     });
+     // launchCamera({
+     //   mediaType: 'photo',
+     //   cropping: true,
+     //   quality: 0.9,
+     // }).then((result: { assets: { fileSize: any; }[]; }) => {
+     //   const fileSize = result?.assets[0].fileSize;
+     //   console.log(result);
+       
+     //   if (fileSize >= 20000000) {
+     //     alert(`Please select a media of size less than 20 MB `);
+     //   } else processImage(result);
+     // });
+   };
   const correctImageIfNecessary = async (uri, originalWidth, originalHeight) => {
     try {
 
@@ -327,7 +418,7 @@ const EditProfile = ({ route }) => {
 
       if (Platform.OS === 'android') {
         // Use WRITE_EXTERNAL_STORAGE for general storage access
-        permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+        permission = PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE;
 
         // For Android 13+, use READ_MEDIA_IMAGES/VIDEO/AUDIO or MANAGE_EXTERNAL_STORAGE as needed
         if (Platform.Version >= 33) {

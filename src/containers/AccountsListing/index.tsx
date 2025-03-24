@@ -34,6 +34,7 @@ import {
 } from '../../../utils/constants.json';
 import { LoginContext, UserContext } from '../../../contexts';
 import { useTranslation } from '../../../contexts/TranslationContext';
+import FastImage from '@d11/react-native-fast-image';
 
 const Accounts = ({ route }) => {
   const isDarkMode = useColorScheme() === 'dark';
@@ -175,13 +176,21 @@ const Accounts = ({ route }) => {
 
         }]}>
         {
-          item.profile_picture_thumbnail_URI ? (
-            <Image
-              source={{ uri: item.profile_picture_thumbnail_URI }}
-              resizeMode="cover"
-              //defaultSource={PNG.ProfilePlaceholder}
-              style={styles.likeProfileImageStyle}
-            />
+          item?.profile_picture_thumbnail_URI ? (
+            <FastImage
+            source={{
+              uri: item.profile_picture_thumbnail_URI,
+              headers: { Authorization: 'someAuthToken' },
+              priority: FastImage.priority.normal,
+            }}
+            style={styles.likeProfileImageStyle}
+          />
+            // <Image
+            //   source={{ uri: item.profile_picture_thumbnail_URI }}
+            //   resizeMode="cover"
+            //   //defaultSource={PNG.ProfilePlaceholder}
+            //   style={styles.likeProfileImageStyle}
+            // />
           ) : (
             <View
               style={[

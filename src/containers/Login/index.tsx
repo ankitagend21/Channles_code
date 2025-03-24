@@ -673,6 +673,7 @@ function Login({route}): React.JSX.Element {
             </View>
           ) : (
             <TouchableOpacity
+             disabled={isLoading}
               onPress={() => {
                 reset();
               }}

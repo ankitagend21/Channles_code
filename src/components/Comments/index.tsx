@@ -158,12 +158,13 @@ const index: React.FC<indexProps> = ({
            lang_code = currentLanguage;
          }
         moment.locale(lang_code);
-        console.log("moment(timestamp).fromNow()",moment(1742616837000).fromNow());
+        //console.log("moment(timestamp).fromNow()",moment(1742616837000).fromNow());
         
     if (type == 'comment') {
       if (/^\d+$/.test(timestamp.toString())) {
         return `${moment(timestamp).format('MMM DD, YYYY')}`;
-      } else return timestamp;
+      } 
+      //else return timestamp;
     }
     if (
       timestamp.toString().includes('ago') ||

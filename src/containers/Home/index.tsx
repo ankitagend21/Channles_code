@@ -516,8 +516,13 @@ useEffect(() => {
           keyExtractor={keyExtractor}
           overScrollMode="never"
           ListFooterComponent={
-            <View style={{ height: pixelRatioLayoutSize(90), width: '100%' }} />
-          }
+          
+            !!isLoading?
+           <View style={{padding:40}}>
+ <AppLoader imgloader={true}containerStyle={styles.loaderStyle} />
+           </View>
+              : null
+         }
           removeClippedSubviews
           maxToRenderPerBatch={10}
           initialNumToRender={10}
@@ -657,7 +662,7 @@ useEffect(() => {
         }}
         ListFooterComponent={
           
-           blogLoader&&refLoader ?
+           !!blogLoader?
           <View style={{padding:40}}>
 <AppLoader imgloader={true}containerStyle={styles.loaderStyle} />
           </View>
