@@ -112,18 +112,26 @@ const Home = ({ route }) => {
   const {  setLanguage, availableLanguages, currentLanguage } =
   useTranslation();
 let lang_code = 'en';
-if (currentLanguage === '') {
-  console.log('currentLanguage is Empty');
-  const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
   const appLanguages = availableLanguages?.map(item => item.lang_code);
-  lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
-} else {
-  console.log('set Current Language -->', currentLanguage);
-  lang_code = currentLanguage;
-}
+  if (currentLanguage === '') {
+    console.log('currentLanguage is Empty');
+    
+    lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
+  } else {
+    if(deviceLanguage!=currentLanguage&&appLanguages?.includes(deviceLanguage)){
+      lang_code = deviceLanguage;
+
+    }else{
+      lang_code = currentLanguage;
+    }
+    console.log('set Current Language -->', lang_code);
+
+  }
 
 useEffect(() => {
-  setLanguage(lang_code,false)
+
+  setLanguage(lang_code,true)
 }, []);
 
 

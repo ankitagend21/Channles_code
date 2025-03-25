@@ -38,11 +38,12 @@ export const NetworkProvider = ({children}) => {
   }, []);
 
   useEffect(() => {
-    if (isServerDown) {
 
+    if (isServerDown) {
+ console.log("Server down timeout triggered. initial trigggerr");
       const errorTimeoutId = setTimeout(() => {
         console.log("Server down timeout triggered.");
-        setIsServerDown(false)
+        // setIsServerDown(false)
         triggerRefresh();
       }, 6000);
 

@@ -24,8 +24,6 @@ import {
   VIDEO_TYPE,
   IMAGE_TYPE,
   AUDIO_TYPE,
-  API_DOMAIN_INOVATRIK_SERVER,
-  API_DOMAIN_LIVE,
 } from '../utils/constants.json';
 import {
   UPDATE_COMMENT_COUNT,
@@ -259,7 +257,6 @@ export const Api = (
       };
 
       formData.append('data', JSON.stringify(apiBody));
-
       if (isFormdata && file) {
         if (file_type == IMAGE_TYPE) {
           formData.append('image_file', file);
@@ -278,46 +275,85 @@ export const Api = (
     const timeoutId = setTimeout(() => controller.abort(), timeout);
     try {
       const response = await fetch(url, { ...options, signal: controller.signal });
-        clearTimeout(timeoutId);
-      const json = await response.json();
-      
-      if (json.status) {
-          if (response.status >= 500 && response.status < 600) {
-              const errorTimeoutId = setTimeout(() => {
-                  setServerDown?.(true);
-                  reject(`Server error: ${response.status} - Server is currently down!!`);
-              }, 60000);
-              
-              return () => clearTimeout(errorTimeoutId); // Ensure timeout is cleared properly
-          }
-      } 
-      
-      if (json.status.toUpperCase() === 'ERROR') {
-          setServerDown?.(false);
-          reject(json.error_reason);
-      } else if (json.status?.toLowerCase() == 'ok') {
-          setServerDown?.(false);
-          resolve(json);
-      } else {
-          const resolveTimeoutId = setTimeout(() => {
-              setServerDown?.(true);
-              resolve(json);
-          }, 60000);
+      clearTimeout(timeoutId);
 
-          return () => clearTimeout(resolveTimeoutId);
+      console.log("status code 1 =============================>", response.status);
+
+      if (response.status == 408) {
+        console.log("Received Timeout error")
+        // TIMEOUT Error
+      } else if (response.status == 500) {
+        console.log("Received Internel Server error")
+        alert(`Something went wrong - Please try again later. `);
+        // INTERNAL SERVER ERROR
+      } else if (response.status == 200) {
+        console.log("Received Success Code")
+        setServerDown?.(false);
+        const json = await response.json();
+        if (json.status) {
+          if (json.status.toUpperCase() === 'ERROR') {
+            setServerDown?.(false);
+            reject(json.error_reason);
+          } else if (json.status?.toLowerCase() == 'ok') {
+            setServerDown?.(false);
+            resolve(json);
+          } else {
+            alert(`Unknown error. Please try again later. `);
+            // const resolveTimeoutId = setTimeout(() => {
+            //   setServerDown?.(true);
+            //   resolve(json);
+            // }, 2000);
+
+            // return () => clearTimeout(resolveTimeoutId);
+          }
+        } else {
+          console.log("Recevied Status code Empty")
+          //TODO handle else
+        }
+      } else if (response.status == 503){
+
+        console.log("Recevied Status code Empty")
+        // console.log("Get Selected Lang : ",currentLanguage)
+        setServerDown?.(true);
+        reject(`Server error: ${response.status} - Server is currently down!!`);
+        const errorTimeoutId = setTimeout(() => {
+          Api(
+            setServerDown,
+            body,
+            headers,
+            isFormdata,
+            file,
+            file_type,
+            thumbnail,
+            timeout = 60000);   
+        }, 5000);
+
+        return () => clearTimeout(errorTimeoutId); // Ensure 
+      } else {
+        console.log("Received Unkown code")
+        // UNKOWN Status  
       }
-  } catch (error) {
-    clearTimeout(timeoutId);
+
+
+    } catch (error) {
+      console.log("Received Exception")
+      if (error.name === 'AbortError') {
+        console.log('Network Timeout Error');
+        alert(`Network timeout - Please try again later. `);
+      } else {
+        console.log('enter APi cacth section ', error);
+      }
+      clearTimeout(timeoutId);
 
       const errorTimeoutId = setTimeout(() => {
-          setServerDown?.(true);
-          logError(error);
-          reject(error);
-      }, 60000);
+        // setServerDown?.(true);
+        logError(error);
+        reject(error);
+      }, 2000);
 
       return () => clearTimeout(errorTimeoutId); // Ensure timeout is cleared properly
-  }
-});
+    }
+  });
 
 
 export const FetchIPApi = (): Promise<any> =>

@@ -43,19 +43,26 @@ function Intro({ route }: IntroProps) {
   const { translations, setLanguage, availableLanguages, currentLanguage } =
     useTranslation();
   let lang_code = 'en';
+  const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+  const appLanguages = availableLanguages?.map(item => item.lang_code);
   if (currentLanguage === '') {
     console.log('currentLanguage is Empty');
-    const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
-    const appLanguages = availableLanguages?.map(item => item.lang_code);
+    
     lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
   } else {
-    console.log('set Current Language -->', currentLanguage);
-    lang_code = currentLanguage;
+    if(deviceLanguage!=currentLanguage&&appLanguages?.includes(deviceLanguage)){
+      lang_code = deviceLanguage;
+
+    }else{
+      lang_code = currentLanguage;
+    }
+    console.log('set Current Language -->', lang_code);
+
   }
 
   useEffect(() => {
     fetchConfig();
-    setLanguage(lang_code,false)
+    setLanguage(lang_code,true)
   }, []);
 
   

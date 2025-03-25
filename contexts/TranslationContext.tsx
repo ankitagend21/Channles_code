@@ -40,10 +40,20 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const initializeTranslations = async () => {
-      const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
+      const cachedLanguage = await AsyncStorage.getItem('currentLanguage');      
       const languageToLoad = cachedLanguage || '';
       const folderExists = await RNFetchBlob.fs.isDir(LANG_DIR);
-
+ //console.log(">>>>>>>>>>>>>>>>",cachedLanguage);
+ 
+      //  if(cachedLanguage === null){
+      //    const devicelangauge = RNLocalize.getLocales()[0].languageCode;
+      //    if(devicelangauge == 'fr'){
+      //      languageToLoad = 'fr';
+      //    } else  {
+      //      languageToLoad = 'en';
+      //    }
+      //  }
+       
       if (!folderExists) {
         await RNFetchBlob.fs.mkdir(LANG_DIR);
       }
@@ -126,8 +136,17 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
         const fileContent = await RNFetchBlob.fs.readFile(filePath, 'utf8');
         setTranslations(JSON.parse(fileContent));
         setCurrentLanguage(langCode);
+        // const existingValue = await AsyncStorage.getItem('currentLanguage');
+        // console.log("existingValue",existingValue);
+
+
         if(applang===true){
-        await AsyncStorage.setItem('currentLanguage', langCode);
+          try {
+            await AsyncStorage.setItem('currentLanguage', langCode);
+            console.log('Language code updated to:', langCode);
+          } catch (error) {
+            console.error('Error updating language code:', error);
+          }
         }
       } else {
         console.warn(`Translation file for ${langCode} does not exist.`);
