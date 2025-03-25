@@ -552,7 +552,7 @@ function SearchScreen({ route }): React.JSX.Element {
             <TextInput
               onChangeText={setSearchKey}
               value={searchKey}
-              placeholder="Search"
+              placeholder={translations['search']}
               // allowFontScaling={false}
               maxFontSizeMultiplier={1}
               placeholderTextColor={COLORS.grey}
