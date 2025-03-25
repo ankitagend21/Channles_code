@@ -112,26 +112,38 @@ const Home = ({ route }) => {
   const {  setLanguage, availableLanguages, currentLanguage } =
   useTranslation();
 let lang_code = 'en';
-const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
-  const appLanguages = availableLanguages?.map(item => item.lang_code);
-  if (currentLanguage === '') {
-    console.log('currentLanguage is Empty');
+
+// const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+//   const appLanguages = availableLanguages?.map(item => item.lang_code);
+//   console.log('appLanguages home screen >>>> ',appLanguages);
+//   console.log('deviceLanguage home screen >>>> ',deviceLanguage);
+//   if (currentLanguage === '') {
+//     console.log('currentLanguage is Empty');
     
-    lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
-  } else {
-    if(deviceLanguage!=currentLanguage&&appLanguages?.includes(deviceLanguage)){
-      lang_code = deviceLanguage;
+//     lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
+//   } else {
+//     if(deviceLanguage!=currentLanguage&&appLanguages?.includes(deviceLanguage)){
+//       lang_code = deviceLanguage;
+//       console.log('lang_code home screen if >>>> ',lang_code);
+//     }else{
+//       lang_code = currentLanguage;
+//       console.log('lang_code home screen else >>>> ',lang_code);
+//     }
+//     console.log('set Current Language -->', lang_code);
 
-    }else{
-      lang_code = currentLanguage;
-    }
-    console.log('set Current Language -->', lang_code);
-
-  }
+//   }
 
 useEffect(() => {
-
-  setLanguage(lang_code,true)
+  if (currentLanguage === '') {
+    console.log('currentLanguage is Empty');
+    const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+    const appLanguages = availableLanguages?.map(item => item.lang_code);
+    lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
+  } else {
+    console.log('set Current Language --> Homeeeeeeeee', currentLanguage);
+    lang_code = currentLanguage;
+  }
+  setLanguage(lang_code,false)
 }, []);
 
 

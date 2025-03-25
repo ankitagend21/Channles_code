@@ -43,29 +43,38 @@ function Intro({ route }: IntroProps) {
   const { translations, setLanguage, availableLanguages, currentLanguage } =
     useTranslation();
   let lang_code = 'en';
-  const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
-  const appLanguages = availableLanguages?.map(item => item.lang_code);
   if (currentLanguage === '') {
     console.log('currentLanguage is Empty');
-    
+    const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+    const appLanguages = availableLanguages?.map(item => item.lang_code);
     lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
   } else {
-    if(deviceLanguage!=currentLanguage&&appLanguages?.includes(deviceLanguage)){
-      lang_code = deviceLanguage;
-
-    }else{
-      lang_code = currentLanguage;
-    }
-    console.log('set Current Language -->', lang_code);
-
+    console.log('set Current Language --> introooooo', currentLanguage);
+    lang_code = currentLanguage;
   }
+  // const deviceLanguage = RNLocalize.getLocales()[0].languageCode;
+  // const appLanguages = availableLanguages?.map(item => item.lang_code);
+  // if (currentLanguage === '') {
+  //   console.log('currentLanguage is Empty');
+
+  //   lang_code = appLanguages?.includes(deviceLanguage) ? deviceLanguage : "en"
+  // } else {
+  //   if(deviceLanguage!=currentLanguage&&appLanguages?.includes(deviceLanguage)){
+  //     lang_code = deviceLanguage;
+
+  //   }else{
+  //     lang_code = currentLanguage;
+  //   }
+  //   console.log('set Current Language -->', lang_code);
+
+  // }
 
   useEffect(() => {
     fetchConfig();
-    setLanguage(lang_code,true)
+    setLanguage(lang_code, false)
   }, []);
 
-  
+
 
   const fetchConfig = () => {
     fetchMediaConfigInfo({
@@ -123,7 +132,7 @@ function Intro({ route }: IntroProps) {
               <Text allowFontScaling={false} style={styles.sectionTitle}>
                 {translations['welcome_to']}{' '}
                 <Text allowFontScaling={false} style={{ color: COLORS.KPrimary }}>
-                {translations['kirusa_channels']}
+                  {translations['kirusa_channels']}
                 </Text>
               </Text>
 
@@ -161,7 +170,7 @@ function Intro({ route }: IntroProps) {
               <Text allowFontScaling={false} style={styles.sectionTitle}>
                 {translations['welcome_to']}{' '}
                 <Text allowFontScaling={false} style={{ color: COLORS.KPrimary }}>
-                {translations['kirusa_channels']}
+                  {translations['kirusa_channels']}
                 </Text>
               </Text>
 
