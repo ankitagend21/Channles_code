@@ -691,9 +691,9 @@ function Profile({ route }): React.JSX.Element {
     let data = blogs;
     return (
       <>
-        {accountsListingLoader && followers.length === 0 ? (
+        {/* {accountsListingLoader && followers.length === 0 ? (
           <LoaderView />
-        ) : (
+        ) : ( */}
           <FlatList
             data={followers}
             overScrollMode="never"
@@ -719,7 +719,7 @@ function Profile({ route }): React.JSX.Element {
             }
             renderItem={renderAccountItem}
           />
-        )}
+        {/* )} */}
       </>
     );
   };
@@ -1177,9 +1177,9 @@ function Profile({ route }): React.JSX.Element {
     let data = blogs;
     return (
       <>
-        {accountsListingLoader && following.length === 0 ? (
+        {/* {accountsListingLoader && following.length === 0 ? (
           <AppLoader></AppLoader>
-        ) : (
+        ) : ( */}
           <FlatList
             data={following}
             overScrollMode="never"
@@ -1207,7 +1207,7 @@ function Profile({ route }): React.JSX.Element {
             }
             renderItem={renderAccountItem}
           />
-        )}
+        {/* )} */}
       </>
     );
   };
