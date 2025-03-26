@@ -207,7 +207,7 @@ const Comments = ({route}) => {
       let item = {...blogItem};
       item.recent_comment = recent_comment.comments;
       item.recent_commenter = recent_comment.blogger_display_name;
-      item.recent_comment_date = recent_comment.activity_age;
+      item.recent_comment_date = recent_comment.activity_date_long;
       item.recent_comment_type = recent_comment.comments_type;
       item.recent_comment_audio = recent_comment.blog_comment_vbc_uri;
       item.recent_comment_duration = recordTime;

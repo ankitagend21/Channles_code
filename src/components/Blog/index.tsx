@@ -416,12 +416,16 @@ const Blog = ({
     // moment(timestamp).format('MMM DD, YYYY'));
     
     if (type == 'comment') {
-      if (/^\d+$/.test(timestamp.toString())) {
-        return `${moment(timestamp).format('MMM DD, YYYY')}`;
-      } else return timestamp;
+      // if (/^\d+$/.test(timestamp.toString())) {
+      //   return `${moment(timestamp).format('MMM DD, YYYY')}`; //as for discussion with moorthy sir this line was commented
+      // } else {
+       return moment(timestamp).fromNow();
+      //}
     }
-    if (timestamp.toString().includes('ago')) {
+    if (type !='comment') {
+      if (timestamp.toString().includes('ago')) {
       return timestamp;
+      }
     }
     const now = Date.now();
     const secondsPast = (now - timestamp) / 1000;

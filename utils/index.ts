@@ -216,7 +216,7 @@ export const Api = (
   file?: object,
   file_type?: string,
   thumbnail?: object,
-  timeout=60000
+  timeout=30000
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
     const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
@@ -325,7 +325,7 @@ export const Api = (
             file,
             file_type,
             thumbnail,
-            timeout = 60000);   
+            timeout = 30000);   
         }, 5000);
 
         return () => clearTimeout(errorTimeoutId); // Ensure 
