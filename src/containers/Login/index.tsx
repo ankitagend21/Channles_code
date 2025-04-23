@@ -512,8 +512,8 @@ function Login({route}): React.JSX.Element {
   };
 
   const formatPhoneNumber = () => {
-    console.log(isValidPhoneNumber(phone, cCode),cCode,phone
-    ,"isValidPhoneNumber(phone, cCode)")
+    // console.log(isValidPhoneNumber(phone, cCode),cCode,phone
+    // ,"isValidPhoneNumber(phone, cCode)")
     if (phone?.length > 3 && phone.length===maxlength) {
       return false;
     } else {

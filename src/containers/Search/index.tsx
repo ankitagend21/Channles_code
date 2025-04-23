@@ -336,7 +336,7 @@ function SearchScreen({ route }): React.JSX.Element {
             <FastImage
               source={{ uri: item?.profile_picture_thumbnail_URI }}
               resizeMode="cover"
-              defaultSource={PNG.ProfilePlaceholder}
+              //defaultSource={PNG.ProfilePlaceholder}
               // fadeDuration={300}
               style={styles.ProfileImageStyle}
             />

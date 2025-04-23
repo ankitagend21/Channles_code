@@ -3,6 +3,16 @@ import React from 'react';
 import {SecondaryOutlinedButton} from '..';
 import styles from './styles';
 import {COLORS, FONTS, pixelRatioLayoutSize} from '../../../utils/theme';
+import { useTranslation } from '../../../contexts/TranslationContext';
+
+  const formatTranslation = (
+    template: string,
+    params: Record<string, string | number> = {}
+  ): string => {
+    return template.replace(/{(\w+)}/g, (_, key) => {
+      return params[key] !== undefined ? String(params[key]) : '';
+    });
+  };
 type CategoryFilterProps = {
   array: any;
   onChange?: Function;
@@ -15,6 +25,8 @@ const CategoryFilter = ({
   containerStyle,
   onChange,
 }: CategoryFilterProps) => {
+  const {  translations } =
+  useTranslation();
   return (
     <View
       style={[
@@ -28,12 +40,15 @@ const CategoryFilter = ({
         },
         containerStyle,
       ]}>
+        
+        
       <FlatList
         data={array}
         horizontal
         // contentContainerStyle={{height: 38,}}
         showsHorizontalScrollIndicator={false}
         renderItem={({item, index}) => {
+          
           return (
             <SecondaryOutlinedButton
               buttonContainerStyle={[
@@ -48,7 +63,7 @@ const CategoryFilter = ({
                 ...FONTS.Roboto_500_12,
                 color: index == activeItem ? COLORS.KPrimary : COLORS[900],
               }}
-              title={item.categoryDesc}
+              title={translations[item.locale_key]}
               onPress={() => {
                 onChange?.(index, item.categoryId);
               }}

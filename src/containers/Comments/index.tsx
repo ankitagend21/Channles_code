@@ -497,6 +497,7 @@ const Comments = ({route}) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
         enabled>
+           <View style={{ flex: 1 }}>
         <FlatList
           showsVerticalScrollIndicator={false}
           overScrollMode="never"
@@ -679,6 +680,7 @@ const Comments = ({route}) => {
             mediaData={mediaData}
           />
         )}
+        </View>
       </KeyboardAvoidingView>
     </View>
   );

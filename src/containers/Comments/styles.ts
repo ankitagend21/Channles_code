@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet,Platform} from 'react-native';
 import {
   COLORS,
   FONTS,
@@ -164,7 +164,7 @@ export const styles = StyleSheet.create({
     marginLeft: pixelRatioLayoutSize(3),
     marginRight: pixelRatioLayoutSize(5),
     height: pixelRatioLayoutSize(55),
-    paddingHorizontal: pixelRatioLayoutSize(19),
+    paddingHorizontal: Platform.OS=='ios'?pixelRatioLayoutSize(12):pixelRatioLayoutSize(19),
   },
   inputStyle: {
     ...STYLES.flexRow,
