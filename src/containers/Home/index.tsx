@@ -635,7 +635,9 @@ useEffect(() => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {!mediaViewModalVisibility?
+      <StatusBar  backgroundColor={'transparent'} barStyle={'dark-content'}/>:null}
+      
       <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
       {categoryList?.length != 0 ? (
         <View style={{ marginBottom: 8 }}>

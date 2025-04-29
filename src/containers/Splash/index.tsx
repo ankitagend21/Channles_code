@@ -128,7 +128,7 @@ function Splash(props: any) {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
       <WebView
         source={{ uri: 'https://ipapi.co/json' }}
         style={{ height: 0, width: 0, position: 'absolute', zIndex: -1 }}

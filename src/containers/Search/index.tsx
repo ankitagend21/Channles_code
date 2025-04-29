@@ -358,7 +358,7 @@ function SearchScreen({ route }): React.JSX.Element {
             {item?.display_name}
           </Text>
           <Text allowFontScaling={false} style={[styles.followersCount]}>
-            {item?.followers_cnt ?? 0} Followers
+            {item?.followers_cnt ?? 0} {translations['followers']}
           </Text>
         </View>
         {item?.follow_status == FOLLOW ? (
@@ -531,7 +531,7 @@ function SearchScreen({ route }): React.JSX.Element {
   const fontScale = PixelRatio.getFontScale();
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
       {/* <Header
         title={translations["search"]}
         isTitleCenterAligned={true}

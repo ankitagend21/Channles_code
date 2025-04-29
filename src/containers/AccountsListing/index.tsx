@@ -261,7 +261,7 @@ const Accounts = ({ route }) => {
   const keyExtractor = item => item?.id;
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
       <Header
         title={title==="Followers" ? translations["follower"]:translations["following"]}
         isTitleCenterAligned={false}

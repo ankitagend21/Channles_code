@@ -112,7 +112,7 @@ function Intro({ route }: IntroProps) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
 
       {!fontScale && fontScale > 1.5 ? (
         <View style={{ ...styles.subContainer1, }}>

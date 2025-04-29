@@ -1735,14 +1735,16 @@ function Profile({ route }): React.JSX.Element {
       {!!profileLoader && !profileInfo ? (
         <LoaderView />
       ) : (
-        <FlatList
+        <View>
+          {getListingHeader()}
+          <FlatList
           data={[1]}
           refreshing={refreshing}
           onRefresh={() => {
             //getProfile()
             handleRefresh();
           }}
-          ListHeaderComponent={() => getListingHeader()}
+         // ListHeaderComponent={() => getListingHeader()}
           renderItem={() => {
             return (
               <>
@@ -1777,6 +1779,8 @@ function Profile({ route }): React.JSX.Element {
             }
           }}
         />
+        </View>
+        
       )}
 
       {!isCelebrity && isDrawerOpen && (

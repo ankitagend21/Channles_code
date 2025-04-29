@@ -9,6 +9,7 @@ import {
   SafeAreaView,
   Text,
   View,
+  StatusBar
 } from 'react-native';
 import {NavigationContainer, useNavigation} from '@react-navigation/native';
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
@@ -77,6 +78,7 @@ const Navigation = () => {
   const {isConnected, isServerDown} = useContext(NetworkContext);
      return (
        <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.White }}>
+        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
         <NavigationContainer>
                            
         <Stack.Navigator

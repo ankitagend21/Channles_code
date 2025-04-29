@@ -4,15 +4,17 @@ import {
   Text,
   TouchableOpacity,
   Dimensions,
+  StatusBar
 } from 'react-native';
 import Modal from 'react-native-modal';
 import Video from 'react-native-video';
-import { MediaClose, MediaMute, MediaPause, MediaPlay, MediaUnMute, PNG } from '../../assets';
+import { MediaClose, MediaMute, MediaPause, MediaPlay, MediaUnMute, PNG,VideoPause,VideoPlay } from '../../assets';
 import FastImage from '@d11/react-native-fast-image';
 import { COLORS, FONTS, SIZES, STYLES } from '../../../utils/theme';
 import { AppLoader } from '..';
 import Slider from '@react-native-community/slider';
 import { styles } from './styles';
+import { useFocusEffect } from '@react-navigation/core';
 const { height, width } = Dimensions.get('window');
 
 const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
@@ -23,7 +25,23 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isLoading, setLoading] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      
 
+      StatusBar.setBarStyle('light-content');
+      // Optional: Set background color for Android
+      StatusBar.setBackgroundColor('transparent');
+      StatusBar.setTranslucent(true);
+     // StatusBar.setHidden(true, 'none')
+
+      return async () => {
+        StatusBar.setHidden(false, 'none')
+        StatusBar.setBarStyle('dark-content');
+        StatusBar.setBackgroundColor('white');
+      };
+    }, [isModalVisible]),
+  );
   useEffect(() => {
     if (isModalVisible) {
       setPlaying(true);
@@ -84,8 +102,11 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
         isVisible={isModalVisible}
         onBackButtonPress={dismissModal}
         onBackdropPress={dismissModal}
+        transparent={false}
+        statusBarTranslucent={true}
         backdropOpacity={0}
         style={{ margin: 0, justifyContent: 'flex-end' }}>
+          
         <TouchableOpacity
           activeOpacity={1}
           onPress={toggleControls}
@@ -115,7 +136,7 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
               onError={onError}
             />
           </View>
-          {isLoading && (
+          {isLoading ?(
             <View
               style={{
                 position: 'absolute',
@@ -147,7 +168,29 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
                 containerStyle={{ position: 'absolute', alignSelf: 'center' }}
               />
             </View>
-          )}
+          ):<View
+          style={{
+            position: 'absolute',
+            right: 0,
+            left: 0,
+            top: 0,
+            bottom: 0,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+         <TouchableOpacity
+                activeOpacity={1}
+                onPress={() => {
+                  if (!isPlaying) videRef.current.pause();
+                  else videRef.current.resume();
+                  setPlaying(!isPlaying);
+                }}
+                style={{
+                  padding: 8,
+                }}>
+                {isPlaying ? <VideoPause width={50} height={50} /> : <VideoPlay width={50} height={50} />}
+              </TouchableOpacity>
+        </View>}
         </TouchableOpacity>
         {showControls && (
           <View
@@ -259,6 +302,7 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
             </TouchableOpacity>
           </View>
         )}
+     
       </Modal>
     )
   );

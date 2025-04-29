@@ -60,7 +60,7 @@ const index = ({
         styles.headerContainer,
         {
           height: undefined,
-          minHeight: 70,
+          minHeight: 100,
           paddingLeft: pixelRatioLayoutSize(20),
           paddingRight: pixelRatioLayoutSize(14),
         },

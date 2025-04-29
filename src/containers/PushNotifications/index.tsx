@@ -254,7 +254,7 @@ const PushNotifications = ({ route }) => {
   };
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
       <Header
         title={translations["push_notification"]}
         isTitleCenterAligned={true}

@@ -787,7 +787,7 @@ function AddPost({ route }): React.JSX.Element {
       : "00:00";
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
       {
         // (!!route?.params?.fromHome || !!route?.params?.fromSearch || !!route?.params?.fromProfile) &&
         <Header

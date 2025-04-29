@@ -482,7 +482,7 @@ const EditProfile = ({ route }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
       <Header
         title={translations["edit_profile"]}
         isTitleCenterAligned={true}

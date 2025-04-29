@@ -482,7 +482,7 @@ const Comments = ({route}) => {
     : '00:00';
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
       <Header
         title={translations['comments']}
         isTitleCenterAligned={false}
