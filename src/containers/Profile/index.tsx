@@ -630,11 +630,11 @@ function Profile({ route }): React.JSX.Element {
     let data = blogs;
     return (
       <>
-
         <FlatList
           style={{
             ...styles.blogListViewContainer,
             backgroundColor: COLORS.White,
+            paddingBottom: 80,
           }}
           initialNumToRender={10}
           indicatorStyle="black"
@@ -656,22 +656,22 @@ function Profile({ route }): React.JSX.Element {
           viewabilityConfig={{
             itemVisiblePercentThreshold: 80, // Trigger when 50% of the item is visible
           }}
-        // onEndReachedThreshold={2.5}
-        // // refreshing={refreshing}
-        // // onRefresh={handleRefresh}
-        // onScroll={() => {
-        //   setScrolling(true);
-        // }}
-        // onMomentumScrollEnd={() => setScrolling(false)}
-        // scrollEventThrottle={20}
-        // overScrollMode="never"
-        // onEndReached={
-        //   blogs?.length > 0 &&
-        //   pageNo > 0 &&
-        //   isNoMoreRecord != null &&
-        //   !blogLoader &&
-        //   (!isNoMoreRecord ? handleLoadMore : null)
-        // }
+        onEndReachedThreshold={2.5}
+        refreshing={refreshing}
+        onRefresh={handleRefresh}
+        onScroll={() => {
+          setScrolling(true);
+        }}
+        onMomentumScrollEnd={() => setScrolling(false)}
+        scrollEventThrottle={20}
+        overScrollMode="never"
+        onEndReached={
+          blogs?.length > 0 &&
+          pageNo > 0 &&
+          isNoMoreRecord != null &&
+          !blogLoader &&
+          (!isNoMoreRecord ? handleLoadMore : null)
+        }
         />
       </>
     );
@@ -691,9 +691,11 @@ function Profile({ route }): React.JSX.Element {
     let data = blogs;
     return (
       <>
-        {/* {accountsListingLoader && followers.length === 0 ? (
-          <LoaderView />
-        ) : ( */}
+        {accountsListingLoader && followers.length === 0 ? (
+          <View style={{ alignItems: 'center', paddingVertical: 80 }}>
+          <AppLoader imgloader={true} containerStyle={styles.loaderStyle} />
+        </View>
+        ) : (
           <FlatList
             data={followers}
             overScrollMode="never"
@@ -719,7 +721,8 @@ function Profile({ route }): React.JSX.Element {
             }
             renderItem={renderAccountItem}
           />
-        {/* )} */}
+        
+        )} 
       </>
     );
   };
@@ -1177,9 +1180,11 @@ function Profile({ route }): React.JSX.Element {
     let data = blogs;
     return (
       <>
-        {/* {accountsListingLoader && following.length === 0 ? (
-          <AppLoader></AppLoader>
-        ) : ( */}
+        {accountsListingLoader && following.length === 0 ? (
+            <View style={{ alignItems: 'center', paddingVertical: 80 }}>
+            <AppLoader imgloader={true} containerStyle={styles.loaderStyle} />
+          </View>
+        ) : (
           <FlatList
             data={following}
             overScrollMode="never"
@@ -1207,7 +1212,7 @@ function Profile({ route }): React.JSX.Element {
             }
             renderItem={renderAccountItem}
           />
-        {/* )} */}
+        )} 
       </>
     );
   };
@@ -1735,16 +1740,20 @@ function Profile({ route }): React.JSX.Element {
       {!!profileLoader && !profileInfo ? (
         <LoaderView />
       ) : (
-        <View>
-          {getListingHeader()}
-          <FlatList
+        <View style={{ flex: 1 }}>
+  {getListingHeader()}
+  {activeMainTab == 'posts' && BlogListView()}
+  {activeMainTab == 'followers' && FollowersList()}
+  {activeMainTab == 'following' && FollowingList()}
+</View>)}
+          {/* <FlatList
           data={[1]}
           refreshing={refreshing}
           onRefresh={() => {
             //getProfile()
             handleRefresh();
           }}
-         // ListHeaderComponent={() => getListingHeader()}
+          ListHeaderComponent={() => getListingHeader()}
           renderItem={() => {
             return (
               <>
@@ -1778,10 +1787,9 @@ function Profile({ route }): React.JSX.Element {
               }
             }
           }}
-        />
-        </View>
+        /> 
+        </View>*/}
         
-      )}
 
       {!isCelebrity && isDrawerOpen && (
         <MenuDrawer

@@ -53,6 +53,11 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
   }, [isModalVisible]);
   const toggleControls = () => {
     setShowControls(prev => !prev);
+    if (!isPlaying) videRef.current.pause();
+    else 
+    videRef.current.resume();
+    setPlaying(!isPlaying);
+  
   };
 
   const onProgress = data => {
@@ -181,14 +186,17 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
          <TouchableOpacity
                 activeOpacity={1}
                 onPress={() => {
+                  console.log(isPlaying,!isPlaying);
+                  
                   if (!isPlaying) videRef.current.pause();
-                  else videRef.current.resume();
+                  else 
+                  videRef.current.resume();
                   setPlaying(!isPlaying);
                 }}
                 style={{
                   padding: 8,
                 }}>
-                {isPlaying ? <VideoPause width={50} height={50} /> : <VideoPlay width={50} height={50} />}
+                {!isPlaying && <VideoPlay width={50} height={50} />}
               </TouchableOpacity>
         </View>}
         </TouchableOpacity>

@@ -640,14 +640,16 @@ useEffect(() => {
       
       <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
       {categoryList?.length != 0 ? (
-        <View style={{ marginBottom: 8 }}>
+        <View >
+
+        {/* //style={{ marginBottom: 8 }} */}
           <CategoryFilter
             onChange={(index, categoryId) =>
               onChangeCategory(index, categoryId)
             }
             activeItem={activeCategoryIndex}
             array={categoryList}
-            containerStyle={{ marginTop: pixelRatioLayoutSize(15) }}
+            //containerStyle={{ marginTop: pixelRatioLayoutSize(15) }}
           />
         </View>
       ) : null}
