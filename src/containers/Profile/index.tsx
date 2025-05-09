@@ -335,29 +335,30 @@ function Profile({ route }): React.JSX.Element {
   };
   const getBlogs = async (page: number = pageNo) => {
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
-
-    setBlogLoader(true);
-    fetchBlogs?.({
-      before_blog_id:
-        page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
-      blogger_id:
-        // bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
-        //   ? undefined
-        //   :
-        !!bloggerId ? bloggerId : iv_user_id,
-      fetch_self: bloggerId == iv_user_id || profileInfo.user_id == iv_user_id,
-      type: isCelebrity ? 'celeb_blog' : 'user_blog',
-      dt_sort_order: !!order_type ? order_type : undefined,
-      page_no: page,
-      fetch_profile_posted: true, //!!bloggerId ? bloggerId == iv_user_id : profileInfo.user_id == iv_user_id,
-      // fetch_profile_posted: !!bloggerId
-      //   ? bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
-      //     ? false
-      //     : true
-      //   : false,
-      errorCallback: blogFetchErrorCallback,
-      callback: successCallback,
-    });
+ 
+  setBlogLoader(true);
+  // if(!blog_category)
+  fetchBlogs?.({
+    before_blog_id:
+      page == 1 ? undefined : beforeBlogId ? beforeBlogId : undefined,
+    blogger_id:
+      // bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
+      //   ? undefined
+      //   :
+      !!bloggerId ? bloggerId : iv_user_id,
+    fetch_self: bloggerId == iv_user_id || profileInfo.user_id == iv_user_id,
+    type: isCelebrity ? 'celeb_blog' : 'user_blog',
+    dt_sort_order: !!order_type ? order_type : undefined,
+    page_no: page,
+    fetch_profile_posted: true, //!!bloggerId ? bloggerId == iv_user_id : profileInfo.user_id == iv_user_id,
+    // fetch_profile_posted: !!bloggerId
+    //   ? bloggerId == iv_user_id || profileInfo.user_id == iv_user_id
+    //     ? false
+    //     : true
+    //   : false,
+    errorCallback: blogFetchErrorCallback,
+    callback: successCallback,
+  });
   };
 
   const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
@@ -500,7 +501,7 @@ function Profile({ route }): React.JSX.Element {
           </View>
         ) : (
           <Text allowFontScaling={false} style={styles.emptyViewTitle}>
-            {translations['no_posts_yet']}!
+            {!translations['subscribe_to_view_posts']?'Subscribe to view the celebritys posts.':translations['subscribe_to_view_posts']}
           </Text>
         )}
         {iv_user_id == profileInfo?.user_id && (
@@ -531,12 +532,19 @@ function Profile({ route }): React.JSX.Element {
   useFocusEffect(
     React.useCallback(() => {
       if (pageNo > 0) {
-        setBlogLoader(true);
-        getBlogs?.(pageNo);
+        //console.log(isCelebrity,profileInfo?.blog_category,profileData?.blog_category,celebProfileData?.blog_category);
+        
+if(isCelebrity&&profileInfo?.blog_category!='General' ){
+  setBlogLoader(false);
+}else{
+  setBlogLoader(true)
+  getBlogs?.(pageNo);
+}
+        
       } else {
         setBlogs([]);
       }
-    }, [pageNo]),
+    }, [pageNo,profileInfo]),
   );
 
   const followSuccessCallback = () => {
@@ -605,7 +613,9 @@ function Profile({ route }): React.JSX.Element {
         ) : (
           <CelebrityProfileDetailsView />
         )}
-        {activeMainTab == 'posts' && (
+        
+        {activeMainTab == 'posts' && (!!blogs&&blogs.length>0)&&  (
+
           <View
             style={[
               STYLES.flexRow,
@@ -1547,6 +1557,7 @@ function Profile({ route }): React.JSX.Element {
                 )}
               </View>
             </View>
+           
             {profileInfo.follow_status == UNFOLLOW ||
               profileInfo.follow_status == PENDING ? (
               <SecondaryOutlinedButton

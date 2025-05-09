@@ -129,7 +129,7 @@ export const BlogProvider = ({children}: any) => {
           },
         });
       },
-
+      
       fetchBlogs: async (data?: any) => {
         // let loginState = data.loginState;
         // delete data.loginState;
@@ -159,7 +159,7 @@ export const BlogProvider = ({children}: any) => {
             ...data,
           });
           if (res) {
-            if (res.blog_msgs) {
+            //if (res.blog_msgs) {
               callback?.(
                 res.no_more_record,
                 res.before_blog_id ? res.before_blog_id : res.last_blog_id,
@@ -186,7 +186,7 @@ export const BlogProvider = ({children}: any) => {
                       blogs: res.blog_msgs,
                     },
                   });
-            }
+            //}
           }
         } catch (error) {
           errorCallback?.(error);

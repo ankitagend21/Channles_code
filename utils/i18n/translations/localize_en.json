@@ -173,5 +173,6 @@
   "country_code_error_message": "Please select a valid country",
   "kirusa_channels":"Kirusa Channels",
   "choose_from_gallery":"Choose from gallery",
-  "take_photo":"Take Photo"
+  "take_photo":"Take Photo",
+  "subscribe_to_view_posts":"Subscribe to view the celebrity's posts."
 }
