@@ -1228,6 +1228,7 @@ if(isCelebrity&&profileInfo?.blog_category!='General' ){
   };
   const goToEditProfile = () => {
     setUnMutedBlogIndex(null);
+console.log('====================================',profileInfo);
 
     navigation.navigate('EditProfile', {
       handleRefresh: () => {
@@ -1557,15 +1558,16 @@ if(isCelebrity&&profileInfo?.blog_category!='General' ){
                 )}
               </View>
             </View>
-           
+           {console.log(profileInfo,'profileInfo.blogger_type')
+           }
             {profileInfo.follow_status == UNFOLLOW ||
               profileInfo.follow_status == PENDING ? (
               <SecondaryOutlinedButton
                 title={
                   profileInfo.follow_status == PENDING
                     ? translations['pending']
-                    : !profileInfo.blog_category ||
-                      profileInfo.blog_category == 'General'
+                    : !profileInfo.blogger_type ||
+                      profileInfo.blogger_type ==='G'
                       ? translations['unfollow']
                       : translations['unsubscribe']
                 }
@@ -1581,8 +1583,8 @@ if(isCelebrity&&profileInfo?.blog_category!='General' ){
             ) : (
               <SecondaryFilledButton
                 title={
-                  !profileInfo.blog_category ||
-                    profileInfo.blog_category == 'General'
+                  !profileInfo.blogger_type ||
+                    profileInfo.blogger_type === 'G'
                     ? translations['follow']
                     : translations['subscribe']
                 }
