@@ -81,8 +81,8 @@ android {
         applicationId "com.kirusa.ivchannels"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 142
-        versionName "1.20.51"
+        versionCode 149
+        versionName "1.20.58"
     }
     signingConfigs {
         debug {
@@ -123,6 +123,7 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:33.1.2')
    debugImplementation "com.github.chuckerteam.chucker:library:3.5.2"
   releaseImplementation "com.github.chuckerteam.chucker:library-no-op:3.5.2"
+  //implementation 'com.arthenica:ffmpeg-kit-full:5.1'
    //implementation "com.github.chuckerteam.chucker:library-no-op:3.5.2-SNAPSHOT"
 
     // implementation('com.danikula:videocache:2.7.1')

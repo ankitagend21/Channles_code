@@ -372,7 +372,7 @@ function SearchScreen({ route }): React.JSX.Element {
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
             title={
-              !item.category_desc || item.category_desc == 'General'
+              !item.blogger_type || item.blogger_type == 'G'
                 ? translations['follow']
                 : translations['subscribe']
             }
@@ -391,7 +391,7 @@ function SearchScreen({ route }): React.JSX.Element {
             title={
               item?.follow_status + ' ' + item?.follow_status == PENDING
                 ? translations['pending']
-                : !item.category_desc || item.category_desc == 'General'
+                : !item.blogger_type || item.blogger_type == 'G'
                   ? translations['unfollow']
                   : translations['unsubscribe']
             }
