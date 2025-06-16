@@ -188,6 +188,7 @@ export const CreateBlogProvider = ({children}: any) => {
         try {
           let callback = data?.callback ?? null;
           delete data.callback;
+console.log( ' data.uri====>',data.uri);
 
           let file = {uri: data.uri, name: data.fileName, type: data.type};
           const res = await Api(

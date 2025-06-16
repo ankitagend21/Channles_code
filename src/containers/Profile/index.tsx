@@ -1558,8 +1558,6 @@ console.log('====================================',profileInfo);
                 )}
               </View>
             </View>
-           {console.log(profileInfo,'profileInfo.blogger_type')
-           }
             {profileInfo.follow_status == UNFOLLOW ||
               profileInfo.follow_status == PENDING ? (
               <SecondaryOutlinedButton
