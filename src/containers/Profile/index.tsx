@@ -182,11 +182,11 @@ function Profile({ route }): React.JSX.Element {
   useEffect(() => {
     if (refreshBlogsInHome) {
       setBlogs([]);
-      setPageNo(0);
-      // setBlogLoader(true);
-      setTimeout(() => {
-        setPageNo(1);
-      }, 300);
+      setPageNo(1);
+      setBlogLoader(false);
+      // setTimeout(() => {
+      //   setPageNo(1);
+      // }, 300);
     }
   }, [refreshBlogsInHome]);
 
@@ -231,6 +231,7 @@ function Profile({ route }): React.JSX.Element {
 
   useEffect(() => {
     if (updatedBlog) {
+      setBlogLoader(false)
       resetBlogArray(updatedBlog);
     }
   }, [updatedBlog]);
@@ -333,7 +334,7 @@ function Profile({ route }): React.JSX.Element {
       setBlogLoader(false);
     }
   };
-  const getBlogs = async (page: number = pageNo) => {
+  const getBlogs = useCallback((page = pageNo) => { 
     let order_type = tabItems.find(item => item.isSelected)?.order_type;
  
   setBlogLoader(true);
@@ -359,7 +360,7 @@ function Profile({ route }): React.JSX.Element {
     errorCallback: blogFetchErrorCallback,
     callback: successCallback,
   });
-  };
+  }, [pageNo, bloggerId, profileInfo]);
 
   const setUpdatedBlogs = (value: object, j: number, remove?: boolean) => {
     const updatedBlogs = [...blogs];
@@ -534,13 +535,17 @@ function Profile({ route }): React.JSX.Element {
       if (pageNo > 0) {
         //console.log(isCelebrity,profileInfo?.blog_category,profileData?.blog_category,celebProfileData?.blog_category);
         
-if(isCelebrity&&profileInfo?.blog_category!='General' ){
-  setBlogLoader(false);
-}else{
-  setBlogLoader(true)
-  getBlogs?.(pageNo);
-}
-        
+// if(isCelebrity&&profileInfo?.blogger_type!='G' ){
+  
+//   console.log("isCelebrity",isCelebrity,profileInfo?.blogger_type);
+  
+//   setBlogLoader(false);
+// }else{
+//   setBlogLoader(true)
+//   getBlogs?.(pageNo);
+// }
+    //setBlogLoader(true)
+  getBlogs?.(pageNo);   
       } else {
         setBlogs([]);
       }
@@ -648,7 +653,7 @@ if(isCelebrity&&profileInfo?.blog_category!='General' ){
           }}
           initialNumToRender={10}
           indicatorStyle="black"
-          ListEmptyComponent={!blogLoader && <EmptyView />}
+          ListEmptyComponent={!blogLoader &&<EmptyView/>}
           // ListFooterComponent={!!blogLoader && <AppLoader imgloader={true} />}
           ListFooterComponent={
           
