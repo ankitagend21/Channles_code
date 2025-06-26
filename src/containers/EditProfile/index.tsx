@@ -98,6 +98,10 @@ const EditProfile = ({ route }) => {
        width: 300,
        height: 400,
        cropping: true,
+       compressImageQuality: 0.8,
+       freeStyleCropEnabled: true,
+      mediaType: 'photo',
+      cropperToolbarTitle: 'Crop Image'
      })
      .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
        // console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
@@ -160,6 +164,10 @@ const EditProfile = ({ route }) => {
        width: 300,
        height: 400,
        cropping: true,
+       compressImageQuality: 0.8,
+       freeStyleCropEnabled: true,
+      mediaType: 'photo',
+      cropperToolbarTitle: 'Crop Image'
      })
      .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
        //console.log("Camera Response:",typeof processImage === "function", res); // Debugging log

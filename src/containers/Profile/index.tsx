@@ -904,10 +904,11 @@ function Profile({ route }): React.JSX.Element {
       width: 300,
       height: 400,
       cropping: true,
-      cropperCircleOverlay: true,
+     // cropperCircleOverlay: true,
       compressImageQuality: 0.8,
-      freeStyleCropEnabled:'true',
+       freeStyleCropEnabled: true,
       mediaType: 'photo',
+      cropperToolbarTitle: 'Crop Image',
     })
     .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
       // console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
@@ -970,8 +971,10 @@ function Profile({ route }): React.JSX.Element {
       width: 300,
       height: 400,
       cropping: true,
-     cropperCircleOverlay: true,
+    //  cropperCircleOverlay: true,
   compressImageQuality: 0.8,
+   freeStyleCropEnabled: true,
+      cropperToolbarTitle: 'Crop Image',
     })
     .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
       console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
