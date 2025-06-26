@@ -605,6 +605,10 @@ function Profile({ route }): React.JSX.Element {
         setMediaViewModalVisibility={() => {
           setUnMutedBlogIndex(null);
           setMediaViewModalVisibility(true);
+          StatusBar.setBarStyle('light-content', true);
+                        StatusBar.setTranslucent(true);
+                        StatusBar.setBackgroundColor('transparent', true);
+                        //StatusBar.setHidden(true, 'none');
         }}
         setMediaData={setMediaData}
       />
@@ -619,22 +623,26 @@ function Profile({ route }): React.JSX.Element {
           <CelebrityProfileDetailsView />
         )}
         
-        {activeMainTab == 'posts' && (!!blogs&&blogs.length>0)&&  (
+        {/* {activeMainTab == 'posts' && (!!blogs&&blogs.length>0)&&  ( */}
 
-          <View
-            style={[
-              STYLES.flexRow,
-              { marginHorizontal: 20, marginVertical: 16 },
-            ]}>
-            <Text allowFontScaling={false} style={styles.sortBy}>
-              {translations['sort_by']}
-            </Text>
-            <BlogsSort
-              setTabSelected={setTabSelected}
-              selectedItem={tabItems.findIndex(item => item.isSelected)}
-            />
-          </View>
-        )}
+          {activeMainTab === 'posts' && blogs?.length > 0 && (
+  <View
+    style={[
+      STYLES.flexRow,
+      { marginHorizontal: 20, marginVertical: 16 },
+    ]}
+  >
+    <Text allowFontScaling={false} style={styles.sortBy}>
+      {translations['sort_by']}
+    </Text>
+    <BlogsSort
+      setTabSelected={setTabSelected}
+      selectedItem={tabItems.findIndex(item => item.isSelected)}
+    />
+  </View>
+)}
+
+       
         {/* {blogs?.length > 0 && <TabView />} */}
       </View>
     );
@@ -896,6 +904,10 @@ function Profile({ route }): React.JSX.Element {
       width: 300,
       height: 400,
       cropping: true,
+      cropperCircleOverlay: true,
+      compressImageQuality: 0.8,
+      freeStyleCropEnabled:'true',
+      mediaType: 'photo',
     })
     .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
       // console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
@@ -958,6 +970,8 @@ function Profile({ route }): React.JSX.Element {
       width: 300,
       height: 400,
       cropping: true,
+     cropperCircleOverlay: true,
+  compressImageQuality: 0.8,
     })
     .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
       console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
@@ -1738,7 +1752,7 @@ console.log('====================================',profileInfo);
           isLeftIconEnabled={true}
           isRightIconEnabled={profileInfo?.user_id == iv_user_id}
           LeftIcon={isCelebrity ? ArrowBack : Menu}
-          containerStyle={styles.headerContainerStyle}
+          containerStyle={[styles.headerContainerStyle,{marginTop:mediaViewModalVisibility?pixelRatioLayoutSize(20):0}]}
           PrimaryButtonIcon={Pencil}
           PrimaryProfileButtonIcon={PlusSquare}
           leftButtonPress={() => {
@@ -1833,7 +1847,10 @@ console.log('====================================',profileInfo);
       )}
       {mediaViewModalVisibility && (
         <MediaViewModal
-          dismissModal={() => setMediaViewModalVisibility(false)}
+          dismissModal={() => {setMediaViewModalVisibility(false), StatusBar.setBarStyle('dark-content', true);
+            StatusBar.setBackgroundColor('#FFFFFF', true);
+            StatusBar.setTranslucent(false);
+           StatusBar.setHidden(false, 'none')}}
           isModalVisible={mediaViewModalVisibility}
           mediaData={mediaData}
         />

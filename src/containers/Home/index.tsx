@@ -350,6 +350,10 @@ useEffect(() => {
         handleRefresh={handleRefresh}
         setMediaViewModalVisibility={() => {
           setUnMutedBlogIndex(null)
+           StatusBar.setBarStyle('light-content', true);
+              StatusBar.setTranslucent(true);
+              StatusBar.setBackgroundColor('transparent', true);
+              //StatusBar.setHidden(true, 'none')
           setMediaViewModalVisibility(true);
         }}
         // refresh={handleRefresh}
@@ -638,7 +642,7 @@ useEffect(() => {
       {!mediaViewModalVisibility?
       <StatusBar  backgroundColor={'transparent'} barStyle={'dark-content'}/>:null}
       
-      <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
+      <Header containerStyle={{marginTop:mediaViewModalVisibility?pixelRatioLayoutSize(15):0}}isAppHeader={true} goToAddNewPost={goToAddNewPost} />
       {categoryList?.length != 0 ? (
         <View >
 
@@ -712,7 +716,13 @@ useEffect(() => {
       )}
       {mediaViewModalVisibility && (
         <MediaViewModal
-          dismissModal={() => setMediaViewModalVisibility(false)}
+          dismissModal={() => {
+            StatusBar.setBarStyle('dark-content', true);
+  StatusBar.setBackgroundColor('#FFFFFF', true);
+  StatusBar.setTranslucent(false);
+ StatusBar.setHidden(false, 'none')
+  setMediaViewModalVisibility(false)
+          }}
           isModalVisible={mediaViewModalVisibility}
           mediaData={mediaData}
         />

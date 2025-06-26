@@ -25,23 +25,6 @@ const MediaViewModal = ({ isModalVisible, mediaData, dismissModal }) => {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isLoading, setLoading] = useState(false);
-  useFocusEffect(
-    useCallback(() => {
-      
-
-      StatusBar.setBarStyle('light-content');
-      // Optional: Set background color for Android
-      StatusBar.setBackgroundColor('transparent');
-      StatusBar.setTranslucent(true);
-     // StatusBar.setHidden(true, 'none')
-
-      return async () => {
-        StatusBar.setHidden(false, 'none')
-        StatusBar.setBarStyle('dark-content');
-        StatusBar.setBackgroundColor('white');
-      };
-    }, [isModalVisible]),
-  );
   useEffect(() => {
     if (isModalVisible) {
       setPlaying(true);

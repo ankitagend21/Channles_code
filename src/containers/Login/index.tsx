@@ -532,7 +532,7 @@ function Login({route}): React.JSX.Element {
 
     setModalData({
       isVisible: true,
-      message: error,
+      message: translations['invalid_pin'],
     });
   };
   const checkValidation = () => {

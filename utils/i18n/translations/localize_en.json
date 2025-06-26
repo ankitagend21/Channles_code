@@ -174,5 +174,8 @@
   "kirusa_channels":"Kirusa Channels",
   "choose_from_gallery":"Choose from gallery",
   "take_photo":"Take Photo",
-  "subscribe_to_view_posts":"Subscribe to view the celebrity's posts."
+  "subscribe_to_view_posts":"Subscribe to view the celebrity's posts.",
+  "invalid_pin":"Invalid PIN"
+
+
 }
