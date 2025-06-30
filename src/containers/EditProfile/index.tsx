@@ -1,3 +1,4 @@
+import React, { useState, useContext, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -14,12 +15,11 @@ import {
   Alert,
   BackHandler,
   Linking,
+  Modal
 } from 'react-native';
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
 import ImageResizer from '@bam.tech/react-native-image-resizer'
 
-import React, { useState, useContext, useEffect } from 'react';
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { COLORS, pixelRatioLayoutSize, SIZES } from '../../../utils/theme';
 import { Blog, AppLoader, Header, MediaPickerModal } from '../../components';
 import {
@@ -36,8 +36,11 @@ import { styles } from './styles';
 import { LoginContext, UserContext } from '../../../contexts';
 import { getImageFileName } from '../../../utils';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { CropView }from 'react-native-image-crop-tools';
 import { useTranslation } from '../../../contexts/TranslationContext';
-import ImagePicker from 'react-native-image-crop-picker';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+
 
 const EditProfile = ({ route }) => {
   const { updateProfileInfo, uploadProfilePic, profileData } =
@@ -54,14 +57,9 @@ const EditProfile = ({ route }) => {
   const [profileImageData, setProfileImageData] = useState({});
   const [isMediaPickerVisible, setMediaPicker] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [croppingImage, setCroppingImage] = useState(null);
+  const cropViewRef = useRef(null);
 
-  // useEffect(() => {
-  //   if (profileData && profileData !== undefined) {
-  //     !!username && setUsername(profileData?.screen_name ?? '');
-  //     !!about && setAbout(profileData?.about_me ?? '');
-  //     setProfileImgUrl(profileData?.profile_pic_uri ?? '');
-  //   }
-  // }, [profileData]);
   useEffect(() => {
     const backAction = () => {
       navigation.goBack();
@@ -93,195 +91,47 @@ const EditProfile = ({ route }) => {
     }
   };
 
- const onClickGallery = () => {
-     ImagePicker.openPicker({
-       width: 300,
-       height: 400,
-       cropping: true,
-       compressImageQuality: 0.8,
-       freeStyleCropEnabled: true,
-      mediaType: 'photo',
-      cropperToolbarTitle: 'Crop Image'
-     })
-     .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
-       // console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
-   
-       if (res?.size >= 20000000) {
-         alert(`Please select a media of size less than 20 MB `);
-       }
-        try {
-         if (res?.error) {
-           //console.log('ImagePicker Error: ', response?.error);
+  const handleImageResponse = (res) => {
+    if (res?.assets?.[0]?.uri) {
+      setCroppingImage(res.assets[0].uri);
          } else {
-           //let item = response.assets[0];
-           let fileUri = res?.path;
-           let type = res?.mime;
-           let fileName = getImageFileName(iv_user_id);
-           const afterCorrection = await correctImageIfNecessary(
-             fileUri,
-             res?.cropRect?.width,
-             res?.cropRect?.height,
-           ); //ExifReader.load(fileUri, { expanded: true });
-           console.log("afterCorrection", JSON.stringify(afterCorrection))
-           let data = {
-             uri: afterCorrection ?? fileUri,
-             type: type,
-             fileName: fileName,
-             callback: getProfileImgCallback,
-           };
-   
-           console.log('data-->', data);
-           setProfileImgUrl(fileUri);
-           setProfileImageData(data);
-           setImageUploading(true);
-           uploadProfilePic(data);
-         }
-       } catch (error) { }
-       // processImage(res); // Call function if response is valid
-     })
-     .catch((error) => {
-       console.log("Camera Error:", error); // Check for errors
-     });
-     // alert("l")
- 
-     // launchImageLibrary({
-     //   mediaType: 'photo',
-     //   cropping: true, // Enables cropping
- 
-     //   quality: 0.9,
-     // }).then((result: { assets: { fileSize: any; }[]; }) => {
-     //   const fileSize = result?.assets[0].fileSize;
-     //   if (fileSize >= 20000000) {
-     //     alert(`Please select a media of size less than 20 MB `);
-     //   } else {processImage(result)};
-     // });
-   };
- 
-   const onClickCamera = async() => {
-     console.log("camera");
-     
-     ImagePicker.openCamera({
-       width: 300,
-       height: 400,
-       cropping: true,
-       compressImageQuality: 0.8,
-       freeStyleCropEnabled: true,
-      mediaType: 'photo',
-      cropperToolbarTitle: 'Crop Image'
-     })
-     .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
-       //console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
-   
-       if (res?.size >= 20000000) {
-         alert(`Please select a media of size less than 20 MB `);
-       }
-        try {
-         if (res?.error) {
-           //console.log('ImagePicker Error: ', response?.error);
-         } else {
-           //let item = response.assets[0];
-           let fileUri = res?.path;
-           let type = res?.mime;
-           let fileName = getImageFileName(iv_user_id);
-           const afterCorrection = await correctImageIfNecessary(
-             fileUri,
-             res?.cropRect?.width,
-             res?.cropRect?.height,
-           ); //ExifReader.load(fileUri, { expanded: true });
-           console.log("afterCorrection", JSON.stringify(afterCorrection))
-           let data = {
-             uri: afterCorrection ?? fileUri,
-             type: type,
-             fileName: fileName,
-             callback: getProfileImgCallback,
-           };
-   
-           console.log('data-->', data);
-           setProfileImgUrl(fileUri);
-           setProfileImageData(data);
-           setImageUploading(true);
-           uploadProfilePic(data);
-         }
-       } catch (error) { }
-       // processImage(res); // Call function if response is valid
-     })
-     .catch((error) => {
-       console.log("Camera Error:", error); // Check for errors
-     });
-     // launchCamera({
-     //   mediaType: 'photo',
-     //   cropping: true,
-     //   quality: 0.9,
-     // }).then((result: { assets: { fileSize: any; }[]; }) => {
-     //   const fileSize = result?.assets[0].fileSize;
-     //   console.log(result);
-       
-     //   if (fileSize >= 20000000) {
-     //     alert(`Please select a media of size less than 20 MB `);
-     //   } else processImage(result);
-     // });
-   };
-  const correctImageIfNecessary = async (uri, originalWidth, originalHeight) => {
-    try {
-
-      const exifData = await ExifReader.load(uri, { expanded: true })
-      // const exifData = await fetch(uri)
-      //   .then((response) => response.blob())
-      //   .then((blob) => ExifReader.load(blob, { expanded: true }));
-
-      if (exifData?.exif?.Orientation) {
-        const correctedImage = await ImageResizer.createResizedImage(
-          uri,
-          originalWidth,
-          originalHeight,
-          'JPEG',
-          100,
-          0,
-          null,
-          true,
-          {
-            mode: 'contain',
-            onlyScaleDown: false
-          }
-        )
-          .then((response) => {
-            // alert(JSON.stringify(response))
-            return response
-          })
-          .catch((err) => {
-          });
-
-        return correctedImage.uri;
-      } else {
-        return uri;
-      }
-    } catch (error) {
-      return uri;
+      alert('Unable to select image. Please try again.');
     }
   };
-  const processImage = async (response: any) => {
-    try {
-      if (response?.error) {
-      } else {
-        let item = response.assets[0];
-        let fileUri = item?.uri;
-        let type = item?.type;
-        let fileName = getImageFileName(iv_user_id);
-        const afterCorrection = await correctImageIfNecessary(fileUri, response.assets[0].width, response.assets[0].height,) //ExifReader.load(fileUri, { expanded: true });
 
-        let data = {
-          uri: afterCorrection ?? fileUri,
-          type: type,
-          fileName: fileName,
+  const onClickGallery = () => {
+    launchImageLibrary({ mediaType: 'photo', selectionLimit: 1 }, handleImageResponse);
+  };
+ 
+  const onClickCamera = () => {
+     
+    launchCamera({ mediaType: 'photo' ,mediaType: 'photo',
+      saveToPhotos: true, // Saves captured image to gallery
+      maxWidth: 1080,      // Adjust as needed for quality
+      maxHeight: 1920,
+      quality: 1}, handleImageResponse);
+  };
+
+  const onImageCropped = (res) => {
+    if (!res?.uri) {
+      alert('Unable to crop image. Please try again.');
+      return;
+    }
+    const fileUri = res.uri.startsWith('file://') ? res.uri : `file://${res.uri}`;
+    const fileName = getImageFileName(iv_user_id);
+    const type = 'image/jpeg';
+
+    const data = {
+      uri: fileUri,
+      type,
+      fileName,
           callback: getProfileImgCallback,
         };
 
         setProfileImgUrl(fileUri);
-        setProfileImageData(data);
         setImageUploading(true);
         uploadProfilePic(data);
-      }
-    } catch (error) { }
+    setCroppingImage(null);
   };
 
   const getProfileImgCallback = (cbRes: any) => {
@@ -420,14 +270,16 @@ const EditProfile = ({ route }) => {
     }
   };
 
-  const checkGalleryPermission = async () => {
+ const checkGalleryPermission = async () => {
     try {
       let permission;
 
       if (Platform.OS === 'android') {
         // Use WRITE_EXTERNAL_STORAGE for general storage access
+        permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
         permission = PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE;
 
+        
         // For Android 13+, use READ_MEDIA_IMAGES/VIDEO/AUDIO or MANAGE_EXTERNAL_STORAGE as needed
         if (Platform.Version >= 33) {
           permission = PERMISSIONS.ANDROID.READ_MEDIA_IMAGES; // Example, use the one you need
@@ -441,48 +293,55 @@ const EditProfile = ({ route }) => {
       if (status === RESULTS.DENIED) {
         const result = await request(permission);
         if (result === RESULTS.GRANTED) {
+          //console.log('Storage permission granted');
           onClickGallery();
-        } else if (result === RESULTS.BLOCKED) {
+        } 
+        else
+         if (result === RESULTS.BLOCKED) {
+          console.log(
+            'Storage permission is denied and not requestable anymore',
+          );
           Alert.alert(
-            translations["permission_required"],
-            translations["storage_permission_alert_desc"],
+            translations['permission_required'],
+            translations['storage_permission_alert_desc'],
             [
               {
-                text: translations["open_settings"],
+                text: translations['open_settings'],
                 onPress: () => Linking.openSettings(),
               },
-              { text: translations["cancel"], style: 'cancel' },
+              { text: translations['cancel'], style: 'cancel' },
             ],
           );
         } else {
           Alert.alert(
-            translations["gallery_permission_alert_title"],
-            translations["gallery_permission_alert_desc"],
+            translations['gallery_permission_alert_title'],
+            translations['gallery_permission_alert_desc'],
             [
               {
-                text: translations["open_settings"],
+                text: translations['open_settings'],
                 onPress: () => Linking.openSettings(),
               },
-              { text: translations["cancel"], style: 'cancel' },
+              { text: translations['cancel'], style: 'cancel' },
             ],
             { cancelable: false },
           );
         }
       } else if (status === RESULTS.GRANTED) {
         onClickGallery();
-      } else if (status === RESULTS.BLOCKED) {
-        Alert.alert(
-          translations["permission_required"],
-          translations["storage_permission_alert_desc"],
-          [
-            {
-              text: translations["open_settings"],
-              onPress: () => Linking.openSettings(),
-            },
-            { text: translations["cancel"], style: 'cancel' },
-          ],
-        );
-      }
+      } 
+      // else if (status === RESULTS.BLOCKED) {
+      //   Alert.alert(
+      //     translations['permission_required'],
+      //     translations['storage_permission_alert_desc'],
+      //     [
+      //       {
+      //         text: translations['open_settings'],
+      //         onPress: () => Linking.openSettings(),
+      //       },
+      //       { text: translations['cancel'], style: 'cancel' },
+      //     ],
+      //   );
+      // }
     } catch (err) {
       console.warn(err);
     }
@@ -516,12 +375,49 @@ const EditProfile = ({ route }) => {
       ) : (
         <LoaderView style={{ flex: 1 }} />
       )}
-      <MediaPickerModal
-        openCamera={checkCameraPermission}
-        openGallery={checkGalleryPermission}
-        isVisible={isMediaPickerVisible}
-        onCloseModal={onCloseModal}
+      <MediaPickerModal openCamera={checkCameraPermission} openGallery={checkGalleryPermission} isVisible={isMediaPickerVisible} onCloseModal={() => setMediaPicker(false)} />
+
+      <Modal visible={!!croppingImage} transparent animationType="fade">
+        <View style={{ flex: 1, backgroundColor: 'black', padding: 15 }}>
+          {croppingImage && (
+            <CropView
+              sourceUrl={croppingImage}
+              style={{ flex: 1 }}
+              keepAspectRatio
+              aspectRatio={{ width: 1, height: 1 }}
+              ref={cropViewRef}
+              showCropFrame
+              showGrid
+              rotateEnabled
+              onImageCrop={(res) => onImageCropped(res)}
+              onCancel={() => setCroppingImage(null)}
       />
+          )}
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop:20 }}>
+            <TouchableOpacity
+            onPress={() => setCroppingImage(null)}
+            style={{ paddingVertical: 10, paddingHorizontal: 20, borderRadius: 5 }}
+          >
+            <Text style={{ color: 'white' }}>Cancel</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+                  onPress={() => cropViewRef.current?.rotateImage(true)}
+                  style={{padding: 12, borderRadius: 5 }}
+                >
+                  <Icon name="rotate-90-degrees-ccw"  size={24} color="white" />
+                </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() => cropViewRef.current?.saveImage(true, 100)}
+            style={{ paddingVertical: 10, paddingHorizontal: 20, borderRadius: 5 }}
+          >
+            <Text style={{ color: 'white' }}>Done</Text>
+          </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
     </View>
   );
 };

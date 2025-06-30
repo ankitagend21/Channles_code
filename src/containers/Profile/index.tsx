@@ -26,9 +26,11 @@ import {
   Platform,
   InteractionManager,
   PixelRatio,
+  Modal
 } from 'react-native';
 import ExifReader from '../../../node_modules/exifreader/src/exif-reader.js';
 import ImageResizer from '@bam.tech/react-native-image-resizer';
+import RNFS from 'react-native-fs';
 
 import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
 
@@ -80,8 +82,8 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { ActivityIndicator } from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import ImagePicker from 'react-native-image-crop-picker';
-
+import { CropView }from 'react-native-image-crop-tools';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 function Profile({ route }): React.JSX.Element {
   const {
@@ -178,7 +180,8 @@ function Profile({ route }): React.JSX.Element {
     video: '',
     thumbnail: '',
   });
-
+const [croppingImage, setCroppingImage] = useState(null);
+  const cropViewRef = useRef(null);
   useEffect(() => {
     if (refreshBlogsInHome) {
       setBlogs([]);
@@ -288,6 +291,47 @@ function Profile({ route }): React.JSX.Element {
       setBlogs([]);
     }
   };
+   const handleImageResponse = (res) => {
+      if (res?.assets?.[0]?.uri) {
+        setCroppingImage(res.assets[0].uri);
+           } else {
+        alert('Unable to select image. Please try again.');
+      }
+    };
+  
+    const onClickGallery = () => {
+      launchImageLibrary({ mediaType: 'photo', selectionLimit: 1 }, handleImageResponse);
+    };
+   
+    const onClickCamera = () => {
+       
+      launchCamera({ mediaType: 'photo' ,mediaType: 'photo',
+        saveToPhotos: true, // Saves captured image to gallery
+        maxWidth: 1080,      // Adjust as needed for quality
+        maxHeight: 1920,
+        quality: 1}, handleImageResponse);
+    };
+  const onImageCropped = (res) => {
+      if (!res?.uri) {
+        alert('Unable to crop image. Please try again.');
+        return;
+      }
+      const fileUri = res.uri.startsWith('file://') ? res.uri : `file://${res.uri}`;
+      const fileName = getImageFileName(iv_user_id);
+      const type = 'image/jpeg';
+  
+      const data = {
+        uri: fileUri,
+        type,
+        fileName,
+            callback: getProfileImgCallback,
+          };
+  
+          setProfileImgUrl(fileUri);
+          setImageUploading(true);
+          uploadProfilePic(data);
+      setCroppingImage(null);
+    };
   const getProfile = async () => {
 
 
@@ -899,135 +943,151 @@ function Profile({ route }): React.JSX.Element {
     }
   };
 
-  const onClickGallery = () => {
-    ImagePicker.openPicker({
-      width: 300,
-      height: 400,
-      cropping: true,
-     // cropperCircleOverlay: true,
-      compressImageQuality: 0.8,
-       freeStyleCropEnabled: true,
-      mediaType: 'photo',
-      cropperToolbarTitle: 'Crop Image',
-    })
-    .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
-      // console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
+  // const onClickGallery = () => {
+  //   ImagePicker.openPicker({
+  //     width: 300,
+  //     height: 400,
+  //     cropping: true,
+  //     compressImageQuality: 0.8,
+  //     freeStyleCropEnabled: true,
+  //     mediaType: 'any',
+  //     includeBase64: true,
+  //     cropperToolbarTitle: 'Crop Image',
+  //   })
+  //   .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; data?: string; }) => {
+  //     console.log("Gallery Response:", res); // Debugging log
   
-      if (res?.size >= 20000000) {
-        alert(`Please select a media of size less than 20 MB `);
-      }
-       try {
-        if (res?.error) {
-          //console.log('ImagePicker Error: ', response?.error);
-        } else {
-          //let item = response.assets[0];
-          let fileUri = res?.path;
-          let type = res?.mime;
-          let fileName = getImageFileName(iv_user_id);
-          const afterCorrection = await correctImageIfNecessary(
-            fileUri,
-            res?.cropRect?.width,
-            res?.cropRect?.height,
-          ); //ExifReader.load(fileUri, { expanded: true });
-          console.log("afterCorrection", JSON.stringify(afterCorrection))
-          let data = {
-            uri: afterCorrection ?? fileUri,
-            type: type,
-            fileName: fileName,
-            callback: getProfileImgCallback,
-          };
-  
-          console.log('data-->', data);
-          setProfileImgUrl(fileUri);
-          setProfileImageData(data);
-          setImageUploading(true);
-          uploadProfilePic(data);
-        }
-      } catch (error) { }
-      // processImage(res); // Call function if response is valid
-    })
-    .catch((error) => {
-      console.log("Camera Error:", error); // Check for errors
-    });
-    // alert("l")
-
-    // launchImageLibrary({
-    //   mediaType: 'photo',
-    //   cropping: true, // Enables cropping
-
-    //   quality: 0.9,
-    // }).then((result: { assets: { fileSize: any; }[]; }) => {
-    //   const fileSize = result?.assets[0].fileSize;
-    //   if (fileSize >= 20000000) {
-    //     alert(`Please select a media of size less than 20 MB `);
-    //   } else {processImage(result)};
-    // });
-  };
-
-  const onClickCamera = async() => {
-    console.log("camera");
-    
-    ImagePicker.openCamera({
-      width: 300,
-      height: 400,
-      cropping: true,
-    //  cropperCircleOverlay: true,
-  compressImageQuality: 0.8,
-   freeStyleCropEnabled: true,
-      cropperToolbarTitle: 'Crop Image',
-    })
-    .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; }) => {
-      console.log("Camera Response:",typeof processImage === "function", res); // Debugging log
-  
-      if (res?.size >= 20000000) {
-        alert(`Please select a media of size less than 20 MB `);
-      }
-       try {
-        if (res?.error) {
-          //console.log('ImagePicker Error: ', response?.error);
-        } else {
-          //let item = response.assets[0];
-          let fileUri = res?.path;
-          let type = res?.mime;
-          let fileName = getImageFileName(iv_user_id);
-          const afterCorrection = await correctImageIfNecessary(
-            fileUri,
-            res?.cropRect?.width,
-            res?.cropRect?.height,
-          ); //ExifReader.load(fileUri, { expanded: true });
-          console.log("afterCorrection", JSON.stringify(afterCorrection))
-          let data = {
-            uri: afterCorrection ?? fileUri,
-            type: type,
-            fileName: fileName,
-            callback: getProfileImgCallback,
-          };
-  
-          console.log('data-->', data);
-          setProfileImgUrl(fileUri);
-          setProfileImageData(data);
-          setImageUploading(true);
-          uploadProfilePic(data);
-        }
-      } catch (error) { }
-      // processImage(res); // Call function if response is valid
-    })
-    .catch((error) => {
-      console.log("Camera Error:", error); // Check for errors
-    });
-    // launchCamera({
-    //   mediaType: 'photo',
-    //   cropping: true,
-    //   quality: 0.9,
-    // }).then((result: { assets: { fileSize: any; }[]; }) => {
-    //   const fileSize = result?.assets[0].fileSize;
-    //   console.log(result);
+  //     if (res?.size >= 20000000) {
+  //       alert(`Please select a media of size less than 20 MB `);
+  //       return;
+  //     }
       
-    //   if (fileSize >= 20000000) {
-    //     alert(`Please select a media of size less than 20 MB `);
-    //   } else processImage(result);
-    // });
-  };
+  //     try {
+  //       if (res?.error) {
+  //         console.log('ImagePicker Error: ', res?.error);
+  //         alert('Failed to process image. Please try again.');
+  //         return;
+  //       }
+        
+  //       let fileUri = res?.path;
+  //       let type = res?.mime;
+  //       let fileName = getImageFileName(iv_user_id);
+        
+  //       // Handle cached images or missing path
+  //       if ((fileUri.includes('cache') || !fileUri) && res?.data) {
+  //         const destPath = `${RNFS.DocumentDirectoryPath}/${fileName}`;
+  //         await RNFS.writeFile(destPath, res.data, 'base64');
+  //         fileUri = `file://${destPath}`;
+  //       }
+        
+  //       const afterCorrection = await correctImageIfNecessary(
+  //         fileUri,
+  //         res?.cropRect?.width,
+  //         res?.cropRect?.height,
+  //       );
+        
+  //       console.log("afterCorrection", JSON.stringify(afterCorrection));
+        
+  //       let data = {
+  //         uri: afterCorrection ?? fileUri,
+  //         type: type,
+  //         fileName: fileName,
+  //         callback: getProfileImgCallback,
+  //       };
+  
+  //       console.log('data-->', data);
+  //       setProfileImgUrl(fileUri);
+  //       setProfileImageData(data);
+  //       setImageUploading(true);
+  //       uploadProfilePic(data);
+  //     } catch (error) {
+  //       console.log('Image processing error:', error);
+  //       alert('Unable to process image. Please try again.');
+  //     }
+  //   })
+  //   .catch((error) => {
+  //     console.log("Gallery Error:", error);
+  //     if (error?.code === 'E_PICKER_CANCELLED') {
+  //       console.log('User cancelled image selection');
+  //     } else {
+  //       alert('Failed to open gallery. Please try again.');
+  //     }
+  //   });
+  // };
+
+  // const onClickCamera = async() => {
+  //   console.log("camera");
+    
+  //   ImagePicker.openCamera({
+  //     width: 300,
+  //     height: 400,
+  //     cropping: true,
+  //     compressImageQuality: 0.8,
+  //     freeStyleCropEnabled: true,
+  //     mediaType: 'any',
+  //     includeBase64: true,
+  //     cropperToolbarTitle: 'Crop Image',
+  //   })
+  //   .then(async(res: {size:number,mime:any, path: any; error: any; fileName: string; cropRect: { width: any; height: any; }; data?: string; }) => {
+  //     console.log("Camera Response:", res); // Debugging log
+  
+  //     if (res?.size >= 20000000) {
+  //       alert(`Please select a media of size less than 20 MB `);
+  //       return;
+  //     }
+      
+  //     try {
+  //       if (res?.error) {
+  //         console.log('ImagePicker Error: ', res?.error);
+  //         alert('Failed to process image. Please try again.');
+  //         return;
+  //       }
+        
+  //       let fileUri = res?.path;
+  //       let type = res?.mime;
+  //       let fileName = getImageFileName(iv_user_id);
+        
+  //       // Handle cached images or missing path
+  //       if ((fileUri.includes('cache') || !fileUri) && res?.data) {
+  //         const destPath = `${RNFS.DocumentDirectoryPath}/${fileName}`;
+  //         await RNFS.writeFile(destPath, res.data, 'base64');
+  //         fileUri = `file://${destPath}`;
+  //       }
+        
+  //       const afterCorrection = await correctImageIfNecessary(
+  //         fileUri,
+  //         res?.cropRect?.width,
+  //         res?.cropRect?.height,
+  //       );
+        
+  //       console.log("afterCorrection", JSON.stringify(afterCorrection));
+        
+  //       let data = {
+  //         uri: afterCorrection ?? fileUri,
+  //         type: type,
+  //         fileName: fileName,
+  //         callback: getProfileImgCallback,
+  //       };
+  
+  //       console.log('data-->', data);
+  //       setProfileImgUrl(fileUri);
+  //       setProfileImageData(data);
+  //       setImageUploading(true);
+  //       uploadProfilePic(data);
+  //     } catch (error) {
+  //       console.log('Image processing error:', error);
+  //       alert('Unable to process image. Please try again.');
+  //     }
+  //   })
+  //   .catch((error) => {
+  //     console.log("Camera Error:", error);
+  //     if (error?.code === 'E_PICKER_CANCELLED') {
+  //       console.log('User cancelled camera capture');
+  //     } else {
+  //       alert('Failed to open camera. Please try again.');
+  //     }
+  //   });
+  // };
 
   const correctImageIfNecessary = async (
     uri: any,
@@ -1122,7 +1182,7 @@ function Profile({ route }): React.JSX.Element {
 
       if (Platform.OS === 'android') {
         // Use WRITE_EXTERNAL_STORAGE for general storage access
-        //permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+        permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
         permission = PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE;
 
         
@@ -1858,6 +1918,46 @@ console.log('====================================',profileInfo);
           mediaData={mediaData}
         />
       )}
+      <Modal visible={!!croppingImage} transparent animationType="fade">
+              <View style={{ flex: 1, backgroundColor: 'black', padding: 15 }}>
+                {croppingImage && (
+                  <CropView
+                    sourceUrl={croppingImage}
+                    style={{ flex: 1 }}
+                    keepAspectRatio
+                    aspectRatio={{ width: 1, height: 1 }}
+                    ref={cropViewRef}
+                    showCropFrame
+                    showGrid
+                    rotateEnabled
+                    onImageCrop={(res) => onImageCropped(res)}
+                    onCancel={() => setCroppingImage(null)}
+            />
+                )}
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop:20 }}>
+                  <TouchableOpacity
+                  onPress={() => setCroppingImage(null)}
+                  style={{ paddingVertical: 10, paddingHorizontal: 20, borderRadius: 5 }}
+                >
+                  <Text style={{ color: 'white' }}>Cancel</Text>
+                </TouchableOpacity>
+      
+                <TouchableOpacity
+                        onPress={() => cropViewRef.current?.rotateImage(true)}
+                        style={{padding: 12, borderRadius: 5 }}
+                      >
+                        <Icon name="rotate-90-degrees-ccw"  size={24} color="white" />
+                      </TouchableOpacity>
+      
+                <TouchableOpacity
+                  onPress={() => cropViewRef.current?.saveImage(true, 100)}
+                  style={{ paddingVertical: 10, paddingHorizontal: 20, borderRadius: 5 }}
+                >
+                  <Text style={{ color: 'white' }}>Done</Text>
+                </TouchableOpacity>
+                </View>
+              </View>
+            </Modal>
     </SafeAreaView>
   );
 }
