@@ -22,6 +22,7 @@ import { LoginContext, UserContext } from '../../../contexts';
 import LottieView from 'lottie-react-native';
 import messaging from '@react-native-firebase/messaging';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import DeviceCountry from 'react-native-device-country';
 
 const IS_IOS = Platform.OS === 'ios';
 
@@ -114,17 +115,26 @@ function Splash(props: any) {
     }
   };
   const handleWebViewMessage = async event => {
+    let countryCode = '';
+    
     try {
       const data = JSON.parse(event.nativeEvent.data);
-      setCC(data.country_code);
-      await AsyncStorage.setItem('user_cc', data.country_code).then(async (res) => {
-
-
-      });
-      // Save the response to the state
+      countryCode = data.country_code;
     } catch (error) {
-      console.error('Error parsing WebView message:', error);
+      try {
+        const result = await DeviceCountry.getCountryCode();
+        countryCode = result?.code || '';
+        countryCode = countryCode.toUpperCase();
+      } catch (error) {
+        console.error('Failed to get country code:', error);
+      }
     }
+
+    if (countryCode) {
+      setCC(countryCode);
+      await AsyncStorage.setItem('user_cc', countryCode);
+    }
+    console.log('Country Code:', countryCode);
   };
   return (
     <SafeAreaView style={styles.container}>

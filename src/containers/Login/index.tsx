@@ -375,11 +375,11 @@ function Login({route}): React.JSX.Element {
   //console.log(country);
   setmaxlenth(country?.maxLength)
     } else {
-      setCC('');
-      setCCode('IN');
-      setCF('🇮🇳');
-      setCName('Issndia');
-      setmaxlenth(10)
+      setCC('243');
+      setCCode('CD');
+      setCF('🇨🇩');
+      setCName('DR Congo');
+      setmaxlenth(9)
     }
   };
   const verifyOTP = () => {
