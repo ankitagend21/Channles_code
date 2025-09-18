@@ -470,26 +470,28 @@ const Blog = ({
     updateBlog(newBlogItem);
   };
   const playBlogAudio = async (filePath?: string) => {
-    // if (playbackState != State.Paused) {
-    // await TrackPlayer.reset();
-    // }
     setPlayingIndex?.('');
     setSelectedTrackId('');
-
     await setPlayingBlog?.();
     await TrackPlayer.reset();
-    try {
-      let duration = await TrackPlayer.getDuration();
-      let track = {
-        id: blogItem?.msg_id,
-        url: filePath ? filePath : blogItem?.msg_content,
-        title: blogItem?.msg_id,
-      };
-      await TrackPlayer.add(track);
 
+    const audioUrl = filePath || blogItem?.original_audio || blogItem?.msg_content;
+    const track = { id: blogItem?.msg_id, url: audioUrl, title: blogItem?.msg_id };
+    console.log("wav==========>",blogItem?.original_audio);
+
+    try {
+      await TrackPlayer.add(track);
       await TrackPlayer.play();
       setIsDownloading(false);
     } catch (error) {
+      // Try OPUS if WAV failed
+      console.log("opus==========>",blogItem?.msg_content);
+      if (audioUrl === blogItem?.original_audio && blogItem?.msg_content) {
+        await TrackPlayer.reset();
+        const opusTrack = { id: blogItem?.msg_id, url: blogItem?.msg_content, title: blogItem?.msg_id };
+        await TrackPlayer.add(opusTrack);
+        await TrackPlayer.play();
+      }
       setIsDownloading(false);
     }
   };
