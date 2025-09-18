@@ -39,7 +39,6 @@ import {
   PRIVACY_POLICY_URL,
   PATENTS_URL,
 } from '../../../utils/constants.json';
-import * as RNLocalize from 'react-native-localize';
 import {
   getHash,
   removeListener,
@@ -357,11 +356,8 @@ function Login({route}): React.JSX.Element {
     await requestSimPermission();
   };
   const setCountryWiseCode = async (countryCodeFromIP?: string) => {
-    let cc = '';
-    if (Platform.OS == 'ios') cc = RNLocalize.getCountry();
-    else {
-      cc = route.params.cCode;
-    }
+    let cc = route.params.cCode;
+    
     const selectedCountryItem = countryCodes.find(item => {
       return item.code == cc;
     });
@@ -375,11 +371,11 @@ function Login({route}): React.JSX.Element {
   //console.log(country);
   setmaxlenth(country?.maxLength)
     } else {
-      setCC('');
-      setCCode('IN');
-      setCF('🇮🇳');
-      setCName('Issndia');
-      setmaxlenth(10)
+      setCC('243');
+      setCCode('CD');
+      setCF('🇨🇩');
+      setCName('DR Congo');
+      setmaxlenth(9)
     }
   };
   const verifyOTP = () => {
