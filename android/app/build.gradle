@@ -129,6 +129,11 @@ dependencies {
 
     // implementation('com.danikula:videocache:2.7.1')
     implementation("org.slf4j:slf4j-api:2.0.9")
+    
+    // Edge-to-edge support for Android 15+
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.activity:activity-ktx:1.8.2")
+    
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {
