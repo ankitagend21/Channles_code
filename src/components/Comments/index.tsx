@@ -71,21 +71,33 @@ const index: React.FC<indexProps> = ({
     setPlaying?.(index);
     setSelectedTrackId('');
     await TrackPlayer.reset();
-    try {
-      let duraiton = await TrackPlayer.getDuration();
-      let track = {
-        id: `${blogItem?.msg_id}_${comment.blogger_activity_id}`,
-        url: path ? path : comment.blog_comment_vbc_uri,
-        title: comment.blog_comment_vbc_uri,
-      };
-      await TrackPlayer.add(track);
 
+    const audioUrl = path || comment.original_audio || comment.blog_comment_vbc_uri;
+    const track = {
+      id: `${blogItem?.msg_id}_${comment.blogger_activity_id}`,
+      url: audioUrl,
+      title: comment.blog_comment_vbc_uri,
+    };    
+    console.log("wav==========>", comment.original_audio);
+
+    try {
+      await TrackPlayer.add(track);
       await TrackPlayer.play();
       setIsDownloading(false);
-
     } catch (error) {
+      // Try OPUS if WAV failed
+      console.log("opus==========>", comment.blog_comment_vbc_uri);
+      if (audioUrl === comment.original_audio && comment.blog_comment_vbc_uri) {
+        await TrackPlayer.reset();
+        const opusTrack = {
+          id: `${blogItem?.msg_id}_${comment.blogger_activity_id}`,
+          url: comment.blog_comment_vbc_uri,
+          title: comment.blog_comment_vbc_uri,
+        };
+        await TrackPlayer.add(opusTrack);
+        await TrackPlayer.play();
+      }
       setIsDownloading(false);
-
     }
   };
   const startTrack = async item => {
