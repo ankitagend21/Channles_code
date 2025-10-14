@@ -586,21 +586,6 @@ const Blog = ({
       }
       setIsDownloading(false);
     }
-
-    try {
-      let duration = await TrackPlayer.getDuration();
-      let track = {
-        id: blogItem?.recent_commenter_blogger_id,
-        url: audioUrl,
-        title: blogItem?.recent_commenter_blogger_id,
-      };
-      await TrackPlayer.add(track);
-
-      await TrackPlayer.play();
-      setIsDownloading(false);
-    } catch (error) {
-      setIsDownloading(false);
-    }
   };
   const startTrackRecentComment = async item => {
     setIsDownloading(true);
