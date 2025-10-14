@@ -17,7 +17,7 @@ import RNFetchBlob from 'rn-fetch-blob';
 import * as RNLocalize from 'react-native-localize';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-
+import { API_DOMAIN } from '../../../utils/constants.json';
 
 import {
   Comments,
@@ -563,11 +563,35 @@ const Blog = ({
     await setPlayingBlog?.(true);
     setSelectedTrackId('');
     await TrackPlayer.reset();
+
+    const domain = API_DOMAIN.replace(/\/vb$/, '');
+    const combinedAudioUrl = `${domain}/vobolo/blogs/${blogItem?.profileFolderName}${blogItem?.recent_comment}`;
+
+    const audioUrl = filePath || combinedAudioUrl || blogItem?.recent_comment_audio;
+    const track = { id: blogItem?.recent_commenter_blogger_id, url: audioUrl, title: blogItem?.recent_commenter_blogger_id };
+    console.log("wav==========>",combinedAudioUrl);
+
+    try {
+      await TrackPlayer.add(track);
+      await TrackPlayer.play();
+      setIsDownloading(false);
+    } catch (error) {
+      // Try OPUS if WAV failed
+      console.log("opus==========>",blogItem?.recent_comment_audio);
+      if (audioUrl === combinedAudioUrl && blogItem?.recent_comment_audio) {
+        await TrackPlayer.reset();
+        const opusTrack = { id: blogItem?.recent_commenter_blogger_id, url: blogItem?.recent_comment_audio, title: blogItem?.recent_commenter_blogger_id };
+        await TrackPlayer.add(opusTrack);
+        await TrackPlayer.play();
+      }
+      setIsDownloading(false);
+    }
+
     try {
       let duration = await TrackPlayer.getDuration();
       let track = {
         id: blogItem?.recent_commenter_blogger_id,
-        url: filePath ? filePath : blogItem?.recent_comment_audio,
+        url: audioUrl,
         title: blogItem?.recent_commenter_blogger_id,
       };
       await TrackPlayer.add(track);
