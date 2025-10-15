@@ -575,6 +575,7 @@ function AddPost({ route }): React.JSX.Element {
   };
 
   const onCloseModal = () => {
+    console.log(". onclose modal called ")
     setRecordModalVisible(false);
     // Platform.OS == 'ios' &&
     wavEncodeAudio()
@@ -704,6 +705,7 @@ function AddPost({ route }): React.JSX.Element {
     await TrackPlayer.pause();
   };
   const wavEncodeAudio = async () => {
+    console.log(" wavEncodeAudio enable method called ")
     const recordedAudioPath = postAudioData?.uri;
 
     let wavPath = `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
@@ -724,6 +726,7 @@ function AddPost({ route }): React.JSX.Element {
           ...postAudioData,
           uri: Platform.OS == 'ios' ? wavPath : `file://${wavPath}`,
         };
+                console.log(" FFmpegKit successs ",newAudioFile);
         setPostAudioData(newAudioFile);
       } else if (ReturnCode.isCancel(returnCode)) {
         // CANCEL
@@ -752,6 +755,7 @@ function AddPost({ route }): React.JSX.Element {
 
     await FFmpegKit.execute(command).then(async session => {
       const returnCode = await session.getReturnCode();
+        console.log(" 2222 FFmpegKit successs ",ReturnCode.isSuccess(returnCode));
 
       if (ReturnCode.isSuccess(returnCode)) {
         // SUCCESS
