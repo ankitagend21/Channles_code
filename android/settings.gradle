@@ -6,3 +6,5 @@ project(':react-native-vector-icons').projectDir = new File(rootProject.projectD
 
 includeBuild('../node_modules/@react-native/gradle-plugin')
 include ':ffmpge-kit-sdk'
+include ':ffmpeg-kit-react-native'
+project(':ffmpeg-kit-react-native').projectDir = new File(rootProject.projectDir, '../ffmpeg-kit-react-native/android')

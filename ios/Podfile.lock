@@ -2,7 +2,7 @@ PODS:
   - boost (1.83.0)
   - DoubleConversion (1.1.6)
   - FBLazyVector (0.74.3)
-  - ffmpeg-kit-react-native (0.0.1):
+  - ffmpeg-kit-react-native (6.0.2):
     - React-Core
   - Firebase (11.8.0):
     - Firebase/Core (= 11.8.0)
@@ -2039,7 +2039,7 @@ SPEC CHECKSUMS:
   boost: d3f49c53809116a5d38da093a8aa78bf551aed09
   DoubleConversion: 76ab83afb40bddeeee456813d9c04f67f78771b5
   FBLazyVector: 7e977dd099937dc5458851233141583abba49ff2
-  ffmpeg-kit-react-native: 1557896bd2d7f58ca776d90592c96c840d84408d
+  ffmpeg-kit-react-native: 933f8564e2da9190d0d954ec45485371d2ab72c7
   Firebase: d80354ed7f6df5f9aca55e9eb47cc4b634735eaf
   FirebaseAnalytics: 4fd42def128146e24e480e89f310e3d8534ea42b
   FirebaseCore: 99fe0c4b44a39f37d99e6404e02009d2db5d718d

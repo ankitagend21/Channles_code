@@ -241,6 +241,10 @@ function AddPost({ route }): React.JSX.Element {
     return seconds / 60;
   };
   const onPost = async () => {
+    try{
+
+  
+    console.log(" on post method called ",isAudioAdded)
     Keyboard.dismiss();
     setPostClicked(true)
     if (isImageAdded || isVideoAdded || isAudioAdded) {
@@ -299,6 +303,9 @@ function AddPost({ route }): React.JSX.Element {
       }
     } else if (postMesage !== '') {
       postText();
+    }
+     }catch(error){
+          console.log(" on post method Error called ",error)
     }
   };
   const postText = () => {
@@ -705,6 +712,8 @@ function AddPost({ route }): React.JSX.Element {
     await TrackPlayer.pause();
   };
   const wavEncodeAudio = async () => {
+    try{
+      
     console.log(" wavEncodeAudio enable method called ")
     const recordedAudioPath = postAudioData?.uri;
 
@@ -726,60 +735,53 @@ function AddPost({ route }): React.JSX.Element {
           ...postAudioData,
           uri: Platform.OS == 'ios' ? wavPath : `file://${wavPath}`,
         };
-                console.log(" FFmpegKit successs ",newAudioFile);
+        console.log(" FFmpegKit success ",newAudioFile);
         setPostAudioData(newAudioFile);
       } else if (ReturnCode.isCancel(returnCode)) {
         // CANCEL
+        console.log(" FFmpegKit cancelled");
       } else {
         // ERROR
+        console.log(" FFmpegKit error ", returnCode);
       }
     });
+     
+    }catch(error){
+          console.log(" wavEncodeAudio error method called ",error)
 
-    // const returnCode = await session.getReturnCode();
-    // alert(returnCode)
-    // if (ReturnCode.isSuccess(returnCode)) {
-    //       // const exists = await RNFS.exists(wavFilePath);
-
-    //       // if (exists) {
-    //       //    // do your stuff with the wav audio file
-    //       // }
-    // }
+    }
   };
   const opusEncodeAudio = async () => {
-    const recordedAudioPath = postAudioData?.uri;
+    try {
+      const recordedAudioPath = postAudioData?.uri;
 
-    let opusPath =
-      RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.opus`;
+      let opusPath =
+        RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.opus`;
 
-    const command = `-i ${recordedAudioPath} -c:a libopus -b:a 128k ${opusPath}`;
+      const command = `-i ${recordedAudioPath} -c:a libopus -b:a 128k ${opusPath}`;
 
-    await FFmpegKit.execute(command).then(async session => {
-      const returnCode = await session.getReturnCode();
-        console.log(" 2222 FFmpegKit successs ",ReturnCode.isSuccess(returnCode));
+      await FFmpegKit.execute(command).then(async session => {
+        const returnCode = await session.getReturnCode();
+        console.log(" opusEncodeAudio FFmpegKit success ",ReturnCode.isSuccess(returnCode));
 
-      if (ReturnCode.isSuccess(returnCode)) {
-        // SUCCESS
-
-        let newAudioFile = {
-          ...postAudioData,
-          uri: opusPath,
-        };
-        setPostAudioData(newAudioFile);
-      } else if (ReturnCode.isCancel(returnCode)) {
-        // CANCEL
-      } else {
-        // ERROR
-      }
-    });
-
-    // const returnCode = await session.getReturnCode();
-    // alert(returnCode)
-    // if (ReturnCode.isSuccess(returnCode)) {
-    //       // const exists = await RNFS.exists(wavFilePath);
-    //       // if (exists) {
-    //       //    // do your stuff with the wav audio file
-    //       // }
-    // }
+        if (ReturnCode.isSuccess(returnCode)) {
+          // SUCCESS
+          let newAudioFile = {
+            ...postAudioData,
+            uri: opusPath,
+          };
+          setPostAudioData(newAudioFile);
+        } else if (ReturnCode.isCancel(returnCode)) {
+          // CANCEL
+          console.log(" opusEncodeAudio FFmpegKit cancelled");
+        } else {
+          // ERROR
+          console.log(" opusEncodeAudio FFmpegKit error ", returnCode);
+        }
+      });
+    } catch (error) {
+      console.log(" opusEncodeAudio error method called ", error);
+    }
   };
 
   /**
