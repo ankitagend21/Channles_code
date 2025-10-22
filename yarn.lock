@@ -6826,11 +6826,11 @@ __metadata:
 
 "ffmpeg-kit-react-native@file:./ffmpeg-kit-react-native::locator=kirusachannel%40workspace%3A.":
   version: 6.0.2
-  resolution: "ffmpeg-kit-react-native@file:./ffmpeg-kit-react-native#./ffmpeg-kit-react-native::hash=144428&locator=kirusachannel%40workspace%3A."
+  resolution: "ffmpeg-kit-react-native@file:./ffmpeg-kit-react-native#./ffmpeg-kit-react-native::hash=f0e3a6&locator=kirusachannel%40workspace%3A."
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: bee36194464040c93257a9022b9aef1005e4e1bb4cddf85781d768559112098b815849d3f7571b2026be0951f35aba13759d5deccd4523ca0f22a3aa15420abb
+  checksum: ba92bd8a363d9378cac822d3dda6278957152ed0de621fef03c5624b4e890543ed77234ba7c139eeeb53d3727e3b57989f9d4ff2f1ba8570e7acdbc9217a309c
   languageName: node
   linkType: hard
 
