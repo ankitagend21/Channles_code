@@ -15,9 +15,6 @@ import styles from './styles';
 import CachedVideoPlayer from '../../components/CachedVideoPlayer';
 import RNFetchBlob from 'rn-fetch-blob';
 import * as RNLocalize from 'react-native-localize';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
-import { API_DOMAIN } from '../../../utils/constants.json';
 
 import {
   Comments,
@@ -564,12 +561,9 @@ const Blog = ({
     setSelectedTrackId('');
     await TrackPlayer.reset();
 
-    const domain = API_DOMAIN.replace(/\/vb$/, '');
-    const combinedAudioUrl = `${domain}/vobolo/blogs/${blogItem?.profileFolderName}${blogItem?.recent_comment}`;
-
-    const audioUrl = filePath || combinedAudioUrl || blogItem?.recent_comment_audio;
+    const audioUrl = filePath || blogItem?.recent_comment_original_audio || blogItem?.recent_comment_audio;
     const track = { id: blogItem?.recent_commenter_blogger_id, url: audioUrl, title: blogItem?.recent_commenter_blogger_id };
-    console.log("wav==========>",combinedAudioUrl);
+    console.log("wav==========>",audioUrl);
 
     try {
       await TrackPlayer.add(track);
@@ -578,7 +572,7 @@ const Blog = ({
     } catch (error) {
       // Try OPUS if WAV failed
       console.log("opus==========>",blogItem?.recent_comment_audio);
-      if (audioUrl === combinedAudioUrl && blogItem?.recent_comment_audio) {
+      if (audioUrl === blogItem?.recent_comment_original_audio && blogItem?.recent_comment_audio) {
         await TrackPlayer.reset();
         const opusTrack = { id: blogItem?.recent_commenter_blogger_id, url: blogItem?.recent_comment_audio, title: blogItem?.recent_commenter_blogger_id };
         await TrackPlayer.add(opusTrack);
