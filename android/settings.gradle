@@ -8,3 +8,5 @@ includeBuild('../node_modules/@react-native/gradle-plugin')
 include ':ffmpge-kit-sdk'
 include ':ffmpeg-kit-react-native'
 project(':ffmpeg-kit-react-native').projectDir = new File(rootProject.projectDir, '../ffmpeg-kit-react-native/android')
+include ':react-native-gesture-handler'
+project(':react-native-gesture-handler').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-gesture-handler/android')
