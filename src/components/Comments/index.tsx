@@ -72,13 +72,13 @@ const index: React.FC<indexProps> = ({
     setSelectedTrackId('');
     await TrackPlayer.reset();
 
-    const audioUrl = path || comment.original_audio || comment.blog_comment_vbc_uri;
+    const audioUrl = comment.original_audio || comment.blog_comment_vbc_uri;
     const track = {
       id: `${blogItem?.msg_id}_${comment.blogger_activity_id}`,
       url: audioUrl,
       title: comment.blog_comment_vbc_uri,
     };    
-    console.log("wav==========>", comment.original_audio);
+    console.log("audioUrl==========>",audioUrl);
 
     try {
       await TrackPlayer.add(track);

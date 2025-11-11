@@ -472,9 +472,9 @@ const Blog = ({
     await setPlayingBlog?.();
     await TrackPlayer.reset();
 
-    const audioUrl = filePath || blogItem?.original_audio || blogItem?.msg_content;
+    const audioUrl = blogItem?.original_audio || blogItem?.msg_content;
     const track = { id: blogItem?.msg_id, url: audioUrl, title: blogItem?.msg_id };
-    console.log("wav==========>",blogItem?.original_audio);
+    console.log("audioUrl==========>",audioUrl);
 
     try {
       await TrackPlayer.add(track);
@@ -561,9 +561,9 @@ const Blog = ({
     setSelectedTrackId('');
     await TrackPlayer.reset();
 
-    const audioUrl = filePath || blogItem?.recent_comment_original_audio || blogItem?.recent_comment_audio;
+    const audioUrl = blogItem?.recent_comment_original_audio || blogItem?.recent_comment_audio;
     const track = { id: blogItem?.recent_commenter_blogger_id, url: audioUrl, title: blogItem?.recent_commenter_blogger_id };
-    console.log("wav==========>",audioUrl);
+    console.log("audioUrl==========>",audioUrl);
 
     try {
       await TrackPlayer.add(track);
