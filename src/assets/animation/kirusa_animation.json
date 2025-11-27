@@ -1,0 +1,251 @@
+{
+    "49:24": {
+        "name": "Ellipse 1080",
+        "presets": [
+            {
+                "group_id": 2,
+                "subgroup_id": 13,
+                "name": "disappear",
+                "title": "Disappear",
+                "duration": 600,
+                "variables": {
+                    "opacity_1": 0,
+                    "opacity_2": 0
+                },
+                "keyframes": {
+                    "opacity": [
+                        {
+                            "id": 0.10811470884270968,
+                            "time": 0,
+                            "value": 0,
+                            "easing": "linear"
+                        },
+                        {
+                            "id": 0.41063192661699954,
+                            "time": 600,
+                            "value": 0,
+                            "easing": "ease-in-out"
+                        }
+                    ]
+                },
+                "sort_order": 212,
+                "visible": 1,
+                "defaultVariables": {
+                    "opacity_1": 1,
+                    "opacity_2": 0
+                },
+                "defaultKeyframes": {
+                    "opacity": [
+                        [
+                            0,
+                            "opacity_1"
+                        ],
+                        [
+                            100,
+                            "opacity_2",
+                            "ease-in-out"
+                        ]
+                    ]
+                },
+                "time": 900,
+                "extraData": {
+                    "initialNodeValues": {
+                        "opacity": 1
+                    }
+                }
+            }
+        ],
+        "keyframes": {
+            "x": [
+                {
+                    "time": 0,
+                    "easing": "linear",
+                    "value": 418
+                },
+                {
+                    "time": 500,
+                    "easing": "linear",
+                    "value": 418
+                }
+            ],
+            "y": [
+                {
+                    "time": 0,
+                    "easing": "linear",
+                    "value": 540
+                },
+                {
+                    "time": 500,
+                    "easing": "linear",
+                    "value": 540
+                }
+            ],
+            "height": [
+                {
+                    "time": 0,
+                    "easing": "linear",
+                    "value": 92
+                },
+                {
+                    "time": 900,
+                    "easing": "linear",
+                    "value": 92
+                },
+                {
+                    "time": 1240,
+                    "easing": "linear",
+                    "value": 0.1
+                },
+                {
+                    "time": 1510,
+                    "easing": "linear",
+                    "value": 1
+                }
+            ],
+            "width": [
+                {
+                    "time": 0,
+                    "easing": "linear",
+                    "value": 270
+                },
+                {
+                    "time": 900,
+                    "easing": "linear",
+                    "value": 270
+                },
+                {
+                    "time": 1230,
+                    "easing": "linear",
+                    "value": 0.1
+                },
+                {
+                    "time": 1500,
+                    "easing": "linear",
+                    "value": 1
+                }
+            ],
+            "opacity": [
+                {
+                    "time": 0,
+                    "easing": "linear",
+                    "value": 0
+                },
+                {
+                    "time": 900,
+                    "easing": "linear",
+                    "value": 1
+                }
+            ]
+        }
+    },
+    "49:30": {
+        "name": "Kirusa Channels",
+        "presets": [
+            {
+                "group_id": 2,
+                "subgroup_id": 12,
+                "name": "appear",
+                "title": "Appear",
+                "duration": 300,
+                "variables": {
+                    "opacity_1": 0,
+                    "opacity_2": 1
+                },
+                "keyframes": {
+                    "opacity": [
+                        {
+                            "id": 0.810245099956334,
+                            "time": 0,
+                            "value": 0,
+                            "easing": "linear"
+                        },
+                        {
+                            "id": 0.6318363539781757,
+                            "time": 300,
+                            "value": 1,
+                            "easing": "ease-in-out"
+                        }
+                    ]
+                },
+                "sort_order": 210,
+                "visible": 1,
+                "defaultVariables": {
+                    "opacity_1": 0,
+                    "opacity_2": 1
+                },
+                "defaultKeyframes": {
+                    "opacity": [
+                        [
+                            0,
+                            "opacity_1"
+                        ],
+                        [
+                            100,
+                            "opacity_2",
+                            "ease-in-out"
+                        ]
+                    ]
+                },
+                "time": 1800,
+                "extraData": {
+                    "initialNodeValues": {
+                        "opacity": 1
+                    }
+                }
+            }
+        ],
+        "keyframes": {
+            "opacity": [
+                {
+                    "time": 1800,
+                    "easing": "linear",
+                    "value": 0
+                }
+            ]
+        }
+    },
+    "49:25": {
+        "name": "Logo",
+        "keyframes": {
+            "y": [
+                {
+                    "time": 0,
+                    "easing": "linear",
+                    "value": 802.95
+                },
+                {
+                    "time": 500,
+                    "easing": "linear",
+                    "value": 802.95
+                },
+                {
+                    "time": 800,
+                    "value": 735.05,
+                    "easing": "1,-0.01,0,0.99"
+                },
+                {
+                    "time": 1100,
+                    "value": 307.95,
+                    "easing": "linear"
+                },
+                {
+                    "time": 1500,
+                    "easing": "1,0.01,1,1",
+                    "value": 490.95
+                }
+            ],
+            "x": [
+                {
+                    "time": 1510,
+                    "easing": "linear",
+                    "value": 417.99
+                },
+                {
+                    "time": 1800,
+                    "easing": "linear",
+                    "value": 226
+                }
+            ]
+        }
+    }
+}

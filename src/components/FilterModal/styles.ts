@@ -1,0 +1,95 @@
+import {StyleSheet} from 'react-native';
+import {
+  COLORS,
+  FONTS,
+  pixelRatioLayoutSize,
+  SIZES,
+  STYLES,
+} from '../../../utils/theme';
+
+export const styles = StyleSheet.create({
+  cancelButtonTitle: {...FONTS.Inter_600_16, color: COLORS.KPrimary},
+  applyButtonTitle: {...FONTS.Inter_600_16, color: COLORS.White},
+  cancelButtonContainer: {
+    width: pixelRatioLayoutSize(120),
+    marginRight: pixelRatioLayoutSize(15),
+    height: pixelRatioLayoutSize(42),
+    ...STYLES.alignCenterBoth,
+    borderWidth: 1,
+    borderColor: COLORS.KPrimary,
+    borderRadius: 18,
+  },
+  applyButtonContainer: {
+    width: pixelRatioLayoutSize(120),
+    height: pixelRatioLayoutSize(42),
+    ...STYLES.alignCenterBoth,
+    borderWidth: 1,
+    borderColor: COLORS.KPrimary,
+    backgroundColor: COLORS.KPrimary,
+    borderRadius: 18,
+  },
+  buttonsContainer: {
+    ...STYLES.flexRow,
+    alignSelf: 'flex-end',
+    marginTop: pixelRatioLayoutSize(34),
+  },
+
+  pickrCotnainer: {
+    // paddingLeft: pixelRatioLayoutSize(16),
+    ...STYLES.flexRow,
+    borderWidth: 1,
+    borderColor: COLORS[300],
+    width: '100%',
+    borderRadius: 8,
+    height: pixelRatioLayoutSize(50),
+  },
+  fieldTitle: {
+    ...FONTS.Poppins_500_14,
+    color: COLORS[900],
+    marginVertical: pixelRatioLayoutSize(14),
+  },
+  mainTitle: {
+    ...FONTS.Poppins_600_16,
+    color: COLORS[900],
+    textAlign: 'center',
+    marginTop: pixelRatioLayoutSize(14),
+  },
+  divider: {
+    backgroundColor: COLORS.KPrimary,
+    height: pixelRatioLayoutSize(3),
+    alignSelf: 'center',
+    width: pixelRatioLayoutSize(71),
+  },
+  inputFieldContainer: {},
+  container: {
+    paddingHorizontal: pixelRatioLayoutSize(10),
+    backgroundColor: COLORS.White,
+    // paddingHorizontal: pixelRatioLayoutSize(20),
+    paddingTop: pixelRatioLayoutSize(17),
+    paddingBottom: pixelRatioLayoutSize(31),
+    borderRadius: 6,
+    width: '100%',
+    height: SIZES.height * 0.3,
+    borderTopEndRadius: 30,
+    borderTopStartRadius: 30,
+    alignSelf: 'center',
+  },
+  buttonTitle: {...FONTS.Poppins_500_16, color: COLORS[600]},
+  noButtonStyle: {marginRight: pixelRatioLayoutSize(42)},
+  buttonContainer: {
+    ...STYLES.flexRow,
+    alignSelf: 'flex-end',
+    marginTop: pixelRatioLayoutSize(12),
+  },
+  messageStyle: {
+    ...FONTS.Poppins_400_14,
+    color: COLORS[900],
+    textAlign: 'left',
+    marginTop: pixelRatioLayoutSize(5),
+  },
+  titleStyle: {
+    ...FONTS.Poppins_600_16,
+    color: COLORS[900],
+    textAlign: 'left',
+  },
+});

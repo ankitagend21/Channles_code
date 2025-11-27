@@ -1,118 +1,77 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { AppState, SafeAreaView } from 'react-native';
+import Navigation from './navigation';
+import { UserProvider } from './contexts/UserContext';
+import { LoginProvider } from './contexts/LoginContext';
+import { SearchProvider } from './contexts/SearchContext';
+import { BlogProvider } from './contexts/BlogContext';
+import { CreateBlogProvider } from './contexts/CreateBlogContext';
+import { PaperProvider } from 'react-native-paper';
+import { NetworkProvider } from './contexts/NetworkContext';
+import TrackPlayer from 'react-native-track-player';
+import * as Sentry from '@sentry/react-native';
+import { COLORS } from './utils/theme';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { TranslationProvider } from './contexts/TranslationContext';
+ 
 
-import React from 'react';
-import type {PropsWithChildren} from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
-
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
-
-type SectionProps = PropsWithChildren<{
-  title: string;
-}>;
-
-function Section({children, title}: SectionProps): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-  return (
-    <View style={styles.sectionContainer}>
-      <Text
-        style={[
-          styles.sectionTitle,
-          {
-            color: isDarkMode ? Colors.white : Colors.black,
-          },
-        ]}>
-        {title}
-      </Text>
-      <Text
-        style={[
-          styles.sectionDescription,
-          {
-            color: isDarkMode ? Colors.light : Colors.dark,
-          },
-        ]}>
-        {children}
-      </Text>
-    </View>
-  );
-}
-
-function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
-  };
-
-  return (
-    <SafeAreaView style={backgroundStyle}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
-      />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
-        <Header />
-        <View
-          style={{
-            backgroundColor: isDarkMode ? Colors.black : Colors.white,
-          }}>
-          <Section title="Step One">
-            Edit <Text style={styles.highlight}>App.tsx</Text> to change this
-            screen and then come back to see your edits.
-          </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
-        </View>
-      </ScrollView>
-    </SafeAreaView>
-  );
-}
-
-const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
-  },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
-  },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
-  },
-  highlight: {
-    fontWeight: '700',
-  },
+Sentry.init({
+  dsn: 'https://932da3a25c894cad9437772b70afbbf2@glitchtip.inovatrik.com/12',
 });
+const App: React.FC = () => {
+
+  React.useEffect(() => {
+    setupAudioPlayer();
+
+    const handleAppStateChange = async (nextAppState: string) => {
+      if (nextAppState === 'background') {
+        await TrackPlayer.reset();
+      }
+    };
+
+    const subscription = AppState.addEventListener('change', handleAppStateChange);
+
+    return () => subscription.remove();
+  }, []);
+  const setupAudioPlayer = async () => {
+    try {
+
+      // if (isPlayerInitialized != '1') {
+
+      await TrackPlayer.setupPlayer({
+        waitForBuffer: true,
+      });
+      // await TrackPlayer.reset();
+      // await AsyncStorage.setItem("isPlayerInitialized", "1");
+      // }
+      // else {
+
+      // }
+    } catch (error) {
+
+    }
+
+  };
+  return (
+    <NetworkProvider>
+      <TranslationProvider>
+        <LoginProvider>
+          <UserProvider>
+            <SearchProvider>
+              <BlogProvider>
+                <CreateBlogProvider>
+                  <PaperProvider>
+                    <Navigation/>
+                  </PaperProvider>
+                </CreateBlogProvider>
+              </BlogProvider>
+            </SearchProvider>
+          </UserProvider>
+        </LoginProvider>
+      </TranslationProvider>
+    </NetworkProvider>
+  );
+};
 
 export default App;
