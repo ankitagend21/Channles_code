@@ -69,6 +69,8 @@ import {
   UNFOLLOW,
   PENDING,
   ASCENDING,
+  SUBSCRIBED,
+  UNSUBSCRIBED,
 } from '../../../utils/constants.json';
 import {
   getImageFileName,
@@ -96,6 +98,7 @@ function Profile({ route }): React.JSX.Element {
     fetchFollowerList,
     fetchFollowingList,
     uploadProfilePic,
+    subscribeToService,
   } = useContext(UserContext);
 
   const {
@@ -794,6 +797,8 @@ const [croppingImage, setCroppingImage] = useState(null);
     );
   };
   const renderAccountItem = ({ item, index }) => {
+    const isCelebrity = item?.category_desc && item?.category_desc !== 'General';
+    
     return (
       <TouchableOpacity
         activeOpacity={0.9}
@@ -869,14 +874,19 @@ const [croppingImage, setCroppingImage] = useState(null);
           <SecondaryOutlinedButton
             isLoading={selectedBlogger == item.blogger_id && followLoading}
             onPress={() => {
-              setSelectedBlogger(item.blogger_id);
-              setFollowLoading(true);
-              followOrUnFollowBlogger({
-                type: FOLLOW,
-                blogger_id: item.blogger_id,
-                callback: followSuccessCallback,
-                errorCallback: errorCallback,
-              });
+              console.log('item',JSON.stringify(item));
+              if(isCelebrity && item?.follow_status == FOLLOW){
+                navigateToSubscriptionPlans(item);
+              } else {
+                setSelectedBlogger(item.blogger_id);
+                setFollowLoading(true);
+                followOrUnFollowBlogger({
+                  type: FOLLOW,
+                  blogger_id: item.blogger_id,
+                  callback: followSuccessCallback,
+                  errorCallback: errorCallback,
+                });
+              }
             }}
             buttonContainerStyle={styles.followButtonStyle}
             title={
@@ -890,14 +900,29 @@ const [croppingImage, setCroppingImage] = useState(null);
             isLoading={selectedBlogger == item.blogger_id && followLoading}
             disabled={item.follow_status == PENDING}
             onPress={() => {
-              setFollowLoading(true);
-              setSelectedBlogger(item.blogger_id);
-              followOrUnFollowBlogger({
-                type: item.follow_status == PENDING ? PENDING : UNFOLLOW,
-                blogger_id: item.blogger_id,
-                callback: followSuccessCallback,
-                errorCallback: errorCallback,
-              });
+              if (isCelebrity && item.follow_status == UNFOLLOW) {
+                const subscribedServiceID = getSubscribedServiceID(item);
+                console.log('item?.subscriber_service_details', item?.subscriber_service_details);
+                console.log('subscribedServiceID', subscribedServiceID);
+                setFollowLoading(true);
+                setSelectedBlogger(item.blogger_id);
+                subscribeToService?.({
+                  blogger_id: item.blogger_id,
+                  type: UNFOLLOW,
+                  subscription_service_id: subscribedServiceID,
+                  callback: followSuccessCallback,
+                  errorCallback: errorCallback,
+                });
+              } else {
+                setFollowLoading(true);
+                setSelectedBlogger(item.blogger_id);
+                followOrUnFollowBlogger({
+                  type: item.follow_status == PENDING ? PENDING : UNFOLLOW,
+                  blogger_id: item.blogger_id,
+                  callback: followSuccessCallback,
+                  errorCallback: errorCallback,
+                });
+              }
             }}
             buttonContainerStyle={styles.followButtonStyle}
             title={
@@ -1567,6 +1592,9 @@ console.log('====================================',profileInfo);
     return <ProfileIcon category={type} />;
   };
   const CelebrityProfileDetailsView = () => {
+    const isCelebrity = profileInfo?.blogger_type === 'C';
+    console.log('profileInfo',JSON.stringify(profileInfo));
+    console.log('subscriber_service_details',profileInfo?.display_name,JSON.stringify(profileInfo?.subscriber_service_details));
     return (
       <View style={styles.profileCotaniner2}>
         <>
@@ -1652,8 +1680,28 @@ console.log('====================================',profileInfo);
                       : translations['unsubscribe']
                 }
                 onPress={() => {
-                  setFollowLoader(true);
-                  followBlogger();
+                  if (isCelebrity && profileInfo.follow_status == UNFOLLOW) {
+                    console.log('profileInfo?.subscriber_service_details', profileInfo?.subscriber_service_details);
+                    const subscribedServiceID = getSubscribedServiceID(profileInfo);
+                    console.log('subscribedServiceID',subscribedServiceID);
+                    setFollowLoader(true);
+                    subscribeToService?.({
+                      blogger_id: profileInfo.user_id,
+                      type: UNFOLLOW,
+                      subscription_service_id: subscribedServiceID,
+                      callback: followSuccessCallback,
+                      errorCallback: (error: any) => {
+                        setFollowLoader(false);
+                        setAppModalData({
+                          isVisible: true,
+                          message: translations['unsubscribe_error_message'],
+                        });
+                      },
+                    });
+                  } else {
+                    setFollowLoader(true);
+                    followBlogger();
+                  }
                 }}
                 disabled={profileInfo.follow_status == PENDING}
                 isLoading={followLoader}
@@ -1669,8 +1717,12 @@ console.log('====================================',profileInfo);
                     : translations['subscribe']
                 }
                 onPress={() => {
-                  setFollowLoader(true);
-                  followBlogger();
+                  if(isCelebrity && profileInfo?.follow_status == FOLLOW){
+                    navigateToSubscriptionPlans(profileInfo);
+                  } else {
+                    setFollowLoader(true);
+                    followBlogger();
+                  }
                 }}
                 isLoading={followLoader}
                 buttonContainerStyle={styles.followingButtonStyle}
@@ -1789,6 +1841,19 @@ console.log('====================================',profileInfo);
     return <AppLoader />;
   };
 
+  const navigateToSubscriptionPlans = (item: any) => {
+    console.log('navigateToSubscriptionPlans item', JSON.stringify(item));
+    navigation.navigate('SubscriptionPlans', {
+      subscriberServiceDetails: item?.subscriber_service_details || [],
+      blogger_id: item.user_id || item.blogger_id,
+      onSubscribeSuccess: followSuccessCallback,
+    });
+  };
+
+  const getSubscribedServiceID = (item: any) => {
+    return item?.subscriber_service_details?.find((service: any) => service.subscriber_status == SUBSCRIBED)?.subscription_service_id;
+  };
+
   const isCloseToBottom = ({ layoutMeasurement, contentOffset, contentSize }) => {
     const paddingToBottom = 800; // Distance from the bottom before loading more
     return (
@@ -1807,7 +1872,7 @@ console.log('====================================',profileInfo);
           // : COLORS[100]
         },
       ]}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
       {!!profileInfo && (
         <Header
           title={translations['profile']}

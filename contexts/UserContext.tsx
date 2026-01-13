@@ -24,6 +24,7 @@ import {
 import {
   PAGINATION_CATEGORY_BLOG_PAGE_SIZE,
   IMAGE_TYPE,
+  FOLLOW,
 } from '../utils/constants.json';
 import { appReducer, initialState } from '../reducers/UserReducer';
 import types from '../actions/ActionTypes';
@@ -40,6 +41,7 @@ export interface UserContextValue {
   fetchLanguages?: any;
   fetchFollowerList?: any;
   followOrUnFollowBlogger?: any;
+  subscribeToService?: any;
   state: any;
 }
 export type ActivityType = {
@@ -206,6 +208,46 @@ export const UserProvider = ({ children }: any) => {
           }
         } catch (error) {
           errorCallback?.(error, data.type);
+          logError(error);
+        }
+      },
+      subscribeToService: async (data: any) => {
+        console.log("subscribeToService data",data);
+        let callback = data?.callback;
+        delete data.callback;
+        let errorCallback = data?.errorCallback;
+        delete data.errorCallback;
+        try {
+          const apiParams: any = {
+            device_id: iv_user_device_id
+              ? iv_user_device_id
+              : await getDeviceUniqueId(),
+            cmd: FOLLOW_REQUEST_BLOG,
+            blogger_id: data.blogger_id,
+            action: data.type || FOLLOW,
+            iv_user_id: iv_user_id,
+            user_secure_key: user_secure_key,
+          };
+
+          if (data.subscription_service_id !== undefined && data.subscription_service_id !== null) {
+            apiParams.subscription_service_id = data.subscription_service_id;
+          }
+
+          console.log("subscription apiParams",apiParams);
+
+          const res = await   Api(
+            setServerDown,
+            apiParams
+          );
+          if (res) {
+            console.log("subscribe success callback",res);
+            if (callback) {
+              callback?.(res);
+            }
+          }
+        } catch (error) {
+          console.log("subscribe error callback",error);
+          errorCallback?.(error);
           logError(error);
         }
       },
