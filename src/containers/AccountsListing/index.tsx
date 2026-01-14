@@ -31,6 +31,8 @@ import {
   PENDING,
   UNFOLLOW,
   FOLLOW,
+  SUBSCRIBED,
+  UNSUBSCRIBED,
 } from '../../../utils/constants.json';
 import { LoginContext, UserContext } from '../../../contexts';
 import { useTranslation } from '../../../contexts/TranslationContext';
@@ -45,6 +47,7 @@ const Accounts = ({ route }) => {
     fetchFollowerList,
     fetchFollowingList,
     getProfileInfo,
+    subscribeToService,
   } = useContext(UserContext);
     const { translations } = useTranslation();
   const { iv_user_id } = useContext(LoginContext);
@@ -164,6 +167,7 @@ const Accounts = ({ route }) => {
     });
   };
   const renderAccountItem = ({ item, index }) => {
+    const isCelebrity = item?.category_desc && item?.category_desc !== 'General';
     return (
       <TouchableOpacity
         activeOpacity={0.9}
@@ -214,14 +218,18 @@ const Accounts = ({ route }) => {
             <SecondaryOutlinedButton
               isLoading={selectedBlogger == item.blogger_id && followLoading}
               onPress={() => {
-                setSelectedBlogger(item.blogger_id);
-                setFollowLoading(true);
-                followOrUnFollowBlogger({
-                  type: FOLLOW,
-                  blogger_id: item.blogger_id,
-                  callback: successCallback,
-                  errorCallback: errorCallback,
-                });
+                if(isCelebrity && item?.follow_status == FOLLOW){
+                  navigateToSubscriptionPlans(item);
+                } else {
+                  setSelectedBlogger(item.blogger_id);
+                  setFollowLoading(true);
+                  followOrUnFollowBlogger({
+                    type: FOLLOW,
+                    blogger_id: item.blogger_id,
+                    callback: successCallback,
+                    errorCallback: errorCallback,
+                  });
+                }
               }}
               buttonContainerStyle={styles.followButtonStyle}
               title={
@@ -235,14 +243,29 @@ const Accounts = ({ route }) => {
               isLoading={selectedBlogger == item.blogger_id && followLoading}
               disabled={item.follow_status == PENDING}
               onPress={() => {
-                setFollowLoading(true);
-                setSelectedBlogger(item.blogger_id);
-                followOrUnFollowBlogger({
-                  type: item.follow_status == PENDING ? PENDING : UNFOLLOW,
-                  blogger_id: item.blogger_id,
-                  callback: successCallback,
-                  errorCallback: errorCallback,
-                });
+                if (isCelebrity && item.follow_status == UNFOLLOW) {
+                  console.log('item?.subscriber_service_details', item?.subscriber_service_details);
+                  const subscribedServiceID = getSubscribedServiceID(item);
+                  console.log('subscribedServiceID', subscribedServiceID);
+                  setFollowLoading(true);
+                  setSelectedBlogger(item.blogger_id);
+                  subscribeToService?.({
+                    blogger_id: item.blogger_id,
+                    type: UNFOLLOW,
+                    subscription_service_id: subscribedServiceID,
+                    callback: successCallback,
+                    errorCallback: errorCallback,
+                  });
+                } else {
+                  setFollowLoading(true);
+                  setSelectedBlogger(item.blogger_id);
+                  followOrUnFollowBlogger({
+                    type: item.follow_status == PENDING ? PENDING : UNFOLLOW,
+                    blogger_id: item.blogger_id,
+                    callback: successCallback,
+                    errorCallback: errorCallback,
+                  });
+                }
               }}
               buttonContainerStyle={styles.followButtonStyle}
               title={
@@ -258,6 +281,19 @@ const Accounts = ({ route }) => {
       </TouchableOpacity >
     );
   };
+
+  const navigateToSubscriptionPlans = (item: any) => {
+    navigation.navigate('SubscriptionPlans', {
+      subscriberServiceDetails: item?.subscriber_service_details || [],
+      blogger_id: item.blogger_id,
+      onSubscribeSuccess: successCallback,
+    });
+  };
+
+  const getSubscribedServiceID = (item: any) => {
+    return item?.subscriber_service_details?.find((service: any) => service.subscriber_status == SUBSCRIBED)?.subscription_service_id;
+  };
+
   const keyExtractor = item => item?.id;
   return (
     <View style={styles.container}>

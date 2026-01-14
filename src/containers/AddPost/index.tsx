@@ -403,25 +403,31 @@ function AddPost({ route }): React.JSX.Element {
       videoQuality: 'high',
       durationLimit: 300,
       includeExtra: true,
-    }).then(result => {
-      // const fileSize = result?.assets[0].fileSize;
-      // const duration = result?.assets[0].duration;
-      // const bytes = isImageAdded
-      //   ? mediaSize?.image
-      //   : isVideoAdded
-      //   ? mediaSize?.video
-      //   : isAudioAdded
-      //   ? mediaSize?.audio
-      //   : 20000000;
-      // if (fileSize >= bytes) {
-      //   const megabytes = bytes / (1024 * 1024);
-      //   const roundedUpToNext = Math.ceil(megabytes / 20) * 20;
-      //   alert(megabytes + ' ' + roundedUpToNext);
+    })
+      .then(result => {
+        if (result?.didCancel || !result) {
+          return;
+        }
 
-      // } else if (duration > 300) {
-      // } else
-      processImage(result);
-    });
+        if (result?.error || result?.errorCode) {
+          alert(`Something went wrong - Please try again later. `);
+          console.warn('Camera error:', result.error || result.errorCode);
+          return;
+        }
+
+        // Check if assets array exists and has at least one item
+        if (!result?.assets || result.assets.length === 0) {
+          alert(`Something went wrong - Please try again later. `);
+          console.warn('No assets returned from camera');
+          return;
+        }
+
+        processImage(result);
+      })
+      .catch(err => {
+        console.error('Error launching camera:', err);
+        alert(`Something went wrong - Please try again later. `);
+      });
   };
 
   const onClickGallery = () => {
@@ -485,6 +491,16 @@ function AddPost({ route }): React.JSX.Element {
     }
   };
   const processImage = async (response: any) => {
+    // Early return if response is invalid
+    if (!response || response?.error || response?.errorCode) {
+      return;
+    }
+
+    // Early return if assets array is missing or empty
+    if (!response?.assets || response.assets.length === 0) {
+      return;
+    }
+
     setIsAudioAdded(false);
     setPostAudioData(null);
 
@@ -496,53 +512,60 @@ function AddPost({ route }): React.JSX.Element {
     setPostVideoUrl('');
     setPostVideoData('');
 
-    let item = response?.assets?.[0];
-    if (response?.error || response?.errorCode) {
-    } else {
-      let fileUri = item?.uri;
-      let type = item?.type;
-      let fileName = type?.includes('video')
-        ? getVideoFileName(iv_user_id, mediaFormats?.video ?? 'mp4')
-        : getImageFileName(iv_user_id);
+    let item = response.assets[0];
+    if (!item) {
+      return;
+    }
 
-      const afterCorrection = type?.includes('video')
-        ? fileUri
-        : await correctImageIfNecessary(
-          fileUri,
-          response.assets[0].width,
-          response.assets[0].height,
-        ); //ExifReader.load(fileUri, { expanded: true });
-      let data = {
-        uri: afterCorrection ?? fileUri,
-        type: type,
-        duration: response.assets[0].duration,
-        fileName: fileName,
-        size: response?.assets[0].fileSize,
-      };
-      if (data.type?.includes('video')) {
-        await createThumbnail({
-          url: fileUri,
-          timeStamp: Platform.OS === 'ios' ? 100 : 10000,
+    let fileUri = item?.uri;
+    let type = item?.type;
+    
+    // Early return if essential data is missing
+    if (!fileUri || !type) {
+      return;
+    }
+
+    let fileName = type?.includes('video')
+      ? getVideoFileName(iv_user_id, mediaFormats?.video ?? 'mp4')
+      : getImageFileName(iv_user_id);
+
+    const afterCorrection = type?.includes('video')
+      ? fileUri
+      : await correctImageIfNecessary(
+        fileUri,
+        item?.width,
+        item?.height,
+      ); //ExifReader.load(fileUri, { expanded: true });
+    let data = {
+      uri: afterCorrection ?? fileUri,
+      type: type,
+      duration: item?.duration,
+      fileName: fileName,
+      size: item?.fileSize,
+    };
+    if (data.type?.includes('video')) {
+      await createThumbnail({
+        url: fileUri,
+        timeStamp: Platform.OS === 'ios' ? 100 : 10000,
+      })
+        .then(response => {
+          let thumbnail = {
+            uri: response.path,
+            type: 'image/png',
+            fileName: getImageFileName(iv_user_id),
+          };
+          setThumbnailData(thumbnail);
         })
-          .then(response => {
-            let thumbnail = {
-              uri: response.path,
-              type: 'image/png',
-              fileName: getImageFileName(iv_user_id),
-            };
-            setThumbnailData(thumbnail);
-          })
-          .catch(err => { }
-          );
+        .catch(err => { }
+        );
 
-        setIsVideoAdded(true);
-        setPostVideoUrl(fileUri);
-        setPostVideoData(data);
-      } else {
-        setPostImageUrl(fileUri);
-        setPostImageData(data);
-        setIsImageAdded(true);
-      }
+      setIsVideoAdded(true);
+      setPostVideoUrl(fileUri);
+      setPostVideoData(data);
+    } else {
+      setPostImageUrl(fileUri);
+      setPostImageData(data);
+      setIsImageAdded(true);
     }
   };
 
@@ -787,7 +810,7 @@ function AddPost({ route }): React.JSX.Element {
       : "00:00";
   return (
     <SafeAreaView style={styles.container}>
-      {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
       {
         // (!!route?.params?.fromHome || !!route?.params?.fromSearch || !!route?.params?.fromProfile) &&
         <Header

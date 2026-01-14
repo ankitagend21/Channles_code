@@ -33,6 +33,7 @@ import {
   SocialSharing,
   PushNotifications,
   LanguageSettings,
+  SubscriptionPlans,
 } from '../src/containers';
 import {
   COLORS,
@@ -177,6 +178,11 @@ const Navigation = () => {
           options={{headerShown: false}}
           name="LanguageSettings"
           component={LanguageSettings}
+        />
+        <Stack.Screen
+          options={{headerShown: false}}
+          name="SubscriptionPlans"
+          component={SubscriptionPlans}
         />
         </> }
         </Stack.Navigator>

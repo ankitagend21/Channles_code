@@ -15,6 +15,7 @@ import PushNotifications from './PushNotifications';
 import LanguageSettings from './LanguageSettings';
 import Intro from './Intro';
 import ViewMedia from './ViewMedia';
+import SubscriptionPlans from './SubscriptionPlans';
 
 export {
   ViewMedia,
@@ -34,4 +35,5 @@ export {
   PushNotifications,
   LanguageSettings,
   Intro,
+  SubscriptionPlans,
 };
