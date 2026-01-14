@@ -50,7 +50,7 @@ import {
   SecondaryFilledButton,
   SecondaryOutlinedButton,
 } from '../../components';
-import { FOLLOW, UNFOLLOW, PENDING } from '../../../utils/constants.json';
+import { FOLLOW, UNFOLLOW, PENDING, SUBSCRIBED } from '../../../utils/constants.json';
 import {
   Clear,
   Close,
@@ -75,7 +75,7 @@ function SearchScreen({ route }): React.JSX.Element {
 
   const { bloggerSearchResult, moreCateList, searchBlogger, fetchExploreList } =
     useContext(SearchContext);
-  const { followOrUnFollowBlogger, getProfileInfo, categoriesList } =
+  const { followOrUnFollowBlogger, getProfileInfo, categoriesList, subscribeToService } =
     useContext(UserContext);
   const isDarkMode = useColorScheme() === 'dark';
   const navigation = useNavigation();
@@ -232,6 +232,8 @@ function SearchScreen({ route }): React.JSX.Element {
     }
   }, [searchKey]);
   const fetchExploreListSuccess = async (no_more_record, array) => {
+    console.log('fetchExploreListSuccess', no_more_record, array, pageNo);
+    setFollowLoader(false);
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsLoading(false);
     setIsNoMoreRecord(no_more_record);
@@ -273,9 +275,13 @@ function SearchScreen({ route }): React.JSX.Element {
     });
   };
   const followSuccessCallback = index => {
-    setFollowLoader(false);
+    //setFollowLoader(false);
     getProfileInfo?.();
-    toggleBlogger(index);
+    //toggleBlogger(index);
+    if (pageNo > 0) {
+      setIsLoading(true);
+      fetchMoreCat(pageNo);
+    }
   };
   const removeItemById = (array, idToRemove) => {
     return array.filter(item => item.blogger_id != idToRemove);
@@ -310,6 +316,24 @@ function SearchScreen({ route }): React.JSX.Element {
     );
     setMoreCatList(updated_array);
   };
+
+  const navigateToSubscriptionPlans = (item: any, index: number) => {
+    const refreshAfterSubscribe = () => {
+      setSelecteUSer(item.blogger_id);
+      setFollowLoader(true);
+      followSuccessCallback(index);
+    };
+    navigation.navigate('SubscriptionPlans', {
+      subscriberServiceDetails: item?.subscriber_service_details || [],
+      blogger_id: item.blogger_id,
+      onSubscribeSuccess: refreshAfterSubscribe,
+    });
+  };
+
+  const getSubscribedServiceID = (item: any) => {
+    return item?.subscriber_service_details?.find((service: any) => service.subscriber_status == SUBSCRIBED)?.subscription_service_id;
+  };
+
   const renderSearchFollowItems = ({
     item,
     index,
@@ -317,6 +341,7 @@ function SearchScreen({ route }): React.JSX.Element {
     item: LikeInterface;
     index: number;
   }) => {
+    const isCelebrity = item?.blogger_type === 'C';
     return (
       <TouchableOpacity
         activeOpacity={1}
@@ -366,8 +391,12 @@ function SearchScreen({ route }): React.JSX.Element {
             isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
               setSelecteUSer(item.blogger_id);
-              // toggleBlogger(index);
-              followBlogger(FOLLOW, item.blogger_id, index);
+              if(isCelebrity && item?.follow_status == FOLLOW){
+                navigateToSubscriptionPlans(item, index);
+              } else {
+                // toggleBlogger(index);
+                followBlogger(FOLLOW, item.blogger_id, index);
+              }
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
@@ -382,14 +411,29 @@ function SearchScreen({ route }): React.JSX.Element {
             disabled={item?.follow_status == PENDING}
             isLoading={item.blogger_id == selectedUser && followLoader}
             onPress={() => {
-              setSelecteUSer(item.blogger_id);
-              // toggleBlogger(index);
-              followBlogger(UNFOLLOW, item.blogger_id);
+              if (isCelebrity && item?.follow_status == UNFOLLOW) {
+                console.log('item?.subscriber_service_details', item?.subscriber_service_details);
+                const subscribedServiceID = getSubscribedServiceID(item);
+                console.log('subscribedServiceID', subscribedServiceID);
+                setSelecteUSer(item.blogger_id);
+                setFollowLoader(true);
+                subscribeToService?.({
+                  blogger_id: item.blogger_id,
+                  type: UNFOLLOW,
+                  subscription_service_id: subscribedServiceID,
+                  callback: () => followSuccessCallback(index),
+                  errorCallback: followErrorCallback,
+                });
+              } else {
+                setSelecteUSer(item.blogger_id);
+                // toggleBlogger(index);
+                followBlogger(UNFOLLOW, item.blogger_id, index);
+              }
             }}
             buttonTextStyle={styles.followButtonTitleStyle}
             buttonContainerStyle={styles.followButtonStyle}
             title={
-              item?.follow_status + ' ' + item?.follow_status == PENDING
+              item?.follow_status == PENDING
                 ? translations['pending']
                 : !item.blogger_type || item.blogger_type == 'G'
                   ? translations['unfollow']
