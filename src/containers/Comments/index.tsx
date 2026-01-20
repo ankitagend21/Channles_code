@@ -298,6 +298,7 @@ const Comments = ({route}) => {
   const wavEncodeAudio = async () => {
     try {
       const recordedAudioPath = audioFile?.uri;
+            console.log(". setAudioFile ",FFmpegKit)
 
       let wavPath = `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
 
@@ -670,6 +671,7 @@ const Comments = ({route}) => {
           onCloseModal={onCloseModal}
           setTime={time => setRecordTime(time)}
           setAudioFile={file => {
+            console.log(". setAudioFile ",file)
             setAudioFile(file);
           }}
         />
