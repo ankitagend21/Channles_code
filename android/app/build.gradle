@@ -82,8 +82,8 @@ android {
         applicationId "com.kirusa.ivchannels"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 170
-        versionName "1.21.0"
+        versionCode 171
+        versionName "1.21.1"
     }
     signingConfigs {
         debug {
