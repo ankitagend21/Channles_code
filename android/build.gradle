@@ -39,10 +39,11 @@ allprojects {
     repositories {
         mavenLocal()
         google()
+        mavenCentral()
         jcenter()
-         maven {
+        maven { url "https://www.jitpack.io" }
+        maven {
             url "$rootDir/../node_modules/react-native-video-cache/android/libs"
-
         }
     }
 }
