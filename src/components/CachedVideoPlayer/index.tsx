@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import { View, ActivityIndicator, Text } from 'react-native';
 import Video from 'react-native-video';
-import RNFetchBlob from 'rn-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 import { AppLoader } from '..';
 // import convertToCache from "react-native-video-cache";
 
@@ -33,12 +33,12 @@ const CachedVideoPlayer = ({
     //     const fetchVideo = async () => {
     //         setLoading(true);
     //         try {
-    //             const path = `${RNFetchBlob.fs.dirs.CacheDir}/${fileName}`;
-    //             const fileExists = await RNFetchBlob.fs.exists(path);
+    //             const path = `${ReactNativeBlobUtil.fs.dirs.CacheDir}/${fileName}`;
+    //             const fileExists = await ReactNativeBlobUtil.fs.exists(path);
 
     //             if (!fileExists) {
     //                 // Start downloading and saving the video in chunks
-    //                 const downloadTask = RNFetchBlob.config({
+    //                 const downloadTask = ReactNativeBlobUtil.config({
     //                     path,
     //                     fileCache: true,
     //                     appendExt: 'mp4', // or the appropriate file extension for your video format

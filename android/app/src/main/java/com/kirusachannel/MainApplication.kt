@@ -9,6 +9,7 @@ import com.facebook.react.ReactPackage
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.load
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
+import com.facebook.react.soloader.OpenSourceMergedSoMapping
 import com.facebook.soloader.SoLoader
 import com.kirusa.ivchannels.HashKeyPackage
 //import okhttp3.OkHttpClient
@@ -41,15 +42,15 @@ class MainApplication : Application(), ReactApplication {
 
     override fun onCreate() {
         super.onCreate()
-        SoLoader.init(this, false)
+        SoLoader.init(this, OpenSourceMergedSoMapping)
 
        
   if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) load()
 
   // Add this
-  NetworkingModule.setCustomClientBuilder { builder ->
-    builder.addInterceptor(ChuckerInterceptor.Builder(this).build())
-  }
+  //NetworkingModule.setCustomClientBuilder { builder ->
+    //builder.addInterceptor(ChuckerInterceptor.Builder(this).build())
+  //}
 
         // ✅ Configure OkHttpClient with ChuckerInterceptor
       //OkHttpClient client = new OkHttpClient.Builder()

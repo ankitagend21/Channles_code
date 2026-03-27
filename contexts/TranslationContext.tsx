@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect, ReactNode, useContext } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import RNFetchBlob from 'rn-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 import { Api, getDeviceUniqueId, logError } from '../utils';
 import { GET_LANGUAGE_DETAILS } from '../utils/commands.json'
 import { getLocales } from 'react-native-localize';
@@ -27,7 +27,7 @@ interface TranslationContextType {
 
 const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
 
-const LANG_DIR = `${RNFetchBlob.fs.dirs.DocumentDir}/translations`;
+const LANG_DIR = `${ReactNativeBlobUtil.fs.dirs.DocumentDir}/translations`;
 
 const TranslationProvider = ({ children }: { children: ReactNode }) => {
   const {setServerDown} = useContext(NetworkContext);
@@ -42,7 +42,7 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
     const initializeTranslations = async () => {
       const cachedLanguage = await AsyncStorage.getItem('currentLanguage');      
       const languageToLoad = cachedLanguage || '';
-      const folderExists = await RNFetchBlob.fs.isDir(LANG_DIR);
+      const folderExists = await ReactNativeBlobUtil.fs.isDir(LANG_DIR);
  //console.log(">>>>>>>>>>>>>>>>",cachedLanguage);
  
       //  if(cachedLanguage === null){
@@ -55,13 +55,13 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
       //  }
        
       if (!folderExists) {
-        await RNFetchBlob.fs.mkdir(LANG_DIR);
+        await ReactNativeBlobUtil.fs.mkdir(LANG_DIR);
       }
 
       const langFilePath = `${LANG_DIR}/${cachedLanguage}.json`;      
-      const langFileExists = await RNFetchBlob.fs.exists(langFilePath);
+      const langFileExists = await ReactNativeBlobUtil.fs.exists(langFilePath);
       if (langFileExists) {
-        const existingLangData = await RNFetchBlob.fs.readFile(langFilePath, 'utf8');
+        const existingLangData = await ReactNativeBlobUtil.fs.readFile(langFilePath, 'utf8');
         const parsedExistingData = JSON.parse(existingLangData);
         loadTranslations(languageToLoad,true);
       }
@@ -105,16 +105,16 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
         for (const lang of data) {
           const langFilePath = `${LANG_DIR}/${lang.lang_code}.json`;
 
-          const langFileExists = await RNFetchBlob.fs.exists(langFilePath);
+          const langFileExists = await ReactNativeBlobUtil.fs.exists(langFilePath);
 
           if (langFileExists) {
-            const existingLangData = await RNFetchBlob.fs.readFile(langFilePath, 'utf8');
+            const existingLangData = await ReactNativeBlobUtil.fs.readFile(langFilePath, 'utf8');
             const parsedExistingData = JSON.parse(existingLangData);
             const updatedData = { ...parsedExistingData, ...lang.lang_data };
 
-            await RNFetchBlob.fs.writeFile(langFilePath, JSON.stringify(updatedData), 'utf8');
+            await ReactNativeBlobUtil.fs.writeFile(langFilePath, JSON.stringify(updatedData), 'utf8');
           } else {
-            await RNFetchBlob.fs.writeFile(langFilePath, JSON.stringify(lang.lang_data), 'utf8');
+            await ReactNativeBlobUtil.fs.writeFile(langFilePath, JSON.stringify(lang.lang_data), 'utf8');
           }
         }
 
@@ -130,10 +130,10 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
       const filePath = `${LANG_DIR}/${langCode}.json`;
 
 
-      const fileExists = await RNFetchBlob.fs.exists(filePath);
+      const fileExists = await ReactNativeBlobUtil.fs.exists(filePath);
 
       if (fileExists) {
-        const fileContent = await RNFetchBlob.fs.readFile(filePath, 'utf8');
+        const fileContent = await ReactNativeBlobUtil.fs.readFile(filePath, 'utf8');
         setTranslations(JSON.parse(fileContent));
         setCurrentLanguage(langCode);
         // const existingValue = await AsyncStorage.getItem('currentLanguage');

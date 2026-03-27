@@ -25,7 +25,7 @@ import AudioRecorderPlayer, {
   AudioSet,
   AudioSourceAndroidType,
 } from 'react-native-audio-recorder-player';
-import RNFetchBlob from 'rn-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 import { getAudioFileName } from '../../../utils';
 import { LoginContext } from '../../../contexts';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
@@ -84,7 +84,7 @@ const Index = ({
 
     const path =
       Platform.OS === 'android'
-        ? `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'
+        ? `${ReactNativeBlobUtil.fs.dirs.CacheDir}/voice${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'
         }`
         : `voice_${Date.now()}.${!!mediaFormat ? mediaFormat : 'iv'}`;
 

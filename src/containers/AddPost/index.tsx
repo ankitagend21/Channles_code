@@ -70,7 +70,7 @@ import {
 import { AudioPlayer } from '../../components';
 import TrackPlayer, { useActiveTrack, } from 'react-native-track-player';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
-import RNFetchBlob from 'rn-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 import { useTranslation } from '../../../contexts/TranslationContext';
 import { Waveform, type IWaveformRef } from '@simform_solutions/react-native-audio-waveform';
 import { ProfileIcon } from '../../components/index.js';
@@ -279,7 +279,7 @@ function AddPost({ route }): React.JSX.Element {
           });
         } else postVideo();
       } else if (isAudioAdded) {
-        const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
+        const stats = await ReactNativeBlobUtil.fs.stat(postAudioData.uri);
         const fileSize = stats.size;
         const duration = recordTime;
         const bytes = mediaSize?.audio;
@@ -607,7 +607,7 @@ function AddPost({ route }): React.JSX.Element {
     setPickerModal(!pickerModalVisible);
   };
   const startTrack = async () => {
-    // const stats = await RNFetchBlob.fs.stat(postAudioData.uri);
+    // const stats = await ReactNativeBlobUtil.fs.stat(postAudioData.uri);
     await TrackPlayer.reset();
     try {
       let track = {
@@ -729,7 +729,7 @@ function AddPost({ route }): React.JSX.Element {
   const wavEncodeAudio = async () => {
     const recordedAudioPath = postAudioData?.uri;
 
-    let wavPath = `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
+    let wavPath = `${ReactNativeBlobUtil.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
 
     /**
      * The expected format in the servers should be .wav with A-Law,8000 Hz,64kbps,mono format.
@@ -769,7 +769,7 @@ function AddPost({ route }): React.JSX.Element {
     const recordedAudioPath = postAudioData?.uri;
 
     let opusPath =
-      RNFetchBlob.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.opus`;
+      ReactNativeBlobUtil.fs.dirs.CacheDir + `/${Date.now()}recordedAudio.opus`;
 
     const command = `-i ${recordedAudioPath} -c:a libopus -b:a 128k ${opusPath}`;
 

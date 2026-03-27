@@ -10,7 +10,7 @@ import {
   TextInput,
   Platform,
 } from 'react-native';
-import RNFetchBlob from 'rn-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 import styles from './styles';
 import * as RNLocalize from 'react-native-localize';
 
@@ -107,15 +107,15 @@ const index: React.FC<indexProps> = ({
     if (Platform.OS == 'ios') {
       //path to where the audio is being saved
       let path =
-        RNFetchBlob.fs.dirs.CacheDir +
+        ReactNativeBlobUtil.fs.dirs.CacheDir +
         `/aud_${blogItem?.msg_id}_${comment.blogger_activity_id}_${comment.activity_age}.wav`;
-      RNFetchBlob.fs
+      ReactNativeBlobUtil.fs
         .exists(path)
         .then(async exist => {
           if (exist) {
             playCommentAudio(path);
           } else {
-            RNFetchBlob.config({
+            ReactNativeBlobUtil.config({
               path: path,
             })
               .fetch('GET', comment.blog_comment_vbc_uri, {
