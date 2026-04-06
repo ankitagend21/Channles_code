@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import styles from './styles';
 import CachedVideoPlayer from '../../components/CachedVideoPlayer';
-import RNFetchBlob from 'rn-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 import * as RNLocalize from 'react-native-localize';
 
 import {
@@ -513,15 +513,15 @@ const Blog = ({
     setSelectedTrackId(item.id);
     if (Platform.OS == 'ios') {
       //path to where the audio is being saved
-      let path = RNFetchBlob.fs.dirs.CacheDir + `/aud_${blogItem?.msg_id}.wav`;
+      let path = ReactNativeBlobUtil.fs.dirs.CacheDir + `/aud_${blogItem?.msg_id}.wav`;
 
-      RNFetchBlob.fs
+      ReactNativeBlobUtil.fs
         .exists(path)
         .then(async exist => {
           if (exist) {
             playBlogAudio(path);
           } else {
-            RNFetchBlob.config({
+            ReactNativeBlobUtil.config({
               path: path,
             })
               .fetch('GET', blogItem?.msg_content, {
@@ -588,15 +588,15 @@ const Blog = ({
     if (Platform.OS == 'ios') {
       //path to where the audio is being saved
       let path =
-        RNFetchBlob.fs.dirs.CacheDir +
+        ReactNativeBlobUtil.fs.dirs.CacheDir +
         `/aud_${blogItem?.msg_id}_${blogItem?.recent_comment_date}.wav`;
-      RNFetchBlob.fs
+      ReactNativeBlobUtil.fs
         .exists(path)
         .then(async exist => {
           if (exist) {
             playCommentAudio(path);
           } else {
-            RNFetchBlob.config({
+            ReactNativeBlobUtil.config({
               path: path,
             })
               .fetch('GET', blogItem?.recent_comment_audio, {

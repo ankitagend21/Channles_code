@@ -1,11 +1,12 @@
 buildscript {
     ext {
-        buildToolsVersion = "34.0.0"
+        buildToolsVersion = "35.0.0"
         minSdkVersion = 24
         compileSdkVersion = 35
         targetSdkVersion = 35
-        ndkVersion = "26.1.10909125"
-        kotlinVersion = "1.9.22"
+        ndkVersion = "28.1.13356709"
+        kotlinVersion = "2.0.21"
+        ffmpegKitPackage = "audio"
          // Enable IMA (Interactive Media Ads) integration with ExoPlayer
     useExoplayerIMA = false
 
@@ -26,12 +27,12 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle")
+        classpath("com.android.tools.build:gradle:8.7.2")
         classpath("com.facebook.react:react-native-gradle-plugin")
-classpath("org.jetbrains.kotlin:kotlin-gradle-plugin") //
-//         // classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.20")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+        // classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.20")
         classpath 'com.google.gms:google-services:4.4.2'
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.2.0'
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.3'
     }
 }
 
@@ -39,11 +40,8 @@ allprojects {
     repositories {
         mavenLocal()
         google()
-        jcenter()
-         maven {
-            url "$rootDir/../node_modules/react-native-video-cache/android/libs"
-
-        }
+        mavenCentral()
+        maven { url "https://www.jitpack.io" }
     }
 }
 project.ext {

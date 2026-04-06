@@ -1,8 +1,9 @@
+pluginManagement { includeBuild(new File(settingsDir, "../node_modules/@react-native/gradle-plugin").getCanonicalPath()) }
+plugins { id("com.facebook.react.settings") }
+includeBuild(new File(settingsDir, "../node_modules/@react-native/gradle-plugin").getCanonicalPath())
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
 rootProject.name = 'kirusachannel'
-apply from: file("../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesSettingsGradle(settings)
 include ':app'
 include ':react-native-vector-icons'
 project(':react-native-vector-icons').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-vector-icons/android')
-
-includeBuild('../node_modules/@react-native/gradle-plugin')
 include ':ffmpge-kit-sdk'

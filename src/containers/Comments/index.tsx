@@ -16,7 +16,7 @@ import {
   KeyboardAvoidingView,
   ActivityIndicator
 } from 'react-native';
-import RNFetchBlob from 'rn-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 
 import React, {
   useCallback,
@@ -299,7 +299,7 @@ const Comments = ({route}) => {
     try {
       const recordedAudioPath = audioFile?.uri;
 
-      let wavPath = `${RNFetchBlob.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
+      let wavPath = `${ReactNativeBlobUtil.fs.dirs.CacheDir}/voice${Date.now()}.wav`;
 
       const command = `-i ${recordedAudioPath} -vn -acodec pcm_alaw -ar 8000 -ac 1 -b:a 64k ${wavPath}`;
 
