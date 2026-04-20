@@ -47,6 +47,7 @@ import {
   useOtpVerify,
 } from 'react-native-otp-verify';
 import messaging from '@react-native-firebase/messaging';
+import {getApp, getApps} from '@react-native-firebase/app';
 import {
   COLORS,
   FONTS,
@@ -414,19 +415,31 @@ function Login({route}): React.JSX.Element {
 
   const getToken = async () => {
     try {
-      await messaging().registerDeviceForRemoteMessages();
-      const token = await messaging().getToken();
+      if (getApps().length === 0) {
+        return '';
+      }
+      const messagingInstance = messaging(getApp());
+      await messagingInstance.registerDeviceForRemoteMessages();
+      const token = await messagingInstance.getToken();
       return token;
-    } catch (error) {}
+    } catch (error) {
+      return '';
+    }
   };
   const requestUserPermission = async () => {
-    const authStatus = await messaging().requestPermission();
-    const enabled =
-      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+    try {
+      if (getApps().length === 0) {
+        return;
+      }
+      const authStatus = await messaging(getApp()).requestPermission();
+      const enabled =
+        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-    if (enabled) {
-    } else {
+      if (enabled) {
+      } else {
+      }
+    } catch (error) {
     }
   };
   const requestNotificationPermission = async () => {
@@ -492,25 +505,31 @@ function Login({route}): React.JSX.Element {
   };
 
   const requestUserPermissionForiOS = async () => {
-    const authStatus = await messaging().requestPermission();
-    if (
-      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-      authStatus === messaging.AuthorizationStatus.PROVISIONAL
-    ) {
-      // getToken(); // After permission is granted, get the FCM token
-    } else {
-      Alert.alert(
-        'Permission Required',
-        'Please enable notifications in settings to receive updates.',
-        [
-          {
-            text: 'Open Settings',
-            onPress: () => Linking.openSettings(),
-          },
-          {text: 'Cancel', style: 'cancel'},
-        ],
-        {cancelable: false},
-      );
+    try {
+      if (getApps().length === 0) {
+        return;
+      }
+      const authStatus = await messaging(getApp()).requestPermission();
+      if (
+        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+        authStatus === messaging.AuthorizationStatus.PROVISIONAL
+      ) {
+        // getToken(); // After permission is granted, get the FCM token
+      } else {
+        Alert.alert(
+          'Permission Required',
+          'Please enable notifications in settings to receive updates.',
+          [
+            {
+              text: 'Open Settings',
+              onPress: () => Linking.openSettings(),
+            },
+            {text: 'Cancel', style: 'cancel'},
+          ],
+          {cancelable: false},
+        );
+      }
+    } catch (error) {
     }
   };
 
