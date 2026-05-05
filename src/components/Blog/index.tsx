@@ -1112,6 +1112,7 @@ const Blog = ({
               {blogItem?.recent_likers?.map((item, index) => {
                 return index > 2 ? null : item?.profile_uri ? (
                   <View
+                    key={`recent-liker-${index}-${item?.blogger_id ?? ''}`}
                     style={[
                       {
                         height: pixelRatioLayoutSize(20),
@@ -1135,6 +1136,7 @@ const Blog = ({
                   </View>
                 ) : (
                   <View
+                    key={`recent-liker-ph-${index}-${item?.blogger_id ?? ''}`}
                     style={[
                       styles.likersPlaceHolderImage,
                       {
