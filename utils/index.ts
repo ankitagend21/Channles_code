@@ -43,6 +43,7 @@ import { useTranslation } from '../contexts/TranslationContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useContext } from 'react';
 import { NetworkContext } from '../contexts';
+import { showNetworkMessage } from './networkNotifier';
 global.Buffer = Buffer;
 
 export const generateAppHash = async (
@@ -97,10 +98,23 @@ export const getDeviceUniqueId = async () => {
   }
 };
 
-export const getClientAppVersion = async () => {
-  const deviceId = DeviceInfo.getVersion();
-  return `vb${deviceId}`;
-};
+/** App build version string for API payload (synchronous; no async bridge). */
+export const getClientAppVersion = (): string =>
+  `vb${DeviceInfo.getVersion()}`;
+
+const API_RETRY_BACKOFF_MS = 400;
+const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+
+/** One shared MAC lookup per session; coalesces concurrent callers. */
+let macAddressSessionPromise: Promise<string> | null = null;
+function getCachedDeviceMacAddress(): Promise<string> {
+  if (!macAddressSessionPromise) {
+    macAddressSessionPromise = DeviceInfo.getMacAddress()
+      .then(m => m ?? '')
+      .catch(() => '');
+  }
+  return macAddressSessionPromise;
+}
 export const reFormatNumberToShort = (num: any) => {
   if (num >= 1000000) {
     return (num / 1000000).toFixed(1) + 'M';
@@ -206,7 +220,7 @@ export const getDeviceDensity = () => {
   return densityBucket;
 };
 export const Api = (
-  setServerDown: () => void,
+  setServerDown: (isDown?: boolean) => void,
   // url: string,
   // method: string,
   // headers: Record<string, string> = {},
@@ -216,21 +230,25 @@ export const Api = (
   file?: object,
   file_type?: string,
   thumbnail?: object,
-  timeout=30000
+  timeout = 60000,
+  retryCount = 0,
 ): Promise<any> =>
   new Promise(async (resolve, reject) => {
-    const cachedLanguage = await AsyncStorage.getItem('currentLanguage');
+    const requestStartedAt = Date.now();
+    const [cachedLanguage, deviceMacAddr] = await Promise.all([
+      AsyncStorage.getItem('currentLanguage'),
+      body ? getCachedDeviceMacAddress() : Promise.resolve(''),
+    ]);
 
     let options: RequestInit = {
       method: 'POST',
       headers: {
         accept: 'application/json',
-        'Content-Type': 'multipart/form-data',
         'Accept-Language': cachedLanguage ?? 'en',
         ...headers,
       },
     };
-    let appVersion = await getClientAppVersion();
+    const appVersion = getClientAppVersion();
     let apiBody = {};
     let formData = new FormData();
     if (body) {
@@ -241,7 +259,7 @@ export const Api = (
         client_app_ver: appVersion,
         api_ver: API_VERSION,
         device_model: DeviceInfo.getModel(),
-        device_mac_addr: await DeviceInfo.getMacAddress(),
+        device_mac_addr: deviceMacAddr,
         // device_resolution: await getDeviceResolution(),
         device_density: getDeviceDensity(),
         // imei_meid_esn: IMEI_MEID_ESN,
@@ -269,89 +287,170 @@ export const Api = (
       }
 
       options = { ...options, body: formData };
+      // Do not send `Content-Type: multipart/form-data` without a boundary.
+      // React Native / OkHttp must set multipart headers when using FormData,
+      // or large uploads (video) fail fast on Android with "Network request failed".
+      const hdr = options.headers as Record<string, unknown>;
+      delete hdr['Content-Type'];
+      delete hdr['content-type'];
     }
     const url = `${API_DOMAIN}`;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
+    const clearRequestTimeout = () => clearTimeout(timeoutId);
+    const errorMessages = {
+      timeoutHttp408: 'Request timed out on server response (408). Please try again.',
+      timeoutAbort: 'Request timed out due to slow network. Please try again.',
+      server500: 'Internal server error (500). Please try again later.',
+      invalidJson: 'Invalid server response format. Please try again.',
+      missingStatus: 'Server response is incomplete. Please try again.',
+      unknownStatus: 'Server returned an unknown status. Please try again.',
+      server503: 'Server is currently unavailable (503). Please try again later.',
+      unexpectedHttp: (status: number) => `Unexpected server response (${status}).`,
+      transportFinal: 'Unable to connect to server. Please check your internet connection.',
+    };
+    const failWithMessage = (message: string) => {
+      showNetworkMessage(message);
+      reject(message);
+    };
+    const retryRequest = async (reason: string) => {
+      console.log(reason);
+      await sleep(API_RETRY_BACKOFF_MS);
+      return Api(
+        setServerDown,
+        body,
+        headers,
+        isFormdata,
+        file,
+        file_type,
+        thumbnail,
+        timeout,
+        retryCount + 1,
+      );
+    };
+
+    const command = (apiBody as any)?.cmd ?? 'unknown_cmd';
+    console.log(`[API][REQ] ${command}`, {
+      url,
+      method: options.method,
+      timeout,
+      headers: options.headers,
+      body: apiBody,
+      retryCount,
+    });
+
     try {
       const response = await fetch(url, { ...options, signal: controller.signal });
-      clearTimeout(timeoutId);
+      clearRequestTimeout();
 
-      console.log("status code 1 =============================>", response.status);
+      const rawResponse = await response.text();
+      const elapsedMs = Date.now() - requestStartedAt;
+      console.log(`[API][RES] ${command}`, {
+        status: response.status,
+        elapsedMs,
+        rawResponse,
+      });
 
-      if (response.status == 408) {
-        console.log("Received Timeout error")
-        // TIMEOUT Error
-      } else if (response.status == 500) {
-        console.log("Received Internel Server error")
-        alert(`Something went wrong - Please try again later. `);
-        // INTERNAL SERVER ERROR
-      } else if (response.status == 200) {
-        console.log("Received Success Code")
-        setServerDown?.(false);
-        const json = await response.json();
-        if (json.status) {
+      switch (response.status) {
+        case 408:
+          if (retryCount < 1) {
+            resolve(
+              await retryRequest(
+                `[API][RETRY] ${command} retrying once after HTTP 408`,
+              ),
+            );
+            return;
+          }
+          console.log(`[API][TIMEOUT_FINAL] ${command} HTTP 408 after retry`);
+          failWithMessage(errorMessages.timeoutHttp408);
+          return;
+        case 500:
+          console.log(`[API][HTTP_500] ${command}`);
+          failWithMessage(errorMessages.server500);
+          return;
+        case 200: {
+          console.log('Received Success Code');
+          setServerDown?.(false);
+
+          let json: any = null;
+          try {
+            json = rawResponse ? JSON.parse(rawResponse) : null;
+          } catch (parseError) {
+            console.log(`[API][PARSE_ERROR] ${command}`, parseError);
+            failWithMessage(errorMessages.invalidJson);
+            return;
+          }
+
+          if (!json?.status) {
+            console.log(`[API] ${command} HTTP 200 but missing json.status`);
+            failWithMessage(errorMessages.missingStatus);
+            return;
+          }
+
           if (json.status.toUpperCase() === 'ERROR') {
             setServerDown?.(false);
+            console.log(`[API][APP_ERROR] ${command}`, json.error_reason);
             reject(json.error_reason);
-          } else if (json.status?.toLowerCase() == 'ok') {
+            return;
+          }
+
+          if (json.status?.toLowerCase() == 'ok') {
             setServerDown?.(false);
             resolve(json);
-          } else {
-            alert(`Unknown error. Please try again later. `);
-            // const resolveTimeoutId = setTimeout(() => {
-            //   setServerDown?.(true);
-            //   resolve(json);
-            // }, 2000);
-
-            // return () => clearTimeout(resolveTimeoutId);
+            return;
           }
-        } else {
-          console.log("Recevied Status code Empty")
-          //TODO handle else
+
+          failWithMessage(errorMessages.unknownStatus);
+          return;
         }
-      } else if (response.status == 503){
-
-        console.log("Recevied Status code Empty")
-        // console.log("Get Selected Lang : ",currentLanguage)
-        setServerDown?.(true);
-        reject(`Server error: ${response.status} - Server is currently down!!`);
-        const errorTimeoutId = setTimeout(() => {
-          Api(
-            setServerDown,
-            body,
-            headers,
-            isFormdata,
-            file,
-            file_type,
-            thumbnail,
-            timeout = 30000);   
-        }, 5000);
-
-        return () => clearTimeout(errorTimeoutId); // Ensure 
-      } else {
-        console.log("Received Unkown code")
-        // UNKOWN Status  
+        case 503:
+          console.log(`[API][HTTP_503] ${command}`);
+          setServerDown?.(true);
+          failWithMessage(errorMessages.server503);
+          return;
+        default:
+          console.log(`[API][HTTP_${response.status}] ${command}`);
+          failWithMessage(errorMessages.unexpectedHttp(response.status));
+          return;
       }
-
-
     } catch (error) {
-      console.log("Received Exception")
-      if (error.name === 'AbortError') {
-        console.log('Network Timeout Error');
-        alert(`Network timeout - Please try again later. `);
-      } else {
-        console.log('enter APi cacth section ', error);
+      clearRequestTimeout();
+      console.log('Received Exception');
+      const elapsedMs = Date.now() - requestStartedAt;
+      const typedError = error as Error;
+
+      if (typedError?.name === 'AbortError') {
+        if (retryCount < 1) {
+          resolve(
+            await retryRequest(
+              `[API][RETRY] ${command} retrying once after AbortError`,
+            ),
+          );
+          return;
+        }
+        console.log(`[API][TIMEOUT_FINAL] ${command}`, {elapsedMs, timeout});
+        failWithMessage(errorMessages.timeoutAbort);
+        return;
       }
-      clearTimeout(timeoutId);
 
-      const errorTimeoutId = setTimeout(() => {
-        // setServerDown?.(true);
-        logError(error);
-        reject(error);
-      }, 2000);
+      if (retryCount < 1) {
+        resolve(
+          await retryRequest(
+            `[API][RETRY] ${command} retrying once after network/transport error`,
+          ),
+        );
+        return;
+      }
 
-      return () => clearTimeout(errorTimeoutId); // Ensure timeout is cleared properly
+      showNetworkMessage(errorMessages.transportFinal);
+      console.log(`[API][EXCEPTION] ${command}`, {
+        elapsedMs,
+        message: typedError?.message,
+        stack: typedError?.stack,
+        error,
+      });
+      logError(error);
+      reject(error);
     }
   });
 

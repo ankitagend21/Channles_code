@@ -115,7 +115,6 @@ export const CreateBlogProvider = ({children}: any) => {
               annotation: data?.annotation ?? '',
             },
             {
-              'Content-Type': 'multipart/form-data',
               emoji: true,
             },
             true,
@@ -165,7 +164,6 @@ export const CreateBlogProvider = ({children}: any) => {
               duration: data?.duration,
             },
             {
-              'Content-Type': 'multipart/form-data',
               emoji: true,
             },
             true,
@@ -212,7 +210,6 @@ console.log( ' data.uri====>',data.uri);
               duration: data?.duration,
             },
             {
-              'Content-Type': 'multipart/form-data',
               emoji: true,
             },
             true,

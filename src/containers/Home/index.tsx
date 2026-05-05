@@ -426,10 +426,13 @@ useEffect(() => {
       errorCallback: fetchExploreListError,
     });
   };
-  const fetchExploreListError = res => { };
+  const fetchExploreListError = res => {
+    setIsLoading(false);
+  };
   const fetchExploreListSuccess = (no_more_record, array) => {
     setMoreCatList(pageNo == 1 ? array : [...moreCatList, ...array]);
     setIsNoMoreRecord(no_more_record);
+    setIsLoading(false);
   };
   const followBlogger = (status, blogger_id) => {
     setFollowLoader(true);

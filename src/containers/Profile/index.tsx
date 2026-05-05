@@ -1282,7 +1282,7 @@ const [croppingImage, setCroppingImage] = useState(null);
       <View style={styles.emptyViewContainer}>
         <FollowerPlaceholder height={50} width={50} />
         <Text allowFontScaling={false} style={styles.emptyViewTitle}>
-          {(title?.toLowerCase() === translations['followers'].toLowerCase())
+          {(title?.toLowerCase() === translations['followers']?.toLowerCase())
             ? (bloggerId == iv_user_id)
               ? translations['followers_placeholder_1']
               : `${profileInfo?.screen_name} ${translations['followers_placeholder_2']}`

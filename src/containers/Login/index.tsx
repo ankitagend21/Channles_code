@@ -249,14 +249,32 @@ function Login({route}): React.JSX.Element {
   const resendSuccessCallback = () => {
     setIsloading(false);
   };
+  const getErrorText = (res: any) => {
+    if (typeof res === 'string') {
+      return res;
+    }
+    if (res instanceof Error) {
+      return res.message || translations['something_went_wrong'] || 'Something went wrong';
+    }
+    if (res && typeof res === 'object') {
+      return (
+        res.message ||
+        res.error ||
+        translations['something_went_wrong'] ||
+        'Something went wrong'
+      );
+    }
+    return translations['something_went_wrong'] || 'Something went wrong';
+  };
   const resendErrorCallback = res => {
     setIsloading(false);
+    const errorText = getErrorText(res);
     setModalData({
       isVisible: true,
       message:
-        res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
+        errorText == 'attempt_limit_reached' || errorText == 'attempt_limit_reached'
           ? `${translations['you_have_reached_maximum_limit']}.`
-          : res,
+          : errorText,
     });
   };
   const handleResendOTP = () => {
@@ -569,12 +587,13 @@ function Login({route}): React.JSX.Element {
   };
   const joinErrorCallback = async (res: any) => {
     setIsloading(false);
+    const errorText = getErrorText(res);
     setModalData({
       isVisible: true,
       message:
-        res == 'attempt_limit_reached' || res == 'attempt_limit_reached'
+        errorText == 'attempt_limit_reached' || errorText == 'attempt_limit_reached'
           ? `${translations['you_have_reached_maximum_limit']}.`
-          : res,
+          : errorText,
     });
   };
   const reset = async () => {
