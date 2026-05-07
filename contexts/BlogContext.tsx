@@ -223,7 +223,6 @@ export const BlogProvider = ({children}: any) => {
                   ...data,
                 },
                 {
-                  'Content-Type': 'multipart/form-data',
                   emoji: true,
                 },
                 true,

@@ -5,6 +5,7 @@ import { Api, getDeviceUniqueId, logError } from '../utils';
 import { GET_LANGUAGE_DETAILS } from '../utils/commands.json'
 import { getLocales } from 'react-native-localize';
 import { NetworkContext } from './NetworkContext';
+import localizeEn from '../utils/i18n/translations/localize_en.json';
 
 
 type TranslationData = {
@@ -41,7 +42,8 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const initializeTranslations = async () => {
       const cachedLanguage = await AsyncStorage.getItem('currentLanguage');      
-      const languageToLoad = cachedLanguage || '';
+      const deviceLanguage = getLocales()[0]?.languageCode || 'en';
+      const languageToLoad = cachedLanguage || deviceLanguage || 'en';
       const folderExists = await ReactNativeBlobUtil.fs.isDir(LANG_DIR);
  //console.log(">>>>>>>>>>>>>>>>",cachedLanguage);
  
@@ -58,7 +60,7 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
         await ReactNativeBlobUtil.fs.mkdir(LANG_DIR);
       }
 
-      const langFilePath = `${LANG_DIR}/${cachedLanguage}.json`;      
+      const langFilePath = `${LANG_DIR}/${languageToLoad}.json`;      
       const langFileExists = await ReactNativeBlobUtil.fs.exists(langFilePath);
       if (langFileExists) {
         const existingLangData = await ReactNativeBlobUtil.fs.readFile(langFilePath, 'utf8');
@@ -122,6 +124,7 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
       }
     } catch (error) {
       console.error('Error fetching language details:', error);
+      loadTranslations(defaultLangCode || 'en', false);
     }
   };
 
@@ -150,6 +153,9 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
         }
       } else {
         console.warn(`Translation file for ${langCode} does not exist.`);
+        // Hard fallback for first-run/offline flow when remote files are unavailable.
+        setTranslations(localizeEn as TranslationData);
+        setCurrentLanguage('en');
       }
     } catch (error) {
       console.error(`Error loading translations for ${langCode}:`, error);
@@ -157,11 +163,10 @@ const TranslationProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const setLanguage = (langCode: string,applang:boolean) => {
-    if (availableLanguages.some((lang) => lang.lang_code === langCode)) {
-      loadTranslations(langCode,applang);
-    } else {
+    if (availableLanguages.length > 0 && !availableLanguages.some((lang) => lang.lang_code === langCode)) {
       console.warn(`Language ${langCode} is not supported.`);
     }
+    loadTranslations(langCode,applang);
   };
 
   return (

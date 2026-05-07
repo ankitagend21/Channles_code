@@ -350,8 +350,8 @@ function AddPost({ route }): React.JSX.Element {
   const getPostErrorCallback = async (error: any) => {
     setIsLoading(false);
     setMessageData({
-      isModalVisible: true,
-      message: error + "",
+      isModalVisible: false,
+      message: '',
     });
   };
 

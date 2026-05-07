@@ -114,7 +114,7 @@ function Intro({ route }: IntroProps) {
     <SafeAreaView style={styles.container}>
       {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} /> */}
 
-      {!fontScale && fontScale > 1.5 ? (
+      {fontScale > 1.5 ? (
         <View style={{ ...styles.subContainer1, }}>
           <ScrollView style={{ paddingTop: 120 }} overScrollMode='never'
             showsVerticalScrollIndicator={false}>
