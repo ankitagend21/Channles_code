@@ -212,7 +212,6 @@ function AddPost({ route }): React.JSX.Element {
   const resetState = async () => {
     await TrackPlayer.reset();
 
-    videoRef?.current?.pause?.();
     setMediaFormats(null);
     setTextLength(null);
     setMediaSize(null);

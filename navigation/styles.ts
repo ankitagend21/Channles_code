@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {Platform, StyleSheet} from 'react-native';
 import {COLORS, pixelRatioLayoutSize} from '../utils/theme';
 const IS_IOS = Platform.OS === 'ios';
 
@@ -18,11 +18,11 @@ export const styles = StyleSheet.create({
     borderTopWidth: 1,
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: IS_IOS ? -5 : 0,
+    marginBottom: 0,
   },
   transparentBackground: {
     flex: 1,
-    backgroundColor: 'transparent',
+    backgroundColor: COLORS.White,
   },
   profileContainer: {
     height: pixelRatioLayoutSize(28),

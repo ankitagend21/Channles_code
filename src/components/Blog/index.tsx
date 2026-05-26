@@ -1,6 +1,7 @@
 import React, {memo, useContext, useEffect, useRef, useState} from 'react';
 import {
   Image,
+  Pressable,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -9,7 +10,7 @@ import {
   ViewStyle,
   Platform,
   Appearance,
-  AppState
+  AppState,
 } from 'react-native';
 import styles from './styles';
 import CachedVideoPlayer from '../../components/CachedVideoPlayer';
@@ -36,12 +37,11 @@ import {
   SIZES,
   STYLES,
 } from '../../../utils/theme';
-import {useNavigation} from '@react-navigation/native';
+import {useIsFocused, useNavigation} from '@react-navigation/native';
 import {
   AppLoader,
   AudioPlayer,
   BlurImageLoader,
-  MediaViewModal,
   Menu,
 } from '..';
 import {
@@ -90,8 +90,6 @@ type BlogProps = {
   isFromProfile?: Function;
   setPlayingIndex?: Function;
   handleRefresh?: Function;
-  setMediaViewModalVisibility?: Function;
-  setMediaData?: Function;
 };
 
 const Blog = ({
@@ -110,13 +108,12 @@ const Blog = ({
   isFromProfile,
   setPlayingIndex,
   handleRefresh,
-  setMediaViewModalVisibility,
-  setMediaData,
 }: BlogProps) => {
   const videoRef = useRef<Video>(null);
 
   const {translations,currentLanguage,availableLanguages} = useTranslation();
   const navigation = useNavigation();
+  const isFocused = useIsFocused();
   const scale = useSharedValue(1);
   const activeTrack = useActiveTrack();
 
@@ -146,30 +143,22 @@ const Blog = ({
   const [visible, setVisible] = useState(false);
   const [appModalMessage, setAppModalMessage] = useState('');
   const [isMuted, setIsMuted] = useState(true);
-  const[appStatee,setAppState]=useState('')
+  const [isAppActive, setIsAppActive] = useState(
+    AppState.currentState === 'active',
+  );
   const [messageModalVisibility, setAppMessageModalVisibility] =
     useState(false);
-    const appState = useRef(AppState.currentState);
-    useEffect(() => {
-      const subscription = AppState.addEventListener('change', nextAppState => {
-        if (
-          appState.current.match(/inactive|background/) &&
-          nextAppState === 'active'
-        ) {
-          console.log('App has come to the foreground!',appStatee);
-          setAppState(appState.current)
-          videoRef?.current?.play()
-        
-        }
+  const appState = useRef(AppState.currentState);
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', nextAppState => {
+      appState.current = nextAppState;
+      setIsAppActive(nextAppState === 'active');
+    });
 
-        appState.current = nextAppState;
-        setAppState(appState.current)
-      });
-  
-      return () => {
-        subscription.remove();
-      };
-    }, []);
+    return () => {
+      subscription.remove();
+    };
+  }, []);
   
   const setCaptionVisibility = () => {
     let item = {...blogItem};
@@ -202,10 +191,11 @@ const Blog = ({
   };
   const navigateToMediaView = async (vidUrl, thumbUrl) => {
     setProgress(0);
-
     setUnMutedIndex('');
     setUnMutedBlogIndex(null);
-
+    setSelectedTrackId('');
+    await setPlayingBlog?.();
+    await TrackPlayer.reset();
     await updateBlog(blogItem);
     navigation.navigate('ViewMedia', {
       vidUrl,
@@ -815,56 +805,30 @@ const Blog = ({
           </View>
         ) : blogItem?.msg_content_type == VIDEO_TYPE && jsonContent?.vid_p ? (
           playingIndex == blogIndex ? (
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => {
-                if (
-                  blogItem?.msg_content_type == VIDEO_TYPE &&
-                  jsonContent?.vid_p
-                ) {
-                  setUnMutedIndex(null);
-                  setUnMutedBlogIndex(null);
-
-                  setMediaData?.({
-                    video: jsonContent.vid_p,
-                    thumbnail: jsonContent.img?.[0]?.thumb_url,
-                  });
-                  // setMediaData?.({
-                  //   video:
-                  //     'https://videos.pexels.com/video-files/3324489/3324489-hd_1080_1920_30fps.mp4',
-                  //   thumbnail:
-                  //     'https://channels.kirusa.com/vobolo/static-contents/images/default_profile_pic_thumbnail.jpg',
-                  // });
-                  setMediaViewModalVisibility?.(true);
-                }
-              }}
+            <View
               style={{
-                // borderRadius: pixelRatioLayoutSize(8),
                 overflow: 'hidden',
                 width: SIZES.width,
-
                 height: SIZES.width - pixelRatioLayoutSize(20),
               }}>
-              {/* <CachedVideoPlayer
-                url={jsonContent.vid_p}
-                fileName={`${blogItem?.msg_id}.mp4`}
-                blogIndex={blogIndex}
-                playingIndex={playingIndex}
-                unMutedIndex={unMutedIndex}
-                setProgress={setProgress}
-                handleVideoLoadStart={handleVideoLoadStart}
-                handleVideoLoad={handleVideoLoad}
-              /> */}
               <Video
                 key={`video-${blogIndex}`}
                 ref={videoRef}
+                pointerEvents="none"
+                useTextureView={Platform.OS === 'android'}
                 source={{
                   uri: jsonContent.vid_p,
                   // uri: convertToCache(jsonContent.vid_p),
                   // uri: convertToCache('https://videos.pexels.com/video-files/2795405/2795405-uhd_1440_2560_25fps.mp4')
                 }}
-                paused={playingIndex == blogIndex}
-                repeat={(appStatee!=''&&appStatee==='active')||(playingIndex == blogIndex)}
+                paused={
+                  playingIndex != blogIndex ||
+                  !isAppActive ||
+                  !isFocused
+                }
+                repeat={
+                  playingIndex == blogIndex && isAppActive && isFocused
+                }
                 muted={
                   unMutedBlogIndex == null ||
                   (unMutedBlogIndex != blogIndex && unMutedIndex != blogIndex)
@@ -895,46 +859,31 @@ const Blog = ({
                 onLoadStart={handleVideoLoadStart}
                 onLoad={handleVideoLoad}
               />
-              {/* {!!isVideoLoading && (
-                <View
-                  style={{
-                    position: 'absolute',
-                    left: 0,
-                    top: 0,
-                    right: 0,
-                    bottom: 0,
-                    ...STYLES.alignCenterBoth,
-                    backgroundColor:COLORS.Black
-                  }}>
-                   <BlurImageLoader
-                    defaultSource={jsonContent.img?.[0]?.thumb_url}
-                    source={
-                      jsonContent.img?.[0]?.url
-                        ? {
-                          uri: jsonContent.img?.[0]?.url,
-                          headers: { Authorization: 'someAuthToken' },
-                          priority: FastImage.priority.high,
-                          cache: FastImage.cacheControl.immutable,
-                        }
-                        : PNG.BlogPlaceHolder
-                    }
-                    style={{}}
-                  />
-                </View>
-              )} */}
-            </TouchableOpacity>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Open full screen video"
+                style={StyleSheet.absoluteFill}
+                onPress={() => {
+                  if (
+                    blogItem?.msg_content_type == VIDEO_TYPE &&
+                    jsonContent?.vid_p
+                  ) {
+                    navigateToMediaView(
+                      jsonContent.vid_p,
+                      jsonContent.img?.[0]?.thumb_url,
+                    );
+                  }
+                }}
+              />
+            </View>
           ) : (
             <TouchableOpacity
               activeOpacity={1}
               onPress={() => {
-                // videoRef.current.presentFullscreenPlayer?.()
-                setMediaData?.({
-                  video: jsonContent.vid_p,
-                  thumbnail: jsonContent.img?.[0]?.thumb_url,
-                });
-                setMediaViewModalVisibility?.(true);
-
-                // navigateToMediaView(jsonContent.vid_p,jsonContent.img?.[0]?.thumb_url);
+                navigateToMediaView(
+                  jsonContent.vid_p,
+                  jsonContent.img?.[0]?.thumb_url,
+                );
               }}>
               <BlurImageLoader
                 defaultSource={jsonContent.img?.[0]?.thumb_url}
@@ -1112,6 +1061,7 @@ const Blog = ({
               {blogItem?.recent_likers?.map((item, index) => {
                 return index > 2 ? null : item?.profile_uri ? (
                   <View
+                    key={`recent-liker-${index}-${item?.blogger_id ?? ''}`}
                     style={[
                       {
                         height: pixelRatioLayoutSize(20),
@@ -1135,6 +1085,7 @@ const Blog = ({
                   </View>
                 ) : (
                   <View
+                    key={`recent-liker-ph-${index}-${item?.blogger_id ?? ''}`}
                     style={[
                       styles.likersPlaceHolderImage,
                       {

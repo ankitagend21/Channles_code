@@ -5,7 +5,7 @@
  * @format
  */
 
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 
 import {
   SafeAreaView,
@@ -40,11 +40,29 @@ function Splash(props: any) {
   } = useContext(LoginContext)!;
   const [cc, setCC] = useState('');
   const [needIpFallback, setNeedIpFallback] = useState(false);
+  const hasStartedBootFlow = useRef(false);
 
   const { getProfileInfo } = useContext(UserContext);
 
   useEffect(() => {
     // if (!IS_IOS) setData();
+  }, []);
+
+  const startBootFlow = () => {
+    if (hasStartedBootFlow.current) {
+      return;
+    }
+    hasStartedBootFlow.current = true;
+    setData();
+  };
+
+  useEffect(() => {
+    // Fallback for cases where Lottie onAnimationFinish is not fired.
+    const timer = setTimeout(() => {
+      startBootFlow();
+    }, 3000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -96,33 +114,51 @@ function Splash(props: any) {
   };
 
   const setData = async () => {
-    let storeData = await getStoreData();
-    let iv_user_id = storeData[0][1];
-    let user_secure_key = storeData[1][1];
-    let iv_user_device_id = storeData[2][1];
-    let isLoggedIn = storeData[3][1];
-    let fcmToken = storeData?.[4]?.[1] ?? '';
+    try {
+      const storeData = (await getStoreData()) || [];
+      const storeMap = new Map(storeData);
+      const iv_user_id = storeMap.get('@iv_user_id') ?? '';
+      const user_secure_key = storeMap.get('@user_secure_key') ?? '';
+      const iv_user_device_id = storeMap.get('@iv_user_device_id') ?? '';
+      const isLoggedIn = storeMap.get('@isLoggedIn') ?? '';
+      let fcmToken = storeMap.get('@fcmToken') ?? '';
 
-    if (fcmToken == '') {
-      fcmToken = await getToken();
-      if (!!fcmToken) await AsyncStorage.setItem('@fcmToken', fcmToken);
-    }
+      if (!fcmToken) {
+        fcmToken = await getToken();
+        if (!!fcmToken) await AsyncStorage.setItem('@fcmToken', fcmToken);
+      }
 
-    if (
-      isLoggedIn == 1 &&
-      !!iv_user_id &&
-      !!user_secure_key &&
-      !!iv_user_device_id
-      // && !!fcmToken
-    ) {
-      await setUserData({
-        iv_user_id,
-        user_secure_key,
-        iv_user_device_id,
-        fcmToken,
-      });
-    } else {
-      setTimeout(async () => {
+      const isLoggedInNum = Number(isLoggedIn);
+      if (
+        isLoggedInNum === 1 &&
+        !!iv_user_id &&
+        !!user_secure_key &&
+        !!iv_user_device_id
+      ) {
+        await setUserData({
+          iv_user_id,
+          user_secure_key,
+          iv_user_device_id,
+          fcmToken,
+        });
+      } else {
+        setTimeout(async () => {
+          navigation.dispatch(
+            CommonActions.reset({
+              index: 1,
+              routes: [{
+                name: 'Intro',
+                params: {
+                  cCode: cc,
+                },
+              }],
+            }),
+          );
+        }, 2000);
+      }
+    } catch (error) {
+      // Never block app startup on splash bootstrap failures.
+      setTimeout(() => {
         navigation.dispatch(
           CommonActions.reset({
             index: 1,
@@ -134,8 +170,7 @@ function Splash(props: any) {
             }],
           }),
         );
-        // navigation.navigate('Login');
-      }, IS_IOS ? 2000 : 2000);
+      }, 2000);
     }
   };
   const handleWebViewMessage = async (event: WebViewMessageEvent) => {
@@ -182,7 +217,7 @@ function Splash(props: any) {
           autoPlay
           loop={false}
           onAnimationFinish={() => {
-            setData();
+            startBootFlow();
           }}
         />
         :
@@ -193,7 +228,7 @@ function Splash(props: any) {
           loop={false}
           // duration={2000}
           onAnimationFinish={() => {
-            setData();
+            startBootFlow();
           }}
         />
       }

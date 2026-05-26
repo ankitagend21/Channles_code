@@ -75,6 +75,32 @@ const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 const TopTab = createMaterialTopTabNavigator();
 
+const viewMediaModalTransition = {
+  headerShown: false,
+  gestureEnabled: true,
+  cardOverlayEnabled: true,
+  presentation: 'transparentModal' as const,
+  cardStyleInterpolator: ({current: {progress}}) => ({
+    cardStyle: {
+      opacity: progress,
+      transform: [
+        {
+          scale: progress.interpolate({
+            inputRange: [0, 1],
+            outputRange: [0.88, 1],
+          }),
+        },
+      ],
+    },
+    overlayStyle: {
+      opacity: progress.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, 0.55],
+      }),
+    },
+  }),
+};
+
 const Navigation = () => {
   const {isConnected, isServerDown} = useContext(NetworkContext);
      return (
@@ -150,9 +176,9 @@ const Navigation = () => {
           component={AddPostScreen}
         />
         <Stack.Screen
-          options={{headerShown: false}}
           name="ViewMedia"
           component={ViewMedia}
+          options={viewMediaModalTransition}
         />
         <Stack.Screen
           options={{headerShown: false}}
@@ -229,10 +255,8 @@ const BottomTabs = () => {
   return (
     <View
       style={{
-        // backgroundColor: COLORS.bottomBarBg,
-        // height: 70,
         flex: 1,
-        // marginBottom: !keyboardVisible ? 0 : -150,
+        backgroundColor: COLORS.White,
         padding: 0,
       }}>
       <Tab.Navigator
@@ -244,7 +268,9 @@ const BottomTabs = () => {
           tabBarLabelStyle: {
             fontSize: 12,
           },
-          tabBarStyle: styles.bottomTabBarStyle,
+          tabBarStyle: {
+            ...styles.bottomTabBarStyle,
+          },
           tabBarBackground: () => <View style={styles.transparentBackground} />,
         }}>
         <Tab.Screen

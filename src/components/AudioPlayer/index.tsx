@@ -25,7 +25,6 @@ type AudioPlayerProps = {
   onPauseTrack?: Function;
   item: any;
   type: string;
-  key?: any;
   fromCommentScreen?: boolean;
   durationInMinutes?: any;
   progressInMinutes?: any;
@@ -36,7 +35,6 @@ type AudioPlayerProps = {
 };
 const AudioPlayer = ({
   item,
-  key,
   durationInMinutes = '00:00',
   fromCommentScreen = false,
   progressInMinutes = '00:00',
@@ -123,7 +121,6 @@ const AudioPlayer = ({
   }));
   return (
     <View
-      key={key}
       style={
         fromCommentScreen
           ? styles.audioContainer2

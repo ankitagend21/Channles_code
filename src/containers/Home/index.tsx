@@ -7,8 +7,6 @@ import React, {
 } from 'react';
 import {
   FlatList,
-  SafeAreaView,
-  StatusBar,
   StyleSheet,
   View,
   Text,
@@ -17,8 +15,10 @@ import {
   Animated,
   BackHandler,
   PixelRatio,
+  StatusBar,
 } from 'react-native';
 import { PanGestureHandler, State } from 'react-native-gesture-handler';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { REMOVE, UPDATE_COUNT } from '../../../utils/blogActionContants.json';
 import { FOLLOW, UNFOLLOW, PENDING } from '../../../utils/constants.json';
 import { useColorScheme } from 'react-native';
@@ -33,7 +33,6 @@ import {
   SecondaryFilledButton,
   CategoryFilter,
   AppMessageModal,
-  MediaViewModal,
   AddPostButton,
 } from '../../components';
 import { PNG, ProfilePlaceholder } from '../../assets';
@@ -90,12 +89,6 @@ const Home = ({ route }) => {
   const [appModalData, setAppModalData] = useState({
     message: '',
     isVisible: false,
-  });
-  const [mediaViewModalVisibility, setMediaViewModalVisibility] =
-    useState(false);
-  const [mediaData, setMediaData] = useState({
-    video: '',
-    thumbnail: '',
   });
   const [selectedUser, setSelecteUSer] = useState(null);
   const [moreCatList, setMoreCatList] = useState([]);
@@ -161,7 +154,9 @@ useEffect(() => {
   useFocusEffect(
     useCallback(() => {
       return async () => {
-        setPlayingIndex(null);
+        // Do not clear playingIndex here: pushing ViewMedia (or other stack
+        // screens) blurs Home and would leave the feed on a thumbnail after
+        // goBack. Inline video pauses via Blog `useIsFocused` instead.
         setUnMutedIndex(null);
         setUnMutedBlogIndex(null);
       };
@@ -349,16 +344,6 @@ useEffect(() => {
         setUnMutedIndex={setUnMutedIndex}
         displayHeight={displayHeight}
         handleRefresh={handleRefresh}
-        setMediaViewModalVisibility={() => {
-          setUnMutedBlogIndex(null)
-           StatusBar.setBarStyle('light-content', true);
-              StatusBar.setTranslucent(true);
-              StatusBar.setBackgroundColor('transparent', true);
-              //StatusBar.setHidden(true, 'none')
-          setMediaViewModalVisibility(true);
-        }}
-        // refresh={handleRefresh}
-        setMediaData={setMediaData}
       />
     );
   };
@@ -642,11 +627,10 @@ useEffect(() => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      {!mediaViewModalVisibility?
-      <StatusBar  backgroundColor={'transparent'} barStyle={'dark-content'}/>:null}
-      
-      <Header containerStyle={{marginTop:mediaViewModalVisibility?pixelRatioLayoutSize(15):0}}isAppHeader={true} goToAddNewPost={goToAddNewPost} />
+    <>
+    <View style={styles.container}>
+    <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.White} />
+      <Header isAppHeader={true} goToAddNewPost={goToAddNewPost} />
       {categoryList?.length != 0 ? (
         <View >
 
@@ -718,20 +702,8 @@ useEffect(() => {
           dismissModal={() => setAppModalData({ isVisible: false, message: '' })}
         />
       )}
-      {mediaViewModalVisibility && (
-        <MediaViewModal
-          dismissModal={() => {
-            StatusBar.setBarStyle('dark-content', true);
-  StatusBar.setBackgroundColor('#FFFFFF', true);
-  StatusBar.setTranslucent(false);
- StatusBar.setHidden(false, 'none')
-  setMediaViewModalVisibility(false)
-          }}
-          isModalVisible={mediaViewModalVisibility}
-          mediaData={mediaData}
-        />
-      )}
-    </SafeAreaView>
+    </View>
+    </>
   );
 };
 
