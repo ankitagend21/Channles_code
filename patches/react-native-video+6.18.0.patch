@@ -1,0 +1,25 @@
+diff --git a/node_modules/react-native-video/ios/Video/RCTVideo.swift b/node_modules/react-native-video/ios/Video/RCTVideo.swift
+index e7cf35f..a77916e 100644
+--- a/node_modules/react-native-video/ios/Video/RCTVideo.swift
++++ b/node_modules/react-native-video/ios/Video/RCTVideo.swift
+@@ -428,8 +428,10 @@ class RCTVideo: UIView, RCTVideoPlayerViewControllerDelegate, RCTPlayerObserverH
+         if currentTime != nil && _source?.cropStart != nil {
+             currentTime = CMTimeSubtract(currentTime!, CMTimeMake(value: _source?.cropStart ?? 0, timescale: 1000))
+         }
+-        let currentPlaybackTime = _player?.currentItem?.currentDate()
+         let duration = CMTimeGetSeconds(playerDuration)
++        // Avoid calling AVPlayerItem.currentDate() from periodic observers.
++        // This path has been seen to crash in production on some iOS states.
++        let currentPlaybackTimeMs: Int64 = 0
+         var currentTimeSecs = CMTimeGetSeconds(currentTime ?? .zero)
+ 
+         if currentTimeSecs > duration || didEnd {
+@@ -447,7 +449,7 @@ class RCTVideo: UIView, RCTVideoPlayerViewControllerDelegate, RCTPlayerObserverH
+                 "currentTime": currentTimeSecs,
+                 "playableDuration": RCTVideoUtils.calculatePlayableDuration(_player, withSource: _source),
+                 "atValue": currentTime?.value ?? .zero,
+-                "currentPlaybackTime": NSNumber(value: Double(currentPlaybackTime?.timeIntervalSince1970 ?? 0 * 1000)).int64Value,
++                "currentPlaybackTime": currentPlaybackTimeMs,
+                 "target": reactTag as Any,
+                 "seekableDuration": RCTVideoUtils.calculateSeekableDuration(_player),
+             ])

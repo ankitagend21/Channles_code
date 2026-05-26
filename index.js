@@ -2,8 +2,15 @@
  * @format
  */
 
-import {AppRegistry, LogBox, TextInput, Text} from 'react-native';
+import {AppRegistry, LogBox, Platform, TextInput, Text} from 'react-native';
+import {enableScreens} from 'react-native-screens';
 import App from './App';
+
+// iOS: RNSScreenView detach during react-native-modal window moves crashes in
+// RCTSurfaceTouchHandler (Fabric). Plain UIView containers avoid that path.
+if (Platform.OS === 'ios') {
+  enableScreens(false);
+}
 import {name as appName} from './app.json';
 import TrackPlayer from 'react-native-track-player';
 import {PlaybackService} from './services';

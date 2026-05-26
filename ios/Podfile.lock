@@ -1658,7 +1658,7 @@ PODS:
   - react-native-track-player (4.1.2):
     - React-Core
     - SwiftAudioEx (= 1.1.0)
-  - react-native-video (6.14.0):
+  - react-native-video (6.18.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1671,7 +1671,7 @@ PODS:
     - React-featureflags
     - React-graphics
     - React-ImageManager
-    - react-native-video/Video (= 6.14.0)
+    - react-native-video/Video (= 6.18.0)
     - React-NativeModulesApple
     - React-RCTFabric
     - React-rendererdebug
@@ -1680,7 +1680,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - react-native-video/Fabric (6.14.0):
+  - react-native-video/Fabric (6.18.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1701,7 +1701,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - react-native-video/Video (6.14.0):
+  - react-native-video/Video (6.18.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2913,7 +2913,7 @@ SPEC CHECKSUMS:
   react-native-sim-cards-manager: 6f5595465b78593bac2cf0f1fc26706b40d353df
   react-native-slider: 54e7f67e9e4c92c0edac77bbf58abfaf1f60055f
   react-native-track-player: dd56f9948e03756a217c75e0a61aa04aab65b5a1
-  react-native-video: bf7317b3951c35adc5860561a1b6b3ddf0e50af4
+  react-native-video: 85865452206d9e7db49cf813101bcf31051558ea
   react-native-webview: b729d1bcf8fbd141237355dcfd6bb65b9a1d3b1a
   React-nativeconfig: f77b4627803bf7886a1f2e96b33b8af34e583cc4
   React-NativeModulesApple: dfa86c79c621f2a9cdb39636570c2e1623b71367

@@ -12,9 +12,7 @@ import {
   Image,
   TouchableOpacity,
   RefreshControl,
-  SafeAreaView,
   ScrollView,
-  StatusBar,
   StyleSheet,
   Text,
   useColorScheme,
@@ -33,6 +31,7 @@ import ImageResizer from '@bam.tech/react-native-image-resizer';
 import RNFS from 'react-native-fs';
 
 import { COLORS, pixelRatioLayoutSize, STYLES } from '../../../utils/theme';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import styles from './style';
 import {
@@ -43,7 +42,6 @@ import {
   BlogsSort,
   Header,
   MediaPickerModal,
-  MediaViewModal,
   MenuDrawer,
   ProfileIcon,
   SecondaryFilledButton,
@@ -177,12 +175,6 @@ function Profile({ route }): React.JSX.Element {
   const [imageUploading, setImageUploading] = useState(false);
   const [profileImageData, setProfileImageData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const [mediaViewModalVisibility, setMediaViewModalVisibility] =
-    useState(false);
-  const [mediaData, setMediaData] = useState({
-    video: '',
-    thumbnail: '',
-  });
 const [croppingImage, setCroppingImage] = useState(null);
   const cropViewRef = useRef(null);
   useEffect(() => {
@@ -469,7 +461,8 @@ const [croppingImage, setCroppingImage] = useState(null);
   useFocusEffect(
     useCallback(() => {
       return async () => {
-        setPlayingIndex(null);
+        // Keep playingIndex so inline video resumes after ViewMedia goBack;
+        // Blog pauses when unfocused via `useIsFocused`.
         setUnMutedIndex(null);
         setUnMutedBlogIndex(null);
       };
@@ -649,15 +642,6 @@ const [croppingImage, setCroppingImage] = useState(null);
         playingIndex={playingIndex}
         setUnMutedIndex={setUnMutedIndex}
         refresh={getProfile}
-        setMediaViewModalVisibility={() => {
-          setUnMutedBlogIndex(null);
-          setMediaViewModalVisibility(true);
-          StatusBar.setBarStyle('light-content', true);
-                        StatusBar.setTranslucent(true);
-                        StatusBar.setBackgroundColor('transparent', true);
-                        //StatusBar.setHidden(true, 'none');
-        }}
-        setMediaData={setMediaData}
       />
     );
   };
@@ -1862,7 +1846,8 @@ console.log('====================================',profileInfo);
     );
   };
   return (
-    <SafeAreaView
+    <>
+    <View
       style={[
         styles.container,
         {
@@ -1880,7 +1865,7 @@ console.log('====================================',profileInfo);
           isLeftIconEnabled={true}
           isRightIconEnabled={profileInfo?.user_id == iv_user_id}
           LeftIcon={isCelebrity ? ArrowBack : Menu}
-          containerStyle={[styles.headerContainerStyle,{marginTop:mediaViewModalVisibility?pixelRatioLayoutSize(20):0}]}
+          containerStyle={styles.headerContainerStyle}
           PrimaryButtonIcon={Pencil}
           PrimaryProfileButtonIcon={PlusSquare}
           leftButtonPress={() => {
@@ -1973,16 +1958,6 @@ console.log('====================================',profileInfo);
       {!isScrolling && iv_user_id == profileInfo?.user_id && !isCelebrity && (
         <AddPostButton goToAddNewPost={goToAddNewPost} />
       )}
-      {mediaViewModalVisibility && (
-        <MediaViewModal
-          dismissModal={() => {setMediaViewModalVisibility(false), StatusBar.setBarStyle('dark-content', true);
-            StatusBar.setBackgroundColor('#FFFFFF', true);
-            StatusBar.setTranslucent(false);
-           StatusBar.setHidden(false, 'none')}}
-          isModalVisible={mediaViewModalVisibility}
-          mediaData={mediaData}
-        />
-      )}
       <Modal visible={!!croppingImage} transparent animationType="fade">
               <View style={{ flex: 1, backgroundColor: 'black', padding: 15 }}>
                 {croppingImage && (
@@ -2023,7 +1998,8 @@ console.log('====================================',profileInfo);
                 </View>
               </View>
             </Modal>
-    </SafeAreaView>
+    </View>
+    </>
   );
 }
 

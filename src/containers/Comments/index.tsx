@@ -34,7 +34,6 @@ import {
   Blog,
   CommentsComponent,
   Header,
-  MediaViewModal,
 } from '../../components';
 import {
   Animation,
@@ -130,13 +129,6 @@ const Comments = ({route}) => {
   const [playingIndex, setPlayingIndex] = useState(blogIndex);
   const [unMutedIndex, setUnMutedIndex] = useState(blogIndex);
   const [replyTextLength, setReplyTextLength] = useState(50);
-  const [mediaViewModalVisibility, setMediaViewModalVisibility] =
-    useState(false);
-  const [mediaData, setMediaData] = useState({
-    video: '',
-    thumbnail: '',
-  });
-
   useEffect(() => {
     const backAction = () => {
       navigation.goBack();
@@ -401,7 +393,8 @@ const Comments = ({route}) => {
   useFocusEffect(
     useCallback(() => {
       return async () => {
-        setPlayingIndex(null);
+        // Keep playingIndex so inline video resumes after ViewMedia goBack;
+        // Blog pauses when unfocused via `useIsFocused`.
         setUnMutedIndex(null);
         setUnMutedBlogIndex(null);
       };
@@ -429,10 +422,6 @@ const Comments = ({route}) => {
           unMutedIndex={unMutedIndex}
           playingIndex={playingIndex}
           setUnMutedIndex={setUnMutedIndex}
-          setMediaViewModalVisibility={() => {
-            setMediaViewModalVisibility(true);
-          }}
-          setMediaData={setMediaData}
         />
         <View style={styles.commentsSectionContainer}>
           <Text allowFontScaling={false} style={[styles.commentsSectionTitle]}>
@@ -673,13 +662,6 @@ const Comments = ({route}) => {
             setAudioFile(file);
           }}
         />
-        {mediaViewModalVisibility && (
-          <MediaViewModal
-            dismissModal={() => setMediaViewModalVisibility(false)}
-            isModalVisible={mediaViewModalVisibility}
-            mediaData={mediaData}
-          />
-        )}
         </View>
       </KeyboardAvoidingView>
     </View>
